@@ -34,7 +34,7 @@ const AddCandidateDateModal = (props) => {
       >
         <Suspense fallback={<BundleLoader />}>
           < CandidateDateForm 
-          //  candidateId={props.candidateId}
+            candidateId={props.candidateId}
            // candidate={this.props.candidate}
            profileId={props.profileId}
           />

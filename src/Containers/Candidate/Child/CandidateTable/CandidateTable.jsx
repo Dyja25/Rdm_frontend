@@ -876,7 +876,7 @@ const rowSelection = {
 
         return (
           <>
-            <Tooltip title={`${item.noticeDetail} DGR-${item.dgr} Uitkering-${item.allowance} Instrumenten-${item.instrument} Interest-${item.interest}`}>
+            <Tooltip title={item.noticeDetail}>
               <InfoIcon
                
                 style={{ cursor: "pointer",width:"1rem" }}
@@ -966,6 +966,9 @@ const rowSelection = {
       width: "2%",
       render: (name, item, i) => {
         return (
+           <>
+          {item.onbaordInd !== true && (
+       
           <StyledPopconfirm
             title="Do you want to delete?"
             onConfirm={() =>
@@ -986,6 +989,8 @@ const rowSelection = {
   }}
 />
           </StyledPopconfirm>
+          )}
+          </>
         );
         // <Tooltip title="Delete">
         //               <FontAwesomeIcon

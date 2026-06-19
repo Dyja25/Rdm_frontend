@@ -480,16 +480,14 @@ class SubTableClickCandidate extends Component {
               color:
               item.onboardInd===true&&"blue" 
             }}
-            onClick={() => {
-              this.props.handleCandidateDateModal(true);
-              this.handleIconClick(
-                item.profileId,
-                item.candidateId
-                
-              )
-              
+           onClick={() => {
+  this.setState({
+    profileId: item.profileId,
+    candidateId: item.candidateId,
+  });
 
-            }}
+  this.props.handleCandidateDateModal(true);
+}}
             >
              {/* <FontAwesomeIcon icon={solid("person-booth")}/> */}
              <Person2Outlined/>

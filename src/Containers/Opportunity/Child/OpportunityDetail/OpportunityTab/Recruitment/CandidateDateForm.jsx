@@ -45,7 +45,7 @@ class CandidateDateForm extends Component {
       onboardDate
      
     } = this.props;
-    console.log("profile",this.props.profileId);
+    console.log("profile",this.props.candidateId);
     return (
       <>
         <Formik
@@ -53,7 +53,7 @@ class CandidateDateForm extends Component {
          onboardDate: onboardDate || dayjs(),
             onboardInd:true,
             profileId:this.props.profileId,
-
+            candidateId:this.props.candidateId,
            
            
 
