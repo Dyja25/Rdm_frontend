@@ -12,10 +12,10 @@ export const setPlannerViewType = (viewType) => (dispatch) =>
  */
 export const setPlannerDate = (date) => (dispatch) => {
   const formattedDate = {
-    startDate: dayjs(date.start, "YYYY-MM-DD"),
-    endDate: dayjs(date.end, "YYYY-MM-DD"),
-    startTime: dayjs(date.start, "HH:mm:ss"),
-    endTime: dayjs(date.end, "HH:mm:ss"),
+    startDate: dayjs(date.start),
+    endDate: dayjs(date.end),
+    startTime: dayjs(date.start),
+    endTime: dayjs(date.end),
   };
   console.log("*******)()()()(", formattedDate);
   dispatch({

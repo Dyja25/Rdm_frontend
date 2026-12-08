@@ -1,16 +1,14 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
 // import { updateOpportunity } from "../../../OpportunityAction";
 import { Button } from "antd";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
-import {
-  Title,
-  SubTitle,
-  TextInput,
-  Spacer
-} from "../../../../../Components/UI/Elements";
+import "../../../../../Components/UI/Elements/Title.jsx";
+import "../../../../../Components/UI/Elements/SubTitle.jsx";
+import TextInput from "../../../../../Components/UI/Elements/TextInput.jsx";
+import "../../../../../Components/UI/Elements/Spacer.jsx";
 class OpportunityOverviewEdit extends Component {
   constructor(props) {
     super(props);
@@ -86,7 +84,7 @@ const mapStateToProps = ({ opportunity }) => ({
 });
 const mapDispatchToProps = dispatch =>
   bindActionCreators({
-    // updateOpportunity 
+    // updateOpportunity
   }, dispatch);
 export default connect(
   mapStateToProps,

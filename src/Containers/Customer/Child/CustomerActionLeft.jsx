@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import { FormattedMessage } from "react-intl";
-import PersonIcon from '@mui/icons-material/Person';
+import '@mui/icons-material/Person';
 import { FlexContainer } from "../../../Components/UI/Layout";
 import { StyledSelect } from "../../../Components/UI/Antd";
 import {  Tooltip, Badge } from "antd";
 import { connect } from "react-redux";
 import DeleteIcon from '@mui/icons-material/Delete';
-import GroupIcon from '@mui/icons-material/Group';
+import '@mui/icons-material/Group';
 import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
 import Groups2Icon from '@mui/icons-material/Groups2';
 import PermIdentityIcon from '@mui/icons-material/PermIdentity';

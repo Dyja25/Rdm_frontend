@@ -1,4 +1,4 @@
-import React, { Component, lazy, Suspense } from "react";
+import { Component, lazy, Suspense } from "react";
 
 import { StyledTabs } from "../../../../../../../../Components/UI/Antd";
 import { connect } from "react-redux";

@@ -288,54 +288,54 @@
 //                             <Form className="form-background">
 //                                 <Field
 //                                     name={`address`}
-//                                     label="Work place"
+//                                     label={tNow("Werkplek")}
 //                                     component={FormikPlacesAutoComplete}
 //                                     options={{}}
 //                                 />
 //                                 <Field
-//                                     label="Address1"
+//                                     label={tNow("Adresregel 1")}
 //                                     name="address.address1"
 //                                     component={InputComponent}
 //                                 // defaultValue='low'
 //                                 />
 //                                 <Field
-//                                     label="address2"
+//                                     label={tNow("Adresregel 2")}
 //                                     name="address.address2"
 //                                     component={InputComponent}
 //                                 // defaultValue='low'
 //                                 />
 //                                 <Field
-//                                     label="street"
+//                                     label={tNow("Straat")}
 //                                     name="address.street"
 //                                     component={InputComponent}
 //                                 // defaultValue='low'
 //                                 />
 //                                 <Field
-//                                     label="town"
+//                                     label={tNow("Gemeente")}
 //                                     name="address.town"
 //                                     component={InputComponent}
 //                                 // defaultValue='low'
 //                                 />
 //                                 <Field
-//                                     label="city"
+//                                     label={tNow("Plaats")}
 //                                     name="address.city"
 //                                     component={InputComponent}
 //                                 // defaultValue='low'
 //                                 />
 //                                 <Field
-//                                     label="state"
+//                                     label={tNow("Provincie")}
 //                                     name="address.state"
 //                                     component={InputComponent}
 //                                 // defaultValue='low'
 //                                 />
 //                                 <Field
-//                                     label="country"
+//                                     label={tNow("Land")}
 //                                     name="address.country"
 //                                     component={InputComponent}
 //                                 // defaultValue='low'
 //                                 />
 //                                 <Field
-//                                     label="postalCode"
+//                                     label={tNow("Postcode")}
 //                                     name="address.postalCode"
 //                                     component={InputComponent}
 //                                 // defaultValue='low'
@@ -363,12 +363,13 @@
 //     }
 // }
 
-import React from 'react'
+import 'react';
 
+import { tNow } from "../../../Language/useT";
 const OverviewView = () => {
   return (
     <div>
-      overview
+      {tNow("Overzicht")}
     </div>
   )
 }

@@ -1,6 +1,8 @@
-import React from "react";
+import { useId } from "react";
 import { get } from "lodash";
-import { TextInput,ValidationError, StyledLabel } from "../../UI/Elements";
+import TextInput from "../../UI/Elements/TextInput.jsx";
+import ValidationError from "../../UI/Elements/ValidationError";
+import StyledLabel from "../../UI/Elements/StyledLabel.jsx";
 import { FlexContainer } from "../../UI/Layout";
 // const Option = SelectInput.Option;
 export const InputComponent = ({
@@ -19,19 +21,25 @@ export const InputComponent = ({
   inlineLabel,
   ...props
 }) => {
+  const generatedId = useId();
+  const inputId = props.id || `field-${generatedId}`;
+  const invalid = Boolean(get(touched, field.name) && get(errors, field.name));
   if (isColumn) {
     return (
       <>
         {!noLabel && (
-          <StyledLabel style={{ flexBasis: labelWidth || "20%" }}>
-            {label}
+          <StyledLabel htmlFor={inputId} className="rdm-field-label" style={{ flexBasis: labelWidth || "20%" }}>
+            {label}{isRequired && <span className="rdm-required" aria-hidden="true">*</span>}
           </StyledLabel>
         )}
         <TextInput
-        style={{ height: "1.89em" }}
           layout={"vertical"}
           {...field}
           {...props}
+          id={inputId}
+          disabled={isDisabled || props.disabled}
+          aria-invalid={invalid}
+          aria-describedby={invalid ? `${inputId}-error` : undefined}
           Left={Left}
           validateOnChange={false}
           isRequired={isRequired}
@@ -40,7 +48,7 @@ export const InputComponent = ({
         />
 
         {get(touched, field.name) && get(errors, field.name) && (
-          <ValidationError>{get(errors, field.name)}</ValidationError>
+          <ValidationError id={`${inputId}-error`}>{get(errors, field.name)}</ValidationError>
         )}
       </>
     );
@@ -50,16 +58,19 @@ export const InputComponent = ({
       <FlexContainer>
         <FlexContainer alignItems="center" flexWrap={inlineLabel && "nowrap"}>
           {!noLabel && (
-            <StyledLabel style={{ flexBasis: labelWidth || "20%" }}>
-              {label}
+            <StyledLabel htmlFor={inputId} className="rdm-field-label" style={{ flexBasis: labelWidth || "20%" }}>
+              {label}{isRequired && <span className="rdm-required" aria-hidden="true">*</span>}
             </StyledLabel>
           )}
 
           <TextInput
-          style={{ height: "1.89em" }}
-            layout={"vertical"}
+              layout={"vertical"}
             {...field}
             {...props}
+            id={inputId}
+            disabled={isDisabled || props.disabled}
+            aria-invalid={invalid}
+            aria-describedby={invalid ? `${inputId}-error` : undefined}
             Left={Left}
             isShadow={isShadow}
             validateOnChange={false}
@@ -69,7 +80,7 @@ export const InputComponent = ({
         </FlexContainer>
       </FlexContainer>
       {get(touched, field.name) && get(errors, field.name) && (
-        <ValidationError >{get(errors, field.name)}</ValidationError>
+        <ValidationError id={`${inputId}-error`}>{get(errors, field.name)}</ValidationError>
       )}
     </>
   );

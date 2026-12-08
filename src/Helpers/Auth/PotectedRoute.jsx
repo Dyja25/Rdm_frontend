@@ -1,7 +1,7 @@
 import React from 'react';
-import { Route, Redirect } from 'react-router-dom';
+import { Route } from 'react-router-dom';
 import { connect } from 'react-redux';
-import axios from 'axios';
+import 'axios';
 import { message } from "antd";
 class ProtectedRoute extends React.Component {
     constructor(props) {

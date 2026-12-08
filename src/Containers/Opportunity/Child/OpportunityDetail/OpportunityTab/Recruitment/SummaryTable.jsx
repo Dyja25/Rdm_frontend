@@ -1,4 +1,4 @@
-import React, { Component, Suspense } from "react";
+import { Component, Suspense } from "react";
 import { StyledTable } from "../../../../../../Components/UI/Antd";
 
 import {
@@ -16,11 +16,9 @@ import { BundleLoader } from "../../../../../../Components/Placeholder";
 import { Button, Progress, Tooltip } from "antd";
 // import {FileExcelOutlined,FilePdfOutlined}  from '@ant-design/icons';
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
-import {
-  Spacer,
-  MultiAvatar,
-  SubTitle,
-} from "../../../../../../Components/UI/Elements";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
+import MultiAvatar from "../../../../../../Components/UI/Elements/MultiAvatar.jsx";
+import "../../../../../../Components/UI/Elements/SubTitle.jsx";
 import jsPDF from "jspdf";
 import "jspdf-autotable";
 import styled from "styled-components";
@@ -28,7 +26,7 @@ import { base_url } from "../../../../../../Config/Auth";
 import { FormattedMessage } from "react-intl";
 import {LinkClosedRequirement} from "../../../../OpportunityAction"
 import dayjs from "dayjs";
-import { sortedLastIndex } from "lodash";
+import "lodash";
 import { FileExcelOutlined, FilePdfOutlined } from "@ant-design/icons";
 function onChange(pagination, filters, sorter) {
   console.log("Clicked", pagination, filters, sorter);
@@ -304,7 +302,7 @@ class SummaryTable extends Component {
                     console.log(item);
                     // console.log(item.fullName)
                     return (
-                      <Tooltip title={item.fullName}>
+                      <Tooltip key={item.employeeId || item.userId || item.candidateId || i} title={item.fullName}>
                         <div
                           style={{
                             margin: "2px",
@@ -381,7 +379,7 @@ class SummaryTable extends Component {
                   item.candidatetList.map((item, i) => {
                     console.log(item);
                     return (
-                      <Tooltip title={item.fullName}>
+                      <Tooltip key={item.employeeId || item.userId || item.candidateId || i} title={item.fullName}>
                         <div
                           style={{
                             margin: "2px",
@@ -515,15 +513,15 @@ class SummaryTable extends Component {
       //   render: (name, item, i) => {
       //     return (
       //       <Tooltip title='Close Requirement'>
-       
+
       //       <span
       //        onClick={() => {
       //         this.props.LinkClosedRequirement(
       //           item.recruitmentId,
       //           this.handleCallback
       //           // this.props.organizationId,
-  
-  
+
+
       //         );
       //         // item.opportunityId
       //       }}
@@ -540,9 +538,9 @@ class SummaryTable extends Component {
       //         {/* <FontAwesomeIcon icon={solid("phone-volume")} /> */}
       //       {/* <FontAwesomeIcon icon={solid("phone")} /> */}
       //         </span>
-  
+
       //   </Tooltip>
-             
+
       //     );
       //   },
       // },
@@ -595,7 +593,7 @@ class SummaryTable extends Component {
                 }
               >
                 <Button
-                
+
                   icon={<FilePdfOutlined />}
                   type="primary"
                   //  onClick={this.handleDownloadPdf}
@@ -617,7 +615,7 @@ class SummaryTable extends Component {
                 }
               >
                 <Button
-                 
+
                   icon={<FileExcelOutlined /> }
                   type="primary"
                   //  href={`${base_url}/report/recruitment?oppId=${this.props.opportunityId}`}
@@ -648,7 +646,6 @@ const mapStateToProps = ({ opportunity, auth }) => ({
   userId: auth.userDetails.userId,
   addRecruiterModal: opportunity.addRecruiterModal,
   opportunityName: opportunity.opportunity.opportunityName,
-  opportunityId: opportunity.opportunity.opportunityId,
 });
 
 const mapDispatchToProps = (dispatch) =>

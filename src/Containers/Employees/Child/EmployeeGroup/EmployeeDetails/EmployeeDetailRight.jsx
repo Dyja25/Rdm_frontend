@@ -1,4 +1,4 @@
-import React, { Component, lazy, Suspense } from "react";
+import { Component, lazy } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 
@@ -16,7 +16,7 @@ class EmployeeDetailRight extends Component {
     );
   }
 }
-const mapStateToProps = ({}) => ({});
+const mapStateToProps = (_unused) => ({});
 const mapDispatchToProps = (dispatch) => bindActionCreators({}, dispatch);
 
 export default connect(

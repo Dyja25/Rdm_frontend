@@ -1,9 +1,9 @@
-import React from "react";
+import "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button } from "antd";
 import { Formik, Form, Field } from "formik";
-import { Spacer } from "../../../../../../../Components/UI/Elements";
+import Spacer from "../../../../../../../Components/UI/Elements/Spacer.jsx";
 import { FlexContainer } from "../../../../../../../Components/UI/Layout";
 import { SelectComponent } from "../../../../../../../Components/Forms/Formik/SelectComponent";
 import { TextareaComponent } from "../../../../../../../Components/Forms/Formik/TextareaComponent";
@@ -108,7 +108,7 @@ function RemarkForm(props) {
                 <Field
                   name="note"
                   isRequired
-                 
+
                   label={
                     <FormattedMessage id="app.note" defaultMessage="Comments" />
                   }

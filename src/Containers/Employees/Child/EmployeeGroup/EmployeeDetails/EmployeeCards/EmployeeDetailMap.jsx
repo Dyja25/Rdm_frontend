@@ -1,7 +1,7 @@
 import React, { Component } from "react";
 import { connect } from "react-redux";
-import _ from "lodash";
-import {  Carousel, Button, Tooltip } from "antd";
+import "lodash";
+import { Carousel, Tooltip } from "antd";
 import { StyledModal } from "../../../../../../Components/UI/Antd";
 import {
   MainWrapper,
@@ -9,8 +9,9 @@ import {
 } from "../../../../../../Components/UI/Layout";
 
 import { AddressComponent } from "../../../../../../Components/Common";
-import { CarouselIcon } from "../../../../../../Components/UI/Elements";
-import MapPopupMarker from "../../../../../Profile/Child/ProfileCards/MapPopupMarker";
+import CarouselIcon from "../../../../../../Components/UI/Elements/CarouselIcon.jsx";
+import "../../../../../Profile/Child/ProfileCards/MapPopupMarker";
+import { tNow } from "../../../../../../Language/useT";
 class EmployeeDetailMap extends Component {
   constructor(props) {
     super(props);
@@ -113,7 +114,7 @@ class EmployeeDetailMap extends Component {
     return (
       <>
         <MainWrapper style={{ padding: 0, position: "relative" }}>
-          <Tooltip title="View and update customer addresses">
+          <Tooltip title={tNow("Adressen bekijken en bijwerken")}>
             {/* <Icon
               type="environment"
               onClick={this.handleMapModalVisible}
@@ -192,7 +193,7 @@ class EmployeeDetailMap extends Component {
                   <Carousel ref={(node) => (this.carousel = node)} {...props}>
                     {address &&
                       [...address].map((components, i) => (
-                        <div style={{ width: 100, border: "0.0625em solid blue" }}>
+                        <div key={components.addressId || i} style={{ width: 100, border: "0.0625em solid blue" }}>
                           <AddressComponent
                             key={i}
                             editable
@@ -296,9 +297,9 @@ function GetCenterFromDegrees(centerPosition) {
   Y /= num_coords;
   Z /= num_coords;
 
-  var lon = Math.atan2(Y, X);
+  lon = Math.atan2(Y, X);
   var hyp = Math.sqrt(X * X + Y * Y);
-  var lat = Math.atan2(Z, hyp);
+  lat = Math.atan2(Z, hyp);
 
   var newX = (lat * 180) / Math.PI;
   var newY = (lon * 180) / Math.PI;

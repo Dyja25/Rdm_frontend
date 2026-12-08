@@ -1,24 +1,25 @@
-import PropTypes from 'prop-types'
-import React, { useEffect } from "react";
+import 'prop-types';
+import { useEffect } from "react";
 import { bindActionCreators } from "redux";
 import { connect } from 'react-redux';
 //import { SelectComponent } from "../../../../../../Components/Forms/Formik/SelectComponent";
 import { FlexContainer } from '../../../../../../Components/UI/Layout'
 import { InputComponent } from '../../../../../../Components/Forms/Formik/InputComponent';
 import { SelectComponent } from '../../../../../../Components/Forms/Formik/SelectComponent';
-import { Button,Input,Switch } from "antd";
+import { Button, Switch } from "antd";
 import { Formik, Form, Field } from "formik";
 import {
   getEmployeelist,
   // handleEmployeeDrawerForAdmin,
 } from "../../../../../Employees/EmployeeAction";
-import { Spacer } from "../../../../../../Components/UI/Elements";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
 import { FormattedMessage } from "react-intl";
 import { getPartner,addPartner } from '../../../../SettingsAction';
-import { StyledLabel } from "../../../../../../Components/UI/Elements";
-import SearchSelect from "../../../../../../Components/Forms/Formik/SearchSelect";
+import StyledLabel from "../../../../../../Components/UI/Elements/StyledLabel.jsx";
+import "../../../../../../Components/Forms/Formik/SearchSelect";
 
 
+import { tNow } from "../../../../../../Language/useT";
     function PartnerForm(props) {
         useEffect(() =>{
           props.getPartner( props.organizationId);
@@ -59,43 +60,43 @@ import SearchSelect from "../../../../../../Components/Forms/Formik/SearchSelect
                   height: "100%",
                   width: "60%",
                 }}
-              > 
-              <FlexContainer justifyContent= "space-between">  
-              <div style={{width:"45%"}}>           
+              >
+              <FlexContainer justifyContent= "space-between">
+              <div style={{width:"45%"}}>
                 <Field
-                  label="URL"
+                  label={tNow("URL")}
                   name="url"
                   type="text"
                   width={"100%"}
-                  //   placeholder="Email"
+                  //   placeholder={tNow("E-mail")}
                   // value={values.userName}
                   component={InputComponent}
                 />
-                </div>  
+                </div>
                 <div style={{width:"45%"}}>
-                  
+
                 <Field
-                  label="IP"
+                  label={tNow("IP-adres")}
                   name="ip"
                   type="text"
                   width={"100%"}
-                  //   placeholder="Email"
+                  //   placeholder={tNow("E-mail")}
                   // value={values.userName}
                   component={InputComponent}
                 />
-                </div>                  
+                </div>
                 </FlexContainer>
                 <Spacer />
                 {/* <FlexContainer justifyContent="space-between">
-                  <StyledLabel>Candidate  From This Channel Will be Assigned to</StyledLabel> 
-                  <div style={{ width: "45%" }}>  
+                  <StyledLabel>{tNow("Talent uit dit kanaal wordt toegewezen aan")}</StyledLabel>
+                  <div style={{ width: "45%" }}>
                       <Field
                         name="assignToUserId"
                         // isColumnWithoutNoCreate
                         isColumn
-                        
+
                         width={"47%"}
-                       
+
                         isRequired
                         component={SelectComponent}
                         options={Array.isArray(employeeNameOption) ? employeeNameOption : []}
@@ -104,12 +105,12 @@ import SearchSelect from "../../../../../../Components/Forms/Formik/SearchSelect
                       </FlexContainer> */}
                       <FlexContainer justifyContent="space-between">
                       <div style={{ width: "65%" }}>
-                      <FlexContainer justifyContent="space-between">                 
+                      <FlexContainer justifyContent="space-between">
                       <StyledLabel >
                         {/* Vendor From This Channel Will be Assigned to */}
                         <FormattedMessage id="app.vendorFromThisChannel" defaultMessage=" Vendor From This Channel Will be Assigned to" />
-                        </StyledLabel>                  
-                      <Switch                                              
+                        </StyledLabel>
+                      <Switch
                         // checked={this.state.availability}
                         // onChange={this.handleAvailability}
                         // disabled={this.state.availability}
@@ -123,27 +124,27 @@ import SearchSelect from "../../../../../../Components/Forms/Formik/SearchSelect
                         name="assignToUserId"
                         // isColumnWithoutNoCreate
                         isColumn
-                        
+
                         width={"47%"}
-                       
+
                         isRequired
                         component={SelectComponent}
                         options={Array.isArray(employeeNameOption) ? employeeNameOption : []}
                       />
                       </div>
-                      
+
                       </FlexContainer>
               </div>
-              </div>   
+              </div>
               <Spacer style={{ marginTop: "1.25em" }} />
 
               <FlexContainer justifyContent="flex-end">
-                <Button 
+                <Button
                       type="primary"
                       htmlType="submit"
                    Loading={props.addingPartner}
                    className='mr-gap'
-                    >Update                  
+                    >{tNow("Bijwerken")}
                     </Button>
                     </FlexContainer>
                      </Form>

@@ -1,13 +1,11 @@
-import React, { lazy, Suspense, Component, Profiler } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
-import { Button, Switch, Tooltip, Icon } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import {
-  Spacer,
-  StyledLabel,
-} from "../../../../../../../Components/UI/Elements";
+import { Button } from "antd";
+import { Formik, Form, FastField } from "formik";
+import Spacer from "../../../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { InputComponent } from "../../../../../../../Components/Forms/Formik/InputComponent";
 // import { TextareaComponent } from "../../../../../../Components/Forms/Formik/TextareaComponent";
 import * as Yup from "yup";
@@ -18,6 +16,7 @@ import { FlexContainer } from "../../../../../../../Components/UI/Layout";
 // import SearchSelect from "../../../../../../Components/Forms/Formik/SearchSelect";
 // import { addBankDetails } from "../../../../ProfileAction";
 import { updateBankDetails } from "../../../../../../Profile/ProfileAction";
+import { tNow } from "../../../../../../../Language/useT";
 const documentSchema = Yup.object().shape({
   documentId: Yup.string().required("Input needed !"),
 });
@@ -66,7 +65,7 @@ class UpdateBankForm extends Component {
                   <div style={{ width: "100%" }}>
                     <FastField
                       name="accountNo"
-                      // label="Account Number"
+                      // label={tNow("Rekeningnummer")}
                       label={<FormattedMessage
                         id="app.accountNo"
                         defaultMessage="Account Number"
@@ -84,7 +83,7 @@ class UpdateBankForm extends Component {
                     <div style={{ width: "47%" }}>
                       <FastField
                         name="ifscCode"
-                        //label="IFSC CODE"
+                        //label={tNow("SWIFT-/IFSC-code")}
                         label={<FormattedMessage
                           id="app.ifscCode"
                           defaultMessage="IFSC CODE"
@@ -101,7 +100,7 @@ class UpdateBankForm extends Component {
                       <FastField
                         isRequired
                         name="branchName"
-                        //label="Branch Name"
+                        //label={tNow("Vestiging")}
                         label={<FormattedMessage
                           id="app.branchName"
                           defaultMessage="Branch Name"
@@ -119,7 +118,7 @@ class UpdateBankForm extends Component {
                     <FastField
                       isRequired
                       name="bankName"
-                      //label="Bank Name"
+                      //label={tNow("Banknaam")}
                       label={<FormattedMessage
                         id="app.bankName"
                         defaultMessage="Bank Name"

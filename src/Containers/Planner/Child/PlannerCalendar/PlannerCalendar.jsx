@@ -1,11 +1,8 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { CalendarInstance } from "../../../../Components/Utils";
 import dayjs from "dayjs";
-import {
-  MainWrapper,
-} from "../../../../Components/UI/Layout";
 import FormChooserModal from "../FormChooserModal.jsx";
 import { handleChooserModal, setPlannerDate } from "../../PlannerAction";
 import {
@@ -47,25 +44,9 @@ export class PlannerCalendar extends Component {
       selectedProject: {},
     };
   }
-  eventStyleGetter = (event, start, end, isSelected) => {
-    var backgroundColor = event.color;
-    var color = event.fontColor;
-    var style = {
-      backgroundColor: backgroundColor,
-      // animation: animation,
-      borderRadius: "0.1875em",
-      padding: 0,
-      paddingLeft: "0.3rem",
-      opacity: 0.8,
-      color: color,
-      fontWeight: 600,
-      border: "0em",
-      display: "block",
-    };
-    return {
-      style: style,
-    };
-  };
+  eventStyleGetter = (event) => ({
+    className: `rdm-planner-item rdm-planner-item-${event.type}`,
+  });
 
   componentDidMount() {
     const {
@@ -135,9 +116,17 @@ export class PlannerCalendar extends Component {
       handleProjectModal,
     } = this.props;
     return (
-      <MainWrapper>
+      <section className="rdm-compact-panel rdm-planner-surface">
         <CalendarInstance
           selectable
+          height="clamp(360px, calc(100dvh - 245px), 780px)"
+          min={dayjs().startOf("day").hour(this.props.showFullDay ? 0 : 8).toDate()}
+          max={(this.props.showFullDay ? dayjs().endOf("day") : dayjs().startOf("day").hour(18)).toDate()}
+          scrollToTime={dayjs().startOf("day").hour(8).toDate()}
+          formats={{
+            timeGutterFormat: "HH:mm",
+            eventTimeRangeFormat: ({ start, end }) => `${dayjs(start).format("HH:mm")} – ${dayjs(end).format("HH:mm")}`,
+          }}
           handleChooserModal={handleChooserModal}
           eventPropGetter={this.eventStyleGetter}
           onSelectSlot={setPlannerDate}
@@ -209,7 +198,7 @@ export class PlannerCalendar extends Component {
           addProjectModal={addProjectModal}
           handleProjectModal={handleProjectModal}
         /> */}
-      </MainWrapper>
+      </section>
     );
   }
 }

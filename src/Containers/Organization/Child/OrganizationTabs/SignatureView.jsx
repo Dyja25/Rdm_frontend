@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { FlexContainer, MainWrapper } from "../../../../Components/UI/Layout";
 import {
   EditorState,
@@ -12,10 +12,12 @@ import { bindActionCreators } from "redux";
 import "react-draft-wysiwyg/dist/react-draft-wysiwyg.css";
 import { Editor } from "react-draft-wysiwyg";
 import { getOrganizationSignatureByOrgId } from "../../../Auth/AuthAction";
-import { Button, Icon } from "antd";
-import { Spacer, TextInput } from "../../../../Components/UI/Elements";
+import { Button } from "antd";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../Components/UI/Elements/TextInput.jsx";
 import { StyledPopconfirm } from "../../../../Components/UI/Antd";
 import { addOrganizationSignatureByOrgId } from "../../../Auth/AuthAction";
+import { tNow } from "../../../../Language/useT";
 function SignatureView(props) {
   const [editorState, seteditorState] = useState(EditorState.createEmpty());
 
@@ -84,10 +86,10 @@ function SignatureView(props) {
         <Spacer />
         <FlexContainer justifyContent="flex-end" marginRight="0.625em">
           <StyledPopconfirm
-            title="Do you want to Update?"
+            title={tNow("Wil je bijwerken?")}
             onConfirm={handleUpdate}
-            okText="Yes"
-            cancelText="No"
+            okText={tNow("Ja")}
+            cancelText={tNow("Nee")}
           >
             <Button
               type="primary"
@@ -95,7 +97,7 @@ function SignatureView(props) {
               htmlType="submit"
               disabled={!edit}
             >
-              Update
+              {tNow("Bijwerken")}
             </Button>
           </StyledPopconfirm>
         </FlexContainer>

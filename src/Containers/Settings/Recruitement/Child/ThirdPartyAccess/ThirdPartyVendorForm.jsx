@@ -1,13 +1,15 @@
-// 
+//
 
-import React, { useEffect, useState, lazy, Suspense } from "react";
+import { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import {  Switch, Button, Popconfirm } from "antd";
+import { Switch, Popconfirm } from "antd";
 import { FlexContainer, MainWrapper } from "../../../../../Components/UI/Layout";
-import { StyledLabel,Spacer } from "../../../../../Components/UI/Elements";
+import "../../../../../Components/UI/Elements/StyledLabel.jsx";
+import Spacer from "../../../../../Components/UI/Elements/Spacer.jsx";
 import { getThirdPartyAccess,addingThirdPartyAccess } from "../../../SettingsAction";
 
+import { tNow } from "../../../../../Language/useT";
 function ThirdPartyVendorForm(props) {
   useEffect(() => {
     props.getThirdPartyAccess(props.orgId);
@@ -38,18 +40,12 @@ function ThirdPartyVendorForm(props) {
     }
 
   }
-  function handleCancel() {
-    if (partnerContactInd) {
-      setToggle(true);
-    } else {
-      setToggle(false);
-    }
-  }
+
 
   const { partnerAiInd } = props.thirdPartyAccess;
   console.log(partnerAiInd);
  const [partnerInd, setPartnerInd] = useState(partnerAiInd)
- 
+
  function handlePartnerAIClick(checked) {
     console.log(partnerAiInd);
    if (partnerAiInd) {
@@ -80,18 +76,18 @@ function ThirdPartyVendorForm(props) {
  }
   return (
     <MainWrapper style={{ height: "446px", width:"", overflow: "auto" }}>
-      
-          
+
+
       <Spacer />
        <FlexContainer style={{ width: "52%", justifyContent: "space-between" }}>
-        <p>Allow Access to Vendor Portal</p>
+        <p>{tNow("Toegang tot vendorportaal")}</p>
         <div>
           <Popconfirm
-            title="Do you wish to change Status ? "
+            title={tNow("Wil je de status wijzigen?")}
              onConfirm={handlePartnerContactClick}
             onCancel={handleCancel}
-            okText="Ok"
-            cancelText="Cancel"
+            okText={tNow("OK")}
+            cancelText={tNow("Annuleren")}
           >
             <Switch
               style={{ width: "5em" }}
@@ -101,17 +97,17 @@ function ThirdPartyVendorForm(props) {
             />
           </Popconfirm>
         </div>
-      </FlexContainer> 
+      </FlexContainer>
       <Spacer />
       <FlexContainer style={{ width: "52%", justifyContent: "space-between" }}>
-        <p>Enable AI Assist</p>
+        <p>{tNow("AI-assistentie aan")}</p>
         <div>
           <Popconfirm
-            title="Do you wish to change Status ? "
+            title={tNow("Wil je de status wijzigen?")}
              onConfirm={handlePartnerAIClick}
             onCancel={handleCancel}
-            okText="Ok"
-            cancelText="Cancel"
+            okText={tNow("OK")}
+            cancelText={tNow("Annuleren")}
           >
             <Switch
               style={{ width: "5em" }}

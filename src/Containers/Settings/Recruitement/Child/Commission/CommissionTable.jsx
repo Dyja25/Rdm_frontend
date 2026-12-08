@@ -1,18 +1,13 @@
-import React, { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import {
-  DeleteOutlined,
-  EditOutlined,
-  SearchOutlined,
-  ShoppingOutlined,
-} from "@ant-design/icons";
-import { InputNumber, Popconfirm, Form, Input, Typography, Button, Space, DatePicker } from 'antd';
+import "@ant-design/icons";
+import 'antd';
 import { FormattedMessage } from "react-intl";
-import { StyledModal, StyledTable } from "../../../../../Components/UI/Antd";
-import { getCommissionTable,setEditCommission, handleCommission} from "../../../SettingsAction";
+import { StyledTable } from "../../../../../Components/UI/Antd";
+import { getCommissionTable } from "../../../SettingsAction";
 // import CommissionUpdateModal from "./CommissionUpdateModal";
-import dayjs from "dayjs";
+import "dayjs";
 
  function CommissionTable (props) {
     useEffect(()=> {

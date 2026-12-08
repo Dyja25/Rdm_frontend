@@ -1,15 +1,16 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button } from "antd";
 import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
-import { Spacer } from "../../../../../../Components/UI/Elements";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
 import { InputComponent } from "../../../../../../Components/Forms/Formik/InputComponent";
-import { addEmailCredentials } from "./EmailAction";
+import "./EmailAction";
 import { updateEmailCredentials } from "./EmailAction";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
-import { profileReducer } from "../../../../ProfileReducer";
+import "../../../../ProfileReducer";
+import { tNow } from "../../../../../../Language/useT";
 /**
  * yup validation scheme for creating a Team
  */
@@ -66,7 +67,7 @@ class UpdateEmailForm extends Component {
                   >
                     <Field
                       name="email"
-                      label="Email Id"
+                      label={tNow("E-mailadres")}
                       inlineLabel
                       isRequired
                       component={InputComponent}
@@ -78,7 +79,7 @@ class UpdateEmailForm extends Component {
                       type="password"
                       isRequired
                       name="password"
-                      label="Password"
+                      label={tNow("Wachtwoord")}
                       inlineLabel
                       width={"100%"}
                       component={InputComponent}
@@ -87,7 +88,7 @@ class UpdateEmailForm extends Component {
                     <Spacer />
                     {/* <Field
                   name="serverType"
-                  label="Server Type"
+                  label={tNow("Servertype")}
                   component={InputComponent}
                   inlineLabel
                   style={{ flexBasis: "80%" }}
@@ -97,7 +98,7 @@ class UpdateEmailForm extends Component {
                       isMulti
                       isRequired
                       name="host"
-                      label="Host Name"
+                      label={tNow("Hostnaam")}
                       component={InputComponent}
                       inlineLabel
                       width={"100%"}
@@ -125,7 +126,7 @@ class UpdateEmailForm extends Component {
                     <Spacer />
                     <Field
                       name="port"
-                      label="Port"
+                      label={tNow("Poort")}
                       inlineLabel
                       isRequired
                       width={"100%"}
@@ -142,7 +143,7 @@ class UpdateEmailForm extends Component {
                     // style={{ float: "right" }}
                     Loading={updatingEmailCredential}
                   >
-                    Update
+                    {tNow("Bijwerken")}
                 </Button>
                 </FlexContainer>
               </Form>

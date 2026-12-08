@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
@@ -10,7 +10,7 @@ import EditableInput from "../../../../../Components/Forms/Edit/EditableInput";
 
 import { updatePartnerBankDetails } from "../../../PartnerAction";
 
-import { Spacer } from "../../../../../Components/UI/Elements";
+import Spacer from "../../../../../Components/UI/Elements/Spacer.jsx";
 
 class PartnerBankDetailsEdit extends Component {
   constructor(props) {
@@ -126,7 +126,7 @@ const mapStateToProps = ({ partner }) => ({
   updatePartnerBankDetailsById: partner.updatePartnerBankDetailsById,
 });
 const mapDispatchToProps = (dispatch) =>
-  bindActionCreators({ 
+  bindActionCreators({
       updatePartnerBankDetails
      }, dispatch);
 export default connect(

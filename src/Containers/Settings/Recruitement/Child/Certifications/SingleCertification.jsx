@@ -1,13 +1,14 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import styled from "styled-components";
 import { FormattedMessage } from "react-intl";
 import { Button,Tooltip } from "antd";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import "@fortawesome/react-fontawesome";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
-import { TextInput } from "../../../../../Components/UI/Elements";
+import TextInput from "../../../../../Components/UI/Elements/TextInput.jsx";
 import ViewEditCard from "../../../../../Components/UI/Elements/ViewEditCard";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import { tNow } from "../../../../../Language/useT";
 class SingleCertification extends Component {
   constructor(props) {
     super(props);
@@ -27,7 +28,7 @@ class SingleCertification extends Component {
       handleUpdateCertification,
       handleDeleteCertification,
       updatingCertifications,
-      
+
     } = this.props;
     console.log();
     // const disableDelete = linkedSources && linkedSources.includes(documentTypeId)
@@ -52,7 +53,7 @@ class SingleCertification extends Component {
 />
                   ) : null}
                   &nbsp;
-                  <Tooltip title="Delete">
+                  <Tooltip title={tNow("Verwijderen")}>
                     <DeleteIcon
   onClick={() => handleDeleteCertification(certificationId)}
   sx={{
@@ -76,7 +77,7 @@ class SingleCertification extends Component {
                   style={{ width: "61%" }}
                 />
                 <br />
-             
+
                 <FlexContainer justifyContent="flex-end">
                   <Button
                     type="primary"
@@ -122,7 +123,7 @@ const LibraryValue = styled.h3`
 
 
 // const AppIcon1 = (props) => (
-  
+
 //   <FontAwesomeIcon
 //   icon={solid("pen-to-square")}
 //   className={`pen-to-square ${props.className}`}

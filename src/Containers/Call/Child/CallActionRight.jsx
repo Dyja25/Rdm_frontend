@@ -6,10 +6,11 @@ import { FlexContainer } from "../../../Components/UI/Layout";
 import { handleCallModal } from "../CallAction";
 import { FormattedMessage } from "react-intl";
 
+import { tNow } from "../../../Language/useT";
 const CallActionRight = (props) => {
   return (
     <FlexContainer alignItems="center">
-      <Tooltip placement="left" title="Create">
+      <Tooltip placement="left" title={tNow("Aanmaken")}>
         <Button
           type="primary"
           onClick={() => props.handleCallModal(true)}
@@ -26,7 +27,7 @@ const CallActionRight = (props) => {
   );
 };
 
-const mapStateToProps = ({}) => ({});
+const mapStateToProps = (_unused) => ({});
 const mapDispatchToProps = (dispatch) =>
   bindActionCreators(
     {

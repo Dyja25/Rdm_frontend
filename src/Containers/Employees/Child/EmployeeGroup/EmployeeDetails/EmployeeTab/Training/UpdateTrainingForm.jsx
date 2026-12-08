@@ -1,13 +1,11 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
-import { Button, Switch, Tooltip, Icon } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import {
-  Spacer,
-  StyledLabel,
-} from "../../../../../../../Components/UI/Elements";
+import { Button } from "antd";
+import { Formik, Form, Field, FastField } from "formik";
+import Spacer from "../../../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { InputComponent } from "../../../../../../../Components/Forms/Formik/InputComponent";
 import * as Yup from "yup";
 import { FlexContainer } from "../../../../../../../Components/UI/Layout";
@@ -15,6 +13,7 @@ import { DatePicker } from "../../../../../../../Components/Forms/Formik/DatePic
 import { updateTrainingDetails } from "../../../../../../Profile/ProfileAction";
 import dayjs from "dayjs";
 
+import { tNow } from "../../../../../../../Language/useT";
 const documentSchema = Yup.object().shape({
   documentId: Yup.string().required("Input needed !"),
 });
@@ -79,7 +78,7 @@ class UpdateTrainingForm extends Component {
                       <FastField
                         isRequired
                         name="courseName"
-                        //label="Course Name"
+                        //label={tNow("Opleiding")}
                         label={<FormattedMessage
                           id="app.courseName"
                           defaultMessage="Course Name"
@@ -96,7 +95,7 @@ class UpdateTrainingForm extends Component {
                   <Spacer />
                   <FlexContainer justifyContent="space-between">
                     <div style={{ width: "60%" }}>
-                      {/* <StyledLabel>Organization/Institution</StyledLabel> */}
+                      {/* <StyledLabel>{tNow("Organisatie of instelling")}</StyledLabel> */}
                       <FastField
                         type="Organization"
                         name="organization"
@@ -112,7 +111,7 @@ class UpdateTrainingForm extends Component {
                        />
                     </div>
                     <div style={{ width: "30%" }}>
-                      {/* <StyledLabel>Grade</StyledLabel> */}
+                      {/* <StyledLabel>{tNow("Cijfer")}</StyledLabel> */}
                       <FastField
                         name="grade"
                         label={<FormattedMessage
@@ -132,7 +131,7 @@ class UpdateTrainingForm extends Component {
                     <div style={{ width: "47%" }}>
                       <Field
                         name="startDate"
-                        //label="Start Date"
+                        //label={tNow("Startdatum")}
                         label={<FormattedMessage
                           id="app.startDate"
                           defaultMessage="Start Date"
@@ -149,7 +148,7 @@ class UpdateTrainingForm extends Component {
                     <div style={{ width: "47%" }}>
                       <Field
                         name="endDate"
-                        //label="End Date "
+                        //label={tNow("Einddatum")}
                         label={<FormattedMessage
                           id="app.endDate"
                           defaultMessage="End Date"
@@ -201,7 +200,7 @@ class UpdateTrainingForm extends Component {
 
                                             <Field
                                                 name="documentTitle"
-                                                label="Name"
+                                                label={tNow("Naam")}
                                                 width={"100%"}
                                                 isColumn
                                                 component={InputComponent}
@@ -210,7 +209,7 @@ class UpdateTrainingForm extends Component {
                                             <Spacer />
                                             <Field
                                                 name="documentDescription"
-                                                label="Description"
+                                                label={tNow("Omschrijving")}
                                                 isRequired
                                                 isColumn
                                                 width={"100%"}

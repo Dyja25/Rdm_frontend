@@ -1,7 +1,8 @@
-import React, { Component } from "react";
+import { Component } from "react";
 // import { Dropdown, Menu, Icon, Tooltip } from "antd";
 // import { ActionIcon } from "../../../../Components/Utils";
-import { BussinessCard } from "../../../../Components/UI/Elements";
+import BussinessCard from "../../../../Components/UI/Elements/BussinessCard";
+import { tNow } from "../../../../Language/useT";
 // import { StyledPopconfirm } from "../../../../Components/UI/Antd";
 class SingleEmployee extends Component {  
   render() {
@@ -20,9 +21,9 @@ class SingleEmployee extends Component {
           subtitle2={employee.department}
           bottomBarComponent={
             !employee.emailValidationInd ? (
-              <p style={{ margin: 0 }}>Awaiting registration</p>
+              <p style={{ margin: 0 }}>{tNow("Wacht op registratie")}</p>
             ) : (
-                <p style={{ margin: 0 }}>Registered</p>
+                <p style={{ margin: 0 }}>{tNow("Geregistreerd")}</p>
               )
           }   
          

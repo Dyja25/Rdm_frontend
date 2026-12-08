@@ -1,16 +1,16 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
+import "formik";
 import { Button } from "antd";
 import { updateEmployeeById } from "../../../../EmployeeAction";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
-import { Spacer } from "../../../../../../Components/UI/Elements";
-import SearchSelect from "../../../../../../Components/Forms/Formik/SearchSelect";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../../Components/Forms/Formik/SearchSelect";
 import EditableInput from "../../../../../../Components/Forms/Edit/EditableInput";
 import EditableSearcSelect from "../../../../../../Components/Forms/Edit/EditSearchSelect";
-import EditableDatePicker from "../../../../../../Components/Forms/Edit/EditableDatePicker";
+import "../../../../../../Components/Forms/Edit/EditableDatePicker";
 class EmployeeStatusEdit extends Component {
   constructor(props) {
     super(props);
@@ -209,7 +209,7 @@ class EmployeeStatusEdit extends Component {
             value={this.state.fields.level}
             width="17.625em"
           />
-          <Spacer style={{ margin: "0.125em" }} /> 
+          <Spacer style={{ margin: "0.125em" }} />
           <div style={{ width: "100%" }}>
             <EditableSearcSelect
               defaultValue={{

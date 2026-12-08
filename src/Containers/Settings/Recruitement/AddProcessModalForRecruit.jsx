@@ -1,4 +1,4 @@
-import React, { lazy, Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
@@ -6,6 +6,7 @@ import { BundleLoader } from "../../../Components/Placeholder";
 import { StyledModal } from "../../../Components/UI/Antd";
 import { handleProcessModal } from "../SettingsAction";
 
+import { tNow } from "../../../Language/useT";
 const ProcessFormForRecruit = lazy(() => import("./ProcessFormForRecruit"));
 
 const AddProcessModal = (props) => {
@@ -14,7 +15,7 @@ const AddProcessModal = (props) => {
   return (
     <>
       <StyledModal
-        // title="Workflow"
+        // title={tNow("Workflow")}
         title={<FormattedMessage
           id="app.workflow"
           defaultMessage="Workflow"

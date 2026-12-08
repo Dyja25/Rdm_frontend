@@ -1,9 +1,9 @@
-import React, { Component,PureComponent,useMemo } from "react";
+import { PureComponent } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import {
   getLibrarys,
- 
+
 } from "../../../../Containers/Settings/Library/LibraryAction";
 
 import axios from "axios";
@@ -12,21 +12,21 @@ import { FormattedMessage } from "react-intl";
 // import { handleCandidateModal,handleCandidateResumeModal } from "../CandidateAction";
 // import {
 //   getLibrarys,
- 
+
 // } from "../../../Containers/Settings/Library/LibraryAction";
 import { Button } from "antd";
 
-import * as Yup from "yup";
-import { base_url } from "../../../../Config/Auth";
-import { Spacer } from "../../../../Components/UI/Elements";
+import "yup";
+import "../../../../Config/Auth";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
 
- import { 
+ import {
   handleUpdateCandidateModal,
   handleupdateCandidateResumeModal,
 
-  
-  
-} 
+
+
+}
 from "../../CandidateAction";
 
 
@@ -49,27 +49,27 @@ class UpdateCandidateResumeForm extends PureComponent {
   };
 
   handleResumeUpload = () => {
-    
 
-    
+
+
     let formData = new FormData();
    formData.append("file", this.state.selectedFile);
    console.log(this.props.resumeForm.length&&this.props.resumeForm)
-  
-   
-    
+
+
+
 
    this.props.addResumeForm(formData)
   }
 
-  
- 
+
+
 
 
 	 changeHandler = (event) => {
     this.setState({
       selectedFile:(event.target.files[0])
-      
+
     });
 		// setSelectedFile(event.target.files[0]);
 		// setIsSelected(true);
@@ -93,47 +93,47 @@ class UpdateCandidateResumeForm extends PureComponent {
       .post(`https://develop.tekorero.com:6060/pdf/read`, formData, {
         headers: {
           "Content-Type": "multipart/form-data",
-         
+
         }
       })
       .then(res => {
-       
+
         ////debugger;
         console.log(res);
         this.props.handleResponseData(res.data);
       this.props.handleUpdateCandidateModal(true)
          this.props.handleupdateCandidateResumeModal(false)
-        
+
       })
       .catch(err => {
-      
+
         console.log(err);
-      
+
       });
-  
+
 	};
 
- 
+
 
   componentDidMount() {
     const { getLibrarys,organizationId } = this.props;
     console.log();
     getLibrarys(organizationId);
   }
- 
+
 
 
 
   render() {
     console.log("FormRender",this.state.fileData)
-  
-    
 
 
- 
- 
- 
-  
+
+
+
+
+
+
     const {
       // user:{userId},
       addingResumeForm,
@@ -141,17 +141,17 @@ class UpdateCandidateResumeForm extends PureComponent {
       addCandidateModal,
       updateCandidateModal,
       handleUpdateCandidateModal
-     
+
     } = this.props;
     // console.log(customerId);
     return (
-    
+
       <>
       <input type="file" name="file" onChange={this.changeHandler} />
       {/* <div>
 				<button onClick={this.handleSubmission}>Submit</button>
         </div> */}
-			
+
 
         <Spacer />
               <FlexContainer justifyContent="flex-end">
@@ -164,8 +164,8 @@ class UpdateCandidateResumeForm extends PureComponent {
 
         }
          style={{backgroundColor:"tomato",color:"white"}}
-         
-          
+
+
           >
             {/* Upload Selected File */}
            <FormattedMessage
@@ -173,25 +173,25 @@ class UpdateCandidateResumeForm extends PureComponent {
                                       defaultMessage="Upload Selected File"
                                     />
             </button>
-        </div> 
-             
+        </div>
+
         <div style={{marginLeft:"5px"}}>
-				{/* <button 
+				{/* <button
         // onClick={this.handleSubmission}
         >
          Don't have resume handy
           </button> */}
              <Button
             type="primary"
-           
+
             ghost
-            onClick={() => 
+            onClick={() =>
                 {
                   this.props.handleUpdateCandidateModal(true)
              this.props.handleResponseData(null)
-         
+
           }
-           
+
           }
           >
              {/* Update without resume */}
@@ -200,24 +200,24 @@ class UpdateCandidateResumeForm extends PureComponent {
                     defaultMessage="Update without resume"
                />
           </Button>
-        </div> 
-     
+        </div>
+
               </FlexContainer>
-             
-         
+
+
       </>
-      
-      
+
+
     );
-  
+
   }
-  
+
 //   <UpdateCandidateModal
 //   candidateId={this.props.currentCandidateId}
 //  updateCandidateModal={updateCandidateModal}
 //  handleUpdateCandidateModal={handleUpdateCandidateModal}
 //   handleSetCurrentCandidateId={this.props.handleSetCurrentCandidateId}
-// /> 
+// />
 
 
 }
@@ -231,7 +231,7 @@ const mapStateToProps = ({ auth,librarys,candidate, opportunity, contact, custom
  resumeForm:candidate.resumeForm,
  updateCandidateModal: candidate.updateCandidateModal,
 
- 
+
 //   userId: auth.userDetails.userId,
 //   organizationId: auth.userDetails.organizationId,
 //   contactId: contact.contactByUserId.contactId,
@@ -255,10 +255,10 @@ const mapDispatchToProps = (dispatch) =>
     //  handleCandidateResumeModal,
     //  handleCandidateModal,
     //  getLibrarys,
-   
+
     //    getRecruiterName,
     //    getAllSalesList
-      
+
     },
     dispatch
   );

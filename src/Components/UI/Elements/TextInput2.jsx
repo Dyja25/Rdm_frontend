@@ -1,36 +1,46 @@
 import styled from "styled-components";
 
+// Shared text input, aligned with the dashboard form controls. Required fields are
+// marked on the label (see InputComponent), not with a coloured border.
 const TextInput2 = styled.input.attrs({
   type: "text",
   size: props => (props.small ? 4 : undefined)
 })`
-    border-radius: 0.125em;
-     border:0.0625em solid #D9D9D9;
-    background-color: ${props => props.theme.backgroundColor};
-    color: ${props => props.theme.color};
-      box-shadow:${(props) => (props.isShadow ? "" : "0em 0.01em 0.01em -0.01em ")} ; 
-    display: block;
-    margin: 0 0 0.42rem 0;
-     font-size:0.75rem;
-    outline: none;
-    width:${props => (props ? props.width : "100%")};
-    height:${props => (false ? props.height : "1.88rem")};
-    Left:${props => props.Left || "auto"}
-    padding: 0 0 0 0.7em;
-        border-radius: 0.01rem;
-    border-right: ${props => (props.isRequired ? "0.1875em solid #ed260b" : "")};
-    &:hover{
-      box-shadow: 0 0.25em 0.62em #aaa;
-      border: 0.0625em solid #1890ff;
-      }
-    ::placeholder {
-      color: #bfbebb;
-    }
-    @media only screen and (max-width: 600px) {
-    
-      width:-webkit-fill-available;
-  
-         
-       }
-   `;
+  display: block;
+  width: ${props => props.width || "100%"};
+  height: ${props => props.height || "40px"};
+  margin: 0 0 12px 0;
+  padding: 0 12px;
+  border: 1px solid #d0d5dd;
+  border-radius: 10px;
+  background-color: #fff;
+  color: #101828;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  box-shadow: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    border-color: #98a2b3;
+  }
+  &:focus {
+    border-color: #3C56A6;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+  &:disabled {
+    background-color: #f2f4f7;
+    color: #667085;
+    cursor: not-allowed;
+  }
+  &[aria-invalid="true"] {
+    border-color: #f04438;
+  }
+  ::placeholder {
+    color: #98a2b3;
+  }
+  @media only screen and (max-width: 600px) {
+    width: 100%;
+  }
+`;
 export default TextInput2;

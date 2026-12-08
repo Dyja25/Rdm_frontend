@@ -1,4 +1,7 @@
-import React from "react";
+import { CaretDownOutlined } from '@ant-design/icons';
+import { CaretUpOutlined } from '@ant-design/icons';
+import { InfoCircleOutlined } from '@ant-design/icons';
+import "react";
 import { Select, Tooltip } from "antd";
 
 import styled from "styled-components";
@@ -104,8 +107,7 @@ const JumpStartDetail = ({
             {title || "N/A"}{" "}
             <Tooltip title={tooltipData}>
               <InfoIcon>
-                <Icon
-                  type="info-circle"
+                <InfoCircleOutlined
                 // style={{ fontSize: "1em", cursor: "pointer" }}
                 />
               </InfoIcon>
@@ -142,7 +144,7 @@ const JumpStartDetail = ({
                     onSelect={onChange}
                   >
                     {levels.map((item) => {
-                      return <Option value={item.level}>{item.level} </Option>;
+                      return <Option key={item.level} value={item.level}>{item.level} </Option>;
                     })}
                   </Select>
                   {/* <TextInput
@@ -178,12 +180,12 @@ const JumpStartDetail = ({
                 <Progress amount={progress || 0}>
                   {progress > 0 ? (
                     <>
-                      <Icon type="caret-up" />
+                      <CaretUpOutlined />
                       {`${(progress && progress.toFixed(0)) || 0}%`}
                     </>
                   ) : (
                       <>
-                        <Icon type="caret-down" />
+                        <CaretDownOutlined />
                         {`${(progress && progress.toFixed(0)) || 0}%`}
                       </>
                     )}

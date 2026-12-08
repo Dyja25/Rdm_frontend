@@ -1,11 +1,11 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, message, Input, Switch } from "antd";
+import { Button } from "antd";
 import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
-import dayjs from "dayjs";
-import { Spacer } from "../../../../../../Components/UI/Elements";
+import "dayjs";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
 import { FormattedMessage } from "react-intl";
 import { SelectComponent } from "../../../../../../Components/Forms/Formik/SelectComponent";
 
@@ -40,7 +40,7 @@ function ProfileForm(props) {
   const recruitmentName = props.profileRecruit.map((item) => {
     return {
       label: item.jobOrder || "",
-      
+
       value: item.recruitmentId,
     };
   });
@@ -84,7 +84,7 @@ function ProfileForm(props) {
       props.allProcessStagesForRecruit.length &&
       props.allProcessStagesForRecruit
         .filter((item) => {
-          debugger;
+
           if (
             item.recruitmentProcessId === exist &&
             item.probability !== 0 &&
@@ -95,7 +95,7 @@ function ProfileForm(props) {
         }).sort((a,b)=>{
           return a.probability - b.probability})
         .map((item) => {
-          debugger;
+
           return {
             label: item.stageName,
             value: item.stageId,
@@ -224,7 +224,7 @@ function ProfileForm(props) {
                       : []
                   }
                   //  options={Array.isArray(secondOption) ? secondOption : []}
-                
+
                 />
 
                 <Spacer />

@@ -1,12 +1,13 @@
 import { Button, Checkbox, Divider } from 'antd';
-import React, { useEffect, useState } from 'react';
-import { Formik, Form, FastField, Field, FieldArray } from "formik";
+import { useEffect, useState } from 'react';
+import { Formik, Form } from "formik";
 import { FormattedMessage } from 'react-intl';
 import { connect } from 'react-redux';
 import { BundleLoader } from "../../../../../Components/Placeholder";
 import { bindActionCreators } from 'redux';
-import { Spacer } from '../../../../../Components/UI/Elements';
+import Spacer from "../../../../../Components/UI/Elements/Spacer.jsx";
 import { FlexContainer, TabsWrapper } from "../../../../../Components/UI/Layout";
+import { tNow } from "../../../../../Language/useT";
 import { getDepartmentAccess, addDepartmentAccess } from "../../../SettingsAction"
 
 const CheckboxGroup = Checkbox.Group;
@@ -213,15 +214,15 @@ const AccessForm = (props) => {
           {props.fetchingDepartmentAccess ? (
             <BundleLoader />
           ) : (
-            
+
             <TabsWrapper className='p-2'>
 
               {/* Vendor */}
               <FlexContainer justifyContent="space-between">
                 <div >
-                  <h1>Vendor</h1>
+                  <h1>{tNow("Vendor")}</h1>
                   <Checkbox indeterminate={indeterminateVendor} onChange={onCheckAllVendorChange} checked={checkAllVendor}>
-                    Check all
+                    {tNow("Alles aanvinken")}
                   </Checkbox>
                   <Divider />
                   <CheckboxGroup options={plainOptions} value={checkedVendorList} onChange={onVendorChange} />
@@ -230,9 +231,9 @@ const AccessForm = (props) => {
 
                 {/* Customer */}
                 <div >
-                  <h1>Customer</h1>
+                  <h1>{tNow("Klant")}</h1>
                   <Checkbox indeterminate={indeterminateCustomer} onChange={onCheckAllCustomerChange} checked={checkAllCustomer}>
-                    Check all
+                    {tNow("Alles aanvinken")}
                   </Checkbox>
                   <Divider />
                   <CheckboxGroup options={plainOptions} value={checkedCustomerList} onChange={onCustomerChange} />
@@ -243,9 +244,9 @@ const AccessForm = (props) => {
               {/* Opportunity */}
               <FlexContainer justifyContent="space-between">
                 <div >
-                  <h1>Opportunity</h1>
+                  <h1>{tNow("Opportunity")}</h1>
                   <Checkbox indeterminate={indeterminateOpportunity} onChange={onCheckAllOpportunityChange} checked={checkAllOpportunity}>
-                    Check all
+                    {tNow("Alles aanvinken")}
                   </Checkbox>
                   <Divider />
                   <CheckboxGroup options={plainOptions} value={checkedOpportunityList} onChange={onOpportunityChange} />
@@ -254,9 +255,9 @@ const AccessForm = (props) => {
                 <Spacer />
                 {/* Contact */}
                 <div >
-                  <h1>Contact</h1>
+                  <h1>{tNow("Contactpersoon")}</h1>
                   <Checkbox indeterminate={indeterminateContact} onChange={onCheckAllContactChange} checked={checkAllContact}>
-                    Check all
+                    {tNow("Alles aanvinken")}
                   </Checkbox>
                   <Divider />
                   <CheckboxGroup options={plainOptions} value={checkedContactList} onChange={onContactChange} />
@@ -268,9 +269,9 @@ const AccessForm = (props) => {
               {/* Talent */}
               <FlexContainer justifyContent="space-between">
                 <div >
-                  <h1>Talent</h1>
+                  <h1>{tNow("Talent")}</h1>
                   <Checkbox indeterminate={indeterminateTalent} onChange={onCheckAllTalentChange} checked={checkAllTalent}>
-                    Check all
+                    {tNow("Alles aanvinken")}
                   </Checkbox>
                   <Divider />
                   <CheckboxGroup options={plainOptions} value={checkedTalentList} onChange={onTalentChange} />
@@ -279,13 +280,13 @@ const AccessForm = (props) => {
 
                 <Spacer />
                 <div >
-                  <h1>Requirement</h1>
+                  <h1>{tNow("Vacature")}</h1>
                   <Checkbox
                     indeterminate={indeterminateRequirement}
                     onChange={onCheckAllRequirementChange}
                     checked={checkAllRequirement}
                   >
-                    Check all
+                    {tNow("Alles aanvinken")}
                   </Checkbox>
                   <Divider />
                   <CheckboxGroup
@@ -299,9 +300,9 @@ const AccessForm = (props) => {
               <Spacer />
               <FlexContainer justifyContent="space-between">
                 <div >
-                  <h1>Publish</h1>
+                  <h1>{tNow("Publiceren")}</h1>
                   <Checkbox indeterminate={indeterminatePublish} onChange={onCheckAllPublishChange} checked={checkAllPublish}>
-                    Check all
+                    {tNow("Alles aanvinken")}
                   </Checkbox>
                   <Divider />
                   <CheckboxGroup options={plainOptions} value={checkedPublishList} onChange={onPublishChange} />
@@ -309,9 +310,9 @@ const AccessForm = (props) => {
                 </div>
                 <Spacer />
                 <div >
-                  <h1>Pulse</h1>
+                  <h1>{tNow("Pulse")}</h1>
                   <Checkbox indeterminate={indeterminatePulse} onChange={onCheckAllPulseChange} checked={checkAllPulse}>
-                    Check all
+                    {tNow("Alles aanvinken")}
                   </Checkbox>
                   <Divider />
                   <CheckboxGroup options={plainOptions} value={checkedPulseList} onChange={onPulseChange} />

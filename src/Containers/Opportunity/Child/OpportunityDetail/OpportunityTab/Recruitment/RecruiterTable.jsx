@@ -1,16 +1,17 @@
-import React, { useEffect, useState,useMemo } from "react";
+import { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import SkillsLoadMore from "../../../../../Candidate/Child/CandidateTable/SkillsLoadMore";
 import { bindActionCreators } from "redux";
 import dayjs from "dayjs";
 import { LinkCandidateRecruit,getSkillsCount,getRecruiter } from "../../../../OpportunityAction";
 import { StyledTable } from "../../../../../../Components/UI/Antd";
-import { Button, Input,Progress } from "antd";
+import { Button, Input } from "antd";
 import Highlighter from 'react-highlight-words';
-import { MultiAvatar, SubTitle } from "../../../../../../Components/UI/Elements";
+import MultiAvatar from "../../../../../../Components/UI/Elements/MultiAvatar.jsx";
+import SubTitle from "../../../../../../Components/UI/Elements/SubTitle.jsx";
 import RecruiterSkillLoadMore from "./RecruiterSkillLoadMore.jsx";
 import { SearchOutlined } from "@ant-design/icons";
-import Title from "antd/lib/skeleton/Title";
+import "antd/lib/skeleton/Title";
 import { FormattedMessage } from "react-intl";
 
 const includesMulti = (elements, inArray) => {
@@ -26,11 +27,11 @@ const includesMulti = (elements, inArray) => {
 
 
 function RecruiterTable(props) {
-  
+
   console.log("ff",props.candidatePostData.filtercandidatetList)
   const data=props.candidatePostData.filtercandidatetList===null?[]:props.candidatePostData.filtercandidatetList.map((item)=>{
     return item.candidateId
-    
+
   })
   // console.log("ren",data)
 
@@ -39,8 +40,8 @@ function RecruiterTable(props) {
     return ({ name: key, id:key })
   }
   )
- 
- 
+
+
 
 
   console.log("desc",result)
@@ -53,7 +54,7 @@ function RecruiterTable(props) {
   useEffect(() => {
     props.getSkillsCount(props.candidatePostData.recruitmentId,props.organizationId,);
     // props.getCountries();
-       
+
   }, []);
 
   const filteredData = props.recruiter.filter((item) => { return item.match==="Best Match" })
@@ -65,7 +66,7 @@ function RecruiterTable(props) {
 
   // const mergeddata=data.concat(filteredData)
   // const data1=props.candidatePostData.match
-   
+
     // console.log("GGG",data1)
   // const data1=props.candidatePostData.billing
   // console.log("match",data1)
@@ -86,7 +87,7 @@ function RecruiterTable(props) {
   });
 
   // const handleColor = (row) => {
-    
+
   // };
 
   const reqSkill=result.map((item)=>{
@@ -95,17 +96,17 @@ return item;
   })
   console.log(reqSkill.length);
 
-  
-  
+
+
 
   // function handleRecruiter() {
   //   props.getRecruiter(props.candidatePostData.skillName,props.candidatePostData.recruitmentId,props.opportunityId,);
-   
+
   // }
 
   // function handleFilterCandidate(value,row) {
   //   setSelected(row.id);
-    
+
   //   setSelectedFilteredData( value,  )
   // }
 
@@ -342,11 +343,11 @@ return item;
             />
           </span>
 
-         
+
         );
       }
 
-     
+
 
 
     },
@@ -373,24 +374,24 @@ return item;
         }
         )
          return <>
-  
+
            {/* {item.skillList===[] ? "No Data" : */}
            <span>
              <RecruiterSkillLoadMore
              matchSkill={data}
-          
+
              />
            </span>
        {/* } */}
            </>
-         
+
        },
     },
 //     {
 //       title: "",
 //       //  dataIndex:"workPreference",
 //        width: "10%",
-  
+
 //        render: (name, item, i) => {
 // const reqSkillData=reqSkill.length
 // // const matchSkill=item.matchSkill && item.matchSkill.map((item)=>{
@@ -413,7 +414,7 @@ return item;
 //            {content }
 //            </span>
 //            </>
-         
+
 //        },
 //     },
 {
@@ -439,7 +440,7 @@ return item;
     );
   },
   sorter: (a, b) => {
-   
+
     const contentA = parseInt(a.matchSkill.length / reqSkill.length * 100);
     const contentB = parseInt(b.matchSkill.length / reqSkill.length * 100);
 
@@ -523,7 +524,7 @@ return item;
 
 
     },
- 
+
     {
       // title: "Category",
               title: <FormattedMessage id="app.category" defaultMessage="Category" />,
@@ -568,7 +569,7 @@ const finalFilteredRecruiters=button.length > 0 ? getIndexSkillData : recruiter
 
     <>
       {/* <Button type="primary" onClick={start} disabled={!hasSelected} loading={loading}> */}
-     
+
       <span
         style={{
           marginLeft: 8,
@@ -576,13 +577,13 @@ const finalFilteredRecruiters=button.length > 0 ? getIndexSkillData : recruiter
       >
         {hasSelected ? `Selected ${selectedRowKeys.length} items` : ''}
       </span>
-      <Button type="primary" 
+      <Button type="primary"
        onClick={()=>setButton([])}
       >
         {/* Clear Search */}
         <FormattedMessage id="app.clearSearch" defaultMessage="Clear Search" />
       </Button>
-      
+
       {/* <span
              onClick={() => {
               handleRecruiter()}
@@ -595,25 +596,25 @@ const finalFilteredRecruiters=button.length > 0 ? getIndexSkillData : recruiter
                 cursor: "pointer",
               }}
             >
-                
+
                  <FontAwesomeIcon icon={solid("rotate")} />
-            
+
               </span> */}
 
        {result.map((item,i) => {
             return (
               <>
-             
+
                 <Button
                  onClick={()=>{
-                  
+
                    handleButton(item.name)
-                 
+
      }}
     //  key={item.id}
-     
+
     style={{ backgroundColor: button.includes(item.name) ? "tomato" : "white" }}
-                
+
                 // style={{
                 //     border: `1px solid`,
                 //     padding: "0px 0.4em",
@@ -621,19 +622,19 @@ const finalFilteredRecruiters=button.length > 0 ? getIndexSkillData : recruiter
                 //     margin: "2px",
                 //     borderRadius: "0.4em",
                 //  // backgroundColor: item.name === selectedfilterData ? "red" : ""
-                //     // color: selectedfilterData ? 'white' : '', 
+                //     // color: selectedfilterData ? 'white' : '',
                 //   }}
                   >
 
                     {item.name}
                     </Button>
-        
+
               </>
             );
-          })} 
+          })}
 
 <Button
-type="primary" 
+type="primary"
 >
           {/* Check Interest */}
  <FormattedMessage id="app.checkInterest" defaultMessage="Check Interest" />
@@ -644,8 +645,8 @@ type="primary"
            <FormattedMessage id="app.searchedSkill" defaultMessage="Searched Skill" />-
           {props.linkSkills.skillName}
           </span>
-      
-         
+
+
       <StyledTable
         rowKey="candidateId"
         columns={columns}

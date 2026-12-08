@@ -1,5 +1,6 @@
-import React, { Component } from "react";
-import { Title, HeaderText } from "../UI/Elements";
+import { Component } from "react";
+import "../UI/Elements/Title.jsx";
+import HeaderText from "../UI/Elements/HeaderText.jsx";
 import { BundleLoader } from "../Placeholder";
 import { Empty, Spin } from "antd";
 class GroupView extends Component {
@@ -55,7 +56,7 @@ class GroupView extends Component {
               {groupTitle}
             </HeaderText>
             {length >= 5 && (
-              <div 
+              <div
                 style={{
                   cursor: "pointer",
                   color: "#02488e",
@@ -68,11 +69,11 @@ class GroupView extends Component {
                 <div style={{ marginBottom: 10 }}></div>
                 {isViewAll ? "View less" :
                   "View all"
-                 
+
                 }
               </div >
             )}
-             
+
             {isFetching ? (
               <div style={{ height: 100 }}>
                 <BundleLoader height={40} />
@@ -81,7 +82,7 @@ class GroupView extends Component {
               this.props.children(isViewAll, this.toggleViewAll)
             )}
             {length <= 5 && <div style={{ marginBottom: 10 }} />}
-           
+
           </>
         )}
       </>

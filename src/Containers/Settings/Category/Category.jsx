@@ -1,17 +1,18 @@
-import React, { Component, lazy, Suspense } from "react";
+import { Component, Suspense } from "react";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import { StyledTabs } from "../../../Components/UI/Antd";
 import { TabsWrapper } from "../../../Components/UI/Layout";
-import { MainWrapper, FlexContainer } from "../../../Components/UI/Layout";
+import { FlexContainer } from "../../../Components/UI/Layout";
 import { connect } from "react-redux";
-import { Menu, Popover } from "antd";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import "antd";
+import '@fortawesome/react-fontawesome';
 import Sector from "../Sectors/Sectors";
 import Designation from "../Designation/Designation";
 import Department from "../Department/Department";
 import Role from "./Role/Role";
 import RoleTalent from "./Role/RoleTalent";
+import { tNow } from "../../../Language/useT";
 // import IdProof from "../Id Proof/IdProof";
 const TabPane = StyledTabs.TabPane;
 
@@ -37,15 +38,15 @@ class Category extends Component {
 
         <FlexContainer flexWrap="nowrap">
         <div style= {{width:"100%"}}>
-          <TabsWrapper style={{height:"90.3vh"}}>
+          <TabsWrapper className="rdm-settings-tabs">
             <StyledTabs defaultActiveKey="0" onChange={this.handleTabChange}>
               <TabPane
                 tab={
                   <>
-                     
+
                     <span>
                     {/* <Icon type="file"/> */}
-                    Sector 
+                    Sector
                       </span>
                   </>
                 }
@@ -59,22 +60,22 @@ class Category extends Component {
                 tab={
                   <>
                     <i class="fas fa-vector-square"></i>
-                    <span style={{ marginLeft: "0.25em" }}>Documents</span>
+                    <span style={{ marginLeft: "0.25em" }}>{tNow("Documenten")}</span>
                   </>
                 }
                 key="1"
               >
                 <Suspense>
-                  
+
                   <Documents/>
                 </Suspense>
               </TabPane> */}
-              
+
               {/* <TabPane
                 tab={
                   <>
                     <i class="fa fa-graduation-cap"></i>
-                    <span style={{ marginLeft: "0.25em" }}>Education</span>
+                    <span style={{ marginLeft: "0.25em" }}>{tNow("Opleiding")}</span>
                   </>
                 }
                 key="2"
@@ -87,11 +88,11 @@ class Category extends Component {
               {/* <TabPane
                 tab={
                   <>
-                    
-                    <span 
+
+                    <span
                     // style={{ marginLeft: "0.25em" }}
                     >
-                    <Icon type="database" style={{ color: "black" }}/>Expense
+                    <Icon type="database" style={{ color: "black" }}/>{tNow("Declaratie")}
                      </span>
                   </>
                 }
@@ -105,7 +106,7 @@ class Category extends Component {
               <TabPane
                 tab={
                   <>
-                   <i class="fas fa-building"></i>
+                   <i className="fas fa-building"></i>
                     <span style={{ marginLeft: "0.25em" }}>
                       {/* Department */}
                   <FormattedMessage
@@ -166,13 +167,13 @@ class Category extends Component {
               <TabPane
                 tab={
                   <>
-                    <i class="fab fa-artstation"></i>
+                    <i className="fab fa-artstation"></i>
                     <span style={{ marginLeft: "0.25em" }}>
                       {/* Designation */}
                       <FormattedMessage
                             id="app.designation"
                             defaultMessage="Designation"
-                          /> 
+                          />
                       </span>
                   </>
                 }
@@ -187,7 +188,7 @@ class Category extends Component {
                 tab={
                   <>
                     <FontAwesomeIcon icon={solid('id-card-clip')} />
-                    <span style={{ marginLeft: "0.25em" }}>Id Proof</span>
+                    <span style={{ marginLeft: "0.25em" }}>{tNow("Identiteitsbewijs")}</span>
                   </>
                 }
                 key="7"
@@ -202,7 +203,7 @@ class Category extends Component {
                 tab={
                   <>
                   <i class="fas fa-tasks"></i>
-                    <span style={{ marginLeft: "0.25em" }}>Function</span>
+                    <span style={{ marginLeft: "0.25em" }}>{tNow("Functie")}</span>
                   </>
                 }
                 key="8"
@@ -211,7 +212,7 @@ class Category extends Component {
                   <Function />
                 </Suspense>
               </TabPane> */}
-            
+
             </StyledTabs>
           </TabsWrapper>
           </div>
@@ -224,19 +225,9 @@ class Category extends Component {
                 // marginRight: 70,
               }}
             >
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                Here is a list of sample sources, it will help attribute
-                opportunities to their sources thereby identifying the effective
-                channels and further allocating resources accordingly.
-              </p>
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                Korero allows you to change the sources as per your
-                organization's requirements.
-              </p>
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                The only exception is if an opportunity is associated with a
-                source then it cannot be deleted from the list till no
-                opportunity exists in that source.
+              <p className="rdm-help-note">
+                Beheer hier de waarden van deze lijst. Ze verschijnen als keuzes in formulieren
+                binnen de organisatie. Een waarde die al in gebruik is, kan mogelijk niet worden verwijderd.
               </p>
             </FlexContainer>
           </MainWrapper> */}
@@ -245,7 +236,7 @@ class Category extends Component {
     );
   }
 }
-const mapStateToProps = ({}) => ({});
+const mapStateToProps = (_unused) => ({});
 const mapDispatchToProps = (dispatch) => bindActionCreators({}, dispatch);
 
 export default connect(mapStateToProps, mapDispatchToProps)(Category);

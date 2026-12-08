@@ -1,7 +1,7 @@
-import React from "react";
+import "react";
 import styled from "styled-components";
 import { Button } from "antd";
-import { TextInput } from "../UI/Elements";
+import TextInput from "../UI/Elements/TextInput.jsx";
 
 export default function OpenTripPlanner({ address, userAddress }) {
   const OpenTripWrapper = styled.div`

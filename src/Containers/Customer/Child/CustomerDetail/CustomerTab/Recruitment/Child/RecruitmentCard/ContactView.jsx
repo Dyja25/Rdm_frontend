@@ -1,10 +1,8 @@
-import React, { Component } from "react";
+import { Component } from "react";
 
-import {
-  Title,
-  SubTitle,
-  MultiAvatar,
-} from "../../../../../../../../Components/UI/Elements";
+import Title from "../../../../../../../../Components/UI/Elements/Title.jsx";
+import SubTitle from "../../../../../../../../Components/UI/Elements/SubTitle.jsx";
+import "../../../../../../../../Components/UI/Elements/MultiAvatar.jsx";
 import { FlexContainer } from "../../../../../../../../Components/UI/Layout";
 
 class ContactView extends Component {

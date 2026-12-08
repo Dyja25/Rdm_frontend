@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import TextSnippetIcon from '@mui/icons-material/TextSnippet';
 import AddBoxIcon from '@mui/icons-material/AddBox';
 
@@ -10,14 +10,14 @@ class NoData extends Component {
 
     return (
       <>
-        <div class=" p-1 bg-light-gray ">
-        <div class=" flex flex-row flex-wrap items-center  self-start justify-center grow shrink h-[80vh] mr-auto ">
-          
-              <TextSnippetIcon  type="file"  style={{ fontSize: "3.125em" }} />           
+        <div className=" p-1 bg-light-gray ">
+        <div className=" flex flex-row flex-wrap items-center  self-start justify-center grow shrink h-[80vh] mr-auto ">
+
+              <TextSnippetIcon  type="file"  style={{ fontSize: "3.125em" }} />
               <Title style={{ textAlign: "center" }}>
                 Welcome to the {this.props.content || "Data"} tab.
               </Title>
-              <div 
+              <div
                 style={{
                   textAlign: "center",
                   color: "#1890ff",

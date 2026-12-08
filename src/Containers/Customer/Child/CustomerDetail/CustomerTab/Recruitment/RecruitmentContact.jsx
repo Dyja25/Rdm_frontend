@@ -1,4 +1,4 @@
-import React from "react";
+import "react";
 import dayjs from "dayjs";
 import { StyledSelect } from "../../../../../../Components/UI/Antd";
 const Option = StyledSelect.Option;
@@ -22,7 +22,7 @@ function RecruitmentContact(props) {
             ? dayjs(item.availableDate).format("MMM DD")
             : "";
           return (
-            <Option value={item.contactId}>
+            <Option key={item.contactId} value={item.contactId}>
               {`${item.firstName} ${item.lastName} ${date} ${item.billing}${item.currency}`}{" "}
             </Option>
           );

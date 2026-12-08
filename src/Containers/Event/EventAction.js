@@ -1,3 +1,4 @@
+import { message } from "antd";
 import * as types from "./EventActionTypes";
 import axios from "axios";
 import { base_url } from "../../Config/Auth";
@@ -50,34 +51,34 @@ export const deleteEvent = (eventId, employeeId) => (dispatch, getState) => {
 export const addEvent = (event, cb) => (dispatch, getState) => {
   const { userId } = getState("auth").auth.userDetails;
   // const { startDate, endDate } = getState("dashboard").dashboard;
-  console.log("inside addEvent");
   dispatch({
     type: types.ADD_EVENT_REQUEST,
   });
 
-  axios
+  return axios
     .post(`${base_url}/event`, event, {
       headers: {
         Authorization: "Bearer " + sessionStorage.getItem("token") || "",
       },
     })
     .then((res) => {
-      console.log(res);
       dispatch(getEventsListByUserId(userId));
       dispatch(getEventListRangeByUserId(userId));
       dispatch({
         type: types.ADD_EVENT_SUCCESS,
         payload: res.data,
       });
-      cb();
+      cb?.();
+      return res.data;
     })
     .catch((err) => {
-      console.log(err);
       dispatch({
         type: types.ADD_EVENT_FAILURE,
         payload: err,
       });
-      cb();
+
+      message.error("Opslaan mislukt. Je invoer is behouden. Probeer opnieuw.");
+      return false;
     });
 };
 /**
@@ -95,7 +96,7 @@ export const setRating = (value) => (dispatch) => {
 
 */
 export const setId = (value) => (dispatch) => {
-  debugger;
+
   dispatch({
     type: types.SET_ID_VALUE,
     payload: value,
@@ -108,9 +109,8 @@ export const setId = (value) => (dispatch) => {
 export const updateEvent = (id, data, cb) => (dispatch, getState) => {
   //debugger
   const { userId } = getState("auth").auth.userDetails;
-  console.log(data);
   dispatch({ type: types.UPDATE_EVENT_BY_ID_REQUEST });
-  axios
+  return axios
     .put(
       `${base_url}/event/${id}`,
       { ...data },
@@ -124,7 +124,6 @@ export const updateEvent = (id, data, cb) => (dispatch, getState) => {
       //debugger
 
       //   dispatch(getEventsListByUserId(userId));
-      console.log(res);
 
       dispatch({
         type: types.UPDATE_EVENT_BY_ID_SUCCESS,
@@ -136,15 +135,19 @@ export const updateEvent = (id, data, cb) => (dispatch, getState) => {
       // })
       // dispatch({type:UPDATE_EVENTS_LIST_BY_USER_ID_SUCCESS,
       // payload:res.data})
-      cb();
+      dispatch(getEventsListByUserId(userId));
+      dispatch(getEventListRangeByUserId(userId));
+      cb?.();
+      return res.data;
     })
     .catch((err) => {
       //debugger
-      console.log(err);
       dispatch({
         type: types.UPDATE_EVENT_BY_ID_FAILURE,
         payload: err,
       });
+      message.error("Opslaan mislukt. Je invoer is behouden. Probeer opnieuw.");
+      return false;
     });
 };
 /**

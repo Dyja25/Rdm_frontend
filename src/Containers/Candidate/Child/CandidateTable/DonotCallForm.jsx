@@ -1,14 +1,15 @@
-import React, { Component, useMemo ,useState} from "react";
+import { useState } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import { Button,Select } from "antd";
 import { TimePicker } from "../../../../Components/Forms/Formik/TimePicker";
 // import { StyledLabel } from "../../../Components/UI/Elements";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import * as Yup from "yup";
+import { Formik, Form, Field } from "formik";
+import "yup";
 //import { base_url } from "../../../../../../Config/Auth";
-import { Spacer ,StyledLabel} from "../../../../Components/UI/Elements";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../../Components/UI/Elements/StyledLabel.jsx";
 
 import {
     addDonotcall
@@ -38,14 +39,14 @@ function DonotCallForm (props){
 //   }
 
 
- 
+
 
 
 
     // const {
     //   user: { userId },
     //   candidateDate
-     
+
     // } = this.props;
     // console.log("profile",this.props.profileId);
     return (
@@ -64,14 +65,14 @@ function DonotCallForm (props){
             // onboardInd:true,
             // profileId:this.props.profileId,
 
-           
-           
+
+
 
 
           }}
-          
+
           onSubmit={(values, { resetForm }) => {
-           
+
 
          props.addDonotcall(
                {
@@ -81,7 +82,7 @@ function DonotCallForm (props){
                },
                props.candidateId,
             //   // this.props.customerId,
-          
+
              );
           }}
         >
@@ -102,25 +103,25 @@ function DonotCallForm (props){
                     width: "45%",
                   }}
                 >
-                   <StyledLabel>Parameter</StyledLabel> 
+                   <StyledLabel>Parameter</StyledLabel>
                    <Select
-  
+
    style={{ width: '100%' }}
    placeholder="Select"
   //  defaultValue={partners}
   onChange={handleFilterBy}
  >
 
-   
+
 <Option value="donotcall">Do Not Call</Option>
     <Option value="call in 1 week">Call in 1 week</Option>
     <Option value="call in 4 week">Call in 4 weeks</Option>
-    
-    
- </Select> 
+
+
+ </Select>
  {/* <FlexContainer justifyContent="space-between">
   <div style={{ width: "47%",flexBasis:"44%"}}>
-  {selectType==="donotcall" &&(  
+  {selectType==="donotcall" &&(
   <Field
                           name="callType"
                           //label="Billing"
@@ -128,16 +129,16 @@ function DonotCallForm (props){
 
                           width={"100%"}
                           isColumn
-                          component={SelectComponent}  
-                          options={[ "donotcall"]}                        
+                          component={SelectComponent}
+                          options={[ "donotcall"]}
                         />
-                         )} 
+                         )}
   </div>
  </FlexContainer> */}
  <FlexContainer justifyContent="space-between">
-                     
+
                      <div style={{ width: "47%",flexBasis:"44%" }}>
-                     {selectType==="call in 1 week" &&( 
+                     {selectType==="call in 1 week" &&(
                      <Field
                     name="startDate"
                     // label="Date"
@@ -147,7 +148,7 @@ function DonotCallForm (props){
                             defaultMessage="Date"
                           />
                         }
-                   
+
                     component={DatePicker}
                     isColumn
                     width={"100%"}
@@ -160,13 +161,13 @@ function DonotCallForm (props){
                   />
                      )}
                      </div>
-                     
-                   
-                   
+
+
+
                          </FlexContainer>
-                         {selectType==="call in 1 week" &&( 
+                         {selectType==="call in 1 week" &&(
                 <FlexContainer justifyContent="space-between">
-                  
+
                 <div style={{ width: "47%" }}>
                       <Field
                         name="startTime"
@@ -188,7 +189,7 @@ function DonotCallForm (props){
                         }}
                       />
                       </div>
-                  
+
                   <div style={{ width: "47%" }}>
                       <Field
                         name="endTime"
@@ -210,20 +211,20 @@ function DonotCallForm (props){
                         }}
                       />
                     </div>
-                     
-                     
+
+
                 </FlexContainer>
                          )}
 
-           
-                    
-                     
-                   
-                   
+
+
+
+
+
                          <FlexContainer justifyContent="space-between">
-                     
+
                      <div style={{ width: "47%",flexBasis:"44%" }}>
-                     {selectType==="call in 4 week" &&( 
+                     {selectType==="call in 4 week" &&(
                      <Field
                     name="startDate"
                     // label="Date"
@@ -234,7 +235,7 @@ function DonotCallForm (props){
                           />
                         }
                     component={DatePicker}
-                    
+
                     isColumn
                     width={"100%"}
                     value={dayjs().add(4,'w')}
@@ -246,13 +247,13 @@ function DonotCallForm (props){
                   />
                      )}
                      </div>
-                     
-                   
-                   
+
+
+
                          </FlexContainer>
-                         {selectType==="call in 4 week" &&( 
+                         {selectType==="call in 4 week" &&(
                 <FlexContainer justifyContent="space-between">
-                  
+
                 <div style={{ width: "47%" }}>
                       <Field
                         name="startTime"
@@ -274,7 +275,7 @@ function DonotCallForm (props){
                         }}
                       />
                       </div>
-                  
+
                   <div style={{ width: "47%" }}>
                       <Field
                         name="endTime"
@@ -296,17 +297,17 @@ function DonotCallForm (props){
                         }}
                       />
                     </div>
-                     
-                     
+
+
                 </FlexContainer>
                          )}
-                
-                 
-                 
-                  
-                
+
+
+
+
+
                 </div>
-               
+
               </div>
               <Spacer />
               <FlexContainer justifyContent="flex-end">
@@ -316,7 +317,7 @@ function DonotCallForm (props){
                  Loading={props.donotCall}
                 >
                   <FormattedMessage id="app.update" defaultMessage="Update" />
-               
+
                 </Button>
               </FlexContainer>
             </Form>
@@ -334,8 +335,8 @@ const mapStateToProps = ({ auth, candidate, contact, customer }) => ({
     // candidateDate:opportunity.candidateDate,
     // candidateRequirement:opportunity.candidateRequirement,
     // profileId:opportunity.candidateRequirement.profileId
-    
-  
+
+
 });
 
 const mapDispatchToProps = (dispatch) =>

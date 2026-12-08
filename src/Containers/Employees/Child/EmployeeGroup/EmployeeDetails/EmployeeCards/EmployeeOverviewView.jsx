@@ -1,22 +1,21 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { Formik, Form, Field } from "formik";
 import { Button, Tooltip } from "antd";
 import { FormattedMessage } from "react-intl";
-import axios from "axios";
-import { base_url } from "../../../../../../Config/Auth";
+import "axios";
+import "../../../../../../Config/Auth";
 import { InputComponent } from "../../../../../../Components/Forms/Formik/InputComponent";
 import FormikPlacesAutoComplete from "../../../../../../Components/Forms/Formik/FormikPlacesAutoComplete";
-import { StyledModal } from "../../../../../../Components/UI/Antd";
-import { connect } from "react-redux";
-import { bindActionCreators } from "redux";
-import {
-  Title,
-  SubTitle,
-  MultiAvatar,
-} from "../../../../../../Components/UI/Elements";
+import "../../../../../../Components/UI/Antd";
+import "react-redux";
+import "redux";
+import Title from "../../../../../../Components/UI/Elements/Title.jsx";
+import "../../../../../../Components/UI/Elements/SubTitle.jsx";
+import MultiAvatar from "../../../../../../Components/UI/Elements/MultiAvatar.jsx";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
-import { ActionIcon } from "../../../../../../Components/Utils";
+import "../../../../../../Components/Utils";
 import BorderColorIcon from '@mui/icons-material/BorderColor';
+import { tNow } from "../../../../../../Language/useT";
 // import { AddressComponent } from "../../../../../../Components/Common";
 // import MapPopupMarker from "../../../../../Profile/Child/ProfileCards/MapPopupMarker";
 // import L from "leaflet";
@@ -57,7 +56,7 @@ class EmployeeOverviewView extends Component {
                 overflow="hidden"
                 textOverflow="ellipsis"
                 fontSize={"1.375em"}
-              >{`${singleEmployee.fullName || ""} 
+              >{`${singleEmployee.fullName || ""}
                 `}</Title>
             </FlexContainer>
           </FlexContainer>
@@ -76,7 +75,7 @@ class EmployeeOverviewView extends Component {
               size="1em"
             /> */}
             &nbsp;&nbsp;
-            <Tooltip title="Edit">
+            <Tooltip title={tNow("Wijzigen")}>
   <BorderColorIcon
     fontSize="small"
     onClick={toggleViewType}
@@ -137,7 +136,7 @@ class AddressField extends Component {
               <Form className="form-background">
                 <Field
                   name={`address`}
-                  // label="Work place"
+                  // label={tNow("Werkplek")}
                   label={
                     <FormattedMessage
                       id="app.address"
@@ -148,7 +147,7 @@ class AddressField extends Component {
                   options={{}}
                 />
                 <Field
-                  //label="Address1"
+                  //label={tNow("Adresregel 1")}
                   label={
                     <FormattedMessage
                       id="app.address.address1"
@@ -160,7 +159,7 @@ class AddressField extends Component {
                 // defaultValue='low'
                 />
                 <Field
-                  //label="address2"
+                  //label={tNow("Adresregel 2")}
                   label={
                     <FormattedMessage
                       id="app.address.address2"
@@ -172,7 +171,7 @@ class AddressField extends Component {
                 // defaultValue='low'
                 />
                 <Field
-                  //label="street"
+                  //label={tNow("Straat")}
                   label={
                     <FormattedMessage
                       id="app.address.street"
@@ -184,7 +183,7 @@ class AddressField extends Component {
                 // defaultValue='low'
                 />
                 <Field
-                  // label="town"
+                  // label={tNow("Gemeente")}
                   label={
                     <FormattedMessage
                       id="app.address.town"
@@ -196,7 +195,7 @@ class AddressField extends Component {
                 // defaultValue='low'
                 />
                 <Field
-                  // label="city"
+                  // label={tNow("Plaats")}
                   label={
                     <FormattedMessage
                       id="app.address.city"
@@ -208,7 +207,7 @@ class AddressField extends Component {
                 // defaultValue='low'
                 />
                 <Field
-                  //label="state"
+                  //label={tNow("Provincie")}
                   label={
                     <FormattedMessage
                       id="app.address.state"
@@ -220,7 +219,7 @@ class AddressField extends Component {
                 // defaultValue='low'
                 />
                 <Field
-                  //label="country"
+                  //label={tNow("Land")}
                   label={
                     <FormattedMessage
                       id="app.address.country"
@@ -232,7 +231,7 @@ class AddressField extends Component {
                 // defaultValue='low'
                 />
                 <Field
-                  //  label="postalCode"
+                  //  label={tNow("Postcode")}
                   label={
                     <FormattedMessage
                       id="app.address.postalCode"

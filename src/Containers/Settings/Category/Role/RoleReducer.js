@@ -1,5 +1,5 @@
 import * as types from "./RoleActionTypes";
-import dayjs from "dayjs";
+import "dayjs";
 
 const initialState = {
 

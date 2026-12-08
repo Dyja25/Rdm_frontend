@@ -1,16 +1,19 @@
-import React, { Component ,lazy} from "react";
+import PageHeader from "../../../Components/UI/Patterns/PageHeader";
+import React, { lazy } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { addHoliday, getHoliday, updateHoliday,deleteHoliday } from "../HolidayAction";
 import { FormattedMessage } from "react-intl";
-import { Button,  Tooltip, message, Tag, DatePicker, Switch } from "antd";
+import { Button, message, DatePicker, Switch } from "antd";
 import { StyledTabs } from "../../../Components/UI/Antd";
-import { StyledModal, StyledPopconfirm } from "../../../Components/UI/Antd";
-import { MainWrapper, FlexContainer } from "../../../Components/UI/Layout";
-import { TextInput, Spacer } from "../../../Components/UI/Elements";
+import "../../../Components/UI/Antd";
+import { FlexContainer } from "../../../Components/UI/Layout";
+import TextInput from "../../../Components/UI/Elements/TextInput.jsx";
+import "../../../Components/UI/Elements/Spacer.jsx";
 import dayjs from "dayjs";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import SingleHoliday2 from "./SingleHoliday2"; 
+import "formik";
+import "./SingleHoliday2";
+import { tNow } from "../../../Language/useT";
 const SingleHoliday=lazy(()=>import("./SingleHoliday"));
 
 const TabPane = StyledTabs.TabPane;
@@ -54,27 +57,27 @@ class HolidayPage extends React.Component {
   };
   handleCallBack = (status) => {
     if (status === "Success") {
+      this.setState({ isTextInputOpen: false, holidayName: '', date: '', holidayType: false });
       this.props.getHoliday();
     } else {
-      alert("error");
+      message.error('De feestdag kon niet worden opgeslagen. Je invoer is behouden.');
     }
   };
   handleAddStage = () => {
-    console.log(this.state.holidayName);
-    console.log(dayjs(this.state.date).toISOString());
-    console.log(this.state.holidayType ? "Optional" : "Mandatory");
+    if (this.props.addingHoliday) return;
+    if (!this.state.holidayName.trim() || !this.state.date || !dayjs(this.state.date).isValid()) {
+      message.error('Vul een naam en een geldige datum voor de feestdag in.');
+      return;
+    }
     this.props.addHoliday(
       {
-        holidayName: this.state.holidayName,
+        holidayName: this.state.holidayName.trim(),
         date: dayjs(this.state.date).toISOString(),
         holidayType: this.state.holidayType ? "Optional" : "Mandatory",
       },
       this.handleCallBack
     );
 
-    this.setState({
-      isTextInputOpen: false,
-    });
   };
   handleCancel = () => {
     console.log("cancel button");
@@ -86,10 +89,10 @@ class HolidayPage extends React.Component {
     this.setState({ [name]: value });
   onChangeDatePicker = (date, dateString) => {
     console.log(date, dateString);
-    this.setState({ date: dayjs(dateString) });
+    this.setState({ date: date && dayjs(date).isValid() ? dayjs(date) : null });
   };
-  handleUpdateHoliday = (id, holidayName, date, holidayType) => {
-    this.props.updateHoliday(id, holidayName, date, holidayType);
+  handleUpdateHoliday = (id, holidayName, date, holidayType, cb) => {
+    return this.props.updateHoliday(id, holidayName, date, holidayType, cb);
   };
   handleDeleteHoliday = (id) => {
     this.props.deleteHoliday(id);
@@ -103,35 +106,27 @@ class HolidayPage extends React.Component {
     } = this.props;
     console.log(this.state.holidayName);
     return (
-      <>
-        <FlexContainer>
-          <div style={{ width: "50%" }}>
-            <MainWrapper>
-              <h1
-                style={{
-                  display: "flex",
-                  justifyContent: "left",
-                  fontSize: "1.25em",
-                  color: "white",
-                  backgroundColor: "#40A9FF",
-                }}
-              >
-                Holiday List-2022
+      <section className="rdm-holiday-page">
+        <PageHeader title={tNow("Feestdagen")} subtitle={tNow("Beheer verplichte en optionele feestdagen voor de organisatie.")} />
+        <div className="rdm-holiday-card">
+              <div className="rdm-holiday-card-header">
+                <strong>{tNow("Feestdagenlijst")}</strong>
+                <span>{this.props.holidays.length} geregistreerd</span>
+              </div>
               {/* <div
                 style={{
                   marginLeft:"326px"
                 }}>
-                Mandatory-10
+                {tNow("Verplicht")}
               </div> */}
-              </h1>
-            
+
               {/* <FlexContainer
                 justifyContent="space-between"
                 style={{ fontSize: "1.2em", fontWeight: "bold" }}
               >
-                <div style={{ marginLeft: "1.4375em" }}>Name</div>
-                <div style={{ marginLeft: "5.375em" }}>Date</div>
-                <div style={{ marginRight: "8.4375em" }}>Type</div>
+                <div style={{ marginLeft: "1.4375em" }}>{tNow("Naam")}</div>
+                <div style={{ marginLeft: "5.375em" }}>{tNow("Datum")}</div>
+                <div style={{ marginRight: "8.4375em" }}>{tNow("Type")}</div>
               </FlexContainer> */}
 
 
@@ -148,7 +143,7 @@ class HolidayPage extends React.Component {
                 </div>
               )}
 
-          
+
               {this.props.role !== "ADMIN" && (
                 <div>
                 {this.props.holidays.map((item, i) => (
@@ -160,9 +155,9 @@ class HolidayPage extends React.Component {
                 ))}
                 </div>
               )} */}
-              <div>
+              <div className="rdm-holiday-list">
                 {this.props.holidays.map((item, i) => (
-                  <SingleHoliday
+                  <SingleHoliday key={item.holidayId || i}
                     holidays={item}
                     newHolidayName="holidayName"
                     handleUpdateHoliday={this.handleUpdateHoliday}
@@ -172,19 +167,21 @@ class HolidayPage extends React.Component {
               </div>
 
               {isTextInputOpen ? (
-                <FlexContainer alignItems="left" style={{ marginTop: "2%" }}>
+                <FlexContainer className="rdm-holiday-form" alignItems="left" style={{ marginTop: "2%" }}>
                   <br />
                   <TextInput
-                    placeholder="Holiday name"
+                    aria-label={tNow("Naam feestdag")}
+                    placeholder={tNow("Naam feestdag")}
                     name="holidayName"
                     value={this.state.holidayName}
                     onChange={this.handleChange}
                     width={"20%"}
                   />
                   &nbsp;
-                  <DatePicker onChange={this.onChangeDatePicker} />
+                  <DatePicker aria-label={tNow("Datum feestdag")} value={this.state.date ? dayjs(this.state.date) : null} onChange={this.onChangeDatePicker} />
                   &nbsp;
                   <Switch
+                    aria-label={tNow("Optionele feestdag")}
                     style={{ width: "6.25em", marginLeft: "0.625em" }}
                     onChange={this.handleChangeHolidayTime}
                     checked={this.state.holidayType}
@@ -196,7 +193,8 @@ class HolidayPage extends React.Component {
                     <Button
                       type="primary"
                       htmlType="submit"
-                      Loading={this.props.addingHoliday}
+                      loading={this.props.addingHoliday}
+                      disabled={this.props.addingHoliday}
                       onClick={this.handleAddStage}
                     >
                       {/* Save */}
@@ -206,7 +204,7 @@ class HolidayPage extends React.Component {
                    />
                     </Button>
                     &nbsp;
-                    <Button type="primary" ghost onClick={this.handleCancel}>
+                    <Button type="primary" ghost disabled={this.props.addingHoliday} onClick={this.handleCancel}>
                       {/* Cancel */}
                       <FormattedMessage
                  id="app.cancel"
@@ -216,7 +214,7 @@ class HolidayPage extends React.Component {
                   </FlexContainer>
                 </FlexContainer>
               ) : (
-                  <FlexContainer style={{ float: "right" }} alignItems="flex-end">
+                  <FlexContainer className="rdm-holiday-add" style={{ float: "right" }} alignItems="flex-end">
                     {this.props.role === "ADMIN" && (
                       <div style={{ marginTop: "0.3125em" }}>
                         <Button
@@ -235,10 +233,8 @@ class HolidayPage extends React.Component {
                     )}
                   </FlexContainer>
                 )}
-            </MainWrapper>
-          </div>
-        </FlexContainer>
-      </>
+        </div>
+      </section>
     );
   }
 }

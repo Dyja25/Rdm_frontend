@@ -1,22 +1,24 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Switch, Tooltip, Icon } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import { Spacer, StyledLabel } from "../../../../../../Components/UI/Elements";
+import { Button } from "antd";
+import { Formik, Form, Field, FastField } from "formik";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { InputComponent } from "../../../../../../Components/Forms/Formik/InputComponent";
-import { TextareaComponent } from "../../../../../../Components/Forms/Formik/TextareaComponent";
+import "../../../../../../Components/Forms/Formik/TextareaComponent";
 import * as Yup from "yup";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
-import DragableUpload from "../../../../../../Components/Forms/Formik/DragableUpload";
-import Upload from "../../../../../../Components/Forms/Formik/Upload";
-import { SelectComponent } from "../../../../../../Components/Forms/Formik/SelectComponent";
-import SearchSelect from "../../../../../../Components/Forms/Formik/SearchSelect";
+import "../../../../../../Components/Forms/Formik/DragableUpload";
+import "../../../../../../Components/Forms/Formik/Upload";
+import "../../../../../../Components/Forms/Formik/SelectComponent";
+import "../../../../../../Components/Forms/Formik/SearchSelect";
 import { DatePicker } from "../../../../../../Components/Forms/Formik/DatePicker";
 import { updateTrainingDetails } from "../../../../ProfileAction";
 import dayjs from "dayjs";
-import { profileReducer } from "../../../../ProfileReducer";
+import "../../../../ProfileReducer";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../../../../Language/useT";
 const documentSchema = Yup.object().shape({
   documentId: Yup.string().required("Input needed !"),
 });
@@ -82,7 +84,7 @@ class UpdateTrainingForm extends Component {
                     <FastField
                       isRequired
                       name="courseName"
-                      //label="Course Name"
+                      //label={tNow("Opleiding")}
                       label={
                         <FormattedMessage
                           id="app.courseName"
@@ -109,7 +111,7 @@ class UpdateTrainingForm extends Component {
                     <FastField
                       isRequired
                       name="courseName"
-                      //label="Course Name"
+                      //label={tNow("Opleiding")}
                       label={
                         <FormattedMessage
                           id="app.courseName"
@@ -133,7 +135,7 @@ class UpdateTrainingForm extends Component {
                 <Spacer />
                 <FlexContainer justifyContent="space-between">
                   <div style={{ width: "60%" }}>
-                    {/* <StyledLabel>Organization/Institution</StyledLabel> */}
+                    {/* <StyledLabel>{tNow("Organisatie of instelling")}</StyledLabel> */}
                     <FastField
                       type="Organization"
                       name="organization"
@@ -157,7 +159,7 @@ class UpdateTrainingForm extends Component {
                     />
                   </div>
                   <div style={{ width: "30%" }}>
-                    {/* <StyledLabel>Grade</StyledLabel> */}
+                    {/* <StyledLabel>{tNow("Cijfer")}</StyledLabel> */}
                     <FastField
                       name="grade"
                       label={
@@ -185,7 +187,7 @@ class UpdateTrainingForm extends Component {
                   <div style={{ width: "47%" }}>
                     <Field
                       name="startDates"
-                      //label="Start Date"
+                      //label={tNow("Startdatum")}
                       label={
                         <FormattedMessage
                           id="app.startDates"
@@ -210,7 +212,7 @@ class UpdateTrainingForm extends Component {
                   <div style={{ width: "47%" }}>
                     <Field
                       name="endDate"
-                      //label="End Date "
+                      //label={tNow("Einddatum")}
                       label={
                         <FormattedMessage
                           id="app.endDate"
@@ -270,7 +272,7 @@ class UpdateTrainingForm extends Component {
 
                                             <Field
                                                 name="documentTitle"
-                                                label="Name"
+                                                label={tNow("Naam")}
                                                 width={"100%"}
                                                 isColumn
                                                 component={InputComponent}
@@ -279,7 +281,7 @@ class UpdateTrainingForm extends Component {
                                             <Spacer />
                                             <Field
                                                 name="documentDescription"
-                                                label="Description"
+                                                label={tNow("Omschrijving")}
                                                 isRequired
                                                 isColumn
                                                 width={"100%"}

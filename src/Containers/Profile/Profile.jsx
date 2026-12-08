@@ -1,8 +1,9 @@
-import React, { Component, lazy, Suspense } from "react";
+import { Component, lazy, Suspense } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { BundleLoader } from "../../Components/Placeholder";
-import { MainWrapper, FlexContainer } from "../../Components/UI/Layout";
+import "../../Components/Placeholder";
+import { FlexContainer } from "../../Components/UI/Layout";
+import '../../Components/UI/Patterns/DossierTabs.css';
 
 const ProfileDetailLeft = lazy(() => import("./Child/ProfileDetailLeft"));
 const ProfileDetailRight = lazy(() => import("./Child/ProfileDetailRight"));
@@ -16,24 +17,19 @@ class Profile extends Component {
   render() {
     return (
       <>
-        {false ? (
-          <MainWrapper>
-            <BundleLoader />
-          </MainWrapper>
-        ) : (
-            <FlexContainer>
+        {<FlexContainer className="rdm-profile-page">
               <Suspense fallback={"Loading..."}>
-                <FlexContainer flexWrap="no-wrap" style={{ width: "100%" }}>
-                  <div style={{ width: "25%", height: "100%" }}>
+                
+                <div className="rdm-dossier-shell">
+                  <div>
                     <ProfileDetailLeft />
                   </div>
-                  <div style={{ width: "75%", height: "100%" }}>
+                  <div>
                     <ProfileDetailRight />
                   </div>
-                </FlexContainer>
+                </div>
               </Suspense>
-            </FlexContainer>
-          )}
+            </FlexContainer>}
       </>
     );
   }

@@ -1,15 +1,16 @@
-import React, { Component,lazy } from "react";
+import React, { lazy } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { getMileageByVoucherId,handleUpdateMileageModal,
   setEditMileage,updateMileage} from "../MileageAction";
 import { StyledTable } from "../../../Components/UI/Antd";
-import { Tooltip,Button,Input } from "antd";
+import { Button, Tooltip } from "antd";
 import BorderColorIcon from '@mui/icons-material/BorderColor';
-import { mileageReducer } from "../MileageReducer";
+import "../MileageReducer";
 import { FormattedMessage } from "react-intl";
 import dayjs from "dayjs";
 import { CurrencySymbol } from "../../../Components/Common";
+import { tNow } from "../../../Language/useT";
 const UpdateMileageModal=lazy(()=>import("./UpdateMileageModal"));
 
 class MileageTable2 extends React.Component {
@@ -33,46 +34,46 @@ class MileageTable2 extends React.Component {
         width: "2%",
       },
       {
-        // title: "Mileage #",
+        // title: tNow("Kilometernummer"),
           title: <FormattedMessage id="app.mileage#" defaultMessage="Mileage #" />,
         dataIndex: "mileageId",
       },
       {
-        // title: "Attributed To",
+        // title: tNow("Toegerekend aan"),
          title: <FormattedMessage id="app.attributedto" defaultMessage="Attributed To" />,
         dataIndex: "clientName",
         key: "attribute",
       },
       {
-        // title: "Date",
+        // title: tNow("Datum"),
          title: <FormattedMessage id="app.date" defaultMessage="Date" />,
         render: (name, item, i) => {
           return <span>{dayjs(item.mileageDate).format("ll")}</span>;
         },
       },
       {
-        // title: "From",
+        // title: tNow("Van"),
         title: <FormattedMessage id="app.from" defaultMessage="From" />,
         dataIndex: "fromLocation",
       },
       {
-        // title: "To",
+        // title: tNow("Naar"),
         title:<FormattedMessage id="app.to" defaultMessage="To" />,
         dataIndex: "toLocation",
       },
 
       {
-        // title: "Distance/Km",
+        // title: tNow("Afstand (km)"),
          title:<FormattedMessage id="app.distance" defaultMessage="Distance/Km" />,
         dataIndex: "distances",
       },
       {
-        // title: "Remarks",
+        // title: tNow("Opmerkingen"),
         title:<FormattedMessage id="app.remarks" defaultMessage="Remarks" />,
         dataIndex: "remark",
       },
       {
-        // title: "Mileage rate",
+        // title: tNow("Kilometertarief"),
         title: <FormattedMessage id="app.mileagerate" defaultMessage="Mileage Rate" />,
         dataIndex: "mileageRate",
         render: (name, item, i) => {
@@ -104,10 +105,9 @@ class MileageTable2 extends React.Component {
         width:"2%",
         render: (name, item, i) => {
           return (
-            <Tooltip title="Edit">
-              <BorderColorIcon
-                type="edit"
-                style={{ cursor: "pointer" }}
+            <Tooltip title={tNow("Wijzigen")}>
+              <Button type="text" size="small" aria-label={tNow("Kilometerregel bewerken")}
+                icon={<BorderColorIcon fontSize="small" />}
                 onClick={() => {
                  this.props.setEditMileage(item);
                   handleUpdateMileageModal(true);

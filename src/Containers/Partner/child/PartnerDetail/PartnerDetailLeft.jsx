@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { FlexContainer } from "../../../../Components/UI/Layout";
 import PartnerOverviewCard from "../PartnerDetail/PartnerCards/PartnerOverviewCard.jsx";
 import PartnerDetailCard from "./PartnerCards/PartnerDetailCard.jsx";

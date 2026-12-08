@@ -1,14 +1,13 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button, Divider } from "antd";
 import { MainWrapper, FlexContainer } from "../../../Components/UI/Layout";
-import { TextInput, SubTitle, Spacer } from "../../../Components/UI/Elements";
-import {
-  addTwilioCredentials,
-  getTwilioCredentials,
-  updateTwilioCredentials
-} from "./VoIPAction";
+import TextInput from "../../../Components/UI/Elements/TextInput.jsx";
+import SubTitle from "../../../Components/UI/Elements/SubTitle.jsx";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
+import { addTwilioCredentials, getTwilioCredentials } from "./VoIPAction";
+import { tNow } from "../../../../Language/useT";
 class Voip extends Component {
   constructor(props) {
     super(props);
@@ -35,31 +34,31 @@ class Voip extends Component {
     return (
       <FlexContainer justifyContent="center">
         <MainWrapper style={{ width: "auto", padding: "1rem" }}>
-          <h2>VoIP</h2>
-          <Button type="primary">Add Twilio Account</Button>
+          <h2>{tNow("Telefonie (VoIP)")}</h2>
+          <Button type="primary">{tNow("Twilio-account toevoegen")}</Button>
           <br />
           <Spacer />
           <FlexContainer flexDirection="column">
             <TextInput
               name="sid"
-              placeholder="Account SID"
-              label="Account SID"
+              placeholder={tNow("Account-SID")}
+              label={tNow("Account-SID")}
               onChange={this.onChange}
               value={sid}
             />
             <Spacer />
             <TextInput
               name="authorizationToken"
-              placeholder="Auth token"
-              label="Auth token"
+              placeholder={tNow("Auth-token")}
+              label={tNow("Auth-token")}
               onChange={this.onChange}
               value={authorizationToken}
             />
             <Spacer />
             <TextInput
               name="phoneNo"
-              placeholder="Twilio number"
-              label="Twilio number"
+              placeholder={tNow("Twilio-nummer")}
+              label={tNow("Twilio-nummer")}
               onChange={this.onChange}
               value={phoneNo}
             />
@@ -69,12 +68,12 @@ class Voip extends Component {
               onClick={this.handleSubmit}
               Loading={addingTwilioCredential}
             >
-              Submit
+              {tNow("Opslaan")}
             </Button>
           </FlexContainer>
           <Divider />
           {fetchingTwilioCredential ? (
-            <p>fetching ... </p>
+            <p>{tNow("Laden…")} </p>
           ) : (
               <>
                 {twilioCredential &&

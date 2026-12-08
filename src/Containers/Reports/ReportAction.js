@@ -1,12 +1,12 @@
 import * as types from "./ReportActionType";
 import axios from "axios";
+import { normalizeReportData } from "./reportData";
 import dayjs from "dayjs";
 import { base_url } from "../../Config/Auth";
 /**
  * set report viewType to me or organization
  */
 export const setReportViewType = (viewType) => (dispatch) => {
-  console.log(viewType);
   dispatch({
     type: types.SET_REPORT_VIEW_TYPE,
     payload: viewType,
@@ -17,7 +17,6 @@ export const setReportViewType = (viewType) => (dispatch) => {
  * set selected time range from time interval report
  */
 export const setSelectedTimeIntervalReport = (selectedTime) => (dispatch) => {
-  console.log(selectedTime);
   dispatch({
     type: types.CHANGE_SELECTED_TIME_INTERVAL_REPORT,
     payload: selectedTime,
@@ -41,97 +40,37 @@ export const setTimeRangeReport = (startDate, endDate) => (dispatch) => {
  * set which report type to be displayed eg: report/ account / opportunity
  */
 export const setSelectedReportType = (type) => (dispatch) => {
-  console.log(type);
   dispatch({
     type: types.SET_SELECTED_REPORT_TYPE,
     payload: type,
   });
 };
 
-export const myViewReport = (recruiterId, type, startDate, endDate) => (
-  dispatch
-) => {
-  dispatch({ type: types.GET_MY_VIEW_REPORT_REQUEST });
-  axios
-    .get(`${base_url}/reports/user/${recruiterId}?endDate=${endDate}&startDate=${startDate}&type=${type}`,{
-        headers: {
-          Authorization: "Bearer " + sessionStorage.getItem("token") || "",
-        },
-      }
-    )
-    .then((res) => {
-      console.log(res);
-      dispatch({
-        type: types.GET_MY_VIEW_REPORT_SUCCESS,
-        payload: res.data,
-      });
-    })
-    .catch((err) => {
-      console.log(err);
-      dispatch({
-        type: types.GET_MY_VIEW_REPORT_FAILURE,
-        payload: err,
-      });
+let reportRequest = 0;
+const fetchReport = (path, id, reportType, startDate, endDate, actionTypes) => async (dispatch) => {
+  const requestId = ++reportRequest;
+  const token = sessionStorage.getItem('token');
+  dispatch({ type: actionTypes[0], meta: { requestId } });
+  try {
+    if (!id || !startDate || !endDate) throw new Error('Gebruiker en rapportperiode ontbreken.');
+    const response = await axios.get(`${base_url}${path}/${encodeURIComponent(id)}`, {
+      params: { type: reportType, startDate, endDate }, timeout: 20000,
+      headers: { Authorization: `Bearer ${token || ''}` },
     });
+    if (sessionStorage.getItem('token') !== token) return;
+    dispatch({ type: actionTypes[1], payload: normalizeReportData(response.data), meta: { requestId } });
+  } catch (error) {
+    if (sessionStorage.getItem('token') !== token) return;
+    dispatch({ type: actionTypes[2], payload: error, meta: { requestId } });
+  }
 };
-export const getSalesReports = (userId,type,startDate, endDate) => (dispatch) => {
-  dispatch({
-    type: types.GET_SALES_REPORTS_REQUEST,
-  });
-  axios
-    .get(`${base_url}/reports/user/sales/${userId}?endDate=${endDate}&startDate=${startDate}&type=${type}`, {
-      headers: {
-        Authorization: "Bearer " + sessionStorage.getItem("token") || "",
-      },
-    })
-    .then((res) => {
-      console.log(res);
-      dispatch({
-        type: types.GET_SALES_REPORTS_SUCCESS,
-        payload: res.data,
-      });
-    })
-    .catch((err) => {
-      console.log(err.response);
-      dispatch({
-        type: types.GET_SALES_REPORTS_FAILURE,
-        payload: err,
-      });
-    });
-    
-};
+export const myViewReport = (id, type, start, end) => fetchReport('/reports/user', id, type, start, end,
+  [types.GET_MY_VIEW_REPORT_REQUEST, types.GET_MY_VIEW_REPORT_SUCCESS, types.GET_MY_VIEW_REPORT_FAILURE]);
+export const getSalesReports = (id, type, start, end) => fetchReport('/reports/user/sales', id, type, start, end,
+  [types.GET_SALES_REPORTS_REQUEST, types.GET_SALES_REPORTS_SUCCESS, types.GET_SALES_REPORTS_FAILURE]);
+export const organisationReport = (id, type, start, end) => fetchReport('/reports/organization', id, type, start, end,
+  [types.GET_ORGANISATION_REPORT_REQUEST, types.GET_ORGANISATION_REPORT_SUCCESS, types.GET_ORGANISATION_REPORT_FAILURE]);
 
-export const organisationReport = (
-  organizationId,
-  type,
-  startDate,
-  endDate
-) => (dispatch) => {
-  dispatch({ type: types.GET_ORGANISATION_REPORT_REQUEST });
-  axios
-    .get(
-      `${base_url}/reports/organization/${organizationId}?type=${type}&startDate=${startDate}&endDate=${endDate}`,
-      {
-        headers: {
-          Authorization: "Bearer " + sessionStorage.getItem("token") || "",
-        },
-      }
-    )
-    .then((res) => {
-      console.log(res);
-      dispatch({
-        type: types.GET_ORGANISATION_REPORT_SUCCESS,
-        payload: res.data,
-      });
-    })
-    .catch((err) => {
-      console.log(err);
-      dispatch({
-        type: types.GET_ORGANISATION_REPORT_FAILURE,
-        payload: err,
-      });
-    });
-};
 export const setSubSelectedReportType = (type) => (dispatch) =>
   dispatch({
     type: types.SET_SUB_SELECTED_REPORT_TYPE,

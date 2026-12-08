@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import "react";
 
 import { connect } from "react-redux";
 

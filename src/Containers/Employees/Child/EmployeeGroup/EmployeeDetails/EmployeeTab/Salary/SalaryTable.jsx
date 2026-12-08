@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
@@ -7,7 +7,7 @@ import {
   StyledTable,
   StyledPopconfirm,
 } from "../../../../../../../Components/UI/Antd";
-import { BundleLoader } from "../../../../../../../Components/Placeholder";
+import "../../../../../../../Components/Placeholder";
 // import { handleUpdateEmploymentModal } from "../../../../../../Profile/ProfileAction";
 // import { handleEmploymentModal } from "../../../../ProfileAction";
 // import AddEmploymentModal from "./AddEmploymentModal";
@@ -22,6 +22,7 @@ import {
 import UpdateSalaryModal from "./UpdateSalaryModal";
 import dayjs from "dayjs";
 import APIFailed from "../../../../../../../Helpers/ErrorBoundary/APIFailed";
+import { tNow } from "../../../../../../../Language/useT";
 // import { base_url } from "../../../../../../../Config/Auth";
 
 class SalaryTable extends Component {
@@ -58,7 +59,7 @@ class SalaryTable extends Component {
     // const { emailCredential, fetchingEmailCredential } = this.props;
     const columns = [
       {
-        //title: "Gross Salary",
+        //title: tNow("Brutosalaris"),
         title: <FormattedMessage
           id="app.grossSalary"
           defaultMessage="Gross Salary"
@@ -67,7 +68,7 @@ class SalaryTable extends Component {
         // width: "35%"
       },
       {
-        // title: "Net Salary",
+        // title: tNow("Nettosalaris"),
         title: <FormattedMessage
           id="app.netSalary"
           defaultMessage="Net Salary"
@@ -75,7 +76,7 @@ class SalaryTable extends Component {
         dataIndex: "netSalary",
       },
       {
-        // title: "Start Date",
+        // title: tNow("Startdatum"),
         title: <FormattedMessage
           id="app.startdate"
           defaultMessage="Start Date"
@@ -86,7 +87,7 @@ class SalaryTable extends Component {
         },
       },
       {
-        //title: "End Date",
+        //title: tNow("Einddatum"),
         title: <FormattedMessage
           id="app.enddate"
           defaultMessage="End Date"
@@ -124,7 +125,7 @@ class SalaryTable extends Component {
         render: (name, item, i) => {
           return (
             <StyledPopconfirm
-              title="Do you want to delete?"
+              title={tNow("Wil je dit verwijderen?")}
             // onConfirm={() => deleteSalaryTable(item.id)}
             >
               {/* <Icon type="delete" style={{ cursor: "pointer", color: "red" }} /> */}
@@ -134,7 +135,7 @@ class SalaryTable extends Component {
       },
       //combine and show salary +curr+type
       //   {
-      //     title: "Salary",
+      //     title: tNow("Salaris"),
       //     render: (name, item, i) => {
       //       return (
       //         <span>{`${item.salary} ${item.currency} ${item.salaryType}`}</span>
@@ -143,7 +144,7 @@ class SalaryTable extends Component {
       //   },
 
       //   {
-      //     title: "Description",
+      //     title: tNow("Omschrijving"),
       //     dataIndex: "description",
       //   },
       //   {
@@ -176,7 +177,7 @@ class SalaryTable extends Component {
       //     render: (name, item, i) => {
       //       return (
       //         <StyledPopconfirm
-      //           title="Do you want to delete?"
+      //           title={tNow("Wil je dit verwijderen?")}
       //           onConfirm={() => deleteEmploymentTable(item.id)}
       //         >
       //           <Icon type="delete" style={{ cursor: "pointer", color: "red" }} />

@@ -1,16 +1,18 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button } from "antd";
 import { Formik, Form, Field } from "formik";
 import { FormattedMessage } from "react-intl";
-import dayjs from "dayjs";
+import "dayjs";
 import * as Yup from "yup";
 import {  FormWrapper } from "../Auth/styled";
-import { Spacer, HeaderText } from "../../Components/UI/Elements";
+import Spacer from "../../Components/UI/Elements/Spacer.jsx";
+import HeaderText from "../../Components/UI/Elements/HeaderText.jsx";
 import { FlexContainer } from "../../Components/UI/Layout";
 import SearchSelect from "../../Components/Forms/Formik/SearchSelect";
 import { updateUserById } from "../Auth/AuthAction";
+import { tNow } from "../../Language/useT";
 const LevelSchema = Yup.object().shape({
   timeZone: Yup.string().required("Input needed !"),
 });
@@ -48,7 +50,7 @@ class TimeZoneForm extends Component {
                     // isRequired
                     isShadow
                     selectType="timeZone"
-                    placeholder="Specify your time zone"
+                    placeholder={tNow("Kies je tijdzone")}
                     component={SearchSelect}
                     style={{ flexBasis: "50%" }}
                   />

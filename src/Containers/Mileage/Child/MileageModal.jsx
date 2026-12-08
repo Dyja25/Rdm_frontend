@@ -1,7 +1,8 @@
-import React, { lazy, Suspense, Component } from "react";
+import { lazy, Suspense, Component } from "react";
 import { BundleLoader } from "../../../Components/Placeholder";
 import { StyledModal } from "../../../Components/UI/Antd";
 
+import { tNow } from "../../../Language/useT";
 const EmployeeForm = lazy(() => import("../Child/EmployeeForm"));
 
 class MileageModal extends Component {
@@ -10,7 +11,7 @@ class MileageModal extends Component {
     return (
       <>
         <StyledModal
-          title="Enroll Employee"
+          title={tNow("Medewerker")}
           width="50%"
           visible={addMileageModal}
           destroyOnClose

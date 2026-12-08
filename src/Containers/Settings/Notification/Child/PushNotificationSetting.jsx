@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import { Component } from 'react';
 import NotificationRow from "./NotificationRow";
 import { FormattedMessage } from "react-intl";
 

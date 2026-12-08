@@ -229,12 +229,10 @@ import { base_url } from "../../../Config/Auth";
 import axios from "axios";
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import InboxIcon from '@mui/icons-material/Inbox';
-import pako from "pako"; // For GZIP compression
 import imageCompression from "browser-image-compression"; // For image compression and WebP conversion
 import { FormattedMessage } from "react-intl";
 
 const { Dragger } = Upload;
-const token = sessionStorage.getItem("token");
 
 class DragableUpload extends React.Component {
   state = {
@@ -254,34 +252,30 @@ class DragableUpload extends React.Component {
 
   handleDocumentUpload = async ({ onSuccess, onError, file }) => {
     try {
-      console.log("Original File:", file);
+      this.setState({ uploadSuccess: false });
+      this.props.form.setFieldValue(this.props.field.name, '');
+      const token = sessionStorage.getItem('token');
+      if (!token) throw new Error('Je sessie is verlopen. Log opnieuw in.');
 
       let compressedFile;
 
       if (file.type.startsWith("image/")) {
         // Compress and convert images to WebP
-        console.log("Compressing image to WebP...");
         compressedFile = await imageCompression(file, {
           maxSizeMB: 2, // Target maximum size in MB
           maxWidthOrHeight: 1920, // Resize if larger than this
           fileType: "image/webp", // Convert to WebP
         });
-        console.log("Compressed Image Size:", compressedFile.size, "bytes");
       } else {
-        // Compress other files to GZIP
-        console.log("Compressing file to GZIP...");
-        const fileData = await file.arrayBuffer();
-        const compressedData = pako.gzip(new Uint8Array(fileData));
-        compressedFile = new Blob([compressedData], { type: "application/gzip" });
-        compressedFile.name = `${file.name}.gz`;
-        console.log("Compressed GZIP Size:", compressedData.byteLength, "bytes");
+        // Keep office documents and CVs in their original format. The download
+        // endpoint does not transparently decompress gzip payloads.
+        compressedFile = file;
       }
 
       // Prepare form data
       const formData = new FormData();
       formData.append("file", compressedFile, compressedFile.name);
 
-      console.log("Form Data Prepared:", formData);
 
       // Send to server
       const response = await axios.post(`${base_url}/document/upload`, formData, {
@@ -291,18 +285,22 @@ class DragableUpload extends React.Component {
         },
       });
 
-      console.log("Server Response:", response);
+      if (typeof response.data !== 'string' || !response.data.trim()) throw new Error('De server heeft de documentupload niet bevestigd.');
       onSuccess();
       this.props.form.setFieldValue(this.props.field.name, response.data);
       this.setState({ uploadSuccess: true });
     } catch (error) {
-      console.error("Error during compression/upload:", error);
-      onError();
+      this.setState({ uploadSuccess: false });
+      message.error(typeof error?.response?.data === 'string' ? error.response.data : error.message || 'Document upload failed');
+      onError(error);
     }
   };
 
   handleChange = ({ fileList, file }) => {
-    console.log("File List Updated:", fileList);
+    if (!fileList.length) {
+      this.props.form.setFieldValue(this.props.field.name, '');
+      this.setState({ uploadSuccess: false });
+    }
     if (file.flag === true) {
       return this.setState({ fileList: [] });
     }
@@ -317,6 +315,7 @@ class DragableUpload extends React.Component {
           customRequest={this.handleDocumentUpload}
           beforeUpload={this.beforeUpload}
           fileList={fileList}
+          maxCount={1}
           onChange={this.handleChange}
         >
           <p className="ant-upload-drag-icon">

@@ -1,5 +1,5 @@
-import React, { Component } from "react";
-import _ from "lodash";
+import { Component } from "react";
+import "lodash";
 import { MainWrapper } from "../../../../Components/UI/Layout";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";

@@ -1,19 +1,21 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import styled from "styled-components";
-import { Button, Tooltip, DatePicker, Switch } from "antd";
+import { Button, DatePicker, Switch, message } from "antd";
 import { FlexContainer } from "../../../Components/UI/Layout";
-import { TextInput, Spacer } from "../../../Components/UI/Elements";
-import { ActionIcon } from "../../../Components/Utils";
+import TextInput from "../../../Components/UI/Elements/TextInput.jsx";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
+import "../../../Components/Utils";
 import BorderColorIcon from '@mui/icons-material/BorderColor';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import ViewEditCard from "../../../Components/UI/Elements/ViewEditCard";
 import { elipsize } from "../../../Helpers/Function/Functions";
 import dayjs from "dayjs";
-import { date } from "yup";
+import "yup";
 
+import { tNow } from "../../../Language/useT";
 class SingleHoliday extends Component {
   constructor(props) {
     super(props);
@@ -23,12 +25,13 @@ class SingleHoliday extends Component {
       currentStage: "",
       fields: {},
       date: this.props.holidays.date,
-      holidayType: false,
-      
+      holidayType: this.props.holidays.holidayType === 'Optional',
+      saving: false,
+
     };
   }
   handleChange = ({ target: { name, value } }) => {
-    debugger;
+
     this.setState({
       fields: {
         ...this.state.fields,
@@ -38,13 +41,27 @@ class SingleHoliday extends Component {
   };
   onChangeDatePicker = (date, dateString) => {
     console.log(date, dateString);
-    this.setState({ date: dayjs(dateString) });
+    this.setState({ date: date && dayjs(date).isValid() ? dayjs(date) : null });
   };
- 
+
   handleChangeHolidayTime = (checked) => {
     console.log(checked);
     this.setState({
       holidayType: checked,
+    });
+  };
+  saveHoliday = (toggleViewType) => {
+    if (this.state.saving) return;
+    const name = (this.state.fields.holidayName ?? this.props.holidays.holidayName ?? '').trim();
+    if (!name || !this.state.date || !dayjs(this.state.date).isValid()) {
+      message.error('Vul een naam en een geldige datum in.');
+      return;
+    }
+    this.setState({ saving: true });
+    this.props.handleUpdateHoliday(this.props.holidays.holidayId, name, dayjs(this.state.date).toISOString(), this.state.holidayType ? 'Optional' : 'Mandatory', status => {
+      this.setState({ saving: false });
+      if (status === 'success') toggleViewType();
+      else message.error('Opslaan mislukt. Je invoer is behouden.');
     });
   };
   render() {
@@ -57,11 +74,12 @@ class SingleHoliday extends Component {
     } = this.props;
 
     return (
-      <StageWrapper>
+      <StageWrapper className="rdm-holiday-row">
         <ViewEditCard>
           {({ viewType }, toggleViewType) =>
             viewType === "view" ? (
               <FlexContainer
+                className="rdm-holiday-row-content"
                 justifyContent="center"
                 alignItems="center"
               // onClick={() => handleStageClick(stageId, stageName)}
@@ -71,6 +89,7 @@ class SingleHoliday extends Component {
               // }}
               >
                 <StageName
+                  className="rdm-holiday-name"
                   style={{
                     flexBasis: "41%",
                     textAlign: "left",
@@ -78,9 +97,10 @@ class SingleHoliday extends Component {
                     fontWeight: "normal",
                   }}
                 >
-                  {elipsize(holidayName, 23)}
+                  {holidayName}
                 </StageName>
                 <StageValue
+                  className="rdm-holiday-date"
                   style={{
                     flexBasis: "18%",
                     textAlign: "left",
@@ -89,9 +109,10 @@ class SingleHoliday extends Component {
                     marginRight: "8%",
                   }}
                 >
-                  {`${dayjs(date).format("ll")}`}
+                  {`${dayjs(date).format("DD MMM YYYY")}`}
                 </StageValue>
                 <StageValue
+                  className="rdm-holiday-type"
                   style={{
                     flexBasis: "27%",
                     textAlign: "left",
@@ -99,11 +120,11 @@ class SingleHoliday extends Component {
                     fontWeight: "normal",
                   }}
                 >
-                  {`${holidayType}`}
+                  {holidayType === "Optional" ? "Optioneel" : "Verplicht"}
                 </StageValue>
                 {this.props.role === "ADMIN" && (
                   <div style={{}}>
-                
+
                      <BorderColorIcon
               type="edit"
               style={{ cursor: "pointer" }}
@@ -124,8 +145,9 @@ class SingleHoliday extends Component {
               </FlexContainer>
 
             ) : (
-                <FlexContainer>
+                <FlexContainer className="rdm-holiday-row-edit">
                   <TextInput
+                    aria-label={tNow("Naam feestdag wijzigen")}
                     name={this.props.newHolidayName}
                     defaultValue={holidayName}
                     onChange={this.handleChange}
@@ -133,11 +155,13 @@ class SingleHoliday extends Component {
                   />
                 &nbsp;
                   <DatePicker
-                    defaultValue={dayjs(date)}
+                    aria-label={tNow("Datum feestdag wijzigen")}
+                    value={this.state.date ? dayjs(this.state.date) : null}
                     onChange={this.onChangeDatePicker}
                   />
                 &nbsp;
                   <Switch
+                    aria-label={tNow("Optionele feestdag wijzigen")}
                     style={{ width: "6.25em", marginLeft: "0.625em" }}
                     onChange={this.handleChangeHolidayTime}
                     checked={this.state.holidayType}
@@ -161,7 +185,7 @@ class SingleHoliday extends Component {
 
                                         // style={{ cursor: disabled ? "not-allowed" : "pointer" }}
                                         onChange={this.handleChange}
-                                        placeholder="Days"
+                                        placeholder={tNow("Dagen")}
                                         width={"24%"}
                                     /> */}
                   <Spacer />
@@ -174,19 +198,9 @@ class SingleHoliday extends Component {
                     <Button
                       type="primary"
                       htmlType="submit"
-                      // Loading={updatingStages}
-
-                      onClick={() =>
-                        this.props.handleUpdateHoliday(
-                          holidayId,
-                          this.state.fields.holidayName,
-                          this.state.date,
-                          this.state.holidayType === true
-                            ? "Optional"
-                            : "Mandatory",
-                          toggleViewType()
-                        )
-                      }
+                      loading={this.state.saving}
+                      disabled={this.state.saving}
+                      onClick={() => this.saveHoliday(toggleViewType)}
                     >
                       {/* Save */}
                       <FormattedMessage
@@ -195,7 +209,7 @@ class SingleHoliday extends Component {
                 />
                   </Button>
                   &nbsp;
-                  <Button type="primary" ghost onClick={() => toggleViewType()}>
+                  <Button type="primary" ghost disabled={this.state.saving} onClick={() => toggleViewType()}>
                       {/* Cancel */}
                       <FormattedMessage
                  id="app.cancel"
@@ -217,7 +231,7 @@ const mapStateToProps = ({ auth }) => ({
 });
 const mapDispatchToProps = (dispatch) =>
   bindActionCreators({
-  
+
   }, dispatch);
 export default connect(mapStateToProps, mapDispatchToProps)(SingleHoliday);
 

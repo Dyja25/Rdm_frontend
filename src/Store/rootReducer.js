@@ -1,5 +1,5 @@
 import { combineReducers } from "redux";
-import { LOGOUT } from "../Containers/Auth/AuthTypes";
+import "../Containers/Auth/AuthTypes";
 /**
  *  All of application reducers import goes here...
  */

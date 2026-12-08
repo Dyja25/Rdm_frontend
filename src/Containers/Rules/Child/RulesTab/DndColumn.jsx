@@ -1,6 +1,6 @@
-import React, { Component, useState } from "react";
+import { Component } from "react";
 import styled from "styled-components";
-import { Droppable, Draggable } from "react-beautiful-dnd";
+import { Droppable } from "react-beautiful-dnd";
 import DndMessageCard from "./DndMessageCard";
 const Container = styled.div`
   margin: 0.5em;

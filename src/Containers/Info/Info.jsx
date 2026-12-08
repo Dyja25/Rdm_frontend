@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect } from "react";
+import { useEffect } from "react";
 import { Card, Row, Col, Typography } from "antd";
 import { motion } from "framer-motion";
 import { connect } from "react-redux";

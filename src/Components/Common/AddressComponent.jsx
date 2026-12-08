@@ -1,5 +1,5 @@
 import React from "react";
-import { SubTitle } from "../UI/Elements";
+import SubTitle from "../UI/Elements/SubTitle.jsx";
 import { FlexContainer } from "../UI/Layout";
 import { ActionIcon } from "../Utils";
 import EditAddressField from "../Forms/Edit/EditAddressField.jsx";

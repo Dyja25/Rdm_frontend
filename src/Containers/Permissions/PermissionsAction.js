@@ -1,7 +1,7 @@
 import * as types from "./PermissionsActionTypes";
 import axios from "axios";
 import { base_url } from "../../Config/Auth";
-import { message } from "antd";
+import "antd";
 
 export const getPermissions = (userId) => (dispath) => {
     dispath({ type: types.GET_PERMISSIONS_REQUEST });

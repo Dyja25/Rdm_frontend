@@ -1,8 +1,8 @@
 import * as types from "./DocumentsActionTypes";
 import axios from "axios";
-import dayjs from "dayjs";
+import "dayjs";
 import { base_url } from "../../../Config/Auth";
-import { message } from "antd";
+import "antd";
 /**
  * get all the documents
  */

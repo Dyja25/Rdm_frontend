@@ -1,5 +1,5 @@
 import React from 'react';
-import {connect } from 'react-redux';
+import 'react-redux';
 
 const withAuthorization = (Component) =>
   class WithAuthorization extends React.Component {

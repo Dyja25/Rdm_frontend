@@ -1,11 +1,10 @@
 import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
-import RecruitmentStages from "../../../../../../Opportunity/Child/OpportunityDetail/OpportunityTab/Recruitment/RecruitmentStages";
+import "../../../../../../Opportunity/Child/OpportunityDetail/OpportunityTab/Recruitment/RecruitmentStages";
 import { bindActionCreators } from "redux";
 import PlacementDetails from "./PlacementDetails.jsx"
-import {  Menu,Dropdown,
-  Progress,Tooltip } from "antd";
+import { Tooltip } from "antd";
 import dayjs from "dayjs";
 
 import {
@@ -27,12 +26,12 @@ class PlacementTable extends Component {
       show: false,
       stageList: [],
       candidateId:"",
-     
+
     };
   }
 
   handleIconClick = () => {
-    debugger;
+
     this.setState({ show: true,  });
     // this.props.getCandidateById(candidateId);
     // this.props.getTopicsByCandidateId(candidateId);
@@ -42,10 +41,10 @@ class PlacementTable extends Component {
   handleCloseIconClick = () => {
     this.setState({ show: false });
   };
-    
- 
+
+
   // componentDidMount() {
-    
+
   //   this.props.getPlacement(this.props.candidateId);
   // }
   componentDidMount() {
@@ -74,7 +73,7 @@ class PlacementTable extends Component {
           defaultMessage="Customer"
         />,
         dataIndex: "accountName",
-       
+
       },
       {
         //title: "Name",
@@ -86,7 +85,7 @@ class PlacementTable extends Component {
         // onFilter: (value, record) => record.taskSubject.indexOf(value) === 0,
         // sorter: (a, b) => a.taskSubject.length - b.taskSubject.length,
       },
-     
+
       // {
       //   title: "Description",
       //   dataIndex: "documentDescription",
@@ -120,7 +119,7 @@ class PlacementTable extends Component {
       },
 
       // {
-       
+
       //   title: <FormattedMessage
       //     id="app.stages"
       //     defaultMessage="Stages"
@@ -129,7 +128,7 @@ class PlacementTable extends Component {
       //   width: "7%",
       //   render: (name, item, i) => {
       //     var findProbability = 0;
-         
+
       //     return (
       //       <span>
       //         <Dropdown
@@ -144,7 +143,7 @@ class PlacementTable extends Component {
       //                   }}
       //                 >
       //                   <RecruitmentStages
-                       
+
       //                   />{" "}
       //                 </Menu.Item>
       //               </Menu>
@@ -187,9 +186,9 @@ class PlacementTable extends Component {
           />,
         // dataIndex: "avilableDate",
         width: "10%",
-        
+
         },
-     
+
       {
         // title: "Start Date",
          title: <FormattedMessage
@@ -202,10 +201,10 @@ class PlacementTable extends Component {
           return <span>{` ${dayjs(item.avilableDate).format("ll")}`}</span>;
         },dayjs
 
-       
-            
-          
-        
+
+
+
+
       },
 
       // {
@@ -214,7 +213,7 @@ class PlacementTable extends Component {
       //   width: "2%",
       //   render: (name, item, i) => {
       //     // const close =
-      //     //   this.state.show === true 
+      //     //   this.state.show === true
       //       return(
       //         <Icon
       //         type="eye"
@@ -225,7 +224,7 @@ class PlacementTable extends Component {
       //           fontSize: "1.125em",
       //           // color:
       //           //   this.state.show === true
-                  
+
       //         }}
       //         size="30"
       //       />
@@ -233,8 +232,8 @@ class PlacementTable extends Component {
       //       );
       //   },
 
-        
-        
+
+
       //   },
         {
           title: "",
@@ -242,8 +241,8 @@ class PlacementTable extends Component {
           width: "2%",
           render: (name, item, i) => {
             const close =
-              this.state.show === true 
-  
+              this.state.show === true
+
             return (
               <>
                 {/* {item.candidateName ? ( */}
@@ -283,8 +282,8 @@ class PlacementTable extends Component {
                                 fontSize: "1.125em",
                                 color:
                                   this.state.show === true &&"#1890ff",
-                                 
-                                  
+
+
                               }}
                               size="30"
                             />
@@ -306,8 +305,7 @@ class PlacementTable extends Component {
     // }
     return (
       <>
-        {true && (
-          <StyledTable
+        {<StyledTable
             // rowSelection={rowSelection}
             pagination={false}
             scroll={{ y: 280 }}
@@ -323,9 +321,7 @@ class PlacementTable extends Component {
                fetchingPlacementError
              }
             onChange={console.log("task onChangeHere...")}
-          />
-        
-        )}
+          />}
           {this.state.show && (
             <PlacementDetails
                  candidateId={this.state.candidateId}

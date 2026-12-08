@@ -1,13 +1,15 @@
 import React from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { base_url } from "../../../Config/Auth";
+import "../../../Config/Auth";
 import {  Button, Tooltip } from "antd";
 import { FlexContainer } from "../../../Components/UI/Layout";
-import { Spacer, TextInput } from "../../../Components/UI/Elements";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
+import "../../../Components/UI/Elements/TextInput.jsx";
 import { StyledSelect } from "../../../Components/UI/Antd";
 import { handleExpenseModal } from "../ExpenseAction";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../Language/useT";
 // import { setExpenseFilterText, setExpenseFilterUser } from "../ExpenseAction";
 // import { getUsers } from "../../Team/TeamAction";
 
@@ -33,7 +35,7 @@ class ExpenseActionRight extends React.Component {
                     default
                     disabled
                 >
-                    Import
+                    {tNow("Importeren")}
                 </Button>
 
                 <Button
@@ -41,7 +43,7 @@ class ExpenseActionRight extends React.Component {
                     default
                     disabled
                 >
-                    Import
+                    {tNow("Importeren")}
                 </Button> */}
         <Button
           type={this.state.isClicked === "import" ? "primary" : ""}
@@ -59,7 +61,7 @@ class ExpenseActionRight extends React.Component {
           <FormattedMessage id="app.export" defaultMessage="Export" />
         </Button>
         &nbsp;
-        <Tooltip placement="left" title="Create">
+        <Tooltip placement="left" title={tNow("Aanmaken")}>
           <Button
             type="primary"
             onClick={() => this.props.handleExpenseModal(true)}

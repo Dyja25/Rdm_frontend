@@ -1,7 +1,7 @@
-import React from "react";
+import "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { ActionIcon } from "../../../Components/Utils";
+import "../../../Components/Utils";
 import GridOnIcon from '@mui/icons-material/GridOn';
 import { FlexContainer } from "../../../Components/UI/Layout";
 import { inputEmployeeDataSearch } from "../EmployeeAction";
@@ -10,6 +10,7 @@ import { FormattedMessage } from "react-intl";
 import { useIntl } from "react-intl";
 
 
+import { tNow } from "../../../Language/useT";
 const { Search } = Input;
 
 const EmployeesActionLeft = (props) => {
@@ -22,7 +23,7 @@ const EmployeesActionLeft = (props) => {
                 tooltipTitle='Tile View'
             // handleIconClick={() => props.setEmployeesViewType('grid')}
             /> */}
-            <Tooltip title="Active Users">
+            <Tooltip title={tNow("Actieve gebruikers")}>
       <GridOnIcon
         style={{
           marginRight: "0.5rem",

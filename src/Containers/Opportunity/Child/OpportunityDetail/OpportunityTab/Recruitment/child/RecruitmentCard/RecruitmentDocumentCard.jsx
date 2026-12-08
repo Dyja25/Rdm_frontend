@@ -1,9 +1,9 @@
-import React, { Suspense, Component } from 'react'
+import { Component } from 'react';
 import { base_url } from "../../../../../../../../Config/Auth";
 
 
 
-import { FlexContainer,MainWrapper } from '../../../../../../../../Components/UI/Layout'
+import { MainWrapper } from '../../../../../../../../Components/UI/Layout';
 
 
 
@@ -64,7 +64,7 @@ class RecruitmentDocumentCard extends Component {
                   return ( 
              
                  
-                    <CardElement>
+                    <CardElement key={item.documentId}>
                       <CardImage>
                       <a
               href={`${base_url}/document/${item.documentId}`}
@@ -218,7 +218,7 @@ const Header = styled.div`
   margin-left:14px;
   color:blue;
   cursor:pointer;
-  // font-family: Poppins;
+  // font-family: Barlow;
   //font-weight: 700;
   @media only screen and (max-width: 600px) {
     text-overflow: ellipsis;
@@ -227,7 +227,7 @@ white-space: nowrap;
 overflow: hidden;
 height: 2em;
 font-size: 1.3em;
-font-family: Poppins;
+font-family: Barlow;
 font-weight: 700;
 width:100%
 
@@ -240,7 +240,7 @@ const Desc = styled.p`
 const Price = styled.div`
   height: 1.5em;
   font-weight: 700;
-  font-family: Poppins;
+  font-family: Barlow;
   font-size: 1em;
   white-space: nowrap;
     overflow: hidden;

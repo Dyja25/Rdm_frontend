@@ -1,20 +1,19 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { Button, Popconfirm, Slider, Spin, Switch,Tooltip } from "antd";
-import {
-  MainWrapper,
-  Spacer,
-  StyledLabel,
-} from "../../../../../Components/UI/Elements";
+import { useEffect, useMemo, useState } from "react";
+import { Tooltip } from "antd";
+import "../../../../../Components/UI/Elements/MainWrapper.jsx";
+import "../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../Components/UI/Elements/StyledLabel.jsx";
 import {StyledTabs} from "../../../../../Components/UI/Antd";
-import { FlexContainer,TabsWrapper } from "../../../../../Components/UI/Layout";
+import { TabsWrapper } from "../../../../../Components/UI/Layout";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import {
   addsQuoteProSearchTab,
   getQuoteProSearchTab,
 } from "../../../../Rules/RulesAction";
-import { BundleLoader } from "../../../../../Components/Placeholder";
+import "../../../../../Components/Placeholder";
 import SearchForm from "./SearchForm";
+import { tNow } from "../../../../../Language/useT";
 const TabPane = StyledTabs.TabPane;
 function SeachTab(props) {
   const [availibility, setAvailibility] = useState(10);
@@ -28,30 +27,30 @@ function SeachTab(props) {
   console.log(availibility);
   console.log(billing);
   useEffect(() => {
-    debugger;
+
     props.getQuoteProSearchTab(props.orgId);
     setAvailibility(props.searchTabData.avilableDate || 10);
     setBilling(props.searchTabData.billing || 25);
   }, [props.searchTabData.avilableDate, props.searchTabData.billing]);
   const lessCodeThanCheckingPrevRow = useMemo(() => {
-    debugger;
+
     setAvailibility(props.searchTabData.avilableDate);
   }, []);
   const lessCodeThanCheckingPrevRow1 = useMemo(() => {
-    debugger;
+
     setBilling(props.searchTabData.billing);
   }, []);
   useEffect(() => {
-    debugger;
+
     if (props.searchTabData.avilableDate !== availibility) {
-      debugger;
+
       setAvailibility(props.searchTabData.avilableDate);
     }
   }, [props.searchTabData]);
   useEffect(() => {
-    debugger;
+
     if (props.searchTabData.billing !== billing) {
-      debugger;
+
       setBilling(props.searchTabData.billing);
     }
   }, [props.searchTabData]);
@@ -60,7 +59,7 @@ function SeachTab(props) {
   //   10: "10",
   //   20: "20",
   //   30: {
-  //     label: <strong>30 Days</strong>,
+  //     label: <strong>{tNow("30 dagen")}</strong>,
   //   },
   // };
 
@@ -87,14 +86,14 @@ function SeachTab(props) {
               <>
                 {/* <span onClick={this.handleRecruitClick}> */}
                 {/* <FontAwesomeIcon icon={solid('envelope')} /> */}
-                  <span style={{ marginLeft: '0.25em' }}>Permission</span>
+                  <span style={{ marginLeft: '0.25em' }}>{tNow("Recht")}</span>
                 {/* </span> */}
                 {/* {activeKey === "1" && (
-                  
+
                 )} */}
-                <>                 
-                  <Tooltip title="Permission">                   
-                  </Tooltip>                 
+                <>
+                  <Tooltip title={tNow("Recht")}>
+                  </Tooltip>
                 </>
               </>
             }
@@ -104,7 +103,7 @@ function SeachTab(props) {
             </div>
 
             </TabPane>
-      </StyledTabs> 
+      </StyledTabs>
     </TabsWrapper>
     </>
     // <div>
@@ -119,7 +118,7 @@ function SeachTab(props) {
     //         </>
     //       ) : (
     //           <>
-    //             <StyledLabel>Availability (Beyond Requirement Date)</StyledLabel>
+    //             <StyledLabel>{tNow("Beschikbaarheid (na startdatum vacature)")}</StyledLabel>
     //             <Slider
     //               marks={marks}
     //               defaultValue={availibility}
@@ -128,7 +127,7 @@ function SeachTab(props) {
     //               onChange={handleAvailibilitySliderChange}
     //             />
     //             <Spacer marginTop="3.75em" />
-    //             <StyledLabel>Billing (Scope for increase)</StyledLabel>
+    //             <StyledLabel>{tNow("Tarief (ruimte voor verhoging)")}</StyledLabel>
     //             <Slider
     //               marks={marks1}
     //               defaultValue={billing}
@@ -146,7 +145,7 @@ function SeachTab(props) {
     //       style={{ marginRight: "0.625em" }}
     //     >
     //       <Popconfirm
-    //         title="Do you wish to proceed?"
+    //         title={tNow("Wil je doorgaan?")}
     //         onConfirm={() =>
     //           props.addsQuoteProSearchTab(
     //             {
@@ -158,8 +157,8 @@ function SeachTab(props) {
     //           )
     //         }
     //         onCancel={props.getQuoteProSearchTab}
-    //         okText="Ok"
-    //         cancelText="Cancel"
+    //         okText={tNow("OK")}
+    //         cancelText={tNow("Annuleren")}
     //       >
     //         <Button
     //           type="primary"
@@ -187,8 +186,8 @@ const mapStateToProps = ({ rule, auth }) => ({
 
 const mapDispatchToProps = (dispatch) =>
   bindActionCreators({
-    addsQuoteProSearchTab, 
-    getQuoteProSearchTab 
+    addsQuoteProSearchTab,
+    getQuoteProSearchTab
   }, dispatch);
 
 export default connect(mapStateToProps, mapDispatchToProps)(SeachTab);

@@ -1,8 +1,8 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { StyledTable } from "../../../../../Components/UI/Antd";
-import {getScheduler} from "../../../SettingsAction";
+import "../../../SettingsAction";
 
 function SchedulerTable(props) {
   

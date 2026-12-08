@@ -1,4 +1,4 @@
-import React from 'react';
+import 'react';
 import styled from 'styled-components';
 import PowerInputIcon from '@mui/icons-material/PowerInput';
 const StyledIcon = styled(PowerInputIcon)`

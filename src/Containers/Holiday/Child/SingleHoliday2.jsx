@@ -1,13 +1,14 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import styled from "styled-components";
-import { Button, Tooltip, DatePicker, Switch } from "antd";
+import "antd";
 import { FlexContainer } from "../../../Components/UI/Layout";
-import { TextInput, Spacer } from "../../../Components/UI/Elements";
-import { ActionIcon } from "../../../Components/Utils";
+import "../../../Components/UI/Elements/TextInput.jsx";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
+import "../../../Components/Utils";
 import ViewEditCard from "../../../Components/UI/Elements/ViewEditCard";
 import { elipsize } from "../../../Helpers/Function/Functions";
 import dayjs from "dayjs";
-import { date } from "yup";
+import "yup";
 
 class SingleHoliday2 extends Component {
   constructor(props) {

@@ -37,8 +37,11 @@ const useGoogleMapsLoader = (apiKey, libraries = '') => {
     // ✅ If no API key, skip loading
     if (!apiKey) {
       setIsLoaded(false);
+      setError('Google Maps is niet geconfigureerd. Stel VITE_GOOGLE_MAPS_API_KEY in.');
       return;
     }
+
+    setError(null);
 
     const loader = new Loader({
       apiKey,

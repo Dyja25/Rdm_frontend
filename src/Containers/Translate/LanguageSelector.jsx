@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { base_url } from "../../Config/Auth";
@@ -48,16 +48,16 @@ function LanguageSelector({
   }, []);
 
   // Return early if user not ready
-  if (!user) return <div>Loading...</div>;
+
 
   // Get available languages from user.defaultLang
   useEffect(() => {
-    if (user.defaultLang) {
+    if (user?.defaultLang) {
       const langs = Object.keys(user.defaultLang)
         .filter((key) => key.endsWith("Ind") && user.defaultLang[key])
         .map((key) => key.replace("Ind", ""))
         .map((lang) => toTitleCase(lang))
-        .filter((lang) => languageMap.hasOwnProperty(lang));
+        .filter((lang) => Object.prototype.hasOwnProperty.call(languageMap, lang));
       setAvailableLanguages(langs);
     }
   }, [user]);
@@ -66,6 +66,7 @@ function LanguageSelector({
   useEffect(() => {
     async function fetchLanguages() {
       try {
+        if (!getSupportLanguages) return;
         const languages = await getSupportLanguages();
         console.log(languages);
       } catch (error) {
@@ -106,6 +107,7 @@ function LanguageSelector({
     sendPutRequest(newLang);
   };
 
+  if (!user) return <div>Laden...</div>;
   return (
     <div>
       <select

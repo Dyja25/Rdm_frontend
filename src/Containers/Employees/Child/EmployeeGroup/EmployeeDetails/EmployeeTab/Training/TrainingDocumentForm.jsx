@@ -1,16 +1,14 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
-import { Button, Switch, Tooltip, } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import {
-  Spacer,
-  StyledLabel,
-} from "../../../../../../../Components/UI/Elements";
+import { Button } from "antd";
+import { Formik, Form, Field, FastField } from "formik";
+import Spacer from "../../../../../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { InputComponent } from "../../../../../../../Components/Forms/Formik/InputComponent";
 import { TextareaComponent } from "../../../../../../../Components/Forms/Formik/TextareaComponent";
-import * as Yup from "yup";
+import "yup";
 import { FlexContainer } from "../../../../../../../Components/UI/Layout";
 import DragableUpload from "../../../../../../../Components/Forms/Formik/DragableUpload";
 // import Upload from "../../../../../../Components/Forms/Formik/Upload";
@@ -20,6 +18,7 @@ import { DatePicker } from "../../../../../../../Components/Forms/Formik/DatePic
 import { addTrainingDetails } from "../../../../../../Profile/ProfileAction";
 import dayjs from "dayjs";
 
+import { tNow } from "../../../../../../../Language/useT";
 // const documentSchema = Yup.object().shape({
 //   documentId: Yup.string().required("Input needed !"),
 // });
@@ -82,7 +81,7 @@ class TrainingDocumentForm extends Component {
                         <FastField
                           isRequired
                           name="courseName"
-                          //label="Course Name"
+                          //label={tNow("Opleiding")}
                           label={<FormattedMessage
                             id="app.coursename"
                             defaultMessage="Course Name"
@@ -99,7 +98,7 @@ class TrainingDocumentForm extends Component {
                     <Spacer />
                     <FlexContainer justifyContent="space-between">
                       <div style={{ width: "60%" }}>
-                        {/* <StyledLabel>Organization/Institution</StyledLabel> */}
+                        {/* <StyledLabel>{tNow("Organisatie of instelling")}</StyledLabel> */}
                         <FastField
                           type="Organization"
                           name="organization"
@@ -115,7 +114,7 @@ class TrainingDocumentForm extends Component {
                           />
                       </div>
                       <div style={{ width: "30%" }}>
-                        <StyledLabel>Grade</StyledLabel>
+                        <StyledLabel>{tNow("Cijfer")}</StyledLabel>
                         <FastField
                           name="grade"
                           label={<FormattedMessage
@@ -138,7 +137,7 @@ class TrainingDocumentForm extends Component {
                       <div style={{ width: "47%" }}>
                         <Field
                           name="startDate"
-                          //label="Start Date"
+                          //label={tNow("Startdatum")}
                           label={<FormattedMessage
                             id="app.startdate"
                             defaultMessage="Start Date"
@@ -155,7 +154,7 @@ class TrainingDocumentForm extends Component {
                       <div style={{ width: "47%" }}>
                         <Field
                           name="endDate"
-                          //label="End Date "
+                          //label={tNow("Einddatum")}
                           label={<FormattedMessage
                             id="app.enddate"
                             defaultMessage="End Date"
@@ -206,7 +205,7 @@ class TrainingDocumentForm extends Component {
 
                       <Field
                         name="documentTitle"
-                        //label="Name of Document"
+                        //label={tNow("Naam document")}
                         label={<FormattedMessage
                           id="app.nameofdocument"
                           defaultMessage="Name of Document"
@@ -218,7 +217,7 @@ class TrainingDocumentForm extends Component {
                       <Spacer />
                       <Field
                         name="documentDescription"
-                        //label="Description of Document"
+                        //label={tNow("Omschrijving document")}
                         label={<FormattedMessage
                           id="app.descriptionofdocument"
                           defaultMessage="Description of Document"

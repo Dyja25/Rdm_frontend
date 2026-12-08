@@ -1,12 +1,13 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { EditorState, Modifier } from "draft-js";
 import PropTypes from "prop-types";
 import { FormattedMessage } from "react-intl";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { FlexContainer } from "../../../../Components/UI/Layout";
-import { Button, Icon, Switch, Tooltip } from "antd";
+import "../../../../Components/UI/Layout";
+import { Button } from "antd";
 import { Select } from "antd";
+import { tNow } from "../../../../Language/useT";
 const { Option } = Select;
 const data = [
   { lable: "First_Name", value: "First_Name" },
@@ -93,7 +94,7 @@ class CustomOption extends Component {
             marginTop: "0.3125em",
           }}
         >
-          {/* <div style={{ margin: "0em 0em", fontWeight: "bold" }}>Tag</div> */}
+          {/* <div style={{ margin: "0em 0em", fontWeight: "bold" }}>{tNow("Label")}</div> */}
           
           <Button
                   type="primary"
@@ -181,42 +182,42 @@ class CustomOption extends Component {
          {this.props.selectType==="Talent"&&(
           <Select
             style={{ width: 200 }}
-           placeholder="Select Tag"
+           placeholder={tNow("Kies een label")}
             onSelect={this.handleChange}
           >
-             <Option value="salutaion">Salutation</Option>
-               <Option value="first_Name">First_Name</Option>
-               <Option value="last_Name">Last_Name</Option>
-               <Option value="email">Email</Option>
-               <Option value="mobile #">Mobile #</Option>
-               <Option value="billing / Salary">Billing / Salary</Option>
-               <Option value="availability">Availability</Option>
-               <Option value="address">Address</Option>
-               <Option value="dateOfBirth">Date of Birth</Option>
+             <Option value="salutaion">{tNow("Aanhef")}</Option>
+               <Option value="first_Name">{tNow("Voornaam")}</Option>
+               <Option value="last_Name">{tNow("Achternaam")}</Option>
+               <Option value="email">{tNow("E-mail")}</Option>
+               <Option value="mobile #">{tNow("Mobiel")}</Option>
+               <Option value="billing / Salary">{tNow("Tarief of salaris")}</Option>
+               <Option value="availability">{tNow("Beschikbaarheid")}</Option>
+               <Option value="address">{tNow("Adres")}</Option>
+               <Option value="dateOfBirth">{tNow("Geboortedatum")}</Option>
           
           </Select>
          )}
           {this.props.selectType==="Customer"&&(
           <Select
             style={{ width: 200 }}
-           placeholder="Select Tag"
+           placeholder={tNow("Kies een label")}
             onSelect={this.handleChange}
           >
-             <Option value="name">Name</Option>
-             <Option value="address">Address</Option>
+             <Option value="name">{tNow("Naam")}</Option>
+             <Option value="address">{tNow("Adres")}</Option>
                        
           </Select>
          )}
           {this.props.selectType==="Contact"&&(
           <Select
             style={{ width: 200 }}
-           placeholder="Select Tag"
+           placeholder={tNow("Kies een label")}
             onSelect={this.handleChange}
           >
-             <Option value="salutation">Salutation</Option>
-               <Option value="first_Name">First_Name</Option>
-               <Option value="last_Name">Last_Name</Option>
-               <Option value="address">Address</Option>
+             <Option value="salutation">{tNow("Aanhef")}</Option>
+               <Option value="first_Name">{tNow("Voornaam")}</Option>
+               <Option value="last_Name">{tNow("Achternaam")}</Option>
+               <Option value="address">{tNow("Adres")}</Option>
                          
           </Select>
          )}
@@ -224,25 +225,25 @@ class CustomOption extends Component {
       {this.props.selectType===" Vendor Contact"&&(
           <Select
             style={{ width: 200 }}
-           placeholder="Select Tag"
+           placeholder={tNow("Kies een label")}
             onSelect={this.handleChange}
           >
-             <Option value="salutation">Salutation</Option>
-               <Option value="first_Name">First_Name</Option>
-               <Option value="last_Name">Last_Name</Option>
-               <Option value="address">Address</Option>
+             <Option value="salutation">{tNow("Aanhef")}</Option>
+               <Option value="first_Name">{tNow("Voornaam")}</Option>
+               <Option value="last_Name">{tNow("Achternaam")}</Option>
+               <Option value="address">{tNow("Adres")}</Option>
                          
           </Select>
          )}
            {this.props.selectType==="Opportunity"&&(
           <Select
             style={{ width: 200 }}
-           placeholder="Select Tag"
+           placeholder={tNow("Kies een label")}
             onSelect={this.handleChange}
           >
-             <Option value="name">Name</Option>
-               <Option value="value">Value</Option>
-               <Option value="startDate">Start Date</Option>
+             <Option value="name">{tNow("Naam")}</Option>
+               <Option value="value">{tNow("Waarde")}</Option>
+               <Option value="startDate">{tNow("Startdatum")}</Option>
           
           </Select>
          )}
@@ -250,11 +251,11 @@ class CustomOption extends Component {
           {this.props.selectType==="Signature"&&(
           <Select
             style={{ width: 200 }}
-            placeholder="Select Tag"
+            placeholder={tNow("Kies een label")}
             onSelect={this.handleChange}
           >
-             <Option value="organization">Organization</Option>
-               <Option value="user">User</Option>
+             <Option value="organization">{tNow("Organisatie")}</Option>
+               <Option value="user">{tNow("Gebruiker")}</Option>
             {/* {data.map((item) => {
               return <Option value={item.value}>{item.lable} </Option>;
             })} */}

@@ -1,9 +1,9 @@
-import React, { Component } from 'react';
+import { Component } from 'react';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { FlexContainer } from "../../../../Components/UI/Layout";
 import { GroupView } from '../../../../Components/Common';
-import { NoData } from "../../../../Components/UI/Elements";
+import NoData from "../../../../Components/UI/Elements/NoData.jsx";
 import SingleVoIP from '../VoIPList/SingleVoIP';
 import { gettwilioCredential } from '../../VoIPAction';
 
@@ -17,12 +17,12 @@ class VoIPGroup extends Component {
 
     render() {
         const { handleVoIPModal, fetchingTwilioCredential, twilioCredential } = this.props;
-        console.log(VoIP)
+
         if (!fetchingTwilioCredential && !twilioCredential.length) {
             return <NoData content='VoIP' onClick={handleVoIPModal} />
         }
         return (
-            <> 
+            <>
                 <br />
                 <GroupView
                     groupTitle={'VoIP'}
@@ -64,7 +64,7 @@ class VoIPGroup extends Component {
 
 const mapStateToProps = ({ voip}) => ({
     fetchingTwilioCredential: voip.fetchingTwilioCredential,
-    twilioCredential :  voip.twilioCredential 
+    twilioCredential :  voip.twilioCredential
 
 })
 

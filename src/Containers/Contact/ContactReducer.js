@@ -1,5 +1,5 @@
 import * as types from "./ContactActionTypes";
-import dayjs from "dayjs";
+import "dayjs";
 
 const initialState = {
   addContactModal: false,
@@ -63,7 +63,6 @@ const initialState = {
 
   fetchingContactPartnerInputSearchData: false,
   fetchingContactPartnerInputSearchDataError: false,
-  inputData: [],
 
   addingContactOpportunity: false,
   addingContactOpportunityError: false,
@@ -113,7 +112,7 @@ addingNotesByContactId:false,
   updatingContactOwenership:false,
   updatingContactOwenershipError:false,
 
-  
+
 };
 
 export const contactReducer = (state = initialState, action) => {
@@ -126,9 +125,9 @@ export const contactReducer = (state = initialState, action) => {
     case types.ADD_CONTACT_REQUEST:
       return { ...state, addingContact: true };
     case types.ADD_CONTACT_SUCCESS:
-      return { 
-        ...state, 
-        addingContact: false, 
+      return {
+        ...state,
+        addingContact: false,
         addContactModal: false ,
         contactEmail:action.payload
       };
@@ -213,7 +212,7 @@ export const contactReducer = (state = initialState, action) => {
                         return {
                           ...state,
                           deleteContactData: false,
-                        
+
                         contactByUserId:
   action.viewType === "dashboard"
     ? state.contactByUserId.filter(
@@ -358,7 +357,7 @@ contactPartnerByUserId:
          ...(action.viewType === "dashboard"
       ? { contactByUserId: action.payload }
       : { contactPartnerByUserId: action.payload }),
-      
+
       };
     case types.INPUT_CONTACT_SEARCH_DATA_FAILURE:
       return { ...state, fetchingContactInputSearchDataError: true };
@@ -446,7 +445,7 @@ contactPartnerByUserId:
             fetchingPermissionsListCustomer: false,
             fetchingPermissionsListCustomerError: false,
           };
-  
+
     //SHARE Contact partner Permissiom
     case types.ADD_SHARE_CONTACT_PARTNER_PERMISSION_REQUEST:
       return { ...state, addSharingContactPartner: true };
@@ -529,7 +528,7 @@ contactPartnerByUserId:
             case types.LINK_OPPORTUNITY_CONTACT_FAILURE:
               return { ...state, linkingOpportunityContact: false,linkContactModal:false };
 
-         
+
               case types.UPDATE_CONTACT_OWNERSHIP_REQUEST:
                 return { ...state, updatingContactOwenership: true };
               case types.UPDATE_CONTACT_OWNERSHIP_SUCCESS:
@@ -545,22 +544,16 @@ contactPartnerByUserId:
                     }
                   }),
                 };
-              case types.UPDATE_CONTACT_OWNERSHIP_SUCCESS:
-                return {
-                  ...state,
-                  updatingContactOwenership: false,
-                  updatingContactOwenershipError: true,
-                };
+
 
                 case types.ADD_CONTACT_NOTES_REQUEST:
                   return {
                     ...state,
-                    addingNotesByContactId: true,          
+                    addingNotesByContactId: true,
                   };
                 case types.ADD_CONTACT_NOTES_SUCCESS:
                   return {
                     ...state,
-                    addingNotesByContactId: false,
                     addingNotesByContactId: false,
                     addContactSpeechModal:false,
                   };
@@ -569,8 +562,8 @@ contactPartnerByUserId:
                     ...state,
                     addingNotesByContactId: false,
                     addingNotesByContactIdError: true,
-                  }; 
-          
+                  };
+
     default:
       return state;
   }

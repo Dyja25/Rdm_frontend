@@ -197,7 +197,7 @@ export const getAllCandidateListByUserId = () => (dispatch) => {
     type: types.GET_ALL_CANDIDATES_REQUEST,
   });
   axios
-    .get(`${base_url}/candidate/all-candidate`, {
+    .get(`${base_url}/candidate/all-candidate/0`, {
       headers: {
         Authorization: "Bearer " + sessionStorage.getItem("token") || "",
       },

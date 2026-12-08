@@ -1,14 +1,14 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, message, Input, Switch } from "antd";
+import { Button } from "antd";
 import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
-import dayjs from "dayjs";
-import { Spacer } from "../../../../../../Components/UI/Elements";
+import "dayjs";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
 
 import { SelectComponent } from "../../../../../../Components/Forms/Formik/SelectComponent";
-import { InputComponent } from "../../../../../../Components/Forms/Formik/InputComponent";
+import "../../../../../../Components/Forms/Formik/InputComponent";
 
 import {
   getProcessForRecruit,
@@ -49,13 +49,13 @@ function ProfileForm(props) {
       props.profileRecruit.length &&
       props.profileRecruit
         .filter((item) => {
-          debugger;
+
           if (exist === item.recruitmentId) {
             return item;
           }
         })
         .map((item) => {
-          debugger;
+
           return {
             label: item.processName,
             value: item.recruitmentProcessId,
@@ -69,7 +69,7 @@ function ProfileForm(props) {
       props.allProcessStagesForRecruit.length &&
       props.allProcessStagesForRecruit
         .filter((item) => {
-          debugger;
+
           if (
             item.processId === exist &&
             item.probability !== 0 &&
@@ -79,7 +79,7 @@ function ProfileForm(props) {
           }
         })
         .map((item) => {
-          debugger;
+
           return {
             label: item.stageName,
             value: item.stageId,

@@ -1,4 +1,4 @@
-import React, { Component, lazy, Suspense } from "react";
+import { Component, lazy } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 const CandidateDetailTab = lazy(() =>
@@ -15,7 +15,7 @@ class CandidateDetailRight extends Component {
     );
   }
 }
-const mapStateToProps = ({}) => ({});
+const mapStateToProps = (_unused) => ({});
 const mapDispatchToProps = (dispatch) => bindActionCreators({}, dispatch);
 
 export default connect(

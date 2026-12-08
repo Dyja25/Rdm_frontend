@@ -1,16 +1,16 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import { Button } from "antd";
 import { updateOrganizationDetails } from "../../../Auth/AuthAction";
 import { FlexContainer } from "../../../../Components/UI/Layout";
-import { Spacer } from "../../../../Components/UI/Elements";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
 import EditableInput from "../../../../Components/Forms/Edit/EditableInput";
-import EditableSelect from "../../../../Components/Forms/Edit/EditableSelect";
-import EditSearchSelect from "../../../../Components/Forms/Edit/EditSearchSelect";
-import EditLazySelect from "../../../../Components/Forms/Edit/EditLazySelect";
-import { base_url } from "../../../../Config/Auth";
+import "../../../../Components/Forms/Edit/EditableSelect";
+import "../../../../Components/Forms/Edit/EditSearchSelect";
+import "../../../../Components/Forms/Edit/EditLazySelect";
+import "../../../../Config/Auth";
 class OrganizationAboutEdit extends Component {
   constructor(props) {
     super(props);

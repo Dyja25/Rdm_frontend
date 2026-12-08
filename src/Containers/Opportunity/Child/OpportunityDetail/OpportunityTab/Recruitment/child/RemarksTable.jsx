@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import dayjs from "dayjs";
 import { Tooltip } from "antd";
 import { StyledTable } from "../../../../../../../Components/UI/Antd";

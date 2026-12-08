@@ -1,13 +1,16 @@
-import React,{lazy}from "react";
+import React from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { base_url } from "../../../Config/Auth";
-import {  Button, Tooltip } from "antd";
+import {  Button, Tooltip, message } from "antd";
+import { authenticatedDownload } from "../../../Components/Utils/authenticatedDownload";
 import { FlexContainer } from "../../../Components/UI/Layout";
-import { Spacer, TextInput } from "../../../Components/UI/Elements";
+import "../../../Components/UI/Elements/Spacer.jsx";
+import "../../../Components/UI/Elements/TextInput.jsx";
 import { StyledSelect } from "../../../Components/UI/Antd";
 import DescriptionIcon from '@mui/icons-material/Description';
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../Language/useT";
 // import { setAccountFilterText, setAccountFilterUser } from "../AccountAction";
 // import { getUsers } from "../../Team/TeamAction";
 // const EmployeeShareForm=lazy(()=>import("./EmployeeShareForm"));
@@ -25,6 +28,12 @@ class EmployeesActionRight extends React.Component {
     this.setState({
       isClicked: value,
     });
+  };
+  exportEmployees = async () => {
+    try {
+      await authenticatedDownload(`${base_url}/excel/export/vendor/user/employee/${this.props.userId}`, "employees.xlsx");
+      message.success(tNow("Medewerkerexport is gedownload."));
+    } catch (error) { message.error(error.message || "Export mislukt."); }
   };
   render() {
     const { handleEmployeeModal, userId } = this.props;
@@ -45,11 +54,8 @@ class EmployeesActionRight extends React.Component {
           //     defaultMessage="Export"
           //   />
           // </Button>
-          <Tooltip placement="left" title="XL">
-            <a href={`${base_url}/excel/export/vendor/user/employee/${userId}`}>
-            <DescriptionIcon/>
-            {/* <FontAwesomeIcon icon={solid('file-excel')} style={{fontSize: "x-large"}}/> */}
-            </a>
+          <Tooltip placement="left" title={tNow("Excel")}>
+            <Button type="text" aria-label={tNow("Medewerkers exporteren")} icon={<DescriptionIcon/>} onClick={this.exportEmployees} />
          </Tooltip>
         )}
         &nbsp;&nbsp;

@@ -1,10 +1,10 @@
-import React, { Component, lazy, Suspense } from "react";
+import { Component, Suspense } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { handlePartnerReactSpeechModal } from "../../../PartnerAction";
 import {  Tooltip } from "antd";
 import { StyledTabs } from "../../../../../Components/UI/Antd";
-import { FormattedMessage, IntlProvider } from "react-intl";
+import { FormattedMessage } from "react-intl";
 import { TabsWrapper } from "../../../../../Components/UI/Layout";
 import MicIcon from '@mui/icons-material/Mic';
 
@@ -26,7 +26,7 @@ import LinkedPartnerContact from "./ContactTab/LinkedPartnerContact.jsx";
 import CommercialsForm from "./Commercials/CommercialsForm.jsx";
 import ReactPartnerSpeechModal from "../../../../Opportunity/Child/OpportunityDetail/OpportunityTab/Recruitment/Child/ReactPartnerSpeechModal.jsx";
 
-import { DollarOutlined, PhoneOutlined, PlusOutlined } from "@ant-design/icons";
+import { DollarOutlined, PlusOutlined } from "@ant-design/icons";
 
 const TabPane = StyledTabs.TabPane;
 
@@ -93,13 +93,13 @@ class ContactDetailTab extends Component {
       <>
         <TabsWrapper style={{height:"85vh"}}>
           <StyledTabs defaultActiveKey="1" onChange={this.handleTabChange}>
-            
+
           <TabPane
               tab={
                 <>
                   <span>
                     {/* <Icon type="user" /> */}
-                    <i class="far fa-address-card"></i>
+                    <i className="far fa-address-card"></i>
                     <span style={{ marginLeft: "0.25em" }}>
                       <FormattedMessage
                               id="app.contact"
@@ -110,7 +110,7 @@ class ContactDetailTab extends Component {
                   {activeKey === "1" && (
                     <>
                       {/*&nbsp;*/}
-                     
+
                       <Tooltip title="Create">
                         <PlusOutlined
                           onClick={() => {
@@ -119,11 +119,11 @@ class ContactDetailTab extends Component {
                           size="14px"
                           style={{ verticalAlign: "center", marginLeft: "5px" }}
                         />
-                     
-                    
+
+
                       </Tooltip>
-                    
-                     
+
+
                     </>
                   )}
                 </>
@@ -133,32 +133,32 @@ class ContactDetailTab extends Component {
               <Suspense fallback={"Loading ..."}>
                 {" "}
                 <LinkedPartnerContact partnerId={partnerId} />
-            
+
               </Suspense>
             </TabPane>
             <TabPane
               tab={
-                <>  
+                <>
                 <DollarOutlined/>
                   {/* <FontAwesomeIcon icon={solid('file-invoice-dollar')} />               */}
-                  <span style={{ marginLeft: "0.25em" }}>                  
+                  <span style={{ marginLeft: "0.25em" }}>
                    {/* Commercials */}
                    <FormattedMessage
                               id="app.commercials"
                               defaultMessage="Commercials"
                             />
-                  </span>                 
+                  </span>
                 </>
               }
               key="2"
             >
              <CommercialsForm/>
-             
+
             </TabPane>
             <TabPane
               tab={
                 <>
-                   <i class="far fa-file-alt"></i>
+                   <i className="far fa-file-alt"></i>
                     <span style={{ marginLeft: "0.25em" }}>
                     {/* Documents */}
                     <FormattedMessage
@@ -190,11 +190,11 @@ class ContactDetailTab extends Component {
               <Suspense fallback={"Loading ..."}>
                 {" "}
                 <LinkedDocuments />
-              
+
               </Suspense>
             </TabPane>
 
-       
+
              <TabPane
               tab={
                 <>
@@ -205,10 +205,10 @@ class ContactDetailTab extends Component {
                       id="app.notes"
                       defaultMessage="Notes"
                     />
-                    &nbsp; 
+                    &nbsp;
                     {activeKey === "4" && (
                       <>
-                      
+
                         {/* <ActionIcon
                           type="phone"
                           tooltipTitle="Speech"
@@ -218,17 +218,17 @@ class ContactDetailTab extends Component {
                           // />}
                           onClick={() =>
                             handleReactSpeechModal(true)
-                          }                          
+                          }
                         /> */}
                         <Tooltip title="Voice to Text">
-                      <span                       
+                      <span
                    >
                   {/* <FontAwesomeIcon
                    icon={solid("microphone")}/> */}
                    <MicIcon
                    onClick={()=>handlePartnerReactSpeechModal(true)}
                    />
-                  
+
                   </span>
                   </Tooltip>
                   </>
@@ -240,16 +240,16 @@ class ContactDetailTab extends Component {
             >
               <Suspense fallback={"Loading ..."}>
                 <LinkedPartnerNotes />{" "}
-            
+
               </Suspense>
             </TabPane>
 
 
-          
+
           </StyledTabs>
         </TabsWrapper>
         <Suspense fallback={"Loading..."}>
-           
+
           <AddDocumentModal
             documentUploadModal={documentUploadModal}
             handleDocumentUploadModal={handleDocumentUploadModal}
@@ -268,7 +268,7 @@ class ContactDetailTab extends Component {
           addPartnerSpeechModal={addPartnerSpeechModal}
           />
 
-        
+
         </Suspense>
       </>
     );

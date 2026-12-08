@@ -1,12 +1,12 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { Switch, Popconfirm, message } from "antd";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
 // import { sponsorSwitch } from "../../../../OpportunityAction";
-import { StyledModal } from "../../../../../../Components/UI/Antd";
+import "../../../../../../Components/UI/Antd";
 // import { handleSponsorModal } from "../../../../OpportunityAction";
-import SelectSponsorForm from "./SelectSponsorForm";
+import "./SelectSponsorForm";
 
 class RecruitmentSwitchSponsor extends Component {
   constructor(props) {

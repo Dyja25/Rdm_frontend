@@ -1,30 +1,32 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
-import { base_url } from "../../Config/Auth";
-import LazySelect from "../../Components/Forms/Formik/LazySelect";
+import "../../Config/Auth";
+import "../../Components/Forms/Formik/LazySelect";
 import { bindActionCreators } from "redux";
-import { Button,  Switch } from "antd";
-import { Formik, Form, Field, FastField, FieldArray } from "formik";
-import * as Yup from "yup";
-import dayjs from "dayjs";
-import { Spacer, StyledLabel } from "../../Components/UI/Elements";
+import { Button } from "antd";
+import { Formik, Form, FastField } from "formik";
+import "yup";
+import "dayjs";
+import "../../Components/UI/Elements/Spacer.jsx";
+import "../../Components/UI/Elements/StyledLabel.jsx";
 
-import SearchSelect from "../../Components/Forms/Formik/SearchSelect";
+import "../../Components/Forms/Formik/SearchSelect";
 import { InputComponent } from "../../Components/Forms/Formik/InputComponent";
-import AddressFieldArray from "../../Components/Forms/Formik/AddressFieldArray";
-import { SelectComponent } from "../../Components/Forms/Formik/SelectComponent";
-import { DatePicker } from "../../Components/Forms/Formik/DatePicker";
-import { TimePicker } from "../../Components/Forms/Formik/TimePicker";
+import "../../Components/Forms/Formik/AddressFieldArray";
+import "../../Components/Forms/Formik/SelectComponent";
+import "../../Components/Forms/Formik/DatePicker";
+import "../../Components/Forms/Formik/TimePicker";
 import //   addEvent,
 //   deleteEvent,
 //   updateEvent,
 //   handleEventModal,
 "./PermissionsAction";
 import { FlexContainer } from "../../Components/UI/Layout";
-import { TextareaComponent } from "../../Components/Forms/Formik/TextareaComponent";
-import { StyledPopconfirm } from "../../Components/UI/Antd";
+import "../../Components/Forms/Formik/TextareaComponent";
+import "../../Components/UI/Antd";
 
+import { tNow } from "../../Language/useT";
 /**
  * yup validation scheme for creating a opportunity
  */
@@ -141,7 +143,7 @@ class PermissionForm extends Component {
             ...rest
           }) => (
             <Form className="form-background">
-              
+
                 <div
                   style={{ display: "flex", justifyContent: "space-between" }}
                 >
@@ -156,7 +158,7 @@ class PermissionForm extends Component {
                         <FastField
                           isRequired
                           name="sales"
-                          //label="Start "
+                          //label={tNow("Start")}
                           label={
                             <FormattedMessage
                               id="app.sales"
@@ -179,7 +181,7 @@ class PermissionForm extends Component {
                         <FastField
                           isRequired
                           name="customercare"
-                          // label="Start Time"
+                          // label={tNow("Starttijd")}
                           label={
                             <FormattedMessage
                               id="app.CustomerCare"
@@ -201,7 +203,7 @@ class PermissionForm extends Component {
                         <FastField
                           isRequired
                           name="management"
-                          //label="Start "
+                          //label={tNow("Start")}
                           label={
                             <FormattedMessage
                               id="app.management"
@@ -224,7 +226,7 @@ class PermissionForm extends Component {
                         <FastField
                           isRequired
                           name="production"
-                          //label="Start "
+                          //label={tNow("Start")}
                           label={
                             <FormattedMessage
                               id="app.production"
@@ -247,7 +249,7 @@ class PermissionForm extends Component {
                         <FastField
                           isRequired
                           name="recruiter"
-                          //label="Start "
+                          //label={tNow("Start")}
                           label={
                             <FormattedMessage
                               id="app.recruiter"
@@ -283,7 +285,7 @@ class PermissionForm extends Component {
                     </Button>
                   </FlexContainer>
                 </div>
-           
+
             </Form>
           )}
         </Formik>
@@ -292,7 +294,7 @@ class PermissionForm extends Component {
   }
 }
 
-const mapStateToProps = ({}) => ({
+const mapStateToProps = (_unused) => ({
   //   addingEvent: event.addingEvent,
   //   updatingEvent: event.updatingEvent,
   //   user: auth.userDetails,

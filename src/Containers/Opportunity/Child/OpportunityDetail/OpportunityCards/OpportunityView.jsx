@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button, Tooltip} from "antd";
@@ -9,11 +9,9 @@ import {
   StyledModal,
   StyledPopconfirm,
 } from "../../../../../Components/UI/Antd";
-import {
-  Title,
-  SubTitle,
-  MultiAvatar,
-} from "../../../../../Components/UI/Elements";
+import Title from "../../../../../Components/UI/Elements/Title.jsx";
+import SubTitle from "../../../../../Components/UI/Elements/SubTitle.jsx";
+import MultiAvatar from "../../../../../Components/UI/Elements/MultiAvatar.jsx";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
 import { EditOutlined, LinkOutlined } from "@ant-design/icons";
 
@@ -111,7 +109,7 @@ class OpportunityView extends Component {
             this.props.department === "Partner" ? null : (
               <FlexContainer style={{ width: "15%" }} justifyContent="flex-end">
                 {this.props.account &&
-                  this.props.account.hasOwnProperty("accountId") ? (
+                  Object.prototype.hasOwnProperty.call(this.props.account, "accountId") ? (
                     <StyledPopconfirm
                       placement="bottom"
                       title="Do you wish to detach?"

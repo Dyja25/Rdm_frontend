@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
@@ -10,7 +10,7 @@ import {
 import InfiniteScroll from "react-infinite-scroll-component";
 import { FlexContainer } from "../../Components/UI/Layout";
 import { getAllRequirementTable,emptyRequirement } from "../Requirement/RequirementAction";
-import { MultiAvatar } from "../../Components/UI/Elements";
+import MultiAvatar from "../../Components/UI/Elements/MultiAvatar.jsx";
 import { StyledTable } from "../../Components/UI/Antd";
 
 import RequirementDetailView from "../Opportunity/Child/OpportunityTable/RequirementDetailView.jsx";
@@ -39,14 +39,14 @@ const AllRequirementTable = ({
   };
 
   const handleError = (recruitmentId, profileId) => {
-    debugger;
+
     setRecruitmentId(recruitmentId);
     // Assuming `handleSponsorModal` and other relevant functions are props
     handleSponsorModal(true);
   };
 
   const handleIconClick = (profileId, candidateId, stageList, recruitmentId) => {
-    debugger;
+
     // Assuming these functions are props
     getCandidateById(candidateId);
     getTopicsByCandidateId(candidateId);
@@ -111,7 +111,7 @@ const AllRequirementTable = ({
       //     children: (
       //       <Tooltip
       //       // className="ant-tooltip-inner"
-      //       // placement="rightTop" 
+      //       // placement="rightTop"
       //       overlayStyle={{ maxWidth: '300px', }}
 
       //       title={data}
@@ -129,7 +129,7 @@ const AllRequirementTable = ({
       //     </Tooltip>
       //     ),
       //   };
-       
+
       // },
     },
     {
@@ -141,14 +141,14 @@ const AllRequirementTable = ({
       width: "9%",
     //   dataIndex: "jobOrder",
       render: (name, item, i) => {
-         
+
         return (
           <>
           <RequirementDetailView
             opportunityId={item.opportunityId}
             jobOrder={item.jobOrder}
           />
-          
+
           </>
         );
       },
@@ -166,7 +166,7 @@ const AllRequirementTable = ({
       //     children: (
       //       <>
       //         <Badge count={item.number} style={{ right: "1px" }}>
-      //           <span             
+      //           <span
       //           >
 
       //             {`${item.jobOrder} `} &nbsp;
@@ -177,7 +177,7 @@ const AllRequirementTable = ({
       //       </>
       //     ),
       //   };
-       
+
       // },
 
     },
@@ -196,7 +196,7 @@ const AllRequirementTable = ({
       />,
       dataIndex: "requirementName",
       width: "13%",
-    
+
     },
     {
       // title: "Category",
@@ -206,7 +206,7 @@ const AllRequirementTable = ({
       />,
       dataIndex: "category",
       width: "9%",
- 
+
 
     },
     {
@@ -218,7 +218,7 @@ const AllRequirementTable = ({
       dataIndex: "customerName",
       width: "9%",
     },
-   
+
 
     {
       // title:"Created",
@@ -241,11 +241,11 @@ const AllRequirementTable = ({
               imgHeight={"2.1em"}
             />
             </span>
-           </Tooltip>      
-       
+           </Tooltip>
+
        </>
       },
-       
+
     },
     {
       // title: "Recruiter",
@@ -266,15 +266,15 @@ const AllRequirementTable = ({
             },
           },
 
-          children: 
-          
+          children:
+
             <>
-      
-            
+
+
              <FlexContainer justifyContect="space-evenly">
              {item.recruiterList && item.recruiterList.map((item, i) => {
                return (
-                <Tooltip
+                <Tooltip key={item.employeeId || item.userId || item.candidateId || i}
                 title={item.fullName}
              >
                 <div style={{ margin: "2px", borderRadius: "50%",cursor:"pointer" }}>
@@ -288,14 +288,14 @@ const AllRequirementTable = ({
               </div>
             </Tooltip>
                );
-          })} 
+          })}
           </FlexContainer>
           </>
-          
-            
-         
+
+
+
         };
-      
+
       },
     },
     {
@@ -321,12 +321,12 @@ const AllRequirementTable = ({
           },
 
           children: <span>
-            
+
          {creationDate}
           </span>,
         };
-      
-        
+
+
       },
     },
 
@@ -356,7 +356,7 @@ const AllRequirementTable = ({
 
           children:<span>{dayjs(item.avilableDate).format("ll")}</span>
         };
-      
+
       },
       sorter: (a, b) => {
         if (a.avilableDate < b.avilableDate) {
@@ -389,7 +389,7 @@ const date=diff+1
         {/* } */}
       </>
       },
-      
+
     },
     {
       //title: "Rate/hr",
@@ -416,7 +416,7 @@ const date=diff+1
 
           children:<span>{item.billing} {item.currency}</span>
         };
-      
+
       },
     },
 
@@ -438,27 +438,27 @@ const date=diff+1
           },
           children: (
             <span>
-          
-          
+
+
              <FlexContainer justifyContect="space-evenly">
               {item.candidatetList && item.candidatetList.map((candidate, i) => {
                 console.log(candidate)
                 return (
-                  
-                  <Tooltip
+
+                  <Tooltip key={candidate.candidateId || candidate.profileId || i}
                   title={candidate.fullName}
               >
                   <div style={{ margin: "2px", borderRadius: "50%",cursor:"pointer" }}
                   //  onClick={() => {
                   //   this.handleClickCandidateName(item.recruitmentId)
                   //   this.props.getCandidateRequirement(
-                  //      item.recruitmentId, 
-  
+                  //      item.recruitmentId,
+
                   //   );
                   //   }}
-               
+
                   >
-                    
+
                       <MultiAvatar
                          primaryTitle={candidate.fullName||""}
                         // imageId={item.imageId}
@@ -469,28 +469,28 @@ const date=diff+1
                     </div>
                      </Tooltip>
 
-                );                 
-              })} 
+                );
+              })}
               <div
-              // style={{ 
-              //   margin: "2px", 
+              // style={{
+              //   margin: "2px",
               //   borderRadius: "50%",
               //   cursor:"pointer" ,
               //   background:
               //   this.state.subTableVisible&&this.state.recruitmentId === item.recruitmentId
               //     ? "rgb(158 183 223)"
               //     : null,
-            
+
               // onClick={() => {
               //   this.handleClickCandidateName(item.recruitmentId)
               //   this.props.getCandidateRequirement(
-              //      item.recruitmentId, 
+              //      item.recruitmentId,
 
               //   );
               //   }}
-              >   
+              >
              {/* {item.candidateNo}  */}
-             </div>           
+             </div>
              </FlexContainer>
           </span>
           ),
@@ -506,14 +506,14 @@ const date=diff+1
       />,
       dataIndex: "sponserName",
       width: "7%",
-     
-    },
-  
-  
-   
-   
 
-   
+    },
+
+
+
+
+
+
 
   ];
 
@@ -540,7 +540,7 @@ const date=diff+1
         pagination={false}
       />
       </InfiniteScroll>
- 
+
     </>
   );
 };
@@ -660,7 +660,7 @@ export default connect(mapStateToProps, mapDispatchToProps)(AllRequirementTable)
 
 // // const CandidateDetailsView =lazy(()=>import("../../../../../Candidate/Child/CandidateTable/CandidateDetails/CandidateDetailsView"));
 // class AllRequirementTable extends Component {
- 
+
 //   constructor(props) {
 //     super(props);
 //     this.state = {
@@ -719,7 +719,7 @@ export default connect(mapStateToProps, mapDispatchToProps)(AllRequirementTable)
 //   handleEditModal = (data) => {
 //     this.setState({ editModal: data });
 //   };
- 
+
 //   // handleRecruitertModal = (data) => {
 //   //   this.setState({ recruiterModal: data });
 //   // };
@@ -762,7 +762,7 @@ export default connect(mapStateToProps, mapDispatchToProps)(AllRequirementTable)
 
 //   componentDidMount() {
 //   this.props.getAllRequirementTable(this.props.orgId)
-   
+
 //   }
 
 // //   handleCallBack = (status, opportunityId, profileId) => {
@@ -778,13 +778,13 @@ export default connect(mapStateToProps, mapDispatchToProps)(AllRequirementTable)
 
 
 //   render() {
-   
+
 // console.log(this.props.requirementTable)
-    
+
 
 //     // console.log("?>>>>>>>>>>>>><<<<<<<<<<<<<<<<<<<<<<<<", this.state.stageList);
-   
-    
+
+
 //     const columns = [
 //       {
 //         title: "",
@@ -804,7 +804,7 @@ export default connect(mapStateToProps, mapDispatchToProps)(AllRequirementTable)
 //         //     children: (
 //         //       <Tooltip
 //         //       // className="ant-tooltip-inner"
-//         //       // placement="rightTop" 
+//         //       // placement="rightTop"
 //         //       overlayStyle={{ maxWidth: '300px', }}
 
 //         //       title={data}
@@ -822,7 +822,7 @@ export default connect(mapStateToProps, mapDispatchToProps)(AllRequirementTable)
 //         //     </Tooltip>
 //         //     ),
 //         //   };
-         
+
 //         // },
 //       },
 //       {
@@ -843,7 +843,7 @@ export default connect(mapStateToProps, mapDispatchToProps)(AllRequirementTable)
 //         //     children: (
 //         //       <>
 //         //         <Badge count={item.number} style={{ right: "1px" }}>
-//         //           <span             
+//         //           <span
 //         //           >
 
 //         //             {`${item.jobOrder} `} &nbsp;
@@ -854,7 +854,7 @@ export default connect(mapStateToProps, mapDispatchToProps)(AllRequirementTable)
 //         //       </>
 //         //     ),
 //         //   };
-         
+
 //         // },
 
 //       },
@@ -873,23 +873,23 @@ export default connect(mapStateToProps, mapDispatchToProps)(AllRequirementTable)
 //         />,
 //         dataIndex: "requirementName",
 //         width: "13%",
-      
+
 //       },
 //       {
 //         title: "Category",
 //         dataIndex: "category",
 //         width: "9%",
-   
+
 
 //       },
 //       {
 //         title: "Customer",
 //         dataIndex: "customerName",
 //         width: "9%",
-   
+
 
 //       },
-     
+
 
 //       {
 //         title:"Created",
@@ -908,11 +908,11 @@ export default connect(mapStateToProps, mapDispatchToProps)(AllRequirementTable)
 //                 imgHeight={"2.1em"}
 //               />
 //               </span>
-//              </Tooltip>      
-         
+//              </Tooltip>
+
 //          </>
 //         },
-         
+
 //       },
 //       {
 //         title: "Recruiter",
@@ -928,12 +928,12 @@ export default connect(mapStateToProps, mapDispatchToProps)(AllRequirementTable)
 
 //               },
 //             },
-  
-//             children: 
-            
+
+//             children:
+
 //               <>
-        
-              
+
+
 //                <FlexContainer justifyContect="space-evenly">
 //                {item.recruiterList && item.recruiterList.map((item, i) => {
 //                  return (
@@ -951,14 +951,14 @@ export default connect(mapStateToProps, mapDispatchToProps)(AllRequirementTable)
 //                 </div>
 //               </Tooltip>
 //                  );
-//             })} 
+//             })}
 //             </FlexContainer>
 //             </>
-            
-              
-           
+
+
+
 //           };
-        
+
 //         },
 //       },
 //       {
@@ -978,14 +978,14 @@ export default connect(mapStateToProps, mapDispatchToProps)(AllRequirementTable)
 
 //               },
 //             },
-  
+
 //             children: <span>
-              
+
 //            {creationDate}
 //             </span>,
 //           };
-        
-          
+
+
 //         },
 //       },
 
@@ -1012,10 +1012,10 @@ export default connect(mapStateToProps, mapDispatchToProps)(AllRequirementTable)
 
 //               },
 //             },
-  
+
 //             children:<span>{dayjs(item.avilableDate).format("ll")}</span>
 //           };
-        
+
 //         },
 //         sorter: (a, b) => {
 //           if (a.avilableDate < b.avilableDate) {
@@ -1044,7 +1044,7 @@ export default connect(mapStateToProps, mapDispatchToProps)(AllRequirementTable)
 //           {/* } */}
 //         </>
 //         },
-        
+
 //       },
 //       {
 //         //title: "Rate/hr",
@@ -1068,18 +1068,18 @@ export default connect(mapStateToProps, mapDispatchToProps)(AllRequirementTable)
 
 //               },
 //             },
-  
+
 //             children:<span>{item.billing} {item.currency}</span>
 //           };
-        
+
 //         },
 //       },
-     
-    
-     
-     
 
-  
+
+
+
+
+
 
 
 
@@ -1100,13 +1100,13 @@ export default connect(mapStateToProps, mapDispatchToProps)(AllRequirementTable)
 //             },
 //             children: (
 //               <span>
-            
-            
+
+
 //                <FlexContainer justifyContect="space-evenly">
 //                 {item.candidatetList && item.candidatetList.map((candidate, i) => {
 //                   console.log(candidate)
 //                   return (
-                    
+
 //                     <Tooltip
 //                     title={candidate.fullName}
 //                 >
@@ -1114,13 +1114,13 @@ export default connect(mapStateToProps, mapDispatchToProps)(AllRequirementTable)
 //                     //  onClick={() => {
 //                     //   this.handleClickCandidateName(item.recruitmentId)
 //                     //   this.props.getCandidateRequirement(
-//                     //      item.recruitmentId, 
-    
+//                     //      item.recruitmentId,
+
 //                     //   );
 //                     //   }}
-                 
+
 //                     >
-                      
+
 //                         <MultiAvatar
 //                            primaryTitle={candidate.fullName||""}
 //                           // imageId={item.imageId}
@@ -1130,29 +1130,29 @@ export default connect(mapStateToProps, mapDispatchToProps)(AllRequirementTable)
 //                         />
 //                       </div>
 //                        </Tooltip>
-  
-//                   );                 
-//                 })} 
+
+//                   );
+//                 })}
 //                 <div
-//                 // style={{ 
-//                 //   margin: "2px", 
+//                 // style={{
+//                 //   margin: "2px",
 //                 //   borderRadius: "50%",
 //                 //   cursor:"pointer" ,
 //                 //   background:
 //                 //   this.state.subTableVisible&&this.state.recruitmentId === item.recruitmentId
 //                 //     ? "rgb(158 183 223)"
 //                 //     : null,
-              
+
 //                 // onClick={() => {
 //                 //   this.handleClickCandidateName(item.recruitmentId)
 //                 //   this.props.getCandidateRequirement(
-//                 //      item.recruitmentId, 
+//                 //      item.recruitmentId,
 
 //                 //   );
 //                 //   }}
-//                 >   
+//                 >
 //                {/* {item.candidateNo}  */}
-//                </div>           
+//                </div>
 //                </FlexContainer>
 //             </span>
 //             ),
@@ -1168,17 +1168,17 @@ export default connect(mapStateToProps, mapDispatchToProps)(AllRequirementTable)
 //         />,
 //         dataIndex: "sponserName",
 //         width: "7%",
-       
-//       },
-    
-    
-     
-     
 
-     
+//       },
+
+
+
+
+
+
 
 //     ];
-   
+
 //     const tab = document.querySelector(".ant-layout-sider-children");
 //     const tableHeight = tab && tab.offsetHeight - 100;
 //     return (
@@ -1189,21 +1189,21 @@ export default connect(mapStateToProps, mapDispatchToProps)(AllRequirementTable)
 //           rowKey="profileId"
 //           dataSource={
 //             this.props.requirementTable
-             
+
 //           }
 
 //            loading={
 //             this.props.fetchingAllRequirementTable
 //           }
-         
+
 //         //   scroll={{ y: 220 }}
 //           scroll={{ y: tableHeight }}
 //           columns={columns}
 //           pagination={false}
 
-     
+
 //         />
-    
+
 //       </>
 //     );
 //   }

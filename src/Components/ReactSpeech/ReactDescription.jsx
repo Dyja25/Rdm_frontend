@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import RadioButtonCheckedIcon from '@mui/icons-material/RadioButtonChecked';
 import RotateRightIcon from "@mui/icons-material/RotateRight";
 import StopCircleIcon from "@mui/icons-material/StopCircle";
@@ -9,7 +9,7 @@ const SpeechRecognitionComponent = (props) => {
   const [transcript, setTranscript] = useState('');  // For speech recognition text
   const [isListening, setIsListening] = useState(false);  // To control listening state
   const recognitionRef = useRef(null);  // Store recognition instance
-  const apiKey = "AIzaSyAQdQZU6zRL9w32DH2_9al-kkXnK38fnJY";
+  const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY?.trim() || null;
   const { isLoaded, error } = useGoogleMapsLoader(apiKey, 'places');
 
   useEffect(() => {
@@ -89,14 +89,14 @@ const SpeechRecognitionComponent = (props) => {
      ) : (
     <div>
     <div>
-                    <span class="font-bold font-poppins text-xs"> 
+                    <span className="font-bold font-poppins text-xs">
                         {/* {translatedMenuItems[1]} */}
                         Description
                         </span>
-                    
+
                   <span>
                     <span onClick={startListening}>
-                      <Tooltip 
+                      <Tooltip
                       title= "Start"
                       >
                         <span  >
@@ -106,11 +106,11 @@ const SpeechRecognitionComponent = (props) => {
                     </span>
 
                     <span onClick={stopListening}>
-                      <Tooltip 
+                      <Tooltip
                       title= "Stop"
                       >
                         <span
-                          
+
                             >
                           <StopCircleIcon className="!text-icon ml-1 text-green-600"/>
                         </span>
@@ -118,7 +118,7 @@ const SpeechRecognitionComponent = (props) => {
                     </span>
 
                     <span onClick={resetTranscript}>
-                      <Tooltip 
+                      <Tooltip
                       title= "Reset"
                       >
                         <span  >

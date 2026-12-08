@@ -1,4 +1,4 @@
-import React, { Component, lazy, Suspense } from "react";
+import { Component, Suspense } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 
@@ -16,7 +16,7 @@ import OpportunityTable from "./Opportunity/LinkedOpportunity.jsx";
 import { handleContactOpportunityModal,handleContactReactSpeechModal } from "../../../ContactAction";
 import AddContactOpportunityModal from "../../../Child/ContactDetail/ContactTab/Opportunity/AddContactOpportunityModal.jsx";
 import { getOpportunityListByContactId } from "../../../ContactAction";
-import { PhoneOutlined, PlusOutlined } from "@ant-design/icons";
+import { PlusOutlined } from "@ant-design/icons";
 import MicIcon from '@mui/icons-material/Mic';
 
 const TabPane = StyledTabs.TabPane;
@@ -50,9 +50,9 @@ class ContactDetailTab extends Component {
             <TabPane
               tab={
                 <>
-                  <i class="far fa-file-alt"></i>
+                  <i className="far fa-file-alt"></i>
                     <span style={{ marginLeft: "0.25em" }}>
-                   
+
                     <FormattedMessage
                       id="app.documents"
                       defaultMessage="Documents"
@@ -83,7 +83,7 @@ class ContactDetailTab extends Component {
                 <LinkedDocuments />
               </Suspense>
             </TabPane>
-          
+
              <TabPane
               tab={
                 <>
@@ -97,21 +97,21 @@ class ContactDetailTab extends Component {
                     &nbsp;
                     {activeKey === "2" && (
                       <>
-                      
+
                         <Tooltip title="Voice to Text">
-                      <span                       
+                      <span
                     onClick={()=>handleContactReactSpeechModal(true)}
                    >
-                 
+
                    <MicIcon/>
-                  
+
                   </span>
                   </Tooltip>
                   </>
                     )}
                   </span>
-                  
-                 
+
+
                 </>
               }
               key="2"
@@ -119,13 +119,13 @@ class ContactDetailTab extends Component {
               <Suspense fallback={"Loading ..."}>
                 {" "}
                 <LinkedContactNotes />
-             
+
               </Suspense>
             </TabPane>
             <TabPane
               tab={
                 <>
-                 
+
                     <i className="far fa-lightbulb" aria-hidden="true"></i>
                     <span style={{ marginLeft: "0.25em" }}>
                      <FormattedMessage
@@ -165,7 +165,7 @@ class ContactDetailTab extends Component {
               <Suspense fallback={"Loading ..."}>
                 {" "}
                 <OpportunityTable />
-             
+
               </Suspense>
             </TabPane>
           </StyledTabs>

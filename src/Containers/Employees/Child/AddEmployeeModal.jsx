@@ -1,10 +1,8 @@
-import React, { lazy, Suspense, Component } from "react";
+import { lazy, Suspense, Component } from "react";
 import { BundleLoader } from "../../../Components/Placeholder";
-import { StyledModal, StyledTabs } from "../../../Components/UI/Antd";
-import { FormattedMessage } from "react-intl";
-const EducationDocumentForm = lazy(() => import("../../Profile/Child/ProfileTabs/ProfileBoost/Education/EducationDocumentForm"));
+import { StyledModal } from "../../../Components/UI/Antd";
+import { tNow } from "../../../Language/useT";
 const EmployeeForm = lazy(() => import("./EmployeeForm"));
-const TabPane = StyledTabs.TabPane;
 
 class AddEmployeeModal extends Component {
   render() {
@@ -12,14 +10,12 @@ class AddEmployeeModal extends Component {
     return (
       <>
         <StyledModal
-          //title="New Joinee"
-          title={<FormattedMessage
-            id="app.newjoinee"
-            defaultMessage="New Joinee"
-          />}
+          className="rdm-crud-modal rdm-employee-create-modal"
+          //title={tNow("Nieuwe medewerker")}
+          title={tNow("Medewerker toevoegen")}
 
-          width="55%"
-          visible={addEmployeeModal}
+          width={960}
+          open={addEmployeeModal}
           destroyOnClose
           maskClosable={false}
           maskStyle={{ backgroundColor: "rgba(1, 30, 71,0.7)" }}
@@ -27,24 +23,7 @@ class AddEmployeeModal extends Component {
           onCancel={() => handleEmployeeModal(false)}
           footer={null}
         >
-          {/* <Suspense fallback={<BundleLoader />}>
-            <EmployeeForm />
-          </Suspense> */}
-          <StyledTabs defaultActiveKey="1">
-            <TabPane tab={<FormattedMessage
-                                            id="app.employee"
-                                            defaultMessage="Employee"
-                                          />} key="1">
-              <div style={{ marginTop: 20 }}>
-                <EmployeeForm />
-              </div>
-            </TabPane>
-            {/* <TabPane tab={`Education`} key="2">
-              <div style={{ marginTop: 20 }}>
-                <EducationDocumentForm />
-              </div>
-            </TabPane> */}
-          </StyledTabs>
+          <Suspense fallback={<BundleLoader />}><EmployeeForm /></Suspense>
         </StyledModal>
       </>
     );

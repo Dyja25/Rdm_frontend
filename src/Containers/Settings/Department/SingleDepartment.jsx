@@ -1,13 +1,14 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import styled from "styled-components";
 import { FormattedMessage } from "react-intl";
 import { Button } from "antd";
 import { FlexContainer } from "../../../Components/UI/Layout";
-import { TextInput } from "../../../Components/UI/Elements";
+import TextInput from "../../../Components/UI/Elements/TextInput.jsx";
 import { ActionIcon } from "../../../Components/Utils";
 import ViewEditCard from "../../../Components/UI/Elements/ViewEditCard";
-import { Select } from "../../../Components/UI/Elements";
+import Select from "../../../Components/UI/Elements/SelectInput.jsx";
 import DepartmentStatusToggle from "./DepartmentStatusToggle";
+import { tNow } from "../../../Language/useT";
 const { Option } = Select;
 
 class SingleDepartment extends Component {
@@ -58,7 +59,7 @@ class SingleDepartment extends Component {
                       //mandetoryInd={mandetoryInd}
                       departmentName={departmentName}
                       departmentId={departmentId}
-                    />  
+                    />
                     </div>
                   {this.props.department.editInd?
                   <ActionIcon
@@ -67,7 +68,7 @@ class SingleDepartment extends Component {
                     handleIconClick={toggleViewType}
                     size="0.75em"
                   />
-             :null} 
+             :null}
                   &nbsp;
                   {/* {disableDelete && <ActionIcon
                                         tooltipTitle='Delete'
@@ -85,7 +86,7 @@ class SingleDepartment extends Component {
                     theme="filled"
                     style={{ color: "#666" }}
                   />*/}
-                </div> 
+                </div>
               </FlexContainer>
             ) : (
                 <FlexContainer>
@@ -96,14 +97,14 @@ class SingleDepartment extends Component {
                     onChange={handleChange}
                     style={{ width: "45%" }}
                   />
-                  <Select 
+                  <Select
               defaultValue={sectorName}
                style={{width:"30%"}}
-               placeholder="Select Sectors"
+               placeholder={tNow("Kies sectoren")}
                onChange={this.handleSectorId}
                >
                             {this.props.sectors.map((item) => {
-                                return <Option value={item.sectorId}>{item.sectorName} </Option>;
+                                return <Option key={item.sectorId} value={item.sectorId}>{item.sectorName} </Option>;
                             })}
                </Select>
                   <br />

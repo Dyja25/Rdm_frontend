@@ -1,9 +1,10 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Divider, message } from "antd";
+import { Button, message } from "antd";
 import { MainWrapper, FlexContainer } from "../../../../Components/UI/Layout";
-import { TextInput, Title } from "../../../../Components/UI/Elements";
+import TextInput from "../../../../Components/UI/Elements/TextInput.jsx";
+import "../../../../Components/UI/Elements/Title.jsx";
  import SingleRole from "./SingleRole";
 import {
     getRoles,
@@ -15,10 +16,11 @@ import {
 import {
   getDepartments,
 } from "../../Department/DepartmentAction";
-import axios from "axios";
+import "axios";
 // import { base_url } from "../../../Config/Auth";
-import { Select } from "../../../../Components/UI/Elements";
+import Select from "../../../../Components/UI/Elements/SelectInput.jsx";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../../Language/useT";
 const { Option } = Select;
 
 class Department extends Component {
@@ -45,7 +47,7 @@ class Department extends Component {
     this.setState({ [name]: value });
 
     handleDepartment = (value) =>
-    this.setState({ departmentId: value });  
+    this.setState({ departmentId: value });
 
     handleAddRole = () => {
     const { addRoles, roles,} = this.props;
@@ -101,7 +103,7 @@ class Department extends Component {
   //     });
   // };
   componentDidMount() {
-    this.props.getRoles(this.props.organizationId); 
+    this.props.getRoles(this.props.organizationId);
     this.props.getDepartments();
   }
   render() {
@@ -121,8 +123,8 @@ class Department extends Component {
       linkedRoles
       // linkedRole,
     } = this.state;
-    if (fetchingRoles) return <p>Loading ...</p>;
-    if (fetchingRolesError) return <p>Error ...</p>;
+    if (fetchingRoles) return <p>{tNow("Laden…")}</p>;
+    if (fetchingRolesError) return <p>{tNow("Fout…")}</p>;
     return (
       <>
         <FlexContainer flexWrap="nowrap">
@@ -135,9 +137,9 @@ class Department extends Component {
             }}
           >
             <FlexContainer flexDirection="column">
-              {/* <Title style={{ padding: 8 }}>Designation</Title> */}
-              <MainWrapper style={{ height: "38em", marginTop: "0.625em" }}>
-                {roles.length &&
+              {/* <Title style={{ padding: 8 }}>{tNow("Functietitel")}</Title> */}
+              <MainWrapper style={{ minHeight: "5em", marginTop: "0.625em" }}>
+                {roles.length > 0 ?
                   roles.map((role, i) => (
                     <SingleRole
                       key={i}
@@ -153,7 +155,7 @@ class Department extends Component {
                        handleDepartment={this.handleDepartment}
                       // handleDeleteDepartment={this.handleDeleteDepartment}
                     />
-                  ))}
+                  )) : <p role="status">{tNow("Nog geen interne functies ingesteld.")}</p>}
               </MainWrapper>
             </FlexContainer>
             {isTextInputOpen ? (
@@ -164,20 +166,20 @@ class Department extends Component {
                 <br />
                 <br />
                 <TextInput
-                  placeholder="Add Type"
+                  placeholder={tNow("Type toevoegen")}
                    name="roleType"
                   value={roleType}
                    onChange={this.handleChange}
                   width="61%"
                   style={{ marginRight: "0.125em" }}
                 />
-                <Select 
+                <Select
                style={{width:"30%"}}
-               placeholder="Select Sectors"
+               placeholder={tNow("Kies sectoren")}
                onChange={this.handleDepartment}
                >
                             {this.props.departments.map((item) => {
-                                return <Option value={item.departmentId}>{item.departmentName} </Option>;
+                                return <Option key={item.departmentId} value={item.departmentId}>{item.departmentName} </Option>;
                             })}
                </Select>
                 &nbsp;
@@ -226,29 +228,12 @@ class Department extends Component {
             )}
           </MainWrapper>
           {/* <MainWrapper>
-            <FlexContainer
-              style={{
-                border: "0.0625em solid #eee",
-                width: "100%",
-                padding: "1.6rem",
-                marginRight: 70,
-              }}
-            >
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                Here is a list of sample sources, it will help attribute
-                opportunities to their sources thereby identifying the effective
-                channels and further allocating resources accordingly.
+            <div className="rdm-help-card">
+              <p className="rdm-help-note">
+                Beheer hier de waarden van deze lijst. Ze verschijnen als keuzes in formulieren
+                binnen de organisatie. Een waarde die al in gebruik is, kan mogelijk niet worden verwijderd.
               </p>
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                Korero allows you to change the sources as per your
-                organization's requirements.
-              </p>
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                The only exception is if an opportunity is associated with a
-                source then it cannot be deleted from the list till no
-                opportunity exists in that source.
-              </p>
-            </FlexContainer>
+            </div>
           </MainWrapper> */}
         </FlexContainer>
       </>

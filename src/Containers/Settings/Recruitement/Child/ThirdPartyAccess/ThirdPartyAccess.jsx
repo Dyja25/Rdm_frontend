@@ -1,10 +1,11 @@
-import React, { Component, lazy, useEffect,useState } from "react";
+import "react";
 import { StyledTabs } from "../../../../../Components/UI/Antd";
 import { TabsWrapper } from "../../../../../Components/UI/Layout";
-import RecruiterForm from "../Commission/RecruiterForm";
+import "../Commission/RecruiterForm";
 //import CommissionForm from "./CommissionForm";
 import ThirdPartyForm from "./ThirdPartyForm";
 import ThirdPartyVendorForm from "./ThirdPartyVendorForm";
+import { tNow } from "../../../../../Language/useT";
 //import RecruiterForm from "./RecruiterForm";
 const TabPane = StyledTabs.TabPane;
 
@@ -27,7 +28,7 @@ function ThirdPartyAccess(props) {
                         </div>
                     </TabPane>
                 </StyledTabs>
-                {/* <h1>Approval</h1> */}
+                {/* <h1>{tNow("Goedkeuring")}</h1> */}
             </TabsWrapper>
         </>
     );

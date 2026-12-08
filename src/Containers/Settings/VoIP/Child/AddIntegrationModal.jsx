@@ -1,10 +1,11 @@
-import React, { lazy, Suspense, Component } from "react";
+import { lazy, Suspense, Component } from "react";
 import { Button, Icon } from "antd";
 import { FormattedMessage } from "react-intl";
 import { BundleLoader } from "../../../../Components/Placeholder";
 import { StyledModal } from "../../../../Components/UI/Antd";
 import { FlexContainer } from "../../../../Components/UI/Layout";
-import { Spacer } from "../../../../Components/UI/Elements";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
+import { tNow } from "../../../../Language/useT";
 const VoIPForm = lazy(() => import("./VoIPForm"));
 const EmailForm = lazy(() => import("../../Email/Child/EmailForm"));
 
@@ -24,7 +25,7 @@ class AddIntegrationModal extends Component {
     return (
       <>
         <StyledModal
-          //title="Integration"
+          //title={tNow("Integraties")}
           title={<FormattedMessage
             id="app.integration"
             defaultMessage="Integration"
@@ -48,7 +49,7 @@ class AddIntegrationModal extends Component {
                   onClick={() => this.setState({ currrentForm: "voip" })}
                 >
                   <Icon type="customer-service" />
-                  VoIP
+                  {tNow("Telefonie (VoIP)")}
                 </Button>
                 <Button
                   type="default"

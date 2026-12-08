@@ -1,0 +1,38 @@
+.rdm-dossier-tabs { min-width: 0; }
+.rdm-dossier-tabs > .ant-tabs-nav { flex-shrink: 0; }
+.rdm-dossier-tabs.ant-tabs-left > .ant-tabs-nav { min-width: 192px; }
+.rdm-dossier-tabs.ant-tabs-left > .ant-tabs-nav .ant-tabs-tab {
+  margin-top: 0;
+  padding: 13px 18px;
+  text-align: left;
+}
+.rdm-dossier-tabs .ant-tabs-content-holder { min-width: 0; }
+.rdm-dossier-tabs .ant-tabs-tabpane { min-width: 0; }
+.rdm-dossier-tabs .ant-table-wrapper { max-width: 100%; }
+.rdm-dossier-tabs .ant-table-content { overflow-x: auto; }
+.rdm-dossier-tabs .rdm-dossier-add { margin-left: 8px; width: 32px; height: 32px; vertical-align: middle; color: #3C56A6; }
+.rdm-dossier-shell { display: grid; grid-template-columns: minmax(220px, 25%) minmax(0, 1fr); gap: 20px; width: 100%; align-items: start; }
+.rdm-dossier-shell > * { min-width: 0; }
+.rdm-dossier-summary { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.rdm-dossier-shell .rdm-view-edit-card { padding: 16px; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; box-shadow: none; overflow-wrap: anywhere; }
+.rdm-dossier-section { padding: 20px; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; min-width: 0; }
+.rdm-legacy-page .rdm-dossier-tabs > .ant-tabs-nav { border: 0; border-radius: 0; padding: 0; box-shadow: none; background: transparent; }
+.rdm-legacy-page .rdm-dossier-tabs.ant-tabs-left > .ant-tabs-nav { margin: 0 20px 0 0 !important; }
+.rdm-legacy-page .rdm-dossier-tabs.ant-tabs-left > .ant-tabs-nav .ant-tabs-ink-bar { width: 3px; height: 48px !important; }
+.rdm-dossier-section .ant-table-thead > tr > th { font-size: 13px; }
+.rdm-dossier-section .ant-table-tbody > tr > td { font-size: 14px; }
+@media (max-width: 920px) {
+  .rdm-dossier-tabs > .ant-tabs-nav { margin-bottom: 20px; }
+  .rdm-dossier-shell { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .rdm-dossier-section { padding: 16px; }
+}
+
+/* Inherited tab labels mix Font Awesome icons with plain text; show text only for a consistent list. */
+.rdm-dossier-tabs .ant-tabs-tab .fa,
+.rdm-dossier-tabs .ant-tabs-tab .fas,
+.rdm-dossier-tabs .ant-tabs-tab .far {
+  display: none;
+}
+.rdm-dossier-tabs .ant-tabs-tab-btn :is(svg, .anticon, i):not(button *) {
+  display: none;
+}

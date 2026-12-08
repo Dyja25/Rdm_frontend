@@ -1,4 +1,4 @@
-import React, { lazy, Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { useState } from "react";
 import { FormattedMessage } from "react-intl";
 

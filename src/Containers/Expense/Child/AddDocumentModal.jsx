@@ -1,10 +1,11 @@
-import React, { lazy, Suspense,Component } from "react";
-import { FormattedMessage } from "react-intl";
+import { lazy, Suspense, Component } from "react";
+import "react-intl";
 import { StyledModal } from "../../../Components/UI/Antd";
 import { BundleLoader } from "../../../Components/Placeholder";
 import { Button } from "antd";
 import LinkedDocuments from "../../Candidate/Child/CandidateTable/CandidateDetails/CandidateDetailTab/Document/LinkedDocuments";
 
+import { tNow } from "../../../Language/useT";
 const AddDocumentForm =lazy(()=> import("./AddDocumentForm"));
 
 const ButtonGroup = Button.Group;
@@ -15,7 +16,7 @@ class AddDocumentModal extends Component {
     return (
       <>
         <StyledModal
-          title="Document"
+          title={tNow("Document")}
           //   title={
           //     <FormattedMessage id="app.document" defaultMessage="Document" />
           //   }

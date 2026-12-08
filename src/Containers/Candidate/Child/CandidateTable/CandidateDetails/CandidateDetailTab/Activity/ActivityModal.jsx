@@ -1,4 +1,4 @@
-import React, { Component, lazy, Suspense } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 // import { Icon } from "antd";
@@ -25,7 +25,6 @@ class ActivityModal extends Component {
           }
           visible={addCandidateActivityModal}
           width={"55vw"}
-          bodyStyle={{ padding: 0 }}
           style={{ top: 10 }}
           bodyStyle={{
     padding: 0,
@@ -46,7 +45,7 @@ class ActivityModal extends Component {
   }
 }
 
-const mapStateToProps = ({}) => ({});
+const mapStateToProps = (_unused) => ({});
 
 const mapDispatchToProps = (dispatch) => bindActionCreators({}, dispatch);
 

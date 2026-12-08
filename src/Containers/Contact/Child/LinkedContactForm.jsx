@@ -1,11 +1,11 @@
-import React, { Component,useMemo } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import { Button } from "antd";
-import { getContactListByCustomerId,getAllCustomerListByUserId } from "../../../Containers/Customer/CustomerAction";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import * as Yup from "yup";
+import { getContactListByCustomerId } from "../../../Containers/Customer/CustomerAction";
+import { Formik, Form, Field } from "formik";
+import "yup";
 import {linkOpportunityContact} from "../../Contact/ContactAction"
 
 
@@ -48,23 +48,7 @@ class LinkedContactForm extends Component {
  
  
   
-    const {
-    //   user:{userId},
-    //   addingOpportunity,
-    //   fullName,
-    //   employeeId,
-    //   salesUserIds,
-    //   firstName,
-    //   middleName,
-    //   lastName,
-    //   contactId,
-    //   customerId,
-    //   startDate,
-    //   endDate,
-    //   defaultCustomers,
-    //   defaultContacts,
-    //   name,
-    } = this.props;
+    
     // console.log(customerId);
     return (
       <>

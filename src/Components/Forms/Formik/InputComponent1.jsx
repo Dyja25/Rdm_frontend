@@ -1,6 +1,6 @@
-import React from "react";
+import "react";
 import { get } from "lodash";
-import { TextInput } from "../../UI/Elements";
+import "../../UI/Elements/TextInput.jsx";
 import { FlexContainer } from "../../UI/Layout";
 import TextInput2 from "../../UI/Elements/TextInput2";
 export const InputComponent1 = ({
@@ -23,7 +23,7 @@ export const InputComponent1 = ({
     return (
       <>
         {!noLabel && (
-          <div class=" text-xs font-bold font-poppins" style={{ flexBasis: labelWidth || "20%" }}>
+          <div className=" text-xs font-bold font-poppins" style={{ flexBasis: labelWidth || "20%" }}>
             {label}
           </div>
         )}
@@ -50,7 +50,7 @@ export const InputComponent1 = ({
       <FlexContainer>
         <FlexContainer alignItems="center" flexWrap={inlineLabel && "nowrap"}>
           {!noLabel && (
-            <div class=" text-xs font-bold font-poppins"
+            <div className=" text-xs font-bold font-poppins"
             //  style={{ flexBasis: labelWidth || "20%" }}
              >
               {label}

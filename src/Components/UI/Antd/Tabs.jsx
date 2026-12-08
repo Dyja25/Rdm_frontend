@@ -19,7 +19,7 @@ const StyledTabs = styled(Tabs)`
   font-variant: tabular-nums;
   line-height: 1;
   list-style: none;
-  font-family: "Poppins";
+  font-family: Barlow;
   font-feature-settings: "tnum", "tnum";
   display: flex;
 }

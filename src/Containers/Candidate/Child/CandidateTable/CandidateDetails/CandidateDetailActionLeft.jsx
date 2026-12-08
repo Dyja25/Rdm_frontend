@@ -25,7 +25,7 @@ function CandidateDetailActionLeft () {
     );
   }
 
-const mapStateToProps = ({ }) => ({});
+const mapStateToProps = (_unused) => ({});
 
 const mapDispatchToProps = (dispatch) => bindActionCreators({}, dispatch);
 

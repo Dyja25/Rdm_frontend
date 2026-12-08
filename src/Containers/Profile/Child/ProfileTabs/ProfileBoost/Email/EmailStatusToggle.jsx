@@ -1,8 +1,9 @@
-import React, { useEffect } from "react";
-import { Switch, Popconfirm, message, Select } from "antd";
+import React from "react";
+import { Switch, Popconfirm } from "antd";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { linkEmailStatus } from "../../../../ProfileAction";
+import { tNow } from "../../../../../../Language/useT";
 //import { putCustomerContactToggle } from "../../../../CustomerAction";
 
 function EmailStatusToggle(props) {
@@ -51,11 +52,11 @@ function EmailStatusToggle(props) {
         {/* {props.thirdPartyAccessInd==="false"&& */}
              <div>
                 <Popconfirm
-                    title="Confirm status change?"
+                    title={tNow("Statuswijziging bevestigen?")}
             onConfirm={() => handleToggleEmail()}
                     onCancel={handleCancel}
-                    okText="Ok"
-                    cancelText="Cancel"
+                    okText={tNow("OK")}
+                    cancelText={tNow("Annuleren")}
                 >
                     <Switch
                      checked={props.defaultInd || toggle}

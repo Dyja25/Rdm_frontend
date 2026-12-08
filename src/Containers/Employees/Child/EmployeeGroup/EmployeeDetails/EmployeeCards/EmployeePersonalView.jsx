@@ -1,18 +1,17 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { FormattedMessage } from "react-intl";
-import { Divider, Tooltip } from "antd";
-import {
-    Title,
-    SubTitle,
-    MultiAvatar,
-    StyledLabel,
-} from "../../../../../../Components/UI/Elements";
+import { Tooltip } from "antd";
+import "../../../../../../Components/UI/Elements/Title.jsx";
+import SubTitle from "../../../../../../Components/UI/Elements/SubTitle.jsx";
+import "../../../../../../Components/UI/Elements/MultiAvatar.jsx";
+import "../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { StyledCollapse } from "../../../../../../Components/UI/Antd";
 import dayjs from "dayjs";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
-import { ActionIcon } from "../../../../../../Components/Utils";
+import "../../../../../../Components/Utils";
 import BorderColorIcon from '@mui/icons-material/BorderColor';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
+import { tNow } from "../../../../../../Language/useT";
 const Panel = StyledCollapse.Panel;
 class EmployeePersonalView extends Component {
     render() {
@@ -27,7 +26,7 @@ class EmployeePersonalView extends Component {
         return (
             <>
                 <FlexContainer justifyContent="flex-end">
-                     <Tooltip title="Edit">
+                     <Tooltip title={tNow("Wijzigen")}>
             <BorderColorIcon
               fontSize="small"
               onClick={toggleViewType}
@@ -55,19 +54,19 @@ class EmployeePersonalView extends Component {
                         key="1"
                         style={{}}
                     >
-                        <ProfileItemRow //label="Blood Group" 
+                        <ProfileItemRow //label={tNow("Bloedgroep")}
                             label={<FormattedMessage
                                 id="app.bloodgroup"
                                 defaultMessage="Blood Group"
                             />}
 
                             value={bloodGroup} />
-                        <ProfileItemRow //label="Date Of Birth" 
+                        <ProfileItemRow //label={tNow("Geboortedatum")}
                             label={<FormattedMessage
                                 id="app.dateofbirth"
                                 defaultMessage="Date Of Birth"
                             />}
-                            value={dayjs(dob).format("YYYY-MM-DD")} />
+                            value={dob && dayjs(dob).isValid() ? dayjs(dob).format("YYYY-MM-DD") : "—"} />
                     </Panel>
                 </StyledCollapse>
 
@@ -75,7 +74,7 @@ class EmployeePersonalView extends Component {
 
 
 
-                {/* <ProfileItemRow label="Role" value={role} /> */}
+                {/* <ProfileItemRow label={tNow("Functie")} value={role} /> */}
             </>
         );
     }

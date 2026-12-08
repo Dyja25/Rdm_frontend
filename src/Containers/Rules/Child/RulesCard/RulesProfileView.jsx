@@ -1,8 +1,9 @@
-import React, { useMemo } from "react";
-import { Title, ViewEditCard } from "../../../../Components/UI/Elements";
+import { useMemo } from "react";
+import "../../../../Components/UI/Elements/Title.jsx";
+import ViewEditCard from "../../../../Components/UI/Elements/ViewEditCard.jsx";
 import styled from "styled-components";
 import { FlexContainer } from "../../../../Components/UI/Layout";
-import RulesActionRight from "../../RulesActionRight";
+import "../../RulesActionRight";
 import { FormattedMessage } from "react-intl";
 
 function RulesProfileView(props) {
@@ -28,7 +29,7 @@ function RulesProfileView(props) {
 
       {props.rule.map((item) => {
         return (
-          <StageWrapper>
+          <StageWrapper key={item.ruleId}>
             <ViewEditCard>
               {({ viewType }, toggleViewType) =>
                 viewType === "view" ? (

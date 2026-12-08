@@ -1,27 +1,23 @@
+import { buildVoucherUpdate } from '../../../Helpers/voucherValidation';
 import { Button, DatePicker, message } from "antd";
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { FormattedMessage } from "react-intl";
-import { Spacer, TextInput } from "../../../Components/UI/Elements";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
+import TextInput from "../../../Components/UI/Elements/TextInput.jsx";
 import { bindActionCreators } from "redux";
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import { connect } from "react-redux";
-import SearchSelect from "../../../Components/Forms/Formik/SearchSelect";
-import {
-  Formik,
-  Form,
-  Field,
-  FieldArray,
-  FastField,
-  validateYupSchema,
-} from "formik";
-import { updateMileage, 
-    // getMileageByUserId 
+import "../../../Components/Forms/Formik/SearchSelect";
+import "formik";
+import { updateMileage,
+    // getMileageByUserId
 } from "../MileageAction";
 import { getCurrency } from "../../Auth/AuthAction";
 import dayjs from "dayjs";
 import * as Yup from "yup";
 import { Select } from "antd";
 
+import { tNow } from "../../../Language/useT";
 const { Option } = Select;
 
 const MileageSchema = Yup.object().shape({
@@ -43,7 +39,7 @@ function UpdateMileageForm(props) {
       distances: props.setEditingMileage.distances || "",
       remark:props.setEditingMileage.remark || "",
       mileageRate: props.setEditingMileage.mileageRate || "",
-      currency: props.user.currency,
+      currency: props.setEditingMileage.currency || props.user.currency,
       id: 1,
       userId:props.userId,
     },
@@ -60,7 +56,7 @@ function UpdateMileageForm(props) {
       return value.map((data) => {
         if (`${data.id}date` === id) {
           console.log(dateString);
-          return { ...data, mileageDate: dayjs(dateString).toISOString() };
+          return { ...data, mileageDate: date && dayjs(date).isValid() ? dayjs(date).toISOString() : '' };
         } else {
           return data;
         }
@@ -214,41 +210,23 @@ function UpdateMileageForm(props) {
 
   function handleCallBack(status) {
     if (status === "Success") {
-      props.getMileageByUserId(props.userId);
+      message.success('Kilometerregel bijgewerkt.');
     } else {
-      message.error("Some Error Occourd");
+      message.error(tNow("Er is een fout opgetreden."));
     }
   }
   function handleSubmit() {
-    // validateYupSchema={MileageSchema}
-    console.log(row);
-    // console.log(row["attribute"]);
-    if (row) {
-      row.map((item) => {
-        if (
-          !item.date &&
-          !item.clientName &&
-          !item.fromLocation &&
-          !item.toLocation &&
-          !item.distances &&
-          !item.remark &&
-          !item.mileageRate &&
-          !item.currency
-        ) {
-          alert("All Fields Required");
-        } else {
-          props.updateMileage(row, handleCallBack);
-        }
-        
-      });
-    } else {
-    }
+    if (props.updatingMileage) return;
+    try {
+      const payload = buildVoucherUpdate(props.setEditingMileage, row, 'mileage');
+      props.updateMileage(payload, handleCallBack);
+    } catch (error) { message.error(error.message); }
   }
   const { updatingMileage } = props;
   return (
     <div>
-      <table>
-       <th> 
+      <div className="rdm-voucher-scroll" role="region" aria-label={tNow("Declaratieregels")} tabIndex={0}><table className="rdm-voucher-table" role="table"><thead><tr>
+       <th>
                  {/* Date */}
                  <FormattedMessage id="app.date" defaultMessage="Date" />
                </th>
@@ -277,21 +255,21 @@ function UpdateMileageForm(props) {
                   <FormattedMessage id="app.remarks" defaultMessage="Remarks" />
                </th>
 
-        {/* <th>Rate</th>
-        <th>Currency</th> */}
-        {row.map((item) => {
+        {/* <th>{tNow("Tarief")}</th>
+        <th>{tNow("Valuta")}</th> */}
+        </tr></thead><tbody>{row.map((item) => {
           return (
-            <tr>
-              <td style={{ width: "14%" }}>
-                <DatePicker
+            <tr key={item.id}>
+              <td data-label={tNow("Datum")} style={{ width: "14%" }}>
+                <DatePicker aria-label={`Datum regel ${item.id}`} value={item.mileageDate ? dayjs(item.mileageDate) : null}
                   style={{ width: "93%" }}
                   onChange={(date, dateString) =>
                     onChangeDatePicker(date, dateString, `${item.id}date`)
                   }
                 />
               </td>
-              <td style={{ width: "16%" }}>
-                <TextInput
+              <td data-label={tNow("Medewerker")} style={{ width: "16%" }}>
+                <TextInput aria-label={`Medewerker regel ${item.id}`}
                   style={{ width: "95%" }}
                   name={`${item.id}attribute`}
                   value={`${item.clientName}`}
@@ -299,8 +277,8 @@ function UpdateMileageForm(props) {
                 />
               </td>
 
-              <td style={{ width: "16%" }}>
-                <TextInput
+              <td data-label={tNow("Vertrek")} style={{ width: "16%" }}>
+                <TextInput aria-label={`Vertrek regel ${item.id}`}
                   name={`${item.id}fromLocation`}
                   value={`${item.fromLocation}`}
                   onChange={handleChangefromLocation}
@@ -308,8 +286,8 @@ function UpdateMileageForm(props) {
                 />
               </td>
 
-              <td style={{ width: "17%" }}>
-                <TextInput
+              <td data-label={tNow("Bestemming")} style={{ width: "17%" }}>
+                <TextInput aria-label={`Bestemming regel ${item.id}`}
                   name={`${item.id}toLocation`}
                   value={`${item.toLocation}`}
                   onChange={handleChangetoLocation}
@@ -317,8 +295,8 @@ function UpdateMileageForm(props) {
                 />
               </td>
 
-              <td style={{ width: "12%" }}>
-                <TextInput
+              <td data-label={tNow("Afstand")} style={{ width: "12%" }}>
+                <TextInput aria-label={`Afstand regel ${item.id}`} inputMode="decimal"
                   name={`${item.id}distances`}
                   value={`${item.distances}`}
                   onChange={handleChangedistances}
@@ -326,22 +304,22 @@ function UpdateMileageForm(props) {
                   isRequired
                 />
               </td>
-              <td style={{ width: "11%" }}>
-                <Select
+              <td data-label={tNow("Eenheid")} style={{ width: "11%" }}>
+                <Select aria-label={`Eenheid regel ${item.id}`}
                   style={{ width: "90%" }}
                   // onChange={(value) => handleChange(`${item.id}select`, value)}
                   isRequired
                    disabled
                    value="km"
-                  
+
                 >
-                  
-                  {/* <Option value="Km" disabled>Km</Option> */}
-                  {/* <Option value="Mile">Mile</Option> */}
+
+                  {/* <Option value="Km" disabled>{tNow("Km")}</Option> */}
+                  {/* <Option value="Mile">{tNow("Mijl")}</Option> */}
                 </Select>
               </td>
-              <td>
-                <TextInput
+              <td data-label={tNow("Opmerking")}>
+                <TextInput aria-label={`Opmerking regel ${item.id}`}
                   style={{ width: "100%" }}
                   name={`${item.id}remark`}
                   value={`${item.remark}`}
@@ -373,7 +351,7 @@ function UpdateMileageForm(props) {
                 </Select>
               </td> */}
 
-              {row.length > 1 && (
+              <td>{row.length > 1 && (
                 <DeleteOutlineIcon
                   style={{
                     color: "red",
@@ -383,17 +361,17 @@ function UpdateMileageForm(props) {
                   type="delete"
                   onClick={() => handleDelete(item)}
                 />
-              )}
+              )}</td>
             </tr>
           );
         })}
-      </table>
+      </tbody></table></div>
       <Spacer />
       <Button
         style={{ float: "right" }}
         type="primary"
         onClick={handleSubmit}
-        Loading={updatingMileage}
+        loading={props.updatingMileage} disabled={props.updatingMileage}
       >
         {/* Submit */}
            <FormattedMessage id="app.submit" defaultMessage="Submit" />
@@ -403,9 +381,9 @@ function UpdateMileageForm(props) {
         style={{ float: "right", marginRight: "1%" }}
         type="primary"
         onClick={handleAddRowClick}
-        Loading={addingMileage}
+        loading={props.updatingMileage} disabled={props.updatingMileage}
       >
-        Add more
+        {tNow("Regel toevoegen")}
       </Button> */}
     </div>
   );
@@ -417,7 +395,7 @@ const mapStateToProps = ({ mileage, auth }) => ({
   currencies: auth.currencies,
   user: auth.userDetails,
   setEditingMileage:mileage.setEditingMileage,
-  updatingMileage:mileage.updatingMileageError,
+  updatingMileage:mileage.updatingMileage,
   updatingMileageError:mileage.updatingMileageError,
 
 });

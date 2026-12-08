@@ -1,19 +1,20 @@
 
-import React, { Component, useMemo } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 
 
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import * as Yup from "yup";
+import { Formik, Form } from "formik";
+import "yup";
 
-import { Spacer,StyledLabel } from "../../../../Components/UI/Elements";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../../Components/UI/Elements/StyledLabel.jsx";
 
 import {
   chooseCandididate
 }
   from "../../CandidateAction";
-  import { Switch, Button, Popconfirm, Checkbox } from "antd";
+  import { Switch, Button, Checkbox } from "antd";
 import { FlexContainer } from "../../../../Components/UI/Layout";
 
 
@@ -31,7 +32,7 @@ class CandidateChooseForm extends Component {
   constructor(props) {
     super(props);
     this.state = {
-     
+
       name:false,
       email:false,
       mobile:false,
@@ -40,17 +41,17 @@ class CandidateChooseForm extends Component {
       availability:false,
     };
   }
-  
+
 
 
   handleName = (checked) => {
     this.setState({ name: checked });
   };
-  
+
   handleEmail = (checked) => {
     this.setState({ email: checked });
   };
-  
+
   handleMobile = (checked) => {
     this.setState({ mobile: checked });
   };
@@ -63,7 +64,7 @@ class CandidateChooseForm extends Component {
   handleAvailability = (checked) => {
     this.setState({ availability: checked });
   };
-  
+
 
 //   componentDidMount() {
 //     this.props.getRecruiterName();
@@ -114,7 +115,7 @@ class CandidateChooseForm extends Component {
             roleInd: this.state.role ? "true" : "false",
             skillInd: this.state.skills ? "true" : "false",
             availableDateInd: this.state.availability ? "true" : "false",
-            
+
 
 
           }}
@@ -124,7 +125,7 @@ class CandidateChooseForm extends Component {
             console.log(values)
 
             this.props.chooseCandididate(
-             
+
               {
                 ...values,
                 candidateIds:this.props.selectedRowKeys,
@@ -167,22 +168,22 @@ class CandidateChooseForm extends Component {
                   }}
                 >
                      {/* <MainWrapper style={{ height: "446px", width:"", overflow: "auto" }}> */}
-      
+
       <div>
-     <StyledLabel> 
-          Which data you want to share?                  
+     <StyledLabel>
+          Which data you want to share?
      </StyledLabel>
      {/* <PermissionForm /> */}
      </div>
-     
-     <Spacer style={{ marginTop: "1.5625em" }} />
-    
 
-    
-    
+     <Spacer style={{ marginTop: "1.5625em" }} />
+
+
+
+
      <FlexContainer style={{ width: "52%", justifyContent: "space-between" }}>
        <p>Name</p>
-      
+
          <Switch
            style={{ width: "5em" }}
            onChange={this.handleName}
@@ -190,11 +191,11 @@ class CandidateChooseForm extends Component {
            checkedChildren="Yes"
            unCheckedChildren="No"
          />
-       
+
      </FlexContainer>
      <FlexContainer style={{ width: "52%", justifyContent: "space-between" }}>
        <p>Email</p>
-      
+
          <Switch
            style={{ width: "5em" }}
            onChange={this.handleEmail}
@@ -202,12 +203,12 @@ class CandidateChooseForm extends Component {
            checkedChildren="Yes"
            unCheckedChildren="No"
          />
-      
+
      </FlexContainer>
      <FlexContainer style={{ width: "52%", justifyContent: "space-between" }}>
 
        <p>Mobile</p>
-      
+
          <Switch
            style={{ width: "5em" }}
            onChange={this.handleMobile}
@@ -215,11 +216,11 @@ class CandidateChooseForm extends Component {
            checkedChildren="Yes"
            unCheckedChildren="No"
          />
-     
+
      </FlexContainer>
      <FlexContainer style={{ width: "52%", justifyContent: "space-between" }}>
        <p>Role</p>
-     
+
 
          <Switch
            style={{ width: "5em" }}
@@ -229,11 +230,11 @@ class CandidateChooseForm extends Component {
            checkedChildren="Yes"
            unCheckedChildren="No"
          />
-      
+
      </FlexContainer>
      <FlexContainer style={{ width: "52%", justifyContent: "space-between" }}>
        <p>Skills</p>
-     
+
 
          <Switch
            style={{ width: "5em" }}
@@ -243,11 +244,11 @@ class CandidateChooseForm extends Component {
            checkedChildren="Yes"
            unCheckedChildren="No"
          />
-       
+
      </FlexContainer>
      <FlexContainer style={{ width: "52%", justifyContent: "space-between" }}>
        <p>Availability</p>
-     
+
 
          <Switch
            style={{ width: "5em" }}
@@ -257,7 +258,7 @@ class CandidateChooseForm extends Component {
            checkedChildren="Yes"
            unCheckedChildren="No"
          />
-     
+
      </FlexContainer>
      <FlexContainer style={{ width: "52%", justifyContent: "space-between" }}>
      <Checkbox
@@ -266,32 +267,32 @@ class CandidateChooseForm extends Component {
   style={{ marginLeft: "auto" }}
 >Attach Resume?
  </Checkbox>
-  
+
        </FlexContainer>
-    
-    
-    
+
+
+
 
 
    {/* </MainWrapper> */}
-                  
-                  
-                 
-                 
-               
+
+
+
+
+
                 </div>
-               
+
               </div>
               <Spacer />
               <FlexContainer justifyContent="flex-end">
                 <Button
                   type="primary"
-                  htmlType="submit" 
+                  htmlType="submit"
                   onClick={this.props.handleCandidateEmailModal}
-      
+
                  Loading={this.props.chooseCandididate}
                 >
-                  
+
                   Generate Email
                 </Button>
               </FlexContainer>
@@ -311,7 +312,7 @@ const mapStateToProps = ({ auth, opportunity, contact, candidate }) => ({
 const mapDispatchToProps = (dispatch) =>
   bindActionCreators(
     {
-      
+
       chooseCandididate
 
     },

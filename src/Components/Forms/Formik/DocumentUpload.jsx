@@ -74,7 +74,7 @@
 
 // export default DocumentUpload;
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { Upload, Table, Select, message, Card, Progress } from "antd";
 import {
   InboxOutlined,

@@ -1,7 +1,9 @@
+import { validateVoucherRows } from '../../../Helpers/voucherValidation';
 import { Button, DatePicker, message, Select } from "antd";
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 // import { FormattedMessage } from "react-intl";
-import { Spacer, TextInput } from "../../../Components/UI/Elements";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
+import TextInput from "../../../Components/UI/Elements/TextInput.jsx";
 import dayjs from "dayjs";
 import { getExpenses } from "../../Settings/Expense/ExpenseAction";
 import { bindActionCreators } from "redux";
@@ -10,6 +12,7 @@ import { getCurrency } from "../../Auth/AuthAction";
 import { addExpense, getExpenseById } from "../ExpenseAction";
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../Language/useT";
 const { Option } = Select;
 
 function ExpenseForm(props) {
@@ -23,7 +26,7 @@ function ExpenseForm(props) {
       currency: props.user.currency,
       userId: props.userId,
       expenseTypeId:props.expenseTypeId,
-      id: 1, 
+      id: 1,
     },
   ]);
   const [id, setId] = useState(1);
@@ -33,7 +36,7 @@ function ExpenseForm(props) {
       return value.map((data) => {
         if (`${data.id}date` === id) {
           console.log(dateString);
-          return { ...data, expenseDate: dayjs(dateString).toISOString() };
+          return { ...data, expenseDate: date && dayjs(date).isValid() ? dayjs(date).toISOString() : '' };
         } else {
           return data;
         }
@@ -91,7 +94,7 @@ function ExpenseForm(props) {
       console.log(value);
       return value.map((data) => {
         if (`${data.id}expenseType` === id) {
-          return { ...data, expenseType: expenseType };
+          return { ...data, expenseType, expenseTypeId: props.expenses.find(option => option.expenseType === expenseType)?.expenseTypeId || "" };
         } else {
           return data;
         }
@@ -156,6 +159,9 @@ function ExpenseForm(props) {
         particular: "",
         expenseType: "",
         amount: "",
+        currency: props.user.currency,
+        userId: props.userId,
+        expenseTypeId: props.expenseTypeId,
         id: id + 1,
       },
     ]);
@@ -168,33 +174,19 @@ function ExpenseForm(props) {
     if (status === "Success") {
       props.getExpenseById(props.userId);
     } else {
-      message.error("Some Error Occourd");
+      message.error(tNow("Er is een fout opgetreden."));
     }
   }
   function handleSubmit() {
-    console.log(row);
-
-    if (row) {
-      row.map((item) => {
-        if (
-          !item.expenseDate &&
-          !item.expenseType &&
-          !item.clientName &&
-          !item.particular &&
-          !item.amount
-        ) {
-          alert("All Fields Required");
-        } else {
-          props.addExpense(row, handleCallBack);
-        }
-      });
-    } else {
-    }
+    if (props.addingExpense) return;
+    const error = validateVoucherRows(row, 'expense');
+    if (error) { message.error(error); return; }
+    props.addExpense(row, handleCallBack);
   }
   const { addingExpense } = props;
   return (
     <div>
-      <table>
+      <div className="rdm-voucher-scroll" role="region" aria-label={tNow("Declaratieregels")} tabIndex={0}><table className="rdm-voucher-table" role="table"><thead><tr>
         <th>
           <FormattedMessage id="app.date" defaultMessage="Date"/>
         </th>
@@ -214,11 +206,11 @@ function ExpenseForm(props) {
         <th>
               <FormattedMessage id="app.currency" defaultMessage="Currency"/>
         </th>
-        {row.map((item) => {
+        </tr></thead><tbody>{row.map((item) => {
           return (
-            <tr>
-              <td style={{ width: "18%" }}>
-                <DatePicker
+            <tr key={item.id}>
+              <td data-label={tNow("Datum")} style={{ width: "18%" }}>
+                <DatePicker aria-label={`Datum regel ${item.id}`} value={item.expenseDate ? dayjs(item.expenseDate) : null}
                   style={{ width: "96%" }}
                   onChange={(date, dateString) =>
                     onChangeDatePicker(date, dateString, `${item.id}date`)
@@ -226,8 +218,8 @@ function ExpenseForm(props) {
                   isRequired
                 />
               </td>
-              <td style={{ width: "24%" }}>
-                <TextInput
+              <td data-label={tNow("Medewerker")} style={{ width: "24%" }}>
+                <TextInput aria-label={`Medewerker regel ${item.id}`}
                   style={{ width: "95%" }}
                   name={`${item.id}attribute`}
                   value={`${item.clientName}`}
@@ -235,42 +227,42 @@ function ExpenseForm(props) {
                 />
               </td>
 
-              <td style={{ width: "19%" }}>
-                <Select
+              <td data-label={tNow("Declaratietype")} style={{ width: "19%" }}>
+                <Select aria-label={`Declaratietype regel ${item.id}`}
                   isRequired
                   style={{ width: "96%" }}
                   onSelect={(value) =>
                     handleExpenseChange(value, `${item.id}expenseType`)
                   }
-                 
+
                 >
-                  {/* <Option value="Cellphone">Cellphone</Option>
-                  <Option value="Fuel Bill">Fuel Bill</Option>
-                  <Option value="Internet">Internet</Option>
-                  <Option value="Hardware">Hardware</Option>
-                  <Option value="Stationary">Stationary</Option>
-                  <Option value="Team Welfare">Team Welfare</Option>
-                  <Option value="Team outing">Team outing</Option>
-                  <Option value="Others">Others</Option> */}
-                   {props.expenses.map((item) => {
+                  {/* <Option value="Cellphone">{tNow("Mobiele telefoon")}</Option>
+                  <Option value="Fuel Bill">{tNow("Brandstof")}</Option>
+                  <Option value="Internet">{tNow("Internet")}</Option>
+                  <Option value="Hardware">{tNow("Hardware")}</Option>
+                  <Option value="Stationary">{tNow("Kantoorartikelen")}</Option>
+                  <Option value="Team Welfare">{tNow("Teamwelzijn")}</Option>
+                  <Option value="Team outing">{tNow("Teamuitje")}</Option>
+                  <Option value="Others">{tNow("Overig")}</Option> */}
+                   {(Array.isArray(props.expenses) ? props.expenses : []).map((item) => {
                     return (
-                      <Option value={item.expenseType} >
+                      <Option key={item.expenseType} value={item.expenseType} >
                         {item.expenseType}
                       </Option>
                     );
                   })}
                 </Select>
               </td>
-              <td style={{ width: "19%" }}>
-                <TextInput
+              <td data-label={tNow("Toelichting")} style={{ width: "19%" }}>
+                <TextInput aria-label={`Toelichting regel ${item.id}`}
                   style={{ width: "96%" }}
                   name={`${item.id}particular`}
                   value={`${item.particular}`}
                   onChange={handleChangeParticular}
                 />
               </td>
-              <td style={{ width: "10%" }}>
-                <TextInput
+              <td data-label={tNow("Bedrag")} style={{ width: "10%" }}>
+                <TextInput aria-label={`Bedrag regel ${item.id}`} inputMode="decimal"
                   name={`${item.id}amount`}
                   value={`${item.amount}`}
                   onChange={handleChangeAmount}
@@ -278,8 +270,8 @@ function ExpenseForm(props) {
                   isRequired
                 />
               </td>
-              <td>
-                <Select
+              <td data-label={tNow("Valuta")}>
+                <Select aria-label={`Valuta regel ${item.id}`}
                   style={{ width: 70 }}
                   onSelect={(value) =>
                     handleCurrencyChange(value, `${item.id}curr`)
@@ -287,9 +279,9 @@ function ExpenseForm(props) {
                   disabled
                   defaultValue={props.user.currency}
                 >
-                  {props.currencies.map((item) => {
+                  {(Array.isArray(props.currencies) ? props.currencies : []).map((item) => {
                     return (
-                      <Option value={item.currencyName} defaultValue={props.user.address[0].country}>
+                      <Option key={item.currencyName} value={item.currencyName}>
                         {item.currencyName}
                       </Option>
                     );
@@ -301,27 +293,19 @@ function ExpenseForm(props) {
                  style={{ width: 120 }}
                 ></Select> */}
               </td>
-              {row.length > 1 && (
-                <DeleteOutlineIcon
-                  style={{
-                    color: "red",
-                    fontSize: "1.125em",
-                    marginLeft: "0.3125em",
-                  }}
-                  type="delete"
-                  onClick={() => handleDelete(item)}
-                />
-              )}
+              <td>{row.length > 1 && (
+                <Button type="text" danger aria-label={`Regel ${item.id} verwijderen`} disabled={props.addingExpense} icon={<DeleteOutlineIcon fontSize="small" />} onClick={() => handleDelete(item)} />
+              )}</td>
             </tr>
           );
         })}
-      </table>
+      </tbody></table></div>
       <Spacer />
       <Button
         style={{ float: "right" }}
         type="primary"
         onClick={handleSubmit}
-        Loading={addingExpense}
+        loading={props.addingExpense} disabled={props.addingExpense}
       >
         {/* Submit */}
          <FormattedMessage id="app.submit" defaultMessage="Submit"/>
@@ -331,7 +315,7 @@ function ExpenseForm(props) {
         style={{ float: "right", marginRight: "1%" }}
         type="primary"
         onClick={handleAddRowClick}
-        Loading={addingExpense}
+        loading={props.addingExpense} disabled={props.addingExpense}
       >
         {/* Add more */}
          <FormattedMessage id="app.addmore" defaultMessage="Add more"/>

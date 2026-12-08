@@ -1,8 +1,8 @@
-import React from "react";
+import "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import styled from "styled-components";
-import { ViewEditCard } from "../../../Components/UI/Elements";
+import ViewEditCard from "../../../Components/UI/Elements/ViewEditCard.jsx";
 import { FlexContainer } from "../../../Components/UI/Layout";
 import { FormattedMessage } from "react-intl";
 
@@ -26,10 +26,10 @@ function CategoryProfileView(props) {
         />
         </h1>
       </div>
-     
+
       {props.rules.map((item, i) => {
         return (
-          <StageWrapper>
+          <StageWrapper key={item.ruleId}>
             <ViewEditCard>
               {({ viewType }, toggleViewType) =>
                 viewType === "view" ? (
@@ -56,7 +56,7 @@ function CategoryProfileView(props) {
                     >
                       {
                         item.rulesName
-                      
+
                       }
                     </StageName>
                   </FlexContainer>

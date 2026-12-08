@@ -1,12 +1,12 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
 import { Button } from "antd";
 import { updateEmployeeById } from "../../../../EmployeeAction";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
-import { Spacer } from "../../../../../../Components/UI/Elements";
-import EditableInput from "../../../../../../Components/Forms/Edit/EditableInput";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../../Components/Forms/Edit/EditableInput";
 import EditableDatePicker from "../../../../../../Components/Forms/Edit/EditableDatePicker";
 import EditableSelect from "../../../../../../Components/Forms/Edit/EditableSelect";
 class EmployeePersonalEdit extends Component {

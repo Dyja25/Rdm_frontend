@@ -1,11 +1,12 @@
 
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
-import { Button, Divider,Popconfirm, message ,Input} from "antd";
+import { Button } from "antd";
 import { MainWrapper, FlexContainer } from "../../../../Components/UI/Layout";
-import { TextInput, Title } from "../../../../Components/UI/Elements";
+import "../../../../Components/UI/Elements/TextInput.jsx";
+import "../../../../Components/UI/Elements/Title.jsx";
 import {
   getCountry,
   allCountryMandatory
@@ -13,6 +14,7 @@ import {
 import SingleCountry from "./SingleCountry";
 
 
+import { tNow } from "../../../../Language/useT";
 class Country extends Component {
   constructor(props) {
     super(props);
@@ -60,7 +62,7 @@ class Country extends Component {
 
   handleSearchChange = (e) => {
     this.setState({ currentData: e.target.value })
-   
+
   };
   toggleInput = () =>
     this.setState((prevState) => ({
@@ -96,8 +98,8 @@ class Country extends Component {
       singleCountry,
       linkedTasks,
     } = this.state;
-    if (fetchingCountry) return <p>Loading ...</p>;
-    // if (fetchingUnitsError) return <p>We are unable to load data</p>;
+    if (fetchingCountry) return <p>{tNow("Laden…")}</p>;
+    // if (fetchingUnitsError) return <p>{tNow("De gegevens konden niet worden geladen.")}</p>;
     return (
       <>
         <FlexContainer flexWrap="nowrap">
@@ -112,13 +114,13 @@ class Country extends Component {
             <FlexContainer flexDirection="column">
               <MainWrapper style={{ height: "38em", marginTop: "0.625em" }}>
               {/* <Popconfirm
-                    title="Confirm all mandatory country change?"
+                    title={tNow("Wijziging van verplichte landen bevestigen?")}
                     onConfirm={() => this.handleSelectAllLanguages()}
                     // onCancel={handleCancel}
-                    okText="Ok"
-                    cancelText="Cancel"
+                    okText={tNow("OK")}
+                    cancelText={tNow("Annuleren")}
                 > */}
-  <Button 
+  <Button
   type="primary"
   // style={{backgroundColor:this.state.selected ?"red" :"green"}}
   onClick={this.handleSelectDeselect}>
@@ -137,7 +139,7 @@ class Country extends Component {
           checked={allLanguagesSelected}
           onChange={this.handleSelectAllLanguages}
         />
-        Select All Country
+        {tNow("Alle landen selecteren")}
       </label> */}
                 {country.length &&
                   country.map((country, i) => (
@@ -150,13 +152,13 @@ class Country extends Component {
                       country={country}
 
                       handleChange={this.handleChange}
-  
+
                     />
-                   ))} 
+                   ))}
               </MainWrapper>
             </FlexContainer>
           </MainWrapper>
-         
+
         </FlexContainer>
       </>
     );
@@ -172,7 +174,7 @@ const mapDispatchToProps = (dispatch) =>
     {
         getCountry,
         allCountryMandatory
-   
+
     },
     dispatch
   );

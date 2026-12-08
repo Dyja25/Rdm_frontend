@@ -1,4 +1,4 @@
-import React, { useEffect, useState,useMemo,lazy } from "react";
+import { useEffect, useState, useMemo, lazy } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
@@ -11,8 +11,8 @@ import Highlighter from 'react-highlight-words';
 
 import { StyledTable, StyledPopconfirm } from "../../../../Components/UI/Antd";
 import { Tooltip,Button,Input,Select, message } from "antd";
-import { MultiAvatar } from "../../../../Components/UI/Elements";
-import { 
+import MultiAvatar from "../../../../Components/UI/Elements/MultiAvatar.jsx";
+import {
 
   setEditPartner,
   handleUpdatePartnerModal,
@@ -41,7 +41,7 @@ function onChange(pagination, filters, sorter) {
 }
 
 function PartnerTable(props) {
-  
+
 
   const [selectedRowKeys, setSelectedRowKeys] = useState([]);
   const [currentOpportunityId, setCurrentOpportunityId] = useState("");
@@ -71,7 +71,7 @@ const [page, setPage] = useState(0);
             setPage(page + 1);
             props.getPartnerListByUserId(props.currentUser?props.currentUser:props.userId,page);
     }, 100);
-  
+
   }
 
   const salelist=props.sales.map((item)=> {
@@ -87,7 +87,7 @@ const [page, setPage] = useState(0);
   const newSkill=props.skillList&&props.skillList.map((item)=> {
     return { skillName:item,  };
       });
-  
+
   const mergedlist=salelist.concat(recruiterlist)
   const ownerlistType = useMemo(() => {
     if (!props.sales) return [];
@@ -101,13 +101,13 @@ const [page, setPage] = useState(0);
       })
     );
   }, [props.sales]);
- 
+
 function handleCallback(data){
   if(data==="success"){
     message.success("selected Partner")
     props.emptyPartner()
     props.getPartnerListByUserId(props.userId,page);
-    
+
   }else{
     message.error("some error there")
   }
@@ -117,10 +117,7 @@ function handleCallback(data){
 function handleTransferClick (){
   setvisibleselect(true)
 }
-function handleSelected (value){
-  setselectedValue(value)
-  console.log(value)
-}
+
 function handleSend (){
   let data={
     // userId:props.userId,
@@ -155,7 +152,7 @@ function handleSelected (value){
   console.log(value)
 }
 
-  
+
 
   const [currentPartnerId, setCurrentPartnerId] = useState("");
 
@@ -188,12 +185,12 @@ function handleSelected (value){
             onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
             style={{ width: 240, marginBottom: 8, display: "block" }}
           />
-          
+
             <Button
               type="primary"
               onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
               icon={<SearchOutlined />}
-            
+
               size="small"
               style={{ width: 90 }}
             >
@@ -228,12 +225,12 @@ function handleSelected (value){
                                                        defaultMessage="Filter"
                                                       />
             </Button>
-          
+
         </div>
       ),
       filterIcon: (filtered) => (
         <SearchOutlined style={{ color: filtered ? "#1890ff" : undefined }} />
-       
+
       ),
       onFilter: (value, record) =>
         record[dataIndex]
@@ -301,13 +298,12 @@ function handleSelected (value){
   const columns = [
     {
       title: "",
-      width: "1%",
+      width: 48,
     },
     {
-      title: "Name",
       title: <FormattedMessage id="app.name" defaultMessage="Name" />,
       dataIndex: "partnerName",
-      width: "15%",
+      width: 210,
       ...getColumnSearchProps('partnerName'),
       // defaultSortOrder: "ascend",
       sorter: (a, b) => {
@@ -354,22 +350,22 @@ function handleSelected (value){
     },
     {
       title: "",
-      width: "2%",
+      width: 48,
       render: (name, item, i) => {
         //  console.log(props.candidateByUserId.address&&props.candidateByUserId.address.length&&props.candidateByUserId.address[0].address1)
-        const dataLoc =` Address : ${item.address &&item.address.length &&item.address[0].address1} 
-         Street : ${item.address && item.address.length && item.address[0].street}   
+        const dataLoc =` Address : ${item.address &&item.address.length &&item.address[0].address1}
+         Street : ${item.address && item.address.length && item.address[0].street}
         State : ${item.address && item.address.length && item.address[0].state}
        Country : ${(item.address && item.address.length && item.address[0].country
           ) ||
-          ""} 
+          ""}
          PostalCode : ${item.address && item.address.length && item.address[0].postalCode} `
         return (
           <Tooltip
           // className="ant-tooltip-inner"
-          // placement="rightTop" 
+          // placement="rightTop"
           overlayStyle={{maxWidth: '300px'}}
-      
+
           title={dataLoc}
           >
             <span
@@ -380,7 +376,7 @@ function handleSelected (value){
                 cursor: "pointer",
               }}
             >
-              <i class="fa fa-map-marker" aria-hidden="true"></i>
+              <i className="fa fa-map-marker" aria-hidden="true"></i>
             </span>
           </Tooltip>
         );
@@ -390,21 +386,21 @@ function handleSelected (value){
       // title: "URL",
       title: <FormattedMessage id="app.url" defaultMessage="URL" />,
       dataIndex: "url",
-      width: "12%",
-      
+      width: 168,
+
     },
     {
-      
+
       title: <FormattedMessage id="app.sector" defaultMessage="Sector" />,
       dataIndex: "sector",
-      width: "15%",
+      width: 210,
       filters: sectorNameOption,
-      
+
 
       onFilter: (value, record) => {
         return record.sector === value;
       },
-      
+
 
     },
 
@@ -412,7 +408,7 @@ function handleSelected (value){
       //title: "Email",
       title: <FormattedMessage id="app.email" defaultMessage="Email" />,
       dataIndex: "email",
-      width: "17%",
+      width: 238,
       ...getColumnSearchProps('email'),
     },
     // {
@@ -432,20 +428,20 @@ function handleSelected (value){
     //     return `${(item.address &&
     //       item.address.length &&
     //       item.address[0].address1) ||
-    //       ""} 
+    //       ""}
     //     ${(item.address && item.address.length && item.address[0].address2) ||
     //       ""}
     //      ${(item.address && item.address.length && item.address[0].street) ||
-    //        ""} 
+    //        ""}
     //        ${(item.address && item.address.length && item.address[0].city) || ""},
     //        ${(item.address && item.address.length && item.address[0].state) ||
-    //         ""} 
+    //         ""}
     //           ${(item.address && item.address.length && item.address[0].country
     //             ) ||
     //             ""}
     //             ${(item.address && item.address.length && item.address[0].postalCode) ||
-    //               ""}  
-          
+    //               ""}
+
 
     //         `;
     //   },
@@ -456,7 +452,7 @@ function handleSelected (value){
     //title: "Email",
     title: <FormattedMessage id="app.country" defaultMessage="Country" />,
     dataIndex: "country",
-    width: "8%",
+    width: 112,
     sorter: (a, b) => {
       var nameA = a.country; // ignore upper and lowercase
       var nameB = b.country; // ignore upper and lowercase
@@ -478,7 +474,7 @@ function handleSelected (value){
     // id="app.category" defaultMessage=""
     //  />,
     dataIndex: "chanel",
-    width: "2%",
+    width: 48,
     render: (name, item, i) => {
       //debugger;
       return (
@@ -514,7 +510,7 @@ function handleSelected (value){
     // title: "Skills",
     title: <FormattedMessage id="app.skills" defaultMessage="Skills" />,
     //dataIndex: "skillName",
-    width: "15%",
+    width: 210,
     ...getColumnSearchProps('skillName'),
     render: (name, item, i) => {
       return (
@@ -524,7 +520,7 @@ function handleSelected (value){
             </span>
             </>
       );
-      
+
     },
     // render: (name, item, i) => {
     //   return (
@@ -556,18 +552,18 @@ function handleSelected (value){
     //     </>
     //   );
     // }
- 
-  
-   
+
+
+
   },
 
   {
     //title: "Email",
     title: <FormattedMessage id="app.owner" defaultMessage="Owner" />,
     dataIndex: "ownerName",
-    width: "6%",
+    width: 84,
     filters:ownerlistType,
-      
+
       onFilter: (value, record) => {
         return record.fullName === value;
       },
@@ -586,18 +582,18 @@ function handleSelected (value){
         />
         </span>
        </Tooltip>
-      
+
        </>
     );
   },
   },
-   
- 
+
+
   {
     //title: "Type",
     title: <FormattedMessage id="app.approved" defaultMessage="Approved" />,
     dataIndex: "status",
-    width: "6%",
+    width: 84,
     render(name, item) {
       // console.log(item, a, b, c, d)
       return (
@@ -613,7 +609,7 @@ function handleSelected (value){
 {
   title: "",
   dataIndex: "documentId",
-  width: "1%",
+  width: 48,
   render: (name, item, i) => {
     return (
       // <Tooltip title="Edit">
@@ -640,7 +636,7 @@ function handleSelected (value){
 {
   title: "",
   dataIndex: "id",
-  width: "1%",
+  width: 48,
   render: (name, item, i) => {
     return (
         <StyledPopconfirm
@@ -648,7 +644,7 @@ function handleSelected (value){
             title={ <FormattedMessage
                                                      id="app.doyouwanttodelete"
                                                      defaultMessage="Do you want to delete?"/>}
-            onConfirm={() => 
+            onConfirm={() =>
               props.deletePartnerData(
                 item.partnerId,
                     {
@@ -659,7 +655,7 @@ function handleSelected (value){
                 }
           >
                     <DeleteOutlined
-                   
+
                       type="delete"
                       size="14px"
                       style={{
@@ -708,12 +704,12 @@ function handleSelected (value){
           <>
         <Select  style={{ width: 120 }} onChange={handleSelected}>
           {mergedlist.map((item)=>{
-            return <Option value={item.value}>{item.label}</Option>
+            return <Option key={item.value} value={item.value}>{item.label}</Option>
           }
           )}
     </Select>
-    <Button type="primary" 
-     onClick={handleSend} 
+    <Button type="primary"
+     onClick={handleSend}
     >
     Transfer
   </Button>
@@ -732,16 +728,17 @@ function handleSelected (value){
                 height={650}
             >
       <StyledTable
-       
+
         rowSelection={rowSelection}
         rowKey={(record) => record.partnerId}
         columns={columns}
         pagination={false}
+        scroll={{ x: 1300 }}
         dataSource={props.partnerByUserId}
         // dataSource={allpartnerByUserId}
         Loading={props.fetchingPartners || props.fetchingPartnersError}
-       
-        
+
+
       />
  </InfiniteScroll>
       <UpdatePartnerModal

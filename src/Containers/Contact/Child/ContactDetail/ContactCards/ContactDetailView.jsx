@@ -1,6 +1,6 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
-import { SubTitle } from "../../../../../Components/UI/Elements";
+import SubTitle from "../../../../../Components/UI/Elements/SubTitle.jsx";
 import { FormattedMessage } from "react-intl";
 
 class ContactDetailView extends Component {
@@ -16,31 +16,31 @@ class ContactDetailView extends Component {
     } = this.props;
     return (
       <>
-        <ContactItemRow //label="Company" 
+        <ContactItemRow //label="Company"
           label={<FormattedMessage
             id="app.company"
             defaultMessage="Company"
           />}
           value={tagWithCompany} />
-        <ContactItemRow //label="Department" 
+        <ContactItemRow //label="Department"
           label={<FormattedMessage
             id="app.department"
             defaultMessage="Department"
           />}
           value={department} />
-        <ContactItemRow //label="Designation" 
+        <ContactItemRow //label="Designation"
           label={<FormattedMessage
             id="app.designation"
             defaultMessage="Designation"
           />}
           value={designation} />
-        <ContactItemRow //label="Email" 
+        <ContactItemRow //label="Email"
           label={<FormattedMessage
             id="app.emailId"
             defaultMessage="Email"
           />}
           value={emailId} />
-        <ContactItemRow //label="Mobile #" 
+        <ContactItemRow //label="Mobile #"
           label={<FormattedMessage
             id="app.mobile#"
             defaultMessage="Mobile #"

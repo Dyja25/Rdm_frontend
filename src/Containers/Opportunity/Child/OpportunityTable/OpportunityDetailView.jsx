@@ -1,4 +1,4 @@
-import React, { Component, PureComponent } from "react";
+import { PureComponent } from "react";
 import { Link } from 'react-router-dom';
 class OpportunityDetailView extends PureComponent {
   render() {

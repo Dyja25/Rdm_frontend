@@ -1,16 +1,17 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Suspense, Component } from "react";
 import { BundleLoader } from "../../../../../../../Components/Placeholder";
 import { FormattedMessage } from "react-intl";
 import { StyledModal } from "../../../../../../../Components/UI/Antd";
 import PersonalDocumentForm from "./PersonalDocumentForm";
 
+import { tNow } from "../../../../../../../Language/useT";
 class AddPersonalModal extends Component {
   render() {
     const { addPersonalModal, handlePersonalModal, ...formProps } = this.props;
     return (
       <>
         <StyledModal
-          //title="Emergency Contact"
+          //title={tNow("Contact bij nood")}
           title={<FormattedMessage
             id="app.emergencycontact"
             defaultMessage="Emergency Contact"

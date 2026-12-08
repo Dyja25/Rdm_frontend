@@ -1,8 +1,6 @@
 import * as types from "./RequirementActionTypes";
 import axios from "axios";
-import dayjs from "dayjs";
 import { base_url,} from "../../Config/Auth";
-import { message } from "antd";
 
 
 export const setRequirementViewType = (viewType) => (dispatch) => {
@@ -58,6 +56,7 @@ export const setRequirementViewType = (viewType) => (dispatch) => {
         dispatch({
           type: types.GET_ALL_REQUIREMENT_TABLE_SUCCESS ,
           payload: res.data,
+          meta: { pageNo },
         });
       })
       .catch((err) => {
@@ -69,8 +68,7 @@ export const setRequirementViewType = (viewType) => (dispatch) => {
   };
 
 
-  export const inputJobOrderSearch = (jobOrder) => (dispatch,getState) => {
-    const recruiterId = getState().auth.userDetails.userId; 
+  export const inputJobOrderSearch = (jobOrder) => (dispatch) => {
     dispatch({
       type: types.INPUT_JOB_ORDER_SEARCH_DATA_REQUEST,
     });

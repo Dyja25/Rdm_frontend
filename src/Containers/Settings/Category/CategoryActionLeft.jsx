@@ -1,21 +1,5 @@
-import React from "react";
-import { FlexContainer } from "../../../Components/UI/Layout";
-import CategoryProfileCard from "./CategoryProfileCard";
-
-function CategoryActionLeft(props) {
-  console.log(props.rules);
-  return (
-    <div>
-      <FlexContainer flexDirection="column" style={{ display: "block" }}>
-        <CategoryProfileCard
-          handleRuleClick={props.handleRuleClick}
-          rules={props.rules}
-          currentRulesOpen={props.currentRulesOpen}
-        //   recruitProAdvance={props.recruitProAdvance}
-        //   handleRecruitProAdvance={props.handleRecruitProAdvance}
-        />
-      </FlexContainer>
-    </div>
-  );
+export default function CategoryActionLeft({ rules, currentRulesOpen, handleRuleClick }) {
+  return <nav className="rdm-category-navigation" aria-label="Categorieën">
+    {rules.map(item => <button key={item.ruleId} type="button" aria-pressed={currentRulesOpen?.ruleId === item.ruleId} onClick={() => handleRuleClick(item)}>{item.rulesName}<span aria-hidden="true">›</span></button>)}
+  </nav>;
 }
-export default CategoryActionLeft;

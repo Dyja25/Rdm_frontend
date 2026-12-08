@@ -1,5 +1,5 @@
 import * as types from "./ExpenseActionTypes";
-import dayjs from "dayjs";
+import "dayjs";
 
 const initialState = {
 
@@ -25,11 +25,12 @@ export const expensesReducer = (state = initialState, action) => {
 
 
 case types.GET_EXPENSE_REQUEST:
-    return { ...state, fetchingExpenses: true };
+    return { ...state, fetchingExpenses: true, fetchingExpensesError: false };
   case types.GET_EXPENSE_SUCCESS:
     return {
       ...state,
       fetchingExpenses: false,
+      fetchingExpensesError: false,
       expenses: action.payload,
     };
   case types.GET_EXPENSE_FAILURE:

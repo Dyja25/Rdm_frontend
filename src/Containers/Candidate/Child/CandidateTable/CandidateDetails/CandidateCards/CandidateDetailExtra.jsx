@@ -1,8 +1,8 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
-import { SubTitle } from "../../../../../../Components/UI/Elements";
+import SubTitle from "../../../../../../Components/UI/Elements/SubTitle.jsx";
 import { FormattedMessage } from "react-intl";
-import dayjs from "dayjs";
+import "dayjs";
 
 class CandidateDetailExtra extends Component {
   render() {
@@ -17,15 +17,15 @@ class CandidateDetailExtra extends Component {
     // const extraData4=address&&address.length&&address[0].postalCode;
     return (
       <>
-        <CandidateItemRow 
-        // label="Notice Period" 
+        <CandidateItemRow
+        // label="Notice Period"
         label= {<FormattedMessage
             id="app.noticePeriod"
             defaultMessage="Notice Period"
           />}
-         value={`${noticePeriod } months ${noticeDetail}`}/> 
+         value={`${noticePeriod } months ${noticeDetail}`}/>
         {/* <CandidateItemRow label="Notice Remarks" value={noticeDetail} /> */}
-        <CandidateItemRow 
+        <CandidateItemRow
         // label="Experience"
          label= {<FormattedMessage
             id="app.experience"
@@ -34,7 +34,7 @@ class CandidateDetailExtra extends Component {
          value={experience} />
         {/* <CandidateItemRow label="Location" value={location} /> */}
         {/* <CandidateItemRow label="Postal Code" value={extraData4||""} /> */}
-       
+
       </>
     );
   }

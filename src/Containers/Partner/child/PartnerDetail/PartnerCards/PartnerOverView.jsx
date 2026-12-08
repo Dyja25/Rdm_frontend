@@ -1,6 +1,7 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
-import { Title, MultiAvatar } from "../../../../../Components/UI/Elements";
+import Title from "../../../../../Components/UI/Elements/Title.jsx";
+import MultiAvatar from "../../../../../Components/UI/Elements/MultiAvatar.jsx";
 
 class PartnerOverView extends Component {
   render() {

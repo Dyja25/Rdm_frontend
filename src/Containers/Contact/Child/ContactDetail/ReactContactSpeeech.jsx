@@ -1,5 +1,5 @@
 import { Button, Tooltip } from 'antd';
-import React from 'react';
+import 'react';
 import { connect } from "react-redux";
 import styled from 'styled-components';
 
@@ -19,7 +19,7 @@ const Dictaphone = (props) => {
   } = useSpeechRecognition();
 
   if (!browserSupportsSpeechRecognition) {
-    return <span>Browser doesn't support speech recognition.</span>;
+    return <span>Deze browser ondersteunt geen spraakherkenning.</span>;
   }
 
   function callback(){

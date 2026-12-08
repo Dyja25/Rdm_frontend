@@ -1,4 +1,4 @@
-import React, { Component, lazy } from "react";
+import { Component, lazy } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 
@@ -13,7 +13,7 @@ class ContactDetailsRight extends Component {
     );
   }
 }
-const mapStateToProps = ({}) => ({});
+const mapStateToProps = (_unused) => ({});
 const mapDispatchToProps = (dispatch) => bindActionCreators({}, dispatch);
 
 export default connect(

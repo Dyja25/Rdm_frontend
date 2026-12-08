@@ -1,23 +1,19 @@
-import React, { Component, lazy } from "react";
+import { EditOutlined } from '@ant-design/icons';
+import { EyeInvisibleOutlined, EyeOutlined } from '@ant-design/icons';
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import AddRequirementModal from "../OpportunityTab/Recruitment/AddRequirementModal.jsx"
 
 //import RecruitmentStages from "./RecruitmentStages";
-import {
-  MultiAvatar,
-  Spacer,
-  SubTitle,
-  StyledLabel,
-} from "../../../../../Components/UI/Elements";
+import MultiAvatar from "../../../../../Components/UI/Elements/MultiAvatar.jsx";
+import "../../../../../Components/UI/Elements/Spacer.jsx";
+import SubTitle from "../../../../../Components/UI/Elements/SubTitle.jsx";
+import "../../../../../Components/UI/Elements/StyledLabel.jsx";
 import AddRequirementDetailModal from "../OpportunityTab/Recruitment/AddRequirementDetailModal.jsx"
 
-import {
-  StyledTable,
-  StyledPopconfirm,
-  StyledModal,
-} from "../../../../../Components/UI/Antd";
+import { StyledTable, StyledModal } from "../../../../../Components/UI/Antd";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
 
 import RecruitmentFilter from "../OpportunityTab/Recruitment/RecruitmentFilter.jsx";
@@ -52,18 +48,7 @@ import {
   emailSendStage,
 } from "../../../OpportunityAction";
 import { BundleLoader } from "../../../../../Components/Placeholder";
-import {
-
-  Popconfirm,
-  Tooltip,
-  Dropdown,
-  Menu,
-  Progress,
-  Table, Input, Button,
-  message,
-  
-  Badge
-} from "antd";
+import { Tooltip, Badge } from "antd";
 
 
 
@@ -82,7 +67,7 @@ import { elipsize } from "../../../../../Helpers/Function/Functions";
 import RecruitmentSwitchSponsor from "../OpportunityTab/Recruitment/RecruitmentSwitchSponsor.jsx";
 import SelectSponsorForm from "../OpportunityTab/Recruitment/SelectSponsorForm.jsx";
 import { addRecruitProProfile, deleteRequirementData } from "../../../OpportunityAction";
-import { map } from "lodash";
+import "lodash";
 import SubTableClickCandidate from "../OpportunityTab/Recruitment/SubTableClickCandidate.jsx";
 import { LockOutlined, QuestionCircleOutlined, QuestionOutlined } from "@ant-design/icons";
 // const CandidateDetailsView =lazy(()=>import("../../../../../Candidate/Child/CandidateTable/CandidateDetails/CandidateDetailsView"));
@@ -145,19 +130,19 @@ class RecruitmentClosedTable extends Component {
   handleEditModal = (data) => {
     this.setState({ editModal: data });
   };
- 
+
   // handleRecruitertModal = (data) => {
   //   this.setState({ recruiterModal: data });
   // };
   handleError = (recruitmentId, profileId) => {
-    debugger;
+
     this.setState({ recruitmentId: recruitmentId, profileId: profileId });
     this.props.handleSponsorModal(true);
     // message.error("Select sponser");
     // this.props.emailSendInvoice({ quoteId: this.props.quoteId });
   };
   handleIconClick = (profileId, candidateId, stageList) => {
-    debugger;
+
     this.setState({ show: true, profileId, candidateId, stageList });
     this.props.getCandidateById(candidateId);
     this.props.getTopicsByCandidateId(candidateId);
@@ -233,7 +218,7 @@ class RecruitmentClosedTable extends Component {
             children: (
               <Tooltip
               // className="ant-tooltip-inner"
-              // placement="rightTop" 
+              // placement="rightTop"
               overlayStyle={{ maxWidth: '300px', }}
 
               title={data}
@@ -246,12 +231,12 @@ class RecruitmentClosedTable extends Component {
                   cursor: "pointer",
                 }}
               >
-                <i class="fa fa-info-circle"></i>
+                <i className="fa fa-info-circle"></i>
               </span>
             </Tooltip>
             ),
           };
-         
+
         },
       },
       {
@@ -293,7 +278,7 @@ class RecruitmentClosedTable extends Component {
               </>
             ),
           };
-         
+
         },
 
       },
@@ -330,12 +315,12 @@ class RecruitmentClosedTable extends Component {
             children: (
               <>
               <span
-                onClick={() => {            
+                onClick={() => {
                  this.props.handleAddRequiremenDetailtModal(true);
                  this.props.setCurrentOpportunityRecruitMentData(item);
                   }}
                 style={{
-                  cursor: "pointer",                  
+                  cursor: "pointer",
                   color: "blue",
                 }}
               >
@@ -361,7 +346,7 @@ class RecruitmentClosedTable extends Component {
             ),
           };
 
-         
+
         },
       },
       {
@@ -383,7 +368,7 @@ class RecruitmentClosedTable extends Component {
 
               },
             },
-  
+
             children: <span>{item.category}</span>,
           };
         },
@@ -407,7 +392,7 @@ class RecruitmentClosedTable extends Component {
 
               },
             },
-  
+
             children: <span>
                <SubTitle>
               <Tooltip title={item.recruitOwner}>
@@ -422,7 +407,7 @@ class RecruitmentClosedTable extends Component {
             </SubTitle>
             </span>,
           };
-        
+
         },
       },
       {
@@ -446,14 +431,14 @@ class RecruitmentClosedTable extends Component {
 
               },
             },
-  
+
             children: <span>
-              
+
            {creationDate}
             </span>,
           };
-        
-          
+
+
         },
       },
 
@@ -480,10 +465,10 @@ class RecruitmentClosedTable extends Component {
 
               },
             },
-  
+
             children:<span>{dayjs(item.avilableDate).format("ll")}</span>
           };
-        
+
         },
         sorter: (a, b) => {
           if (a.avilableDate < b.avilableDate) {
@@ -517,10 +502,10 @@ class RecruitmentClosedTable extends Component {
 
               },
             },
-  
+
             children:<span>{item.billing} {item.currency}</span>
           };
-        
+
         },
       },
       // {
@@ -749,7 +734,7 @@ class RecruitmentClosedTable extends Component {
           }
           )
           const newArray = result.map(element => {
-            return `${element.name}  
+            return `${element.name}
         -${element.value}`
           });
 
@@ -766,7 +751,7 @@ class RecruitmentClosedTable extends Component {
 
               },
             },
-  
+
             children:<span>
                 <Tooltip
               title={text}
@@ -798,7 +783,7 @@ class RecruitmentClosedTable extends Component {
             </span>
           };
 
-         
+
         },
       },
       {
@@ -821,7 +806,7 @@ class RecruitmentClosedTable extends Component {
 
               },
             },
-  
+
             children: <span>
             <RecruitmentFilter
               handleSkillsetChoose={this.handleSkillsetChoose}
@@ -849,7 +834,7 @@ class RecruitmentClosedTable extends Component {
             />
           </span>,
           };
-          
+
         },
       },
       {
@@ -868,8 +853,8 @@ class RecruitmentClosedTable extends Component {
 
               },
             },
-  
-            children: 
+
+            children:
             <>
             {(this.state.skillSetData || item.skillName) &&
               <span
@@ -902,7 +887,7 @@ class RecruitmentClosedTable extends Component {
             }
           </>
           };
-          
+
         }
       },
 
@@ -914,7 +899,7 @@ class RecruitmentClosedTable extends Component {
   //     // const IconShow = this.state.skillSetData.skillName !== {} ? true : false;
   //     return(
   //       <>
-  //       {(this.state.skillSetData || item.skillName) && 
+  //       {(this.state.skillSetData || item.skillName) &&
   //       <span
   //       // type="edit"
   //       style={{ cursor: "pointer",color:"tomato" }}
@@ -931,9 +916,9 @@ class RecruitmentClosedTable extends Component {
   //                    this.state.skillSetData || item.skillName,
   //                     item.profileId,
   //                    item.opportunityId,
-                     
 
-                   
+
+
   //                 );
   //                 this.handleCandidateDataSet(item);
   //             this.props.handleRecruiterModal(true);
@@ -976,14 +961,14 @@ class RecruitmentClosedTable extends Component {
                 {item.candidatetList && item.candidatetList.map((candidate, i) => {
                   console.log(candidate)
                   return (
-                    
-                    <Tooltip
+
+                    <Tooltip key={candidate.candidateId || candidate.profileId || i}
                     title={candidate.fullName}
                 >
                     <div style={{ margin: "2px", borderRadius: "50%",cursor:"pointer" }}
-                 
+
                     >
-                      
+
                         <MultiAvatar
                            primaryTitle={candidate.fullName||""}
                           // imageId={item.imageId}
@@ -993,29 +978,29 @@ class RecruitmentClosedTable extends Component {
                         />
                       </div>
                        </Tooltip>
-  
-                  );                 
-                })} 
+
+                  );
+                })}
                 <div
-                // style={{ 
-                //   margin: "2px", 
+                // style={{
+                //   margin: "2px",
                 //   borderRadius: "50%",
                 //   cursor:"pointer" ,
                 //   background:
                 //   this.state.subTableVisible&&this.state.recruitmentId === item.recruitmentId
                 //     ? "rgb(158 183 223)"
                 //     : null,
-              
+
                      onClick={() => {
                       this.handleClickCandidateName(item.recruitmentId)
                       this.props.getCandidateRequirement(
-                         item.recruitmentId, 
+                         item.recruitmentId,
 
                       );
                       }}
-                >   
-               {item.candidateNo} 
-               </div>           
+                >
+               {item.candidateNo}
+               </div>
                </FlexContainer>
             </span>
             ),
@@ -1153,7 +1138,7 @@ class RecruitmentClosedTable extends Component {
             </>
             ),
           };
-         
+
         },
       },
       // {
@@ -1199,7 +1184,7 @@ class RecruitmentClosedTable extends Component {
                      this.state.subTableVisible&&this.state.recruitmentId === item.recruitmentId
                       ? "rgb(158 183 223)"
                       : null,
-  
+
                 },
               },
               children: (
@@ -1213,8 +1198,7 @@ class RecruitmentClosedTable extends Component {
                           defaultMessage="Close Details"
                         />}
                       >
-                        <Icon
-                          type="eye-invisible"
+                        <EyeInvisibleOutlined
                           onClick={() => this.handleCloseIconClick()}
                           style={{
                             fontSize: "1.125em",
@@ -1234,8 +1218,7 @@ class RecruitmentClosedTable extends Component {
                             defaultMessage="Access Details"
                           />}
                         >
-                          <Icon
-                            type="eye"
+                          <EyeOutlined
                             onClick={() =>
                               this.handleIconClick(
                                 item.profileId,
@@ -1263,7 +1246,7 @@ class RecruitmentClosedTable extends Component {
               ),
             };
 
-          
+
         },
       },
       {
@@ -1285,8 +1268,7 @@ class RecruitmentClosedTable extends Component {
               <>
               {/* {item.approveInd || item.rejectInd ? null : ( */}
               {item.closeInd!==true &&(
-              <Icon
-                type="edit"
+              <EditOutlined
                 style={{ cursor: "pointer" }}
                 onClick={() => {
                   this.props.handleAddRequirementModal(true);
@@ -1299,7 +1281,7 @@ class RecruitmentClosedTable extends Component {
             </>
             ),
           };
-         
+
         },
       },
       {
@@ -1309,15 +1291,15 @@ class RecruitmentClosedTable extends Component {
         render: (name, item, i) => {
           return (
             <Tooltip title='Click to Open'>
-       
+
             <span
              onClick={() => {
               this.props.LinkOpenedRequirement(
                 item.recruitmentId,
                 this.handleCallback
                 // this.props.organizationId,
-  
-  
+
+
               );
               // item.opportunityId
             }}
@@ -1335,13 +1317,13 @@ class RecruitmentClosedTable extends Component {
               {/* <FontAwesomeIcon icon={solid("phone-volume")} /> */}
             {/* <FontAwesomeIcon icon={solid("phone")} /> */}
               </span>
-  
+
         </Tooltip>
-             
+
           );
         },
       },
-    
+
 
       // {
       //   title: "",
@@ -1370,8 +1352,8 @@ class RecruitmentClosedTable extends Component {
       //         }
       //       >
       //         {/* {user.userType !== "USER" && user.department !== "Recruiter" && (  */}
-      //         {this.props.user.userType !== "USER" && this.props.user.department !== "Recruiter" && ( 
-      //         <Icon type="delete"
+      //         {this.props.user.userType !== "USER" && this.props.user.department !== "Recruiter" && (
+      //         <DeleteOutlined
       //           // onClick={() =>
       //           //   this.props.deleteRequirementData(
       //           //     item.profileId,
@@ -1387,7 +1369,7 @@ class RecruitmentClosedTable extends Component {
       //       </StyledPopconfirm>
       //       ),
       //     };
-        
+
       //   },
       // },
 
@@ -1552,7 +1534,7 @@ class RecruitmentClosedTable extends Component {
           <AddRequirementDetailModal
             handleAddRequiremenDetailtModal={this.props.handleAddRequiremenDetailtModal}
             addRequirementDetailModal={this.props.addRequirementDetailModal}
-        
+
 
 
           />
@@ -1586,7 +1568,6 @@ const mapStateToProps = ({ opportunity, contact, auth, candidate }) => ({
   addRequirementModal: opportunity.addRequirementModal,
   recruiterId: auth.userDetails.userId,
   closedRequiremnt:opportunity.closedRequiremnt,
-  user: auth.userDetails,
   //  candidateId:candidateRequirement.candidateId,
   candidateRequirement:opportunity.candidateRequirement,
   recruitmentId:opportunity.recruitByOpportunityId.recruitmentId

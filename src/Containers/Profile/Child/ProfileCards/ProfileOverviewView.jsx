@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { Formik, Form, Field } from "formik";
 import { FormattedMessage } from "react-intl";
 import { Button, Tooltip } from "antd";
@@ -11,14 +11,13 @@ import FormikPlacesAutoComplete from "../../../../Components/Forms/Formik/Formik
 import { StyledModal } from "../../../../Components/UI/Antd";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import {
-  Title,
-  SubTitle,
-  MultiAvatar,
-} from "../../../../Components/UI/Elements";
+import Title from "../../../../Components/UI/Elements/Title.jsx";
+import "../../../../Components/UI/Elements/SubTitle.jsx";
+import MultiAvatar from "../../../../Components/UI/Elements/MultiAvatar.jsx";
 import { FlexContainer } from "../../../../Components/UI/Layout";
-import { ActionIcon } from "../../../../Components/Utils";
+import "../../../../Components/Utils";
 import { AddressComponent } from "../../../../Components/Common";
+import { tNow } from "../../../../Language/useT";
 // import MapPopupMarker from "./MapPopupMarker";
 // import L from "leaflet";
 
@@ -137,7 +136,7 @@ class ProfileOverviewView extends Component {
               size="1em"
             />{" "} */}
             &nbsp;&nbsp;
-            <Tooltip title="Edit">
+            <Tooltip title={tNow("Wijzigen")}>
   <BorderColorIcon
     fontSize="small"
     onClick={toggleViewType}
@@ -197,7 +196,7 @@ class ProfileOverviewView extends Component {
                     userAddress={userAddress[0]}
                   /> */}
                 </div>
-                <div class="vl"></div>
+                <div className="vl"></div>
                 {/* <div style={{ alignSelf: "flex-end" }}>
                   {markers && (
                     <Leaflet
@@ -288,54 +287,54 @@ class AddressField extends Component {
               <Form className="form-background">
                 <Field
                   name={`address`}
-                  label="Work place"
+                  label={tNow("Werkplek")}
                   component={FormikPlacesAutoComplete}
                   options={{}}
                 />
                 <Field
-                  label="Address1"
+                  label={tNow("Adresregel 1")}
                   name="address.address1"
                   component={InputComponent}
                 // defaultValue='low'
                 />
                 <Field
-                  label="address2"
+                  label={tNow("Adresregel 2")}
                   name="address.address2"
                   component={InputComponent}
                 // defaultValue='low'
                 />
                 <Field
-                  label="street"
+                  label={tNow("Straat")}
                   name="address.street"
                   component={InputComponent}
                 // defaultValue='low'
                 />
                 <Field
-                  label="town"
+                  label={tNow("Gemeente")}
                   name="address.town"
                   component={InputComponent}
                 // defaultValue='low'
                 />
                 <Field
-                  label="city"
+                  label={tNow("Plaats")}
                   name="address.city"
                   component={InputComponent}
                 // defaultValue='low'
                 />
                 <Field
-                  label="state"
+                  label={tNow("Provincie")}
                   name="address.state"
                   component={InputComponent}
                 // defaultValue='low'
                 />
                 <Field
-                  label="country"
+                  label={tNow("Land")}
                   name="address.country"
                   component={InputComponent}
                 // defaultValue='low'
                 />
                 <Field
-                  label="postalCode"
+                  label={tNow("Postcode")}
                   name="address.postalCode"
                   component={InputComponent}
                 // defaultValue='low'

@@ -1,4 +1,4 @@
-import React, { Component,lazy} from "react";
+import { Component, lazy } from "react";
 import { ActionHeader } from "../../../Components/Utils";
 const CustomerActionLeft=lazy(()=> import("./CustomerActionLeft.jsx"));
 const CustomerActionRight=lazy(()=> import("./CustomerActionRight.jsx"));

@@ -1,16 +1,14 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, message, Input, Switch } from "antd";
+import { Button, Switch } from "antd";
 import { FormattedMessage } from "react-intl";
 import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
-import dayjs from "dayjs";
-import {
-  Spacer,
-  StyledLabel,
-  TextInput,
-} from "../../../../../../Components/UI/Elements";
+import "dayjs";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../../../../Components/UI/Elements/StyledLabel.jsx";
+import "../../../../../../Components/UI/Elements/TextInput.jsx";
 
 import { SelectComponent } from "../../../../../../Components/Forms/Formik/SelectComponent";
 import { InputComponent } from "../../../../../../Components/Forms/Formik/InputComponent";
@@ -48,7 +46,7 @@ function RecruitForm(props) {
   }
   console.log(props.customerId);
   const processOption = useMemo(() => {
-    debugger;
+
     if (!props.recruitProcess) return [];
     return (
       props.recruitProcess.length &&
@@ -95,7 +93,7 @@ function RecruitForm(props) {
 
   //   return stagesOptions;
   // }
-  
+
   useEffect(() => {
     props.getProcessForRecruit(props.organizationId);
   //   props.getCurrency();
@@ -169,7 +167,7 @@ function RecruitForm(props) {
                         isRequired
                         isColumn
                         component={InputComponent}
-                       
+
                       />
                     </div>
                     <div style={{ width: "45%" }}>
@@ -180,11 +178,11 @@ function RecruitForm(props) {
                           id="app.sponserId"
                           defaultMessage="Sponsor"
                         />}
-                        isColumn                       
+                        isColumn
                         // component={InputComponent}
                       component={SelectComponent}
                       options={Array.isArray(Sponsor) ? Sponsor : []}
-                      
+
                       />
                     </div>
                   </FlexContainer>
@@ -203,7 +201,7 @@ function RecruitForm(props) {
                         width={"100%"}
                         isRequired
                         isColumn
-                        component={InputComponent}                        
+                        component={InputComponent}
                       />
                     </div>
                     <div style={{ width: "45%" }}>
@@ -213,7 +211,7 @@ function RecruitForm(props) {
                         checked={typeData}
                         onChange={handleType}
                         checkedChildren="Contractor"
-                        unCheckedChildren="Permanent"                        
+                        unCheckedChildren="Permanent"
                       />
                     </div>
                   </FlexContainer>
@@ -229,20 +227,20 @@ function RecruitForm(props) {
                     width={"100%"}
                     isColumn
                     component={TextareaComponent}
-                    style={{                     
-                      height: "5em",                      
+                    style={{
+                      height: "5em",
                     }}
                   />
                   <Spacer />
                   <Field
                     name="recruitmentProcessId"
-                  
+
                     label={<FormattedMessage
                       id="app.recruitmentProcessId"
                       defaultMessage="Workflow"
                     />}
                     isRequired
-                    isColumn                   
+                    isColumn
                   component={SelectComponent}
                   options={Array.isArray(processOption) ? processOption : []}
                   />
@@ -251,7 +249,7 @@ function RecruitForm(props) {
                     <div style={{ width: "36%" }}>
                       {" "}
                       <Field
-                        name="avilableDate"                       
+                        name="avilableDate"
                         label={<FormattedMessage
                           id="app.avilableDate"
                           defaultMessage="Start Date"
@@ -261,14 +259,14 @@ function RecruitForm(props) {
                         isColumn
                         width={"100%"}
                         value={values.avilableDate}
-                        inlineLabel                       
+                        inlineLabel
                       />
                     </div>
                     <div style={{ width: "23%" }}>
                       {" "}
                       <Field
                         name="billing"
-                        
+
                         label={<FormattedMessage
                           id="app.billing"
                           defaultMessage="Billing/hour"
@@ -276,7 +274,7 @@ function RecruitForm(props) {
                         width={"100%"}
                         isRequired
                         isColumn
-                        component={InputComponent}                       
+                        component={InputComponent}
                       />
                     </div>
                     <div style={{ width: "32%", marginTop: "1.48em" }}>
@@ -293,7 +291,7 @@ function RecruitForm(props) {
                         component={SearchSelect}
                         flag={values.currency}
                         // options={Array.isArray(currency) ? currency : []}
-                       
+
                       />
                     </div>
                   </FlexContainer>

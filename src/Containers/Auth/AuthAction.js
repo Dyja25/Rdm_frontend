@@ -5,17 +5,13 @@ import axios from "axios";
 import { message, notification } from "antd";
 import dayjs from "dayjs";
 
-import {
-  UPDATE_USER_DETAILS_SUCCESS,
-  UPDATE_USER_DETAILS_REQUEST,
-  UPDATE_USER_DETAILS_FAILURE,
-} from "./AuthTypes";
+import { UPDATE_USER_DETAILS_SUCCESS } from "./AuthTypes";
  import { SET_FISCAL_TIME_INTERVAL_REPORT } from "../Reports/ReportActionType";
 // import { SET_FISCAL_TIME_INTERVAL_TEAM } from "../Teams/TeamsActionTypes";
 // import { SET_FISCAL_TIME_INTERVAL_VIEWPORT } from "../Viewport/ViewportActionTypes";
 
 export const updateUserAddress = (userId, address) => (dispatch) => {
-  console.log(userId, address);
+
   // dispatch(getUserDetails(token));
   dispatch({
     type: types.UPDATE_USER_ADDRESS,
@@ -40,7 +36,7 @@ export const toggleServer = (server) => (dispatch) => {
  * after registration success the person will get an email to activate his/her account
  */
 export const register = (user) => (dispatch) => {
-  console.log(user);
+
   dispatch({
     type: types.REGISTER_REQUEST,
   });
@@ -48,7 +44,7 @@ export const register = (user) => (dispatch) => {
   axios
     .post(`${base_url}/registration`, { ...user })
     .then((res) => {
-      console.log(res);
+
       if (res.data.emailInd === true) {
         message.error("Account cannot be created using this user name");
         dispatch({
@@ -65,7 +61,7 @@ export const register = (user) => (dispatch) => {
       }
     })
     .catch((err) => {
-      console.log(err);
+
       message.error("Something went wrong!");
       dispatch({
         type: types.REGISTER_FAILURE,
@@ -85,7 +81,7 @@ export const validateEmail = (
   organizationId,
   navigate
 ) => (dispatch) => {
-  console.log(employeeId, token, emailId, organizationId);
+
   dispatch({
     type: types.VALIDATE_EMAIL_REQUEST,
   });
@@ -99,9 +95,9 @@ export const validateEmail = (
       organizationId: organizationId,
     })
     .then((res) => {
-      console.log(res);
+
       if (res.data === true) {
-        console.log("email is valid");
+
         message.success("Your email has been validated successfully.");
         navigate({
           pathname: "/setPassword",
@@ -118,7 +114,7 @@ export const validateEmail = (
       }
     })
     .catch((err) => {
-      console.log(err);
+
       // dispatch({
       //     type: types.VALIDATE_EMAIL_FAILURE
       // })
@@ -137,7 +133,6 @@ export const resetPassword = (
   organizationId,
   navigate
 ) => (dispatch) => {
-  console.log(userId, token, emailId, organizationId);
 
   axios
     .post(`${base_url}/emailValidation`, {
@@ -147,7 +142,7 @@ export const resetPassword = (
       organizationId: organizationId,
     })
     .then((res) => {
-      console.log(res);
+
       if (res.data === true) {
         navigate({
           pathname: "/setPassword",
@@ -161,7 +156,7 @@ export const resetPassword = (
       }
     })
     .catch((err) => {
-      console.log(err);
+
     });
 };
 /**
@@ -175,7 +170,7 @@ export const setPassword = (
   password,
   navigate
 ) => (dispatch) => {
-  console.log(employeeId, organizationId, emailId, password);
+
   axios
     .post(`${base_url}/setPassword`, {
       employeeId: employeeId,
@@ -184,14 +179,14 @@ export const setPassword = (
       password: password,
     })
     .then((res) => {
-      console.log(res);
+
       if (res.data === true) {
         message.success("Your password has been saved successfully.");
         navigate("/login");
       }
     })
     .catch((err) => {
-      console.log(err);
+
     });
 };
 
@@ -200,23 +195,24 @@ export const setPassword = (
  *change your existing password with a new password
  */
 export const changePassword = (data, cb) => (dispatch) => {
-  console.log(data);
+
   dispatch({ type: types.CHANGE_PASSWORD_REQUEST });
-  axios
+  return axios
     .post(`${base_url}/changePassword`, data, {
       headers: {
         Authorization: "Bearer " + sessionStorage.getItem("token") || "",
       },
     })
     .then((res) => {
-      console.log(res);
+
+      if (res.data !== true) throw new Error("Wachtwoord wijzigen is geweigerd.");
       dispatch({ type: types.CHANGE_PASSWORD_SUCCESS });
-      cb();
+      cb?.();
     })
     .catch((err) => {
-      console.log(err);
+
       dispatch({ type: types.CHANGE_PASSWORD_FAILURE });
-      cb();
+      message.error("Het wachtwoord kon niet worden gewijzigd.");
     });
 };
 
@@ -228,61 +224,83 @@ export const forgotPassword = (email) => (dispatch) => {
   axios
     .get(`${base_url}/forgotPassword?email=${email}`, email)
     .then((res) => {
-      console.log(res);
+
     })
     .catch((err) => {
-      console.log(err);
+
     });
 };
 /**
  * login request with username(email) and password
  * after successfull login it store the recieved token to local storage sends to dashboard
  */
+export const getLoginErrorMessage = (error) => {
+  const responseData = error?.response?.data;
+
+  if (responseData === "You have entered an invalid username or password ") {
+    return "De combinatie van e-mailadres en wachtwoord is niet geldig.";
+  }
+
+  if (typeof responseData === "string" && responseData.trim()) {
+    return responseData.trim();
+  }
+
+  if (responseData?.message) {
+    return responseData.message;
+  }
+
+  if (!error?.response) {
+    return "De RDM-server is niet bereikbaar. Controleer of de backend draait en probeer opnieuw.";
+  }
+
+  return "Inloggen is niet gelukt. Probeer het opnieuw.";
+};
+
 export const login = ({ userName, password }, navigate, cb) => (dispatch) => {
   dispatch({
     type: types.LOGIN_REQUEST,
   });
-  axios
+  return axios
     .post(`${login_url}/token/generate-token`, {
       username: userName,
       password: password,
     })
-    .then((res) => {
+    .then(async (res) => {
       // message.success('Welcome to FokusWork, great to have you here.')
-      console.log(res);
+
+      if (typeof res.data?.token !== "string" || !res.data.token.trim()) throw new Error("Ongeldige inlogrespons.");
       sessionStorage.setItem("token", res.data.token);
-
-      dispatch(getUserDetails(res.data.token));
-
-      navigate("/dashboard");
       dispatch({
         type: types.LOGIN_SUCCESS,
         payload: res.data,
       });
-      cb && cb("success");
+
+      try {
+        // Wait for the profile before rendering authenticated routes. Recruitment
+        // pages require userId and organizationId and otherwise start in a broken
+        // empty-context state when navigation wins this race.
+        await dispatch(getUserDetails(res.data.token));
+        navigate("/dashboard");
+        cb && cb("success");
+      } catch (profileError) {
+        sessionStorage.removeItem("token");
+        sessionStorage.removeItem("userDetails");
+        message.error("Inloggen is gelukt, maar het gebruikersprofiel kon niet worden geladen.");
+        dispatch({
+          type: types.LOGIN_FAILURE,
+          payload: profileError,
+        });
+        cb && cb("failure");
+      }
     })
     .catch((err) => {
-      console.log(err && err.response && err.response.data);
-      cb && cb("failure");
 
-      if (
-        err &&
-        err.response &&
-        err.response.data ===
-        "You have entered an invalid username or password "
-      ) {
-        message.error("You have entered an invalid username or password ");
-      } else {
-        message.error(err.response.data);
-        console.log(err);
-        navigate({
-          pathname: "/",
-        });
-      }
       dispatch({
         type: types.LOGIN_FAILURE,
         payload: err,
       });
+      cb && cb("failure");
+      message.error(getLoginErrorMessage(err));
     });
 };
 
@@ -293,14 +311,14 @@ export const getCurrency = () => (dispatch) => {
   axios
     .get(`${base_url}/currencies`)
     .then((res) => {
-      console.log(res);
+
       dispatch({
         type: types.GET_CURRENCY_SUCCESS,
         payload: res.data,
       });
     })
     .catch((err) => {
-      console.log(err);
+
       dispatch({
         type: types.GET_CURRENCY_FAILURE,
         payload: err,
@@ -315,14 +333,14 @@ export const getTimeZone = () => (dispatch) => {
   axios
     .get(`${base_url}/timezones`)
     .then((res) => {
-      console.log(res);
+
       dispatch({
         type: types.GET_TIMEZONE_SUCCESS,
         payload: res.data,
       });
     })
     .catch((err) => {
-      console.log(err);
+
       dispatch({
         type: types.GET_TIMEZONE_FAILURE,
         payload: err,
@@ -337,14 +355,14 @@ export const getCountries = () => (dispatch) => {
   axios
     .get(`${base_url}/countries`)
     .then((res) => {
-      console.log(res);
+
       dispatch({
         type: types.GET_COUNTRIES_SUCCESS,
         payload: res.data,
       });
     })
     .catch((err) => {
-      console.log(err);
+
       dispatch({
         type: types.GET_COUNTRIES_FAILURE,
         payload: err,
@@ -359,14 +377,14 @@ export const getUserDetails = (token,navigate) => (dispatch) => {
   dispatch({
     type: types.GET_USER_DETAILS_REQUEST,
   });
-  axios
+  return axios
     .get(`${base_url}/employee/profile`, {
       headers: {
         Authorization: "Bearer " + token,
       },
     })
     .then((res) => {
-      console.log(res);
+
       sessionStorage.setItem("userDetails", JSON.stringify(res.data));
       dispatch({
         type: types.GET_USER_DETAILS_SUCCESS,
@@ -383,14 +401,17 @@ export const getUserDetails = (token,navigate) => (dispatch) => {
     })
     .catch((err) => {
       // message.error("Oops, something went wrong during getting user details.");
-      console.log(err);
-      navigate({
-        pathname: "/",
-      });
+
+      if (navigate) {
+        navigate({
+          pathname: "/",
+        });
+      }
       dispatch({
         type: types.GET_USER_DETAILS_FAILURE,
         payload: err,
       });
+      throw err;
     });
 };
 // export const setFiscalTimeInterval = (data) => (dispatch) => {
@@ -440,14 +461,14 @@ export const getOrganizationDetails = (token) => (dispatch) => {
       },
     })
     .then((res) => {
-      console.log(res);
+
       dispatch({
         type: types.GET_ORGANIZATION_DETAILS_SUCCESS,
         payload: res.data,
       });
     })
     .catch((err) => {
-      console.log(err);
+
       dispatch({
         type: types.GET_ORGANIZATION_DETAILS_FAILURE,
         payload: err,
@@ -464,8 +485,8 @@ export const getOrganizationDetails = (token) => (dispatch) => {
 export const updateOrganizationDetails = (organizationId, data, cb) => (
   dispatch
 ) => {
-  console.log(data);
-  console.log(organizationId);
+
+
   dispatch({
     type: types.UPDATE_ORGANIZATION_DETAILS_REQUEST,
   });
@@ -480,10 +501,10 @@ export const updateOrganizationDetails = (organizationId, data, cb) => (
       }
     )
     .then((res) => {
-      console.log(res);
+
       let userDetails = JSON.parse(sessionStorage.getItem("userDetails"));
       // ////////debugger,
-      console.log(userDetails);
+
       let newUserDetails = {
         ...userDetails,
         metaData: { ...userDetails.metaData, organization: res.data },
@@ -508,7 +529,7 @@ export const updateOrganizationDetails = (organizationId, data, cb) => (
       cb && cb();
     })
     .catch((err) => {
-      console.log(err);
+
       dispatch({
         type: types.UPDATE_ORGANIZATION_DETAILS_FAILURE,
         payload: err,
@@ -534,7 +555,7 @@ export const getLoginDetails = (userId) => (dispatch) => {
       },
     })
     .then((res) => {
-      console.log(res);
+
       notification.open({
         placement: "bottomRight",
         message: "Welcome to Korero, great to have you here.",
@@ -551,7 +572,7 @@ export const getLoginDetails = (userId) => (dispatch) => {
         },
       });
     })
-    .catch((err) => console.log(err));
+    .catch(() => {});
 };
 /**
  * logout the user
@@ -565,8 +586,8 @@ export const logout = (navigate) => (dispatch) => {
   message.success("You have successfully logged out. See you soon.");
 };
 
-export const updateUserById = (data, userId, cb) => (dispatch, getState) => {
-  console.log(data);
+export const updateUserById = (data, userId, cb, onError) => (dispatch, getState) => {
+
   const { userId } = getState().auth.userDetails;
   // if (employeeId === userId) {
   //   //debugger
@@ -584,7 +605,7 @@ export const updateUserById = (data, userId, cb) => (dispatch, getState) => {
       }
     )
     .then((res) => {
-      console.log(res);
+
       if (userId === userId) {
         dispatch({ type: UPDATE_USER_DETAILS_SUCCESS, payload: res.data });
         sessionStorage.setItem("userDetails", JSON.stringify(res.data));
@@ -596,7 +617,7 @@ export const updateUserById = (data, userId, cb) => (dispatch, getState) => {
       cb && cb();
     })
     .catch((err) => {
-      console.log(err);
+
       // if (employeeId === userId) {
       // dispatch({ type: UPDATE_USER_DETAILS_FAILURE });
       // }
@@ -604,6 +625,7 @@ export const updateUserById = (data, userId, cb) => (dispatch, getState) => {
         type: types.UPDATE_USER_BY_ID_FAILURE,
         payload: err,
       });
+      onError && onError(err);
     });
 };
 
@@ -621,14 +643,14 @@ export const getTopicsByUserId = (userId) => (dispatch) => {
       },
     })
     .then((res) => {
-      console.log(res);
+
       dispatch({
         type: types.GET_TOPICS_BY_USER_ID_SUCCESS,
         payload: res.data,
       });
     })
     .catch((err) => {
-      console.log(err);
+
       dispatch({
         type: types.GET_TOPICS_BY_USER_ID_FAILURE,
         payload: err,
@@ -639,7 +661,7 @@ export const getTopicsByUserId = (userId) => (dispatch) => {
  * add topic of a userId
  */
 export const addTopicByUserId = (topic) => (dispatch) => {
-  console.log(topic);
+
   dispatch({
     type: types.ADD_TOPIC_BY_USER_ID_REQUEST,
   });
@@ -650,14 +672,14 @@ export const addTopicByUserId = (topic) => (dispatch) => {
       },
     })
     .then((res) => {
-      console.log(res);
+
       dispatch({
         type: types.ADD_TOPIC_BY_USER_ID_SUCCESS,
         payload: { ...topic, topicId: res.data },
       });
     })
     .catch((err) => {
-      console.log(err);
+
       dispatch({
         type: types.ADD_TOPIC_BY_USER_ID_FAILURE,
         payload: err,
@@ -678,14 +700,14 @@ export const deleteTopicByUserId = (topicId, userId) => (dispatch) => {
       },
     })
     .then((res) => {
-      console.log(res);
+
       dispatch({
         type: types.DELETE_TOPIC_BY_USER_ID_SUCCESS,
         payload: res.data,
       });
     })
     .catch((err) => {
-      console.log(err);
+
       dispatch({
         type: types.DELETE_TOPIC_BY_USER_ID_FAILURE,
         payload: err,
@@ -694,7 +716,7 @@ export const deleteTopicByUserId = (topicId, userId) => (dispatch) => {
 };
 
 export const getCallsListByUserId = (userId) => (dispatch) => {
-  console.log(userId);
+
   dispatch({
     type: types.GET_CALLS_LIST_BY_USER_ID_REQUEST,
   });
@@ -705,14 +727,14 @@ export const getCallsListByUserId = (userId) => (dispatch) => {
       },
     })
     .then((res) => {
-      console.log(res);
+
       dispatch({
         type: types.GET_CALLS_LIST_BY_USER_ID_SUCCESS,
         payload: res.data,
       });
     })
     .catch((err) => {
-      console.log(err);
+
       dispatch({
         type: types.GET_CALLS_LIST_BY_USER_ID_FAILURE,
         payload: err,
@@ -723,7 +745,7 @@ export const getCallsListByUserId = (userId) => (dispatch) => {
  * get task list by userId
  */
 export const getTasksListByUserId = (employeeId) => (dispatch) => {
-  console.log(employeeId);
+
   dispatch({
     type: types.GET_TASKS_LIST_BY_USER_ID_REQUEST,
   });
@@ -734,14 +756,14 @@ export const getTasksListByUserId = (employeeId) => (dispatch) => {
       },
     })
     .then((res) => {
-      console.log(res);
+
       dispatch({
         type: types.GET_TASKS_LIST_BY_USER_ID_SUCCESS,
         payload: res.data,
       });
     })
     .catch((err) => {
-      console.log(err);
+
       dispatch({
         type: types.GET_TASKS_LIST_BY_USER_ID_FAILURE,
         payload: err,
@@ -752,7 +774,7 @@ export const getTasksListByUserId = (employeeId) => (dispatch) => {
  * get event list by userId
  */
 export const getEventsListByUserId = (employeeId) => (dispatch) => {
-  console.log(employeeId);
+
   dispatch({
     type: types.GET_EVENTS_LIST_BY_USER_ID_REQUEST,
   });
@@ -763,14 +785,14 @@ export const getEventsListByUserId = (employeeId) => (dispatch) => {
       },
     })
     .then((res) => {
-      console.log(res);
+
       dispatch({
         type: types.GET_EVENTS_LIST_BY_USER_ID_SUCCESS,
         payload: res.data,
       });
     })
     .catch((err) => {
-      console.log(err);
+
       dispatch({
         type: types.GET_EVENTS_LIST_BY_USER_ID_FAILURE,
         payload: err,
@@ -779,7 +801,7 @@ export const getEventsListByUserId = (employeeId) => (dispatch) => {
 };
 
 export const getLeavesByUserId = (employeeId) => (dispatch) => {
-  console.log(employeeId);
+
   dispatch({
     type: types.GET_LEAVES_BY_USER_ID_REQUEST,
   });
@@ -790,14 +812,14 @@ export const getLeavesByUserId = (employeeId) => (dispatch) => {
       },
     })
     .then((res) => {
-      console.log(res);
+
       dispatch({
         type: types.GET_LEAVES_BY_USER_ID_SUCCESS,
         payload: res.data,
       });
     })
     .catch((err) => {
-      console.log(err);
+
       dispatch({
         type: types.GET_LEAVES_BY_USER_ID_FAILURE,
         payload: err,
@@ -819,7 +841,7 @@ export const addOrganizationSignatureByOrgId = (data) => (
       },
     })
     .then((res) => {
-      console.log(res);
+
       dispatch(getOrganizationSignatureByOrgId(organizationId));
       dispatch({
         type: types.ADD_ORGANIZATION_SIGNATUE_BY_ORGANIZATION_ID_SUCCESS,
@@ -827,7 +849,7 @@ export const addOrganizationSignatureByOrgId = (data) => (
       });
     })
     .catch((err) => {
-      console.log(err);
+
       dispatch({
         type: types.ADD_ORGANIZATION_SIGNATUE_BY_ORGANIZATION_ID_FAILURE,
         payload: err,
@@ -846,14 +868,14 @@ export const getOrganizationSignatureByOrgId = (orgId) => (dispatch) => {
       },
     })
     .then((res) => {
-      console.log(res);
+
       dispatch({
         type: types.GET_ORGANIZATION_SIGNATUE_BY_ORGANIZATION_ID_SUCCESS,
         payload: res.data,
       });
     })
     .catch((err) => {
-      console.log(err);
+
       dispatch({
         type: types.GET_ORGANIZATION_SIGNATUE_BY_ORGANIZATION_ID_FAILURE,
         payload: err,
@@ -873,7 +895,7 @@ export const addPersonalSignatureByUserId = (data) => (dispatch, getState) => {
       },
     })
     .then((res) => {
-      console.log(res);
+
       dispatch(getPersonalSignatureByUserId(userId));
       dispatch({
         type: types.ADD_PERSONAL_SIGNATUE_BY_USER_ID_SUCCESS,
@@ -881,7 +903,7 @@ export const addPersonalSignatureByUserId = (data) => (dispatch, getState) => {
       });
     })
     .catch((err) => {
-      console.log(err);
+
       dispatch({
         type: types.ADD_PERSONAL_SIGNATUE_BY_USER_ID_FAILURE,
         payload: err,
@@ -900,14 +922,14 @@ export const getPersonalSignatureByUserId = (userId) => (dispatch) => {
       },
     })
     .then((res) => {
-      console.log(res);
+
       dispatch({
         type: types.GET_PERSONAL_SIGNATUE_BY_USER_ID_SUCCESS,
         payload: res.data,
       });
     })
     .catch((err) => {
-      console.log(err);
+
       dispatch({
         type: types.GET_PERSONAL_SIGNATUE_BY_USER_ID_FAILURE,
         payload: err,
@@ -916,25 +938,25 @@ export const getPersonalSignatureByUserId = (userId) => (dispatch) => {
 };
 
 export const generateOtpByEmail = (data) => (dispatch) => {
-  console.log(data);
+
   dispatch({ type: types.GENERATE_OTP_BY_EMAIL_REQUEST });
   axios
     .post(`${login_url}/api/otp/generateOTP`, data)
     .then((res) => {
-      console.log(res);
+
       dispatch({
         type: types.GENERATE_OTP_BY_EMAIL_SUCCESS,
         payload: res.data,
       });
     })
     .catch((err) => {
-      console.log(err);
+
       dispatch({ type: types.GENERATE_OTP_BY_EMAIL_FAILURE });
     });
 };
 
 export const getTasksListByAdmin = (employeeId) => (dispatch) => {
-  console.log(employeeId);
+
   dispatch({
     type: types.GET_TASKS_LIST_BY_ADMIN_REQUEST,
   });
@@ -945,14 +967,14 @@ export const getTasksListByAdmin = (employeeId) => (dispatch) => {
       },
     })
     .then((res) => {
-      console.log(res);
+
       dispatch({
         type: types.GET_TASKS_LIST_BY_ADMIN_SUCCESS,
         payload: res.data,
       });
     })
     .catch((err) => {
-      console.log(err);
+
       dispatch({
         type: types.GET_TASKS_LIST_BY_ADMIN_FAILURE,
         payload: err,
@@ -961,12 +983,12 @@ export const getTasksListByAdmin = (employeeId) => (dispatch) => {
 };
 
 export const validateOtp = (data) => (dispatch) => {
-  console.log(data);
+
   dispatch({ type: types.VALIDATE_OTP_BY_EMAIL_REQUEST });
   axios
     .post(`${base_url}/api/otp/validateOtp`, data)
     .then((res) => {
-      console.log(res);
+
       dispatch({
         type: types.VALIDATE_OTP_BY_EMAIL_SUCCESS,
         payload: res.data,
@@ -974,7 +996,7 @@ export const validateOtp = (data) => (dispatch) => {
       message.success(res.data.status)
     })
     .catch((err) => {
-      console.log(err);
+
       dispatch({ type: types.VALIDATE_OTP_BY_EMAIL_FAILURE });
     });
 };

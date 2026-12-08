@@ -1,5 +1,5 @@
 import * as types from "./DocumentsActionTypes";
-import dayjs from "dayjs";
+import "dayjs";
 
 const initialState = {
   fetchingDocuments: false,

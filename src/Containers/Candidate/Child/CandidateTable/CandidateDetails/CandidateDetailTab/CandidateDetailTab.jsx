@@ -1,4 +1,4 @@
-import React, { Component, lazy, Suspense } from "react";
+import { Component, lazy, Suspense } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
@@ -72,16 +72,16 @@ class CandidateDetailTab extends Component {
     return (
       <>
         <TabsWrapper>
-          <StyledTabs 
+          <StyledTabs
           activeKey={activeKey}
   onChange={this.handleTabChange}
   destroyInactiveTabPane
           >
-           
+
             <TabPane
               tab={
                 <>
-                 
+
                <TeamOutlined />
                     <span style={{ marginLeft: "0.25em" }}>
                       {/* RecruitPro */}
@@ -90,7 +90,7 @@ class CandidateDetailTab extends Component {
                                   defaultMessage="RecruitPro"
                                 />
                       </span>
-                  
+
                   {activeKey === "1" && (
                     <>
                       {/* <ActionIcon
@@ -108,18 +108,18 @@ class CandidateDetailTab extends Component {
             >
               <Suspense fallback={"Loading ..."}>
                 {" "}
-                <PlacementTable 
+                <PlacementTable
                 />
-               
+
               </Suspense>
             </TabPane>
             {/* <TabPane
               tab={
                 <>
-                <FontAwesomeIcon icon={solid('arrow-trend-up')}/>                
-                  <span style={{ marginLeft: "0.25em" }}>                  
+                <FontAwesomeIcon icon={solid('arrow-trend-up')}/>
+                  <span style={{ marginLeft: "0.25em" }}>
                    Experience
-                  </span>                 
+                  </span>
                 </>
               }
               key="9"
@@ -130,7 +130,7 @@ class CandidateDetailTab extends Component {
               tab={
                 <>
                   <span>
-                    <i class="fab fa-connectdevelop"></i>
+                    <i className="fab fa-connectdevelop"></i>
                     <span style={{ marginLeft: "0.25em" }}>
                       {/* Activity */}
                       <FormattedMessage
@@ -158,16 +158,16 @@ class CandidateDetailTab extends Component {
             >
               <Suspense fallback={"Loading ..."}>
                 {" "}
-                <ActivityTable 
+                <ActivityTable
                 candidate={this.props.candidateId}
                 />
-              
+
               </Suspense>
             </TabPane>
             <TabPane
               tab={
                 <>
-                 <i class="far fa-file-alt"></i>
+                 <i className="far fa-file-alt"></i>
                   <span style={{ marginLeft: "0.25em" }}>
                     {/* Documents */}
                     <FormattedMessage
@@ -196,7 +196,7 @@ class CandidateDetailTab extends Component {
               <Suspense fallback={"Loading ..."}>
                 {" "}
                 <LinkedDocuments />
-             
+
               </Suspense>
             </TabPane>
             <TabPane
@@ -209,10 +209,10 @@ class CandidateDetailTab extends Component {
                       id="app.notes"
                       defaultMessage="Notes"
                     />
-                    &nbsp; 
+                    &nbsp;
                     {activeKey === "4" && (
                       <>
-                      
+
                         {/* <ActionIcon
                           type="phone"
                           tooltipTitle="Speech"
@@ -222,13 +222,13 @@ class CandidateDetailTab extends Component {
                           // />}
                           onClick={() =>
                             handleReactSpeechModal(true)
-                          }                          
+                          }
                         /> */}
                         <Tooltip title="Voice to Text">
-                      <span                       
+                      <span
                    onClick={()=>handleCandidateReactSpeechModal(true)}>
                <AudioOutlined />
-                  
+
                   </span>
                   </Tooltip>
                   </>
@@ -240,13 +240,13 @@ class CandidateDetailTab extends Component {
             >
               <Suspense fallback={"Loading ..."}>
                 <LinkedNotes />{" "}
-           
+
               </Suspense>
             </TabPane>
             <TabPane
               tab={
                 <>
-                <i class="fa fa-graduation-cap"></i>
+                <i className="fa fa-graduation-cap"></i>
                   <span style={{ marginLeft: "0.25em" }}>
                     {/* Education */}
                     <FormattedMessage
@@ -283,7 +283,7 @@ class CandidateDetailTab extends Component {
               <Suspense fallback={"Loading ..."}>
                 {" "}
                 <CandidateEducationTable />
-              
+
               </Suspense>
             </TabPane>
             <TabPane
@@ -317,7 +317,7 @@ class CandidateDetailTab extends Component {
               <Suspense fallback={"Loading ..."}>
                 {" "}
                 <CandidateEmploymentTable />
-              
+
               </Suspense>
             </TabPane>
             <TabPane
@@ -354,12 +354,12 @@ class CandidateDetailTab extends Component {
               </Suspense>
             </TabPane>
 
-            
-            
+
+
             <TabPane
               tab={
                 <>
-                <i class="fa fa-credit-card"></i>
+                <i className="fa fa-credit-card"></i>
                   <span style={{ marginLeft: "0.25em" }}>
                      {/* Bank Details */}
                       <FormattedMessage
@@ -381,7 +381,7 @@ class CandidateDetailTab extends Component {
               <Suspense fallback={"Loading ..."}>
                 {" "}
                 <BankTable />
-              
+
               </Suspense>
             </TabPane>
           </StyledTabs>
@@ -416,7 +416,7 @@ class CandidateDetailTab extends Component {
           candidate={this.props.candidate}
           handleCandidateReactSpeechModal={handleCandidateReactSpeechModal}
           addCandidateSpeechModal={addCandidateSpeechModal}
-          /> 
+          />
         </Suspense>
       </>
     );

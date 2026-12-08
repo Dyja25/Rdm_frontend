@@ -1,4 +1,4 @@
-import React, { Component, useEffect,useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
@@ -7,13 +7,11 @@ import {getDesignations} from "../../../Settings/Designation/DesignationAction";
 import {getDepartments} from "../../../Settings/Department/DepartmentAction";
 import styled from "styled-components";
 import { StyledTable } from "../../../../Components/UI/Antd";
-import { Button, Empty, Spin, Tooltip,Input,Popconfirm, Checkbox } from "antd";
-import {
-  MultiAvatar,
-  Spacer,
-  SubTitle,
-  StyledLabel,
-} from "../../../../Components/UI/Elements";
+import { Button, Tooltip, Input, Popconfirm, Checkbox } from "antd";
+import "../../../../Components/UI/Elements/MultiAvatar.jsx";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../Components/UI/Elements/SubTitle.jsx";
+import "../../../../Components/UI/Elements/StyledLabel.jsx";
 
 import {
   getEmployeelist,
@@ -21,35 +19,37 @@ import {
   deleteEmployeeData
 } from "../../EmployeeAction";
 
-import { BundleLoader } from "../../../../Components/Placeholder";
+import "../../../../Components/Placeholder";
 // import CatagoryForm from "./CatagoryForm";
-import { FlexContainer } from "../../../../Components/UI/Layout";
+import "../../../../Components/UI/Layout";
 
 import EmployeeDetailsView from "../EmployeeGroup/EmployeeDetails/EmployeeDetailsView";
 import EmployeeDrawerForAdmin from "./EmployeeDrawer/EmployeeDrawerForAdmin";
 import EmployeeType from "../SuspendEmployee/EmployeeType";
 import SuspendEmployee from "../SuspendEmployee/SuspendEmployee";
-import APIFailed from "../../../../Helpers/ErrorBoundary/APIFailed";
+import "../../../../Helpers/ErrorBoundary/APIFailed";
 import { DeleteOutlined } from "@ant-design/icons";
 
+import { tNow } from "../../../../Language/useT";
 const moduleOptions = [
-  <FormattedMessage id="app.bank" defaultMessage="Bank" />,
-  <FormattedMessage id="app.educational" defaultMessage="Educational" />,
-    <FormattedMessage id="app.training" defaultMessage="Training" />,
-  <FormattedMessage id="app.address" defaultMessage="Address" />,
-  <FormattedMessage id="app.contract" defaultMessage="Contract" />,
-   <FormattedMessage id="app.contractAdress" defaultMessage="ContractAdress" />,
-   <FormattedMessage id="app.employeeDocument" defaultMessage="EmployeeDocument" />,
-   <FormattedMessage id="app.employeeId" defaultMessage="EmployeeId" />,
-    <FormattedMessage id="app.employeeInfo" defaultMessage="EmployeeInfo" />,
-  <FormattedMessage id="app.employeeNotes" defaultMessage="EmployeeNotes" />,
-   <FormattedMessage id="app.employmentHistory" defaultMessage="EmploymentHistory" />,
-    <FormattedMessage id="app.keyskill" defaultMessage="Keyskill" />,
-  <FormattedMessage id="app.personaldetails" defaultMessage="Personal Details" />,
- <FormattedMessage id="app.salarydetails" defaultMessage="Salarydetails" />,
+  <FormattedMessage key="app.bank" id="app.bank" defaultMessage="Bank" />,
+  <FormattedMessage key="app.educational" id="app.educational" defaultMessage="Educational" />,
+    <FormattedMessage key="app.training" id="app.training" defaultMessage="Training" />,
+  <FormattedMessage key="app.address" id="app.address" defaultMessage="Address" />,
+  <FormattedMessage key="app.contract" id="app.contract" defaultMessage="Contract" />,
+   <FormattedMessage key="app.contractAdress" id="app.contractAdress" defaultMessage="ContractAdress" />,
+   <FormattedMessage key="app.employeeDocument" id="app.employeeDocument" defaultMessage="EmployeeDocument" />,
+   <FormattedMessage key="app.employeeId" id="app.employeeId" defaultMessage="EmployeeId" />,
+    <FormattedMessage key="app.employeeInfo" id="app.employeeInfo" defaultMessage="EmployeeInfo" />,
+  <FormattedMessage key="app.employeeNotes" id="app.employeeNotes" defaultMessage="EmployeeNotes" />,
+   <FormattedMessage key="app.employmentHistory" id="app.employmentHistory" defaultMessage="EmploymentHistory" />,
+    <FormattedMessage key="app.keyskill" id="app.keyskill" defaultMessage="Keyskill" />,
+  <FormattedMessage key="app.personaldetails" id="app.personaldetails" defaultMessage="Personal Details" />,
+ <FormattedMessage key="app.salarydetails" id="app.salarydetails" defaultMessage="Salarydetails" />,
 ];
 function EmployeeTable(props) {
   const [page, setPage] = useState(0);
+  const [adminEmployee, setAdminEmployee] = useState({});
    const [selectedMap, setSelectedMap] = useState({});
    const [openRow, setOpenRow] = useState(null);
 
@@ -83,7 +83,7 @@ function EmployeeTable(props) {
             onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
             style={{ width: 240, marginBottom: 8, display: "block" }}
           />
-          
+
             <Button
               type="primary"
               onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
@@ -112,7 +112,7 @@ function EmployeeTable(props) {
             >
               Filter
             </Button>
-          
+
         </div>
       ),
       filterIcon: (filtered) => (
@@ -184,7 +184,7 @@ function EmployeeTable(props) {
   /* confirm delete */
   const handleDelete = (record) => {
     console.log(
-      
+
       selectedMap[record.employeeId] || [],
     );
     props.deleteEmployeeData(record.employeeId,selectedMap[record.employeeId] || [])
@@ -281,14 +281,8 @@ function EmployeeTable(props) {
   const { imgRadius } = props;
   const columns = [
     {
-      title: "",
-      width: "2%",
-    },
-
-    {
-      //title: "Name",
+      //title: tNow("Naam"),
       title: <FormattedMessage id="app.name" defaultMessage="Name" />,
-      width: "15%",
       dataIndex:"fullName",
      ...getColumnSearchProps('fullName'),
        render: (employeeId, item, i) => (
@@ -304,11 +298,11 @@ function EmployeeTable(props) {
     // specify the condition of filtering result
     // here is that finding the name started with `value`
     {
-      //title: "Department",
+      //title: tNow("Afdeling"),
       title: (
         <FormattedMessage id="app.department" defaultMessage="Department" />
       ),
-      width: "10%",
+      width: 130,
       dataIndex: "department",
       filters:departmentNameOption,
       onFilter: (value, record) => {
@@ -317,26 +311,26 @@ function EmployeeTable(props) {
     },
 
     {
-      //title: "Designation",
+      //title: tNow("Functietitel"),
       title: (
         <FormattedMessage id="app.designation" defaultMessage="Designation" />
       ),
       dataIndex: "designation",
-      width: "12%",
+      width: 130,
       defaultSortOrder: "descend",
       sorter: (a, b) => a.designation - b.designation,
       filters:designationTypeOption,
-      
+
       onFilter: (value, record) => {
         return record.designation === value;
       },
     },
-   
+
     {
-      // title: "Mobile #",
+      // title: tNow("Mobiel"),
       title: <FormattedMessage id="app.mobile" defaultMessage="Mobile #" />,
       dataIndex: "mobileNo",
-      width: "13%",
+      width: 140,
       render: (name, item, i) => {
         return (
           <span>
@@ -346,16 +340,15 @@ function EmployeeTable(props) {
       },
     },
     {
-      //title: "Email #",
+      //title: tNow("E-mail"),
       title: <FormattedMessage id="app.email" defaultMessage="Email #" />,
       dataIndex: "emailId",
-      width: "18%",
     },
     {
       title: <FormattedMessage id="app.skills" defaultMessage="Skills" />,
       dataIndex: "skills",
       ...getColumnSearchProps('skills'),
-      width: "15%", 
+      width: 170,
       render: (name, item, i) => {
         return (
           // <span>{item.skill && item.skill[0].skillName}</span>
@@ -391,9 +384,9 @@ function EmployeeTable(props) {
       }
     },
     {
-      // title: "Type",
+      // title: tNow("Type"),
       title: <FormattedMessage id="app.type" defaultMessage="Type" />,
-      width: "5%",
+      width: 110,
       render: (name, item, i) => {
         return (
           <>
@@ -408,10 +401,10 @@ function EmployeeTable(props) {
       },
     },
     {
-      // title: "Suspend",
+      // title: tNow("Blokkeren"),
        title: <FormattedMessage id="app.suspend" defaultMessage="Suspend" />,
-      width: "5%",
-      
+      width: 100,
+
 
       render: (name, item, i) => {
         return (
@@ -426,23 +419,26 @@ function EmployeeTable(props) {
         );
       },
     },
-    
+
     {
       title: "",
+      width: 56,
       render: (name, item, i) => {
         return (
           <>
             {item.role === "ADMIN" ? (
-              <Tooltip placement="right" title="Control Tower">
+              <Tooltip placement="right" title={tNow("Beheeroverzicht")}>
                 <Button
+                  aria-label={tNow("Beheeroverzicht")}
                   size={"small"}
-                  type="ghost"
+                  type="default"
                   style={{
                     color: "#888",
                     borderColor: "transparent",
                     alignSelf: "flex-end",
                   }}
                   onClick={() => {
+                    setAdminEmployee(item);
                     handleEmployeeDrawerForAdmin(true);
                   }}
                 >
@@ -456,14 +452,15 @@ function EmployeeTable(props) {
     },
        {
       title: "",
+      width: 56,
       render: (_, record) => (
               <Popconfirm
-          // title="Select Delete Modules"
+          // title={tNow("Kies modules om te verwijderen")}
           title={<FormattedMessage id="app.selectDeleteModules" defaultMessage="Select Delete Modules" />}
           description={popupContent(record)}
           icon={null}
-          okText="OK"
-          cancelText="Cancel"
+          okText={tNow("OK")}
+          cancelText={tNow("Annuleren")}
           open={openRow === record.employeeId}
           onOpenChange={(visible) =>
             handlePopupChange(
@@ -475,7 +472,9 @@ function EmployeeTable(props) {
             handleDelete(record)
           }
         >
-          <DeleteOutlined />
+          <Tooltip title={tNow("Verwijderen")}>
+            <Button type="text" size="small" aria-label={tNow("Medewerker verwijderen")} icon={<DeleteOutlined />} />
+          </Tooltip>
         </Popconfirm>
       ),
     },
@@ -490,14 +489,15 @@ function EmployeeTable(props) {
     <>
       {/* <Spin tip="Loading..." spinning={!fetchingContactsLazyLoading}> */}
       <StyledTable
+        className="rdm-people-table"
         rowKey="employeeId"
         // rowSelection={rowSelection}
         columns={columns}
-        Loading={fetchingEmployee || fetchingEmployeeError}
+        loading={fetchingEmployee}
         // scroll={{ y: 500 }}
         // pagination={false}
-        scroll={{ y: tableHeight }}
-       
+        scroll={{ x: 1040, y: tableHeight }}
+
         pagination={false}
         dataSource={employees}
         // onChange={onChange}
@@ -507,6 +507,7 @@ function EmployeeTable(props) {
       />
       <Spacer />
       <EmployeeDrawerForAdmin
+        employee={adminEmployee}
         handleEmployeeDrawerForAdmin={handleEmployeeDrawerForAdmin}
         employeeDrawerVisibleForAdmin={employeeDrawerVisibleForAdmin}
       />

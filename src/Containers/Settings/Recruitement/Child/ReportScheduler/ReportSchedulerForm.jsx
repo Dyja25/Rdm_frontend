@@ -1,13 +1,14 @@
-import React,{ useEffect } from "react";
+import { useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button } from "antd";
-import { MainWrapper } from "../../../../../Components/UI/Elements";
+import MainWrapper from "../../../../../Components/UI/Elements/MainWrapper.jsx";
 import { Formik, Form, Field } from "formik";
 import { SelectComponent } from "../../../../../Components/Forms/Formik/SelectComponent";
 import {addScheduler,getScheduler} from "../../../SettingsAction";
 
 
+import { tNow } from "../../../../../Language/useT";
 function SchedulerForm(props) {
     useEffect(() => {
         props.getScheduler(props.organizationId)
@@ -52,24 +53,24 @@ function SchedulerForm(props) {
                   alignItems: "end",
                 }}
               >
-                
-                <div style={{ width: "20%" }}  >           
-                 
+
+                <div style={{ width: "20%" }}  >
+
                   <Field
-                    name="type"                   
-                    label="Type"
+                    name="type"
+                    label={tNow("Type")}
                     type="text"
                     isColumn
                     width={"100%"}
                     component={SelectComponent}
-                    options={[ "Requirement", "Selected"] }  
+                    options={[ "Requirement", "Selected"] }
                     inlineLabel
                   />
                 </div>
-                <div style={{ width: "20%" }}  > 
-                  <Field                    
+                <div style={{ width: "20%" }}  >
+                  <Field
                     name="department"
-                    label="Department"
+                    label={tNow("Afdeling")}
                     type="text"
                     isColumn
                     width={"100%"}
@@ -79,26 +80,26 @@ function SchedulerForm(props) {
                         "Sales",
                         "Vendor"
                     ]
-                    }  
+                    }
                     inlineLabel
                     component={SelectComponent}
-                   
+
                   />
                 </div>
-                <div style={{ width: "20%" }}  > 
+                <div style={{ width: "20%" }}  >
                   <Field
                     name="frequency"
-                    label="Frequency"
+                    label={tNow("Frequentie")}
                     type="text"
                     isColumn
                     width={"100%"}
-                    options={["Daily", "Weekly","Monthly", ]}                    
+                    options={["Daily", "Weekly","Monthly", ]}
                     component={SelectComponent}
                     inlineLabel
                   />
-                </div>               
+                </div>
                 <div
-                  style={{               
+                  style={{
                     width: "8%",
                   }}
                 >
@@ -106,7 +107,7 @@ function SchedulerForm(props) {
                     type="primary"
                     htmlType="submit"
                    // loading={props.addingInventoryConsumption}
-                  >Add</Button>
+                  >{tNow("Toevoegen")}</Button>
                 </div>
               </div>
             </MainWrapper>
@@ -121,7 +122,7 @@ const mapStateToProps = ({ auth,settings}) => ({
     organizationId: auth.userDetails.organizationId,
     scheduler: settings.scheduler,
     addingScheduler: settings.addingScheduler,
-    addingSchedulerError: settings.addingSchedulerError,  
+    addingSchedulerError: settings.addingSchedulerError,
     fetchingScheduler: settings.fetchingScheduler,
     fetchingSchedulerError: settings.fetchingSchedulerError,
 

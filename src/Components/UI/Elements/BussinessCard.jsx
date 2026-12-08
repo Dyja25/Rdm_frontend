@@ -1,4 +1,4 @@
-import React, { lazy, } from "react";
+import "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import BorderColorIcon from "@mui/icons-material/BorderColor";
@@ -6,7 +6,7 @@ import CardTravelIcon from "@mui/icons-material/CardTravel";
 import MonitorHeartIcon from "@mui/icons-material/MonitorHeart";
 import { Button, Badge } from "antd";
 // import { handleUpdateCustomerModal } from "../../../Containers/Customer/CustomerAction";
-import { MultiAvatar1 } from "../Elements";
+import MultiAvatar1 from "../Elements/MultiAvatar1.jsx";
 import { Title,  } from "./";
 
 const BussinessCard = (props) => {
@@ -49,11 +49,11 @@ const BussinessCard = (props) => {
   console.log(props.role);
   return (
     <>
-       <div class="w-[20%] block box-border flex-col rounded">
-        <div class="flex">
-        <div class="h-[9rem] w-[21vw] rounded p-1 m-1 mt-5 bg-white border-[2px] border-[#eeeeee] text-black">
-            <div class=" flex items-center flex-nowrap h-9">
-              <div class=" basis-1/4">
+       <div className="w-[20%] block box-border flex-col rounded">
+        <div className="flex">
+        <div className="h-[9rem] w-[21vw] rounded p-1 m-1 mt-5 bg-white border-[2px] border-[#eeeeee] text-black">
+            <div className=" flex items-center flex-nowrap h-9">
+              <div className=" basis-1/4">
                 <MultiAvatar1
                   primaryTitle={primaryTitle}
                   imgHeight={40}
@@ -75,7 +75,7 @@ const BussinessCard = (props) => {
                 </Title>
               </div>
             </div>
-            <div class=" flex w-full justify-around items-stretch mt-4">
+            <div className=" flex w-full justify-around items-stretch mt-4">
               <div>
                 <Button
                   style={{
@@ -122,12 +122,12 @@ const BussinessCard = (props) => {
                   <BorderColorIcon style={{ fontSize: "1rem" }} /> {/* )} */}
                 </Button>
               </div>
-              
+
             </div>
             <div>
                 <Button
                 type="primary"
-                  
+
                   // onClick={handleEdit}
                 >
                   Convert to Account

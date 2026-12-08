@@ -1,111 +1,29 @@
-import React from "react";
-import { Menu, Avatar } from "antd";
+import { Avatar, Dropdown } from "antd";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { UserOutlined, SafetyOutlined, LockOutlined, LogoutOutlined, DownOutlined } from "@ant-design/icons";
+import { useIntl } from "react-intl";
 import { base_url } from "../../Config/Auth";
-import { connect } from "react-redux";
-import { bindActionCreators } from "redux";
-import {
-  StyledDropdown,
-  StyledMenu,
-  StyledMenuItem
-} from "../../Components/UI/Antd";
-import { FormattedMessage } from "react-intl";
-import { ApplicationWrapper, MainWrapper } from "../../Components/UI/Layout";
 import { logout } from "../Auth/AuthAction";
+import { canAccessRoute } from "../../Helpers/Auth/routeAccess";
 
-const ProfileMenu = ({ onLogout }) => {
-  const navigate = useNavigate();
-
-  return (
-    <ApplicationWrapper>
-      <MainWrapper>
-        <StyledMenu>
-          <StyledMenuItem key="0">
-            <span onClick={() => navigate("/profile")}> <FormattedMessage
-              id="app.profile"
-              defaultMessage="Profile"
-            /></span>
-          </StyledMenuItem>
-
-          <StyledMenuItem key="2">
-            <span onClick={() => navigate("/Permissions")}>
-              {/* Permission */}
-               <FormattedMessage
-                                  id="app.permission"
-                                  defaultMessage="Permission"
-                                />
-              </span>
-          </StyledMenuItem>
-
-          <StyledMenuItem key="3">
-            <span onClick={() => navigate("/change-password")}>
-              {/* Change Password */}
-               <FormattedMessage
-                                  id="app.changepassword"
-                                  defaultMessage="Change Password"
-                                />
-            </span>
-          </StyledMenuItem>
-
-          <StyledMenuItem key="4">
-            <span onClick={onLogout}> <FormattedMessage
-                                  id="app.logout"
-                                  defaultMessage="Logout"
-                                /></span>
-          </StyledMenuItem>
-
-          <Menu.Divider />
-        </StyledMenu>
-      </MainWrapper>
-    </ApplicationWrapper>
-  );
-};
-
-
-const ProfileDropdown = () => {
+export default function ProfileDropdown() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-
-  const { userDetails } = useSelector((state) => state.auth);
-  const { fullName, imageId } = userDetails || {};
-
-  const handleLogout = () => {
-    dispatch(logout(navigate));
-  };
-
-  return (
-    <StyledDropdown
-      overlay={<ProfileMenu onLogout={handleLogout} />}
-      trigger={["click"]}
-    >
-      {imageId ? (
-        <img
-          src={`${base_url}/image/${imageId}`}
-          alt="profile"
-          style={{ width: 32, height: 32, borderRadius: "50%" }}
-        />
-      ) : (
-        <Avatar
-          size="large"
-          style={{
-            backgroundColor: "#1890ff",
-            color: "#fff",
-            cursor: "pointer",
-          }}
-        >
-          {fullName?.charAt(0).toUpperCase()}
-        </Avatar>
-      )}
-    </StyledDropdown>
-  );
-};
-
-const mapStateToProps = ({ auth }) => ({
-  userDetails: auth.userDetails
-});
-const mapDispatchToProps = dispatch => bindActionCreators({ logout }, dispatch);
-
-export default (
-  connect(mapStateToProps, mapDispatchToProps)(ProfileDropdown)
-);
+  const intl = useIntl();
+  const user = useSelector(state => state.auth.userDetails || {});
+  const label = (id, defaultMessage) => intl.formatMessage({ id, defaultMessage });
+  const items = [
+    { key: "/profile", icon: <UserOutlined />, label: label("app.profile", "Profiel") },
+    ...(canAccessRoute("/permissions", user) ? [{ key: "/permissions", icon: <SafetyOutlined />, label: label("app.permission", "Rechten") }] : []),
+    { key: "/change-password", icon: <LockOutlined />, label: label("app.changepassword", "Wachtwoord wijzigen") },
+    { type: "divider" },
+    { key: "logout", icon: <LogoutOutlined />, label: label("app.logout", "Uitloggen"), danger: true },
+  ];
+  return <Dropdown trigger={["click"]} placement="bottomRight" menu={{ items, onClick: ({ key }) => key === "logout" ? dispatch(logout(navigate)) : navigate(key) }}>
+    <button type="button" className="rdm-profile-trigger" aria-label="Profielmenu" aria-haspopup="menu">
+      <Avatar size={34} src={user.imageId ? `${base_url}/image/${user.imageId}` : undefined} icon={!user.fullName ? <UserOutlined /> : undefined}>{user.fullName?.charAt(0).toUpperCase()}</Avatar>
+      <DownOutlined />
+    </button>
+  </Dropdown>;
+}

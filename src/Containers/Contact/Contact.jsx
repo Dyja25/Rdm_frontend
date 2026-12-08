@@ -11,7 +11,7 @@ const ContactTable = lazy(() => import("./Child/ContactTable/ContactTable.jsx"))
 const PartnerTable =lazy(()=>import("./Child/PartnerTable/PartnerTable.jsx"));
 
 class Contact extends Component {
-  state = { currentData:undefined };
+  state = { currentData: undefined, currentPartnerData: "" };
 
 
   componentDidUpdate(prevProps) {
@@ -32,7 +32,6 @@ class Contact extends Component {
   this.setState({ currentData: value });
   };
 
-  state = { currentPartnerData: "" };
   handlePartnerClear = () => {
     this.setState({ currentPartnerData: "" });
  

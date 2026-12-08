@@ -1,13 +1,11 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
-import { Button, Switch, Tooltip, Icon } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import {
-  Spacer,
-  StyledLabel,
-} from "../../../../../../../Components/UI/Elements";
+import { Button, Tooltip } from "antd";
+import { Formik, Form, Field, FastField } from "formik";
+import Spacer from "../../../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { InputComponent } from "../../../../../../../Components/Forms/Formik/InputComponent";
 import { TextareaComponent } from "../../../../../../../Components/Forms/Formik/TextareaComponent";
 import * as Yup from "yup";
@@ -19,6 +17,7 @@ import { SelectComponent } from "../../../../../../../Components/Forms/Formik/Se
 // import dayjs from "dayjs";
 
 import { updateDocumentDetails } from "../../../../../../Profile/ProfileAction";
+import { tNow } from "../../../../../../../Language/useT";
 // import { profileReducer } from "../../../../ProfileReducer";
 
 function onChange(date) {}
@@ -87,7 +86,7 @@ class UpdatePersonalDetailsDocumentForm extends Component {
                   <FastField
                     name="idType"
                     type="text"
-                    //label="Type"
+                    //label={tNow("Type")}
                     label={
                       <FormattedMessage id="app.type" defaultMessage="Type" />
                     }
@@ -111,7 +110,7 @@ class UpdatePersonalDetailsDocumentForm extends Component {
                       type="text"
                       isColumn
                       width={"100%"}
-                      //label="Document ID number"
+                      //label={tNow("Documentnummer")}
                       label={
                         <FormattedMessage
                           id="app.idNo"
@@ -138,7 +137,7 @@ class UpdatePersonalDetailsDocumentForm extends Component {
 
                   <Field
                     name="documentTitle"
-                    //label="Name"
+                    //label={tNow("Naam")}
                     label={
                       <FormattedMessage
                         id="app.documentTitle"
@@ -152,7 +151,7 @@ class UpdatePersonalDetailsDocumentForm extends Component {
                   <Spacer />
                   <Field
                     name="documentDescription"
-                    //label="Description"
+                    //label={tNow("Omschrijving")}
                     label={
                       <FormattedMessage
                         id="app.documentDescription"

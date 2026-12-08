@@ -1,12 +1,13 @@
-import React, { Component } from 'react'
-import axios from 'axios';
-import { base_url } from "../../../../Config/Auth";
-import { BussinessCard } from "../../../../Components/UI/Elements";
+import { Component } from 'react';
+import 'axios';
+import "../../../../Config/Auth";
+import BussinessCard from "../../../../Components/UI/Elements/BussinessCard.jsx";
 
 class SingleVoIP extends Component {
     render() {
-        const { VoIP:sid } = this.props
-       
+        const user = this.props.voip || this.props.VoIP || {};
+        const sid = typeof user === "string" ? user : user.sid || user.voipId || "VoIP";
+
 
         return (
             // <>
@@ -18,7 +19,7 @@ class SingleVoIP extends Component {
                 // subtitle1={}
                 subtitle1Icon={'trophy'}
             // subtitle2={user.phoneNo || ' n/a'}
-            handlePreview={() => this.props.handleTeamDrawer(user, true)}
+            handlePreview={() => this.props.handleTeamDrawer?.(user, true)}
             // handleClick={() => history.push(`team/${user.userId}`)}
             />
             // </>

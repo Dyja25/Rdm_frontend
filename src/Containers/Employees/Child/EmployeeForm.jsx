@@ -1,31 +1,33 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Switch, Tooltip } from "antd";
+import { Alert, Button, Tooltip } from "antd";
 import { FormattedMessage } from "react-intl";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import { Spacer, StyledLabel } from "../../../Components/UI/Elements";
+import { Formik, Form, Field, FastField } from "formik";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../Components/UI/Elements/StyledLabel.jsx";
 import { InputComponent } from "../../../Components/Forms/Formik/InputComponent";
 import { SelectComponent } from "../../../Components/Forms/Formik/SelectComponent";
 import SearchSelect from "../../../Components/Forms/Formik/SearchSelect";
 import ButtonGroup from "antd/lib/button/button-group";
 import Upload from "../../../Components/Forms/Formik/Upload";
 import { Radio } from "antd";
-import { addEmployee, setClearbitData } from "../EmployeeAction";
-import Clearbit from "../../../Components/Forms/Autocomplete/Clearbit";
-import ProgessiveImage from "../../../Components/Utils/ProgressiveImage";
-import { base_url } from "../../../Config/Auth";
-import * as Yup from "yup";
+import { addEmployee } from "../EmployeeAction";
+import "../../../Components/Forms/Autocomplete/Clearbit";
+import "../../../Components/Utils/ProgressiveImage";
+import "../../../Config/Auth";
 import { FlexContainer } from "../../../Components/UI/Layout";
-import { DatePicker } from "antd";
+import { DatePicker } from "../../../Components/Forms/Formik/DatePicker";
+import { employeeSchema } from "../employeeValidation";
+import { getCountries, getCurrency } from "../../Auth/AuthAction";
 import dayjs from "dayjs";
-import LazySelect from "../../../Components/Forms/Formik/LazySelect";
+import "../../../Components/Forms/Formik/LazySelect";
 import {getDesignations} from "../../Settings/Designation/DesignationAction";
 import {getDepartments} from "../../Settings/Department/DepartmentAction";
 
+import { tNow } from "../../../Language/useT";
 const phoneRegExp = /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/;
 
-const documentSchema = Yup.object().shape({});
 
 class EmployeeForm extends Component {
   constructor(props) {
@@ -43,7 +45,9 @@ class EmployeeForm extends Component {
     this.setState({ workType: c });
   };
   render() {
-    const { addEmployee, addingEmployee } = this.props;
+    const { addEmployee, addingEmployee, addingEmployeeError } = this.props;
+    const loadingReferenceData = this.props.fetchingCountries || this.props.fetchingCurrency;
+    const missingReferenceData = !this.props.countries?.length || !this.props.currencies?.length;
     const { clearbit } = this.props;
     return (
       <>
@@ -57,7 +61,8 @@ class EmployeeForm extends Component {
             countryDialCode: "",
             countryDialCode1: "",
             phoneNo: "",
-            dateOfJoining: "",
+            dateOfJoining: null,
+            currency: "",
             mobileNo: "",
             country: "",
             // currencyName: "",
@@ -87,16 +92,19 @@ class EmployeeForm extends Component {
               },
             ],
           }}
-          // validationSchema={documentSchema}
-          onSubmit={(values, { resetForm }) => {
-            console.log({ ...values, job_type: this.state.active });
-            this.props.addEmployee({
+          validationSchema={employeeSchema}
+          onSubmit={(values, { setSubmitting }) => {
+            if (addingEmployee) { setSubmitting(false); return; }
+            return addEmployee({
               ...values,
+              firstName: values.firstName.trim(),
+              emailId: values.emailId.trim(),
+              dateOfJoining: values.dateOfJoining ? dayjs(values.dateOfJoining).format("YYYY-MM-DD") : null,
               job_type: this.state.active,
               employee_type: this.state.workType,
             });
 
-            resetForm();
+
           }}
         >
           {({
@@ -108,17 +116,19 @@ class EmployeeForm extends Component {
             values,
             ...rest
           }) => (
-            <Form className="form-background p-2">
-             <div style={{ display: "flex", justifyContent: "space-between",height: "70vh",paddingRight: "0.6em"  }}>
-                <div
-                  style={{
-                    height: "100%",
-                    width: "45%",
-                  }}
-                >
-                   <FlexContainer flexWrap="nowrap" alignItems="flex-start">
+            <Form className="form-background rdm-new-employee-form rdm-polished-form">
+              {!loadingReferenceData && missingReferenceData && <Alert
+                type="warning"
+                showIcon
+                message="Landen of valuta ontbreken"
+                description="De server levert geen landen of valuta aan. Deze gegevens zijn verplicht om een medewerker op te slaan. Vraag de beheerder om de stamgegevens te controleren. Je invoer blijft behouden."
+                action={<Button onClick={() => { this.props.getCountries(); this.props.getCurrency(); }}>Opnieuw laden</Button>}
+                style={{ marginBottom: 16 }}
+              />}
+             <div className="rdm-new-employee-grid"><section className="rdm-new-employee-section"><h3>{tNow("Persoonsgegevens")}</h3>
+                   <FlexContainer className="rdm-employee-name-layout" flexWrap="nowrap" alignItems="flex-start">
                   <FastField name="imageId" component={Upload} />
- <div style={{ marginLeft: "14px", width: "100%" }}>
+ <div className="rdm-employee-name-fields" style={{ marginLeft: "14px", width: "100%" }}>
                   <FlexContainer
                                         style={{
                                           width: "100%",
@@ -130,10 +140,10 @@ class EmployeeForm extends Component {
                      <div style={{ width: "50%" }}>
                       <FastField
                         name="salutation"
-                        placeholder="Select"
+                        placeholder={tNow("Selecteer")}
                         component={SelectComponent}
                         options={["Mr", "Mrs", "Miss"]}
-                        // label="Salutation"
+                        // label={tNow("Aanhef")}
                         label={<FormattedMessage
                           id="app.salutation"
                           defaultMessage="Salutation"
@@ -163,7 +173,7 @@ class EmployeeForm extends Component {
                         />}
                         component={InputComponent}
                         inlineLabel
-                       />                   
+                       />
                        </div>
                   </FlexContainer>
                   <Spacer />
@@ -188,7 +198,7 @@ class EmployeeForm extends Component {
           // outline: "none",
           // boxShadow: "none",
         }}
-                        //label="Middle Name"
+                        //label={tNow("Tussenvoegsel")}
                         label={<FormattedMessage
                           id="app.middleName"
                           defaultMessage="Middle Name"
@@ -196,7 +206,7 @@ class EmployeeForm extends Component {
                         component={InputComponent}
                         inlineLabel
                         />
-                     
+
                     </div>
                    <div style={{ width: "50%" }}>
                       <FastField
@@ -205,12 +215,12 @@ class EmployeeForm extends Component {
                         isColumn
                          className="w-full"
                             style={{width:"100%"}}
-                        //label="Last Name"
+                        //label={tNow("Achternaam")}
                         label={<FormattedMessage
                           id="app.lastname"
                           defaultMessage="Last Name"
                         />}
-                         
+
                         component={InputComponent}
                         inlineLabel
                         />
@@ -222,11 +232,11 @@ class EmployeeForm extends Component {
                   <div>
                     <Field
                       isRequired
-                      name="emailid"
+                      name="emailId"
                       type="text"
                       isColumn
                       width={"100%"}
-                      // label="Email"
+                      // label={tNow("E-mail")}
                       label={<FormattedMessage
                         id="app.emailid"
                         defaultMessage="Email"
@@ -243,7 +253,7 @@ class EmployeeForm extends Component {
                         isRequired
                         name="country"
                         isColumnWithoutNoCreate
-                        //label="Country"
+                        //label={tNow("Land")}
                         label={<FormattedMessage
                           id="app.country"
                           defaultMessage="Country"
@@ -253,7 +263,7 @@ class EmployeeForm extends Component {
                         //   value: this.props.user.currency,
                         // }}
                         selectType="country"
-                        placeholder="Country"
+                        placeholder={tNow("Land")}
                         component={SearchSelect}
                         inlineLabel
                       />
@@ -262,19 +272,19 @@ class EmployeeForm extends Component {
                       <Field
                         name="currency"
                         isColumnWithoutNoCreate
-                        placeholder="Currency"
-                       
+                        placeholder={tNow("Valuta")}
+
                         label={<FormattedMessage
                           id="app.currency"
                           defaultMessage="Currency"
                         />}
-                  
+
                         isColumn
                         selectType="currencyName"
                         isRequired
                         component={SearchSelect}
                         // options={Array.isArray(currency) ? currency : []}
-                      
+
                       />
                     </div>
                   </FlexContainer>
@@ -285,13 +295,13 @@ class EmployeeForm extends Component {
                       <Field
                         name="countryDialCode"
                         isColumnWithoutNoCreate
-                        //label="Mobile #"
+                        //label={tNow("Mobiel")}
                         label={<FormattedMessage
                           id="app.mobile#"
                           defaultMessage="Mobile #"
                         />}
                         isColumn
-                       
+
                         selectType="dialCode"
                         component={SearchSelect}
                         inlineLabel
@@ -305,7 +315,7 @@ class EmployeeForm extends Component {
                         //   id="app.mobileNo"
                         //   defaultMessage="Mobile #"
                         // />}
-                        placeholder="Mobile #"
+                        placeholder={tNow("Mobiel")}
                         component={InputComponent}
                         inlineLabel
                         width={"100%"}
@@ -320,13 +330,13 @@ class EmployeeForm extends Component {
                       <Field
                         name="countryDialCode1"
                         isColumnWithoutNoCreate
-                        //label="Work #"
+                        //label={tNow("Werktelefoon")}
                         label={<FormattedMessage
                           id="app.phone#"
                           defaultMessage="phone#"
                         />}
                         isColumn
-                      
+
                         selectType="dialCode"
                         component={SearchSelect}
                         inlineLabel
@@ -336,7 +346,7 @@ class EmployeeForm extends Component {
                       <Field
                         type="text"
                         name="phoneNo"
-                        placeholder="Phone #"
+                        placeholder={tNow("Telefoon")}
                         // label={<FormattedMessage
                         //   id="app.phoneNo"
                         //   defaultMessage="Phone No"
@@ -351,14 +361,7 @@ class EmployeeForm extends Component {
                   <Spacer />
 
                   <div style={{ width: "100%" }}>
-                    <StyledLabel><FormattedMessage
-                      id="app.dateofjoining"
-                      defaultMessage=" Date Of Joining"
-                    />
-                      {/* Date Of Joining */}
-                    </StyledLabel>
                     <Field
-                      isRequired
                       name="dateOfJoining"
                       label={<FormattedMessage
                         id="app.dateOfJoining"
@@ -366,30 +369,22 @@ class EmployeeForm extends Component {
                       />}
                       isColumn
                       component={DatePicker}
-                      defaultValue={dayjs("2020-01-01")}
-                       style={{                
+                      value={values.dateOfJoining}
+                       style={{
                         width: "100%",
                        }}
                     />
                   </div>
-                </div>
-
-                <div
-                  style={{
-                    width: "45%",
-                     }}
-                >
-                  <Field
-                    name="reportingManager"
+                </section><section className="rdm-new-employee-section"><h3>{tNow("Dienstverband")}</h3><Field name="reportingManager"
                     isColumnWithoutNoCreate
                     selectType="user"
-                    //label="Reporting Manager"
+                    //label={tNow("Leidinggevende")}
                     label={<FormattedMessage
                       id="app.reportingManager"
                       defaultMessage="Reporting Manager"
                     />}
                     component={SearchSelect}
-                   
+
                     isColumn
                    // value={values.reportingManager}
                     // defaultValue={{
@@ -401,7 +396,7 @@ class EmployeeForm extends Component {
                    <Spacer style={{ marginTop: "1.5625em" }} />
                   <Field
                     name="designationTypeId"
-                    //label="Designation"
+                    //label={tNow("Functietitel")}
                     label={<FormattedMessage
                       id="app.designation"
                       defaultMessage="Designation"
@@ -418,7 +413,7 @@ class EmployeeForm extends Component {
                   {/* <FastField
                       name="department"
                       type="text"
-                      label="Function"
+                      label={tNow("Functie")}
                       options={["Hr"]}
                       component={SelectComponent}
                       inlineLabel
@@ -427,18 +422,18 @@ class EmployeeForm extends Component {
                       style={{
                         flexBasis: "80%",
                         height: "2.0625em",
- 
+
                       }}
                     /> */}
 
                   <Field
                     name="departmentId"
-                    // label="Function"
+                    // label={tNow("Functie")}
                     label={<FormattedMessage
                       id="app.department"
                       defaultMessage="Department"
                     />}
-                    // placeholder="Select"
+                    // placeholder={tNow("Selecteer")}
                     // optionLabel="departmentName"
                     // optionValue="departmentName"
                     // url={`${base_url}/department`}
@@ -455,7 +450,7 @@ class EmployeeForm extends Component {
                   <FastField
                     name="level"
                     type="level"
-                    // label="Level"
+                    // label={tNow("Niveau")}
                     label={<FormattedMessage
                       id="app.level"
                       defaultMessage="Level"
@@ -469,7 +464,7 @@ class EmployeeForm extends Component {
                 <Spacer style={{ marginTop: "1.5625em" }} />
                   <Field
                     name="workplace"
-                    // label="Work place"
+                    // label={tNow("Werkplek")}
                     label={<FormattedMessage
                       id="app.workplace"
                       defaultMessage="Work place"
@@ -488,25 +483,7 @@ class EmployeeForm extends Component {
                       {/* Job Type */}
 
                     </StyledLabel>
-                    <ButtonGroup name="job_type">
-                      <StatusIcon
-                        color="blue"
-                        type="Full Time"
-                        iconType="fa-hourglass-start"
-                        tooltip="Full Time"
-                        status={this.state.active}
-                        onClick={() => this.glassButtoClick("Full Time")}
-                      />
-
-                      <StatusIcon
-                        type="Part Time"
-                        name="icon1"
-                        iconType="fa-hourglass-half"
-                        tooltip="Part Time"
-                        status={this.state.active}
-                        onClick={() => this.glassButtoClick("Part Time")}
-                      />
-                    </ButtonGroup>
+                    <Radio.Group optionType="button" buttonStyle="solid" value={this.state.active} onChange={event => this.glassButtoClick(event.target.value)} options={[{ value: "Full Time", label: tNow("Voltijd") }, { value: "Part Time", label: tNow("Deeltijd") }]} />
                   </div>
                   <Spacer />
                   <div>
@@ -576,14 +553,15 @@ class EmployeeForm extends Component {
                       </Radio>&nbsp;&nbsp; */}
                     </Radio.Group>
                   </div>
-                </div>
-              </div>
+                </section></div>
               <Spacer style={{marginTop:"1.25em"}}/>
+              {addingEmployeeError && <Alert type="error" showIcon message="Medewerker opslaan is mislukt. Je invoer is behouden." />}
               <FlexContainer justifyContent="flex-end">
                 <Button
                   htmlType="submit"
                   type="primary"
-                  Loading={addingEmployee}
+                  loading={addingEmployee || isSubmitting}
+                  disabled={loadingReferenceData || missingReferenceData}
                 >
                   {/* Submit */}
 
@@ -604,7 +582,12 @@ class EmployeeForm extends Component {
 
 const mapStateToProps = ({ auth, employee,designations,departments }) => ({
   userDetails: auth.userDetails,
+  countries: auth.countries,
+  currencies: auth.currencies,
+  fetchingCountries: auth.fetchingCountries,
+  fetchingCurrency: auth.fetchingCurrency,
   addingEmployee: employee.addingEmployee,
+  addingEmployeeError: employee.addingEmployeeError,
   departmentId:departments.departmentId,
   designationTypeId:designations.designationTypeId,
 });
@@ -612,6 +595,8 @@ const mapStateToProps = ({ auth, employee,designations,departments }) => ({
 const mapDispatchToProps = (dispatch) =>
   bindActionCreators({
      addEmployee,
+     getCountries,
+     getCurrency,
      getDesignations,
       getDepartments,
   }, dispatch);

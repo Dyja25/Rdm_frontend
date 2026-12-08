@@ -1,36 +1,43 @@
-import axios from 'axios';
-import { UNAUTH_USER, LOGOUT } from '../../Containers/Auth/AuthTypes';
+import axios from "axios";
+import { LOGOUT } from "../../Containers/Auth/AuthTypes";
+import { base_url } from "../../Config/Auth";
+import { createAuthenticationErrorHandler } from './sessionRecovery';
 
-export default {
-    setupInterceptors: (store) => {
-        console.log('inside setupinterseptor')
-        // axios.interceptors.request.use(request => {
-        //   console.log('Starting Request', request)
-        //   if(true){
-        //     console.log('asfkjahslfjaksfk')
-        //     return window.location.href = '/login'
-        //   }
-        //   return request
-        // })
+export const isAuthenticationFailure = (error) => error?.response?.status === 401;
 
-        // axios.interceptors.response.use(response => {
-        //     console.log('Response:', response)
-        //     return response
-        // })
-        // Add a response interceptor
-        axios.interceptors.response.use(function (response) {
-            console.log(response)
-            return response;
-        }, function (error) {
-            console.log( error)
-            //catches if the session ended!
-            if ( error.response.status == 401) {
-                console.log("EXPIRED TOKEN!");
-                sessionStorage.clear();
-                store.dispatch({ type: LOGOUT });
-            }
-            return Promise.reject(error);
+let installedInterceptor;
+
+export const setupInterceptors = (store) => {
+  if (installedInterceptor !== undefined) return installedInterceptor;
+
+  // Keep this client separate so checking a failed session cannot recurse through
+  // the application's own response interceptor.
+  const sessionClient = axios.create();
+  const recoverAuthenticationError = createAuthenticationErrorHandler({
+    apiBaseUrl: base_url,
+    readToken: () => sessionStorage.getItem('token'),
+    validateSession: async (token) => {
+      try {
+        const { data } = await sessionClient.get(`${base_url}/employee/profile`, {
+          headers: { Authorization: `Bearer ${token}` }, timeout: 15000,
         });
+        return data?.userId && data?.organizationId ? 'valid' : 'unknown';
+      } catch (error) {
+        return isAuthenticationFailure(error) ? 'expired' : 'unknown';
+      }
+    },
+    onSessionExpired: () => {
+      sessionStorage.clear();
+      store.dispatch({ type: LOGOUT });
+      if (window.location.pathname !== '/login') window.location.assign('/login?reason=session-expired');
+    },
+  });
 
-    }
+  installedInterceptor = axios.interceptors.response.use(
+    (response) => response,
+    recoverAuthenticationError,
+  );
+  return installedInterceptor;
 };
+
+export default { setupInterceptors };

@@ -2,7 +2,8 @@ import React from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Tag, Input, Tooltip} from "antd";
-import { ViewEditCard, Title } from "../../../../../Components/UI/Elements";
+import ViewEditCard from "../../../../../Components/UI/Elements/ViewEditCard.jsx";
+import Title from "../../../../../Components/UI/Elements/Title.jsx";
 import {
   addTopicByPartnerId,
   getTopicsByPartnerId,

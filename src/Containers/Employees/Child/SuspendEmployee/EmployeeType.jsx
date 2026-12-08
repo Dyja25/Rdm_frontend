@@ -1,11 +1,12 @@
-import React, { Component } from "react";
-import { Switch, Checkbox, Popconfirm, message, Select } from "antd";
+import { Component } from "react";
+import { Switch, Popconfirm } from "antd";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 // import { handleLeadsConvertModal } from "../../LeadsAction";
 
-import { getEmployeelist, employeeStatus } from "../../EmployeeAction";
+import { employeeStatus } from "../../EmployeeAction";
 
+import { tNow } from "../../../../Language/useT";
 class EmployeeType extends Component {
   constructor(props) {
       super(props);
@@ -34,13 +35,13 @@ class EmployeeType extends Component {
           <>
               <div>
                   <Popconfirm
-                      title="Do you want to change?"
+                      title={tNow("Wil je dit wijzigen?")}
                       onConfirm={() => {
                           this.onChange();
                       }}
                       onCancel={null}
-                      okText="Ok"
-                      cancelText="Cancel"
+                      okText={tNow("OK")}
+                      cancelText={tNow("Annuleren")}
                   >
                       <Switch
                           checked={this.state.empTyp}

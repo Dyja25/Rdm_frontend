@@ -1,14 +1,14 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { StyledTable } from "../../../../../../../Components/UI/Antd";
 // import { getAllRecruitmentDetailsByOppId } from "../../../../../OpportunityAction";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
-import { BundleLoader } from "../../../../../../../Components/Placeholder";
+import "../../../../../../../Components/Placeholder";
 import { Button, Progress, Tooltip } from "antd";
 // import {FileExcelOutlined,FilePdfOutlined}  from '@ant-design/icons';
 import { FlexContainer } from "../../../../../../../Components/UI/Layout";
-import { Spacer } from "../../../../../../../Components/UI/Elements";
+import Spacer from "../../../../../../../Components/UI/Elements/Spacer.jsx";
 import jsPDF from "jspdf";
 import "jspdf-autotable";
 import styled from "styled-components";
@@ -166,32 +166,28 @@ class SummaryTable extends Component {
         width: "2%",
       },
       {
-        title: "Requirement",
-        title: <FormattedMessage
+          title: <FormattedMessage
           id="app.requirementName"
           defaultMessage="Requirement"
         />,
         dataIndex: "requirementName",
       },
       {
-        title: "# Positions",
-        title: <FormattedMessage
+          title: <FormattedMessage
           id="app.number"
           defaultMessage="# Positions"
         />,
         dataIndex: "number",
       },
       {
-        title: "Sponsor",
-        title: <FormattedMessage
+          title: <FormattedMessage
           id="app.sponserName"
           defaultMessage="Sponsor"
         />,
         dataIndex: "sponserName",
       },
       {
-        title: "Filled",
-        title: <FormattedMessage
+          title: <FormattedMessage
           id="app.closedPosition"
           defaultMessage="Filled"
         />,

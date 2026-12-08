@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
@@ -7,16 +7,12 @@ import {
   StyledTable,
   StyledPopconfirm,
 } from "../../../../../../../Components/UI/Antd";
-import { BundleLoader } from "../../../../../../../Components/Placeholder";
+import "../../../../../../../Components/Placeholder";
 import { handleUpdateEmploymentModal } from "../../../../../../Profile/ProfileAction";
 // import { handleEmploymentModal } from "../../../../ProfileAction";
 // import AddEmploymentModal from "./AddEmploymentModal";
 // import { profileReducer } from "../../../../ProfileReducer";
-import {
-  getEmploymentDetails,
-  setEditEmployment,
-  deleteDocument,
-} from "../../../../../../Profile/ProfileAction";
+import { getEmploymentDetails, setEditEmployment } from "../../../../../../Profile/ProfileAction";
 // import EditEmailForm from "../../../../../Settings/Email/Child/EditEmailForm"
 import UpdateEmploymentModal from "./UpdateEmploymentModal";
 import dayjs from "dayjs";
@@ -26,6 +22,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import { base_url } from "../../../../../../../Config/Auth";
 import { deleteEmploymentTable } from "../../../../../../Profile/ProfileAction";
 import APIFailed from "../../../../../../../Helpers/ErrorBoundary/APIFailed";
+import { tNow } from "../../../../../../../Language/useT";
 class EmploymentTable extends Component {
   // constructor(props) {
   //     super(props);
@@ -57,7 +54,7 @@ class EmploymentTable extends Component {
     // const { emailCredential, fetchingEmailCredential } = this.props;
     const columns = [
       {
-        // title: "Company Name",
+        // title: tNow("Bedrijfsnaam"),
         title: <FormattedMessage
           id="app.companyname"
           defaultMessage="Company Name"
@@ -66,7 +63,7 @@ class EmploymentTable extends Component {
         // width: "35%"
       },
       {
-        //title: "Designation",
+        //title: tNow("Functietitel"),
         title: <FormattedMessage
           id="app.designation"
           defaultMessage="Designation"
@@ -74,7 +71,7 @@ class EmploymentTable extends Component {
         dataIndex: "designation",
       },
       {
-        //title: "Start Date",
+        //title: tNow("Startdatum"),
         title: <FormattedMessage
           id="app.startdate"
           defaultMessage="Start Date"
@@ -85,7 +82,7 @@ class EmploymentTable extends Component {
         },
       },
       {
-        //title: "End Date",
+        //title: tNow("Einddatum"),
         title: <FormattedMessage
           id="app.enddate"
           defaultMessage="End Date"
@@ -97,7 +94,7 @@ class EmploymentTable extends Component {
       },
       //combine and show salary +curr+type
       {
-        // title: "Salary",
+        // title: tNow("Salaris"),
          title: <FormattedMessage
           id="app.salary"
           defaultMessage="Salary"
@@ -110,7 +107,7 @@ class EmploymentTable extends Component {
       },
 
       {
-        //title: "Description",
+        //title: tNow("Omschrijving"),
         title: <FormattedMessage
           id="app.description"
           defaultMessage="Description"
@@ -147,7 +144,7 @@ class EmploymentTable extends Component {
         render: (name, item, i) => {
           return (
             <StyledPopconfirm
-              title="Do you want to delete?"
+              title={tNow("Wil je dit verwijderen?")}
               onConfirm={() => deleteEmploymentTable(item.id)}
             >
               <DeleteIcon  style={{ cursor: "pointer", color: "red" }} />

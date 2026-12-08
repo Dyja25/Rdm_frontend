@@ -1,21 +1,21 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Select,  Tag, Switch } from "antd";
+import { Button, Select } from "antd";
 import { FormattedMessage } from "react-intl";
-import { Formik, Form, FastField, Field, FieldArray } from "formik";
+import { Formik, Form, FastField, Field } from "formik";
 import * as Yup from "yup";
-import { Spacer } from "../../../../Components/UI/Elements";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
 import SearchSelect from "../../../../Components/Forms/Formik/SearchSelect";
 import { InputComponent } from "../../../../Components/Forms/Formik/InputComponent";
 import { SelectComponent } from "../../../../Components/Forms/Formik/SelectComponent";
 import { updateContact } from "../../ContactAction";
 import Upload from "../../../../Components/Forms/Formik/Upload";
-import { StyledLabel } from "../../../../Components/UI/Elements";
+import "../../../../Components/UI/Elements/StyledLabel.jsx";
 import { FlexContainer } from "../../../../Components/UI/Layout";
 import { TextareaComponent } from "../../../../Components/Forms/Formik/TextareaComponent";
-import { DatePicker } from "../../../../Components/Forms/Formik/DatePicker";
-import dayjs from "dayjs";
+import "../../../../Components/Forms/Formik/DatePicker";
+import "dayjs";
 import { getDesignations } from "../../../Settings/Designation/DesignationAction";
 import { getDepartments } from "../../../Settings/Department/DepartmentAction";
 
@@ -402,7 +402,7 @@ class UpdateContactForm extends Component {
                     </div>
                   </FlexContainer>
 
-                 
+
                   <Spacer />
                   <FlexContainer justifyContent="space-between">
                     <div style={{ width: "100%" }}>
@@ -433,10 +433,10 @@ class UpdateContactForm extends Component {
                     width={"100%"}
                     isColumn
                     component={TextareaComponent}
-                  />                 
-                  
+                  />
+
                 </div>
-                
+
                 <div
                   style={{
                     height: "70%",
@@ -530,7 +530,7 @@ class UpdateContactForm extends Component {
                       inlineLabel
                     />
                   </div>
-                 
+
                   <Spacer style={{ marginTop: "1.25em" }} />
                   <Field
                     name="address[0].address1"
@@ -546,8 +546,8 @@ class UpdateContactForm extends Component {
                     width="100%"
                   />
                   <Spacer />
-                  <FlexContainer justifyContent="space-between"> 
-                  <div style={{ width: "47%" }}>  
+                  <FlexContainer justifyContent="space-between">
+                  <div style={{ width: "47%" }}>
                   <Field
                   //  label="House No"
                     label={

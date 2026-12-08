@@ -1,6 +1,6 @@
 
-import React, { Component } from 'react';
-import { Badge,  Tooltip, Popover } from 'antd';
+import { Component } from 'react';
+import { Popover } from 'antd';
 
 class AddPopover extends Component {
     render() {

@@ -1,11 +1,12 @@
-import React, { useEffect, useState,useMemo,lazy } from "react";
+import React, { lazy } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { base_url } from "../../../Config/Auth";
 import NoteAddIcon from '@mui/icons-material/NoteAdd';
-import { Button, Tooltip, Popover } from "antd";
+import { Button, Tooltip, message } from "antd";
+import { authenticatedDownload } from "../../../Components/Utils/authenticatedDownload";
 import { FlexContainer } from "../../../Components/UI/Layout";
-import { TextInput } from "../../../Components/UI/Elements";
+import "../../../Components/UI/Elements/TextInput.jsx";
 import { StyledSelect } from "../../../Components/UI/Antd";
 import { FormattedMessage } from "react-intl";
 const CustomerShareForm=lazy(()=> import("./CustomerShareForm"));
@@ -13,6 +14,12 @@ const CustomerShareForm=lazy(()=> import("./CustomerShareForm"));
 const Option = StyledSelect.Option;
 
 class CustomerActionRight extends React.Component {
+  exportCustomers = async () => {
+    try {
+      await authenticatedDownload(`${base_url}/excel/export/user/customer/${this.props.userId}`, "customers.xlsx");
+      message.success("Klantenexport is gedownload.");
+    } catch (error) { message.error(error.message || "Export mislukt."); }
+  };
   // componentDidMount() {
   //   this.props.getUsers();
   // }
@@ -37,13 +44,11 @@ class CustomerActionRight extends React.Component {
          )}
       &nbsp;
       &nbsp;
-      {role == "ADMIN" && ( 
+      {role == "ADMIN" && (
         <Tooltip placement="left" title="XL">
 
-            <a href={`${base_url}/excel/export/user/customer/${userId}`}>
-            <NoteAddIcon/>
-            </a>
-    
+            <Button type="text" aria-label="Klanten exporteren" icon={<NoteAddIcon/>} onClick={this.exportCustomers} />
+
          </Tooltip>
       )}
         &nbsp;
@@ -60,7 +65,7 @@ class CustomerActionRight extends React.Component {
             {/* Add */}
             <FormattedMessage id="app.add" defaultMessage="Add" />
           </Button>
-           )} 
+           )}
         </Tooltip>
       </FlexContainer>
     );

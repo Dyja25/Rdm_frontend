@@ -1,46 +1,24 @@
-import React from "react";
-import PropTypes from "prop-types";
-import styled from "styled-components";
-import Tooltip from "antd/lib/tooltip";
-
-// 👉 import * as MUI icons
-import * as MuiIcons from "@mui/icons-material";
-
-const StyledIconWrapper = styled.span`
-  font-size: ${(props) => props.size || "1.5625em"};
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+import { Tooltip } from 'antd';
+import { ApiOutlined, AppstoreOutlined, ArrowLeftOutlined, CloseOutlined, DeleteOutlined, EditOutlined, EnvironmentOutlined, GlobalOutlined, PlusOutlined, QuestionCircleOutlined, TableOutlined } from '@ant-design/icons';
+const icons = { api: ApiOutlined, edit: EditOutlined, delete: DeleteOutlined, arrowback: ArrowLeftOutlined, environment: EnvironmentOutlined, plus: PlusOutlined, add: PlusOutlined, close: CloseOutlined, 'appstore-o': AppstoreOutlined, table: TableOutlined, global: GlobalOutlined };
+const StyledIconButton = styled.button`
+  font-size: ${(props) => props.$size || '1.5625em'};
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 4px;
+  border-radius: 4px;
+  &:focus-visible { outline: 2px solid #3C56A6; outline-offset: 2px; }
 `;
-
-const ActionIcon = (props) => {
-  const { tooltipTitle, iconType, handleIconClick, size, ...rest } = props;
-
-  // convert "edit" → "Edit"
-  const iconName =
-    iconType.charAt(0).toUpperCase() + iconType.slice(1);
-
-  const IconComponent = MuiIcons[iconName];
-
-  if (!IconComponent) {
-    console.warn(`MUI icon "${iconName}" not found`);
-    return null;
-  }
-
-  return (
-    <Tooltip title={tooltipTitle || ""}>
-      <StyledIconWrapper onClick={handleIconClick} size={size}>
-        <IconComponent fontSize="inherit" {...rest} />
-      </StyledIconWrapper>
-    </Tooltip>
-  );
-};
-
-ActionIcon.propTypes = {
-  tooltipTitle: PropTypes.string,
-  iconType: PropTypes.string, // "edit", "delete", "add"
-  handleIconClick: PropTypes.func,
-  size: PropTypes.string,
-};
-
-export default ActionIcon;
+export default function ActionIcon({ tooltipTitle, iconType = '', handleIconClick, size, ...rest }) {
+  const IconComponent = icons[String(iconType).toLowerCase()] || QuestionCircleOutlined;
+  const label = typeof tooltipTitle === 'string' ? tooltipTitle : iconType || 'Actie';
+  return <Tooltip title={tooltipTitle || ''}><StyledIconButton type="button" aria-label={label} onClick={handleIconClick} $size={size}><IconComponent {...rest} /></StyledIconButton></Tooltip>;
+}
+ActionIcon.propTypes = { tooltipTitle: PropTypes.node, iconType: PropTypes.string, handleIconClick: PropTypes.func, size: PropTypes.oneOfType([PropTypes.string, PropTypes.number]) };

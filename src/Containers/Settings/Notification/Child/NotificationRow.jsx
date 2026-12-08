@@ -1,27 +1,28 @@
-import React, { Component } from 'react';
+import { Component } from 'react';
 import PropTypes from "prop-types";
 import { Switch } from "antd";
-import { FlexContainer } from "../../../../Components/UI/Layout";
-import { SubTitle } from "../../../../Components/UI/Elements";
 
+// These preferences are not connected to the backend yet, so the switch is read-only
+// unless a caller passes an onChange handler.
 class NotificationRow extends Component {
     render() {
         const { label, enabled, onChange } = this.props;
         return (
-            <FlexContainer flexWrap='nowrap' style={{ marginBottom: 10 }}>
-                <SubTitle style={{ flexBasis: '30%' }}>{label || ''}</SubTitle>
+            <div className="rdm-setting-row">
+                <span className="rdm-setting-row-label">{label || ''}</span>
                 <Switch
                     checked={enabled || false}
-                    onChange={onChange || null}
-                    checkedChildren="Yes"
-                    unCheckedChildren="No"
+                    onChange={onChange}
+                    disabled={!onChange}
+                    checkedChildren="Aan"
+                    unCheckedChildren="Uit"
                 />
-            </FlexContainer>
+            </div>
         );
     }
 }
 NotificationRow.propTypes = {
-    label: PropTypes.string,
+    label: PropTypes.node,
     enabled: PropTypes.bool,
     onChange: PropTypes.func,
 }

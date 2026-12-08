@@ -1,11 +1,11 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button, Switch } from "antd";
 import { FormattedMessage } from "react-intl";
 import { Formik, Form, Field, FieldArray, FastField } from "formik";
 import * as Yup from "yup";
-import { Spacer } from "../../../Components/UI/Elements";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
 import SearchSelect from "../../../Components/Forms/Formik/SearchSelect";
 import AddressFieldArray from "../../../Components/Forms/Formik/AddressFieldArray.jsx";
 
@@ -13,11 +13,11 @@ import {
   addPartner,
   // setClearbitData,
   //  getAccounts,
-} from "../PartnerAction"; 
+} from "../PartnerAction";
 import { FlexContainer } from "../../../Components/UI/Layout";
 import { TextareaComponent } from "../../../Components/Forms/Formik/TextareaComponent";
 import { InputComponent } from "../../../Components/Forms/Formik/InputComponent";
-import { StyledLabel } from "../../../Components/UI/Elements";
+import StyledLabel from "../../../Components/UI/Elements/StyledLabel.jsx";
 
 /**
  * yup validation scheme for creating a account
@@ -112,7 +112,7 @@ class PartnerForm extends Component {
             values,
             ...rest
           }) => (
-            <Form className="form-background">
+            <Form className="form-background rdm-polished-form">
               <div style={{ display: "flex", justifyContent: "space-between",height: "70vh",paddingRight: "0.6em" }}>
                 <div
                   style={{
@@ -168,9 +168,9 @@ class PartnerForm extends Component {
                       name="sectorId"
                       isColumnWithoutNoCreate
                       selectType="sectorName"
-                      
 
-                      
+
+
 
                       // label="Sectors"
                       label={
@@ -220,7 +220,7 @@ class PartnerForm extends Component {
                         name="countryDialCode"
                         isColumnWithoutNoCreate
                         selectType="dialCode"
-                       
+
                         label={
                           <FormattedMessage
                             id="app.mobile#"
@@ -250,7 +250,7 @@ class PartnerForm extends Component {
                         component={InputComponent}
                         inlineLabel
                         width={"100%"}
-                       />                   
+                       />
                         </div>
                   </FlexContainer>
 
@@ -304,7 +304,7 @@ class PartnerForm extends Component {
                         isColumn
                         width="100%"
                         />
-                    </div> 
+                    </div>
                     <Spacer />
                   <FlexContainer justifyContent="space-between">
                     <div style={{ width: "47%" }}>
@@ -375,7 +375,7 @@ class PartnerForm extends Component {
                 <StyledLabel>Status</StyledLabel>
                 &nbsp;&nbsp;
                 <Switch
-                  
+
                   checked={this.state.documentStatus}
                   onChange={this.handleDocumentStatus}
                   checkedChildren="Approved"
@@ -427,7 +427,7 @@ class PartnerForm extends Component {
                         width="100%"
                         />
                     </div> */}
-                    
+
                   </FlexContainer>
                   <Spacer />
                   {/* <FlexContainer justifyContent="space-between">
@@ -464,9 +464,9 @@ class PartnerForm extends Component {
                         />
                     </div>
                   </FlexContainer> */}
-               
 
-                
+
+
                  </div>
               </div>
               <Spacer style={{marginTop:"1.25em"}}/>
@@ -477,7 +477,7 @@ class PartnerForm extends Component {
                   loading={addingPartner}
                 >
                   <FormattedMessage id="app.create" defaultMessage="Create" />
-                  {/*                     
+                  {/*
                     Create */}
                 </Button>
               </FlexContainer>

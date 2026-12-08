@@ -1,10 +1,10 @@
-import React from "react";
+import "react";
 import { useNavigate } from "react-router-dom";
 import { FlexContainer } from "../../../../Components/UI/Layout";
-import { Button, Tooltip } from "antd";
+import "antd";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { BackwardOutlined } from "@ant-design/icons";
+import "@ant-design/icons";
 import { FormattedMessage } from "react-intl";
 import { ActionIcon } from "../../../../Components/Utils";
 
@@ -28,7 +28,7 @@ function ContactDetailActionLeft (props) {
     );
 
 }
-const mapStateToProps = ({ }) => ({});
+const mapStateToProps = (_unused) => ({});
 
 const mapDispatchToProps = (dispatch) => bindActionCreators({}, dispatch);
 

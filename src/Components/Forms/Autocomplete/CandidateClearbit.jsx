@@ -1,8 +1,10 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import axios from "axios";
 import { get } from "lodash";
 import { base_url } from "../../../Config/Auth";
-import { ValidationError, StyledLabel, StyledAsync } from "../../UI/Elements";
+import ValidationError from "../../UI/Elements/ValidationError";
+import StyledLabel from "../../UI/Elements/StyledLabel.jsx";
+import StyledAsync from "../../UI/Elements/StyledAsync.jsx";
 import { FlexContainer } from "../../UI/Layout";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
@@ -22,8 +24,8 @@ class OrderClearbit extends Component {
   //         value: opt.fullName,
   //         candidateId: opt.candidateId,
   //         fullName: opt.fullName,
-         
-        
+
+
   //       }));
   //     })
   //     .catch((err) => console.log(err));
@@ -57,7 +59,7 @@ class OrderClearbit extends Component {
   handleOnChange = (option) => {
     this.props.form.setFieldValue("candidateId", option.value);
     this.props.form.setFieldValue("fullName", option.fullName);
- 
+
   };
 
   handleBlur = (option) => {

@@ -1,15 +1,17 @@
-import React, { useEffect, useState, lazy, Suspense } from "react";
+import { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { handleSequenceModal } from "../../../../Settings/SettingsAction";
-import { Icon, Switch, Button, Popconfirm } from "antd";
+import { Switch, Button, Popconfirm } from "antd";
 import { FlexContainer, MainWrapper } from "../../../../../Components/UI/Layout";
-import { StyledLabel,Spacer } from "../../../../../Components/UI/Elements";
+import StyledLabel from "../../../../../Components/UI/Elements/StyledLabel.jsx";
+import Spacer from "../../../../../Components/UI/Elements/Spacer.jsx";
 import { addingCommunicationAccess,getCommunicationAccess } from "../../../../Settings/SettingsAction";
 import AddSequenceModal from "./AddSequenceModal";
 import SequenceTable from "./SequenceTable";
 
 
+import { tNow } from "../../../../../Language/useT";
 function JobPortalForm(props) {
     useEffect(() => {
         props.getCommunicationAccess(props.orgId);
@@ -18,7 +20,7 @@ function JobPortalForm(props) {
       const { emailCustomerInd } = props.communicationAccess;
       console.log(emailCustomerInd);
       const [toggle, setToggle] = useState(emailCustomerInd)
- 
+
   function handleEmailClick(checked) {
     console.log(emailCustomerInd);
     if (emailCustomerInd) {
@@ -27,7 +29,7 @@ function JobPortalForm(props) {
         ...props.communicationAccess,
          orgId: props.orgId,
          emailCustomerInd:emailCustomerInd? false : true,
-        
+
       }, );
       setToggle( emailCustomerInd ? false : true);
     } else {
@@ -38,17 +40,11 @@ function JobPortalForm(props) {
         emailCustomerInd:emailCustomerInd? false : true,
           }, props.orgId);
           setToggle(emailCustomerInd ? false : true);
-      
+
     }
 
   }
-  function handleCancel() {
-    if (emailCustomerInd) {
-      setToggle(true);
-    } else {
-      setToggle(false);
-    }
-  }
+
 
   const { emailJobDesInd } = props.communicationAccess;
   console.log(emailJobDesInd);
@@ -63,7 +59,7 @@ if (emailJobDesInd) {
     ...props.communicationAccess,
      orgId: props.orgId,
      emailJobDesInd:emailJobDesInd? false : true,
-    
+
   }, );
   setemailJobDesInd( emailJobDesInd ? false : true);
 } else {
@@ -74,17 +70,11 @@ if (emailJobDesInd) {
     emailJobDesInd:emailJobDesInd? false : true,
       }, props.orgId);
       setemailJobDesInd(emailJobDesInd ? false : true);
-  
+
 }
 
 }
-function handleCancel() {
-if (emailJobDesInd) {
-    setemailJobDesInd(true);
-} else {
-  setemailJobDesInd(false);
-}
-}
+
 
 const { whatsappCustomerInd} = props.communicationAccess;
 console.log(whatsappCustomerInd);
@@ -98,7 +88,7 @@ props.addingCommunicationAccess({
   ...props.communicationAccess,
    orgId: props.orgId,
    whatsappCustomerInd:whatsappCustomerInd? false : true,
-  
+
 }, );
 setwhatsappsCustomerInd( whatsappCustomerInd ? false : true);
 } else {
@@ -113,13 +103,7 @@ props.addingCommunicationAccess({
 }
 
 }
-function handleCancel() {
-if (whatsappCustomerInd) {
-  setwhatsappsCustomerInd(true);
-} else {
-  setwhatsappsCustomerInd(false);
-}
-}
+
 
 
 const { whatsappJobDesInd} = props.communicationAccess;
@@ -135,7 +119,7 @@ props.addingCommunicationAccess({
   ...props.communicationAccess,
    orgId: props.orgId,
    whatsappJobDesInd:whatsappJobDesInd? false : true,
-  
+
 }, );
 setwhatsappJobDesInd( whatsappJobDesInd ? false : true);
 } else {
@@ -160,13 +144,13 @@ if (whatsappJobDesInd) {
 
 const {
   addSequenceModal,
-  handleSequenceModal, 
+  handleSequenceModal,
 } = props;
 
- 
+
 
   return (
-    <MainWrapper style={{ height: "446px", width:"", overflow: "auto" }}>    
+    <MainWrapper style={{ height: "446px", width:"", overflow: "auto" }}>
       <Spacer />
       <FlexContainer
                 justifyContent="space-between"
@@ -189,7 +173,7 @@ const {
                         fontStyle: "italic",
                       }}
                     >
-                      Email
+                      {tNow("E-mail")}
                     </StyledLabel>
                   </div>
                   <Spacer />
@@ -199,14 +183,14 @@ const {
                       justifyContent: "space-between",
                     }}
                   >
-                     <p>Share Talent data with Customer</p>
+                     <p>{tNow("Talentgegevens delen met klant")}</p>
         <div>
           <Popconfirm
-            title="Do you wish to change Status ? "
+            title={tNow("Wil je de status wijzigen?")}
               onConfirm={handleEmailClick}
              onCancel={handleCancel}
-            okText="Ok"
-            cancelText="Cancel"
+            okText={tNow("OK")}
+            cancelText={tNow("Annuleren")}
           >
             <Switch
               style={{ width: "5em" }}
@@ -225,14 +209,14 @@ const {
                       justifyContent: "space-between",
                     }}
                   >
-                     <p>Share Job Description to Talent</p>
+                     <p>{tNow("Vacaturetekst delen met talent")}</p>
         <div>
           <Popconfirm
-            title="Do you wish to change Status ? "
+            title={tNow("Wil je de status wijzigen?")}
              onConfirm={handleEmailJobClick}
             onCancel={handleCancel}
-            okText="Ok"
-            cancelText="Cancel"
+            okText={tNow("OK")}
+            cancelText={tNow("Annuleren")}
           >
             <Switch
               style={{ width: "5em" }}
@@ -254,7 +238,7 @@ const {
                   </div>
                   <Spacer />
                  </div>
-                
+
 
                 <div
                   style={{
@@ -273,7 +257,7 @@ const {
                         fontStyle: "italic",
                       }}
                     >
-                      Whatsapp
+                      {tNow("WhatsApp")}
                     </StyledLabel>
                   </div>
                   <Spacer />
@@ -284,14 +268,14 @@ const {
                     }}
                   >
                     {" "}
-                    <p>Share Talent data with Customer</p>
+                    <p>{tNow("Talentgegevens delen met klant")}</p>
         <div>
           <Popconfirm
-            title="Do you wish to change Status ? "
+            title={tNow("Wil je de status wijzigen?")}
              onConfirm={handleWpClick}
             onCancel={handleCancel}
-            okText="Ok"
-            cancelText="Cancel"
+            okText={tNow("OK")}
+            cancelText={tNow("Annuleren")}
           >
             <Switch
               style={{ width: "5em" }}
@@ -301,7 +285,7 @@ const {
             />
           </Popconfirm>
         </div>
-                   
+
                   </div>
                   <Spacer />
                   <div
@@ -310,14 +294,14 @@ const {
                       justifyContent: "space-between",
                     }}
                   >
-          <p>Share Job Description with Talent</p>
+          <p>{tNow("Vacaturetekst delen met talent")}</p>
         <div>
           <Popconfirm
-            title="Do you wish to change Status ? "
+            title={tNow("Wil je de status wijzigen?")}
               onConfirm={handleWpJobClick}
              onCancel={handleCancel}
-            okText="Ok"
-            cancelText="Cancel"
+            okText={tNow("OK")}
+            cancelText={tNow("Annuleren")}
           >
             <Switch
               style={{ width: "5em" }}
@@ -328,7 +312,7 @@ const {
           </Popconfirm>
         </div>
                   </div>
-                 
+
                 </div>
               </FlexContainer>
               <SequenceTable/>

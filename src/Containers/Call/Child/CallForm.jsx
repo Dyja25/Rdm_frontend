@@ -4,12 +4,14 @@ import { bindActionCreators } from "redux";
 import MicIcon from '@mui/icons-material/Mic';
 import { getAllSalesList } from "../../Opportunity/OpportunityAction"
 import { FormattedMessage } from "react-intl";
-import { Button, Switch, Tooltip } from "antd";
+import { Button, Radio, Switch, Tooltip } from "antd";
 import { Formik, Form, Field,FastField } from "formik";
 import * as Yup from "yup";
 import { handleCallNotesModal } from "../CallAction";
 import dayjs from "dayjs";
-import { Spacer, StyledLabel } from "../../../Components/UI/Elements";
+import { combineEventDateAndTime, activityEditValues } from "../../Event/eventDateTime";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../Components/UI/Elements/StyledLabel.jsx";
 import SearchSelect from "../../../Components/Forms/Formik/SearchSelect";
 import { InputComponent } from "../../../Components/Forms/Formik/InputComponent";
 import { SelectComponent } from "../../../Components/Forms/Formik/SelectComponent";
@@ -29,6 +31,7 @@ import { StyledPopconfirm } from "../../../Components/UI/Antd";
 import { getEmployeelist } from "../../Employees/EmployeeAction";
 import { setClearbitCandidateData } from "../../Candidate/CandidateAction";
 
+import { tNow } from "../../../Language/useT";
 const ButtonGroup = Button.Group;
 
 const green = "#39D1B4";
@@ -38,6 +41,7 @@ const yellow = "#FFD712";
  * yup validation scheme for creating a call
  */
 const CallSchema = Yup.object().shape({
+  callPurpose: Yup.string().trim().required("Vul een onderwerp in"),
   callType: Yup.string().required("Select call type"),
   callCategory: Yup.string().required("Input required !"),
 
@@ -60,6 +64,7 @@ const CallSchema = Yup.object().shape({
 class CallForm extends Component {
   constructor(props) {
     super(props);
+    this.initialStartDate = dayjs().startOf("day");
     this.state = {
       category: this.props.selectedCall
         ? this.props.selectedCall.callCategory
@@ -77,13 +82,13 @@ class CallForm extends Component {
     };
   }
   handleCategoryChange = (data) => {
-    debugger;
+
     this.setState({ category: data });
     this.setState({ selected: data });
   };
 
   handleTypeChange = (data) => {
-    debugger;
+
     this.setState({ Type: data });
     this.setState({ selectedType: data });
   };
@@ -94,7 +99,7 @@ class CallForm extends Component {
     });
   };
 
-  handleCallback = (resetForm) => {
+  handleCallback = () => {
     const { handleChooserModal, handleCallModal, callback } = this.props;
     handleChooserModal(false);
     handleCallModal(false);
@@ -177,7 +182,7 @@ class CallForm extends Component {
           // enableReinitialize
           initialValues={
             isEditing
-              ? prefillCall
+              ? activityEditValues(prefillCall)
               : {
                 callType: this.state.Type,
                 callCategory: this.state.category,
@@ -189,10 +194,10 @@ class CallForm extends Component {
                 remindTime: "",
                 candidate: "",
                 completionInd: "Incomplete",
-                startDate: startDate || dayjs(),
-                startTime: startDate || null,
+                startDate: startDate || this.initialStartDate,
+                startTime: startTime || startDate || null,
                 endDate: endDate || null,
-                endTime: endDate || null,
+                endTime: endTime || endDate || null,
 
                 callResult: "",
                 callDescription: "",
@@ -203,122 +208,38 @@ class CallForm extends Component {
                   defaultContacts && defaultContacts.length
                     ? defaultContacts[0].value
                     : "",
-            
+
 
               }
           }
           validationSchema={CallSchema}
-          onSubmit={(values, { resetForm }) => {
-            console.log(values);
-            let timeZoneFirst = values.timeZone;
-            console.log(timeZone);
-
-            let mytimeZone = timeZoneFirst.substring(4, 10);
-            console.log(mytimeZone);
-
-            var a = mytimeZone.split(":");
-            console.log(a);
-            var timeZoneminutes = +a[0] * 60 + +a[1];
-            console.log(timeZoneminutes);
-            if (!values.endDate) {
-              values.endDate = values.startDate;
+          onSubmit={(values, { setFieldError, setSubmitting }) => {
+            if (addingCall || updatingCall) { setSubmitting(false); return; }
+            const start = combineEventDateAndTime(values.startDate, values.startTime, values.timeZone);
+            const end = combineEventDateAndTime(values.endDate || values.startDate, values.endTime, values.timeZone);
+            if (!start || !end) {
+              setSubmitting(false);
+              setFieldError("startTime", "Kies een geldige datum, tijd en tijdzone.");
+              return;
             }
-            let newStartDate = dayjs(values.startDate).format("YYYY-MM-DD");
-            console.log(newStartDate);
-            //Time calculation
-            let firstStartTime = dayjs(values.startTime).format(
-              "HH:mm:ss.SSS[Z]"
-            ); // getting start time from form input
-            console.log(firstStartTime);
-
-            let firstStartHours = firstStartTime.substring(0, 5); // getting only hours and minutes
-            console.log(firstStartHours);
-
-            let timeEndPart = firstStartTime.substring(5, 13); // getting seconds and rest
-            console.log(timeEndPart);
-
-            var firstStartTimeSplit = firstStartHours.split(":"); // removing the colon
-            console.log(firstStartTimeSplit);
-
-            var minutes =
-              +firstStartTimeSplit[0] * 60 + +firstStartTimeSplit[1]; // converting hours into minutes
-            console.log(minutes);
-
-            var firstStartTimeminutes = minutes - timeZoneminutes; // start time + time zone
-            console.log(firstStartTimeminutes);
-
-            let h = Math.floor(firstStartTimeminutes / 60); // converting to hours
-            let m = firstStartTimeminutes % 60;
-            h = h < 10 ? "0" + h : h;
-            m = m < 10 ? "0" + m : m;
-            let finalStartTime = `${h}:${m}`;
-            console.log(finalStartTime);
-
-            let newStartTime = `${finalStartTime}${timeEndPart}`;
-            console.log(newStartTime);
-
-            let newEndDate = dayjs(values.endDate).format("YYYY-MM-DD");
-            let firstEndTime = dayjs(values.endTime).format("HH:mm:ss.SSS[Z]"); // getting start time from form input
-            console.log(firstEndTime);
-            let firstEndHours = firstEndTime.substring(0, 5); // getting only hours and minutes
-            console.log(firstEndHours);
-
-            var firstEndTimeSplit = firstEndHours.split(":"); // removing the colon
-            console.log(firstEndTimeSplit);
-            var endMinutes = +firstEndTimeSplit[0] * 60 + +firstEndTimeSplit[1]; // converting hours into minutes
-            console.log(endMinutes);
-            var firstEndTimeminutes = Math.abs(endMinutes - timeZoneminutes); // start time + time zone
-            console.log(firstEndTimeminutes);
-            let hr = Math.floor(firstEndTimeminutes / 60); // converting to hours
-            console.log(hr);
-            let mi = firstEndTimeminutes % 60;
-            console.log(hr);
-            hr = hr < 10 ? "0" + hr : hr;
-            mi = mi < 10 ? "0" + mi : mi;
-            let finalEndTime = `${hr}:${mi}`;
-            console.log(finalEndTime);
-            console.log(timeEndPart);
-            console.log(`${finalEndTime}${timeEndPart}`);
-
-            let newEndTime = `${finalEndTime}${timeEndPart}`;
-            // let newEndTime = dayjs(values.endTime).format("HH:mm:ss.SSS[Z]");
-
-            let testVal = {
+            if (!dayjs(end).isAfter(dayjs(start))) {
+              setSubmitting(false);
+              setFieldError("endTime", "De eindtijd moet na de starttijd liggen.");
+              return;
+            }
+            const payload = {
               ...values,
               callCategory: this.state.category,
               callType: this.state.Type,
-              contactId:
-                defaultContacts && defaultContacts.length
-                  ? defaultContacts[0].value
-                  : "",
-            
-              // assignedTo: "",
-
-              // ownerIds: userId === userId ? [userId] : [],
-
-              startDate: `${newStartDate}T${newStartTime}`,
-              endDate: `${newEndDate}T${newEndTime}`,
-
+              remindInd: this.state.reminder,
+              startDate: start,
+              endDate: end,
               startTime: 0,
               endTime: 0,
             };
-            isEditing
-              ? updateCall(
-                prefillCall.callId,
-                {
-                  ...values,
-                  callCategory: this.state.category,
-                  callType: this.state.Type,
-
-                  startDate: `${newStartDate}T${newStartTime}`,
-                  endDate: `${newEndDate}T${newEndTime}`,
-                  startTime: 0,
-                  endTime: 0,
-                },
-                () => this.handleCallback(resetForm)
-              )
-              : addCall(testVal, () => this.handleCallback(resetForm));
-            // !isEditing && resetForm();
+            return isEditing
+              ? updateCall(prefillCall.callId, payload, this.handleCallback)
+              : addCall(payload, this.handleCallback);
           }}
         >
           {({
@@ -330,7 +251,7 @@ class CallForm extends Component {
             values,
             ...rest
           }) => (
-            <Form className="form-background">
+            <Form className="form-background rdm-polished-form rdm-compact-call">
               <div style={{ display: "flex", justifyContent: "space-between" }}>
                 <div
                   style={{
@@ -338,146 +259,45 @@ class CallForm extends Component {
                     width: "45%",
                   }}
                 >
-                  <FlexContainer
-                    justifyContent="space-between"
-                    style={{ width: "100%" }}
-                  >
-
-                    <div style={{ width: "30%" }}>
-                      <Spacer style={{ marginTop: "1.25em" }} />
+                  <h3 className="rdm-call-section-title">{tNow("Gesprek plannen")}</h3>
+                  <div className="rdm-form-choice-row">
+                    <div>
                       <StyledLabel>
-                        {/* Type */}
                         <FormattedMessage id="app.type" defaultMessage="Type" />
                       </StyledLabel>
-                      {/* <Spacer /> */}
-                      <FlexContainer
-                        justifyContent="space-between"
-                      >
-                        {/* <Tooltip title="Inbound"> */}
-                        <Tooltip
-                          title={
-                            <FormattedMessage
-                              id="app.inbound"
-                              defaultMessage="Inbound"
-                            />
-                          }
-                        >
-                          <div
-                            onClick={() => this.handleTypeChange("Inbound")}
-                            style={{
-                              fontSize: "1.375em",
-                              cursor: "pointer",
-                              color:
-                                this.state.selectedType === "Inbound"
-                                  ? "Orange"
-                                  : null,
-                            }}
-                          >
-                            <i className="fas fa-sign-in-alt"></i>
-                          </div>
-                        </Tooltip>
-
-                        {/* <Tooltip title="Outbound"> */}
-                        <Tooltip
-                          title={
-                            <FormattedMessage
-                              id="app.outbound"
-                              defaultMessage="Outbound"
-                            />
-                          }
-                        >
-                          <div
-                            onClick={() => this.handleTypeChange("Outbound")}
-                            style={{
-                              fontSize: "1.375em",
-                              cursor: "pointer",
-                              color:
-                                this.state.selectedType === "Outbound"
-                                  ? "Orange"
-                                  : null,
-                            }}
-                          >
-                            <i className="fas fa-sign-out-alt"></i>
-                          </div>
-                        </Tooltip>
-
-                        {/* <Tooltip title="Conference"> */}
-                        <Tooltip
-                          title={
-                            <FormattedMessage
-                              id="app.conference"
-                              defaultMessage="Conference"
-                            />
-                          }
-                        >
-                          <div
-                            onClick={() => this.handleTypeChange("Conference")}
-                            style={{
-                              fontSize: "1.375em",
-                              cursor: "pointer",
-                              color:
-                                this.state.selectedType === "Conference"
-                                  ? "Orange"
-                                  : null,
-                            }}
-                          >
-                            <i className="fas fa-network-wired"></i>
-                          </div>
-                        </Tooltip>
-                      </FlexContainer>
+                      <Radio.Group
+                        aria-label={tNow("Type")}
+                        optionType="button"
+                        buttonStyle="solid"
+                        value={this.state.selectedType}
+                        onChange={(event) => this.handleTypeChange(event.target.value)}
+                        options={[
+                          { value: "Inbound", label: <FormattedMessage id="app.inbound" defaultMessage="Inbound" /> },
+                          { value: "Outbound", label: <FormattedMessage id="app.outbound" defaultMessage="Outbound" /> },
+                          { value: "Conference", label: <FormattedMessage id="app.conference" defaultMessage="Conference" /> },
+                        ]}
+                      />
                     </div>
-
-                    <div style={{ width: "55%" }}>
-                      <Spacer style={{ marginTop: "1.25em" }} />
+                    <div>
                       <StyledLabel>
-                        {/* Category */}
-                        <FormattedMessage
-                          id="app.category"
-                          defaultMessage="Category"
-                        />
+                        <FormattedMessage id="app.category" defaultMessage="Category" />
                       </StyledLabel>
-                      <Spacer />
-                      <ButtonGroup>
-                        <Button
-                          onClick={() => this.handleCategoryChange("New")}
-                          style={{
-                            backgroundColor:
-                              this.state.selected === "New"
-                                ? "orange"
-                                : "white",
-                            color:
-                              this.state.selected === "New" ? "white" : "black",
-                          }}
-                        >
-                         
-                          {/* New */}
-                          <FormattedMessage id="app.new" defaultMessage="New" />
-                        </Button>
-                        <Button
-                          onClick={() => this.handleCategoryChange("Follow up")}
-                          style={{
-                            backgroundColor:
-                              this.state.selected === "Follow up"
-                                ? "orange"
-                                : "white",
-                            color:
-                              this.state.selected === "Follow up"
-                                ? "white"
-                                : "black",
-                          }}
-                        >
-                          {/* Follow up */}
-                          <FormattedMessage
-                            id="app.followup"
-                            defaultMessage="Follow up"
-                          />
-                        </Button>
-                      </ButtonGroup>
+                      <Radio.Group
+                        aria-label={tNow("Categorie")}
+                        optionType="button"
+                        buttonStyle="solid"
+                        value={this.state.selected}
+                        onChange={(event) => this.handleCategoryChange(event.target.value)}
+                        options={[
+                          { value: "New", label: <FormattedMessage id="app.new" defaultMessage="New" /> },
+                          { value: "Follow up", label: <FormattedMessage id="app.followup" defaultMessage="Follow up" /> },
+                        ]}
+                      />
                     </div>
-                  </FlexContainer>
+                  </div>
 
-                  <Spacer style={{ marginTop: "1.25em" }} />
-                 
+                  <div className="rdm-call-field-gap" aria-hidden="true" />
+
 
               <FlexContainer justifyContent="space-between">
                     <div
@@ -493,7 +313,7 @@ class CallForm extends Component {
                                         defaultMessage="Mode"
                                       />
                       <Switch
-                        style={{                      
+                        style={{
                         marginLeft: "0.3125em"
                        }}
                        name="mode"
@@ -503,7 +323,7 @@ class CallForm extends Component {
                         unCheckedChildren="Video"
                       />
                     </div>
-                  
+
                        <div style={{ width: "34%" }}>
                       <FastField
                         name="modeType"
@@ -529,7 +349,7 @@ class CallForm extends Component {
                       <FastField
                         type="text"
                         name="modeLink"
-                        placeholder="Link"
+                        placeholder={tNow("Koppeling")}
                         // label={
                         //   <FormattedMessage
                         //     id="app.mobileNo"
@@ -543,17 +363,17 @@ class CallForm extends Component {
                         isColumn
                       />
                     </div>
-                        
-                        
-                   
-                  
+
+
+
+
                   </FlexContainer>
-                  <Spacer />
-                
+                  <div className="rdm-call-field-gap" aria-hidden="true" />
+
                   <Field
                     isRequired
                     name="callPurpose"
-                    // label="Topic"
+                    // label={tNow("Onderwerp")}
                     label={
                       <FormattedMessage
                         id="app.subject"
@@ -565,10 +385,10 @@ class CallForm extends Component {
                     width={"100%"}
                     inlineLabel
                   />
-                  <Spacer style={{ marginTop: "1.25em" }} />
+                  <div className="rdm-call-field-gap" aria-hidden="true" />
                   <Field
                     name="startDate"
-                    // label="Date"
+                    // label={tNow("Datum")}
                     label={
                       <FormattedMessage id="app.date" defaultMessage="Date" />
                     }
@@ -581,13 +401,13 @@ class CallForm extends Component {
                       width: "100%",
                     }}
                   />
-                  <Spacer />
+                  <div className="rdm-call-field-gap" aria-hidden="true" />
 
                   <FlexContainer justifyContent="space-between">
                     <div style={{ width: "47%" }}>
                       <Field
                         name="startTime"
-                        // label="Start Time"
+                        // label={tNow("Starttijd")}
                         label={
                           <FormattedMessage
                             id="app.starttime"
@@ -597,7 +417,6 @@ class CallForm extends Component {
                         component={TimePicker}
                         isRequired
                         isColumn
-                        use12Hours
                         value={values.startTime}
                         inlineLabel
                         style={{
@@ -608,7 +427,7 @@ class CallForm extends Component {
                     <div style={{ width: "47%" }}>
                       <Field
                         name="endTime"
-                        // label="End Time"
+                        // label={tNow("Eindtijd")}
                         label={
                           <FormattedMessage
                             id="app.endtime"
@@ -616,7 +435,6 @@ class CallForm extends Component {
                           />
                         }
                         component={TimePicker}
-                        use12Hours
                         isRequired
                         isColumn
                         value={values.endTime}
@@ -627,14 +445,14 @@ class CallForm extends Component {
                       />
                     </div>
                   </FlexContainer>
-                  <Spacer style={{ marginTop: "1.25em" }} />
+                  <div className="rdm-call-field-gap" aria-hidden="true" />
 
                   <Field
                     isRequired
                     defaultValue={{ label: timeZone, value: userId }}
                     name="timeZone"
                     isColumnWithoutNoCreate
-                    //label="TimeZone "
+                    //label={tNow("Tijdzone")}
                     label={
                       <FormattedMessage
                         id="app.timezone"
@@ -647,7 +465,7 @@ class CallForm extends Component {
                     component={SearchSelect}
                     inlineLabel
                   />
-                  <Spacer style={{ marginTop: "1.25em" }} />
+                  <div className="rdm-call-field-gap" aria-hidden="true" />
                   {startDate ? (
                     <span>
                       {dayjs(startDate).isBefore(dayjs()) && (
@@ -683,12 +501,13 @@ class CallForm extends Component {
                     width: "45%",
                   }}
                 >
-                  <Spacer style={{ marginTop: "1.25em" }} />
+                  <div className="rdm-call-field-gap" aria-hidden="true" />
+                  <h3 className="rdm-call-section-title">{tNow("Deelnemers en notities")}</h3>
                   <Field
                     name="assignedTo"
                     selectType="employee"
                     isColumnWithoutNoCreate
-                    // label="Assigned to"
+                    // label={tNow("Toegewezen aan")}
                     label={
                       <FormattedMessage
                         id="app.assignedto"
@@ -707,11 +526,11 @@ class CallForm extends Component {
                     options={Array.isArray(employeesData) ? employeesData : []}
                     inlineLabel
                   />
-                  <Spacer style={{ marginTop: "1.25em" }} />
+                  <div className="rdm-call-field-gap" aria-hidden="true" />
                   <Field
                     // name="employeeId"
                     name="ownerIds"
-                    // label="Include"
+                    // label={tNow("Deelnemers")}
                     label={
                       <FormattedMessage
                         id="app.include"
@@ -721,7 +540,7 @@ class CallForm extends Component {
                     mode
                     // isRequired
                     // width={"100%"}
-                    placeholder="Select"
+                    placeholder={tNow("Selecteer")}
                      className="w-full"
     style={{ width: "100%" }}
                     component={SelectComponent}
@@ -732,12 +551,12 @@ class CallForm extends Component {
                       value: employeeId,
                     }}
                   />
-                  <Spacer style={{ marginTop: "1.25em" }} />
+                  <div className="rdm-call-field-gap" aria-hidden="true" />
                   <Field
                     name="contactId"
                     selectType="contactList"
                     isColumnWithoutNoCreate
-                    // label="Contact"
+                    // label={tNow("Contactpersoon")}
                     label={
                       <FormattedMessage
                         id="app.contact"
@@ -752,25 +571,25 @@ class CallForm extends Component {
                     inlineLabel
 
                   />
-                  <Spacer style={{ marginTop: "1.25em" }} />
+                  <div className="rdm-call-field-gap" aria-hidden="true" />
                   <Field
                   disabled={true}
-                 
+
                     name="candidateId"
                         selectType="candidateList"
                    // type="text"
-                    label="Talent"
-                    placeholder="Start typing to search..."
+                    label={tNow("Talent")}
+                    placeholder={tNow("Begin met typen om te zoeken…")}
                     isColumnWithoutNoCreate
                     setClearbitCandidateData={this.props.setClearbitCandidateData}
                     component={SearchSelect}
                     inlineLabel
-                   
-                  />  
+
+                  />
                   {/* <Field
                     name="employeeId"
                     selectType="employee"
-                    label="Partner Contact"
+                    label={tNow("Contactpersoon vendor")}
                     component={SearchSelect}
                     margintop={"4px"}
                     isColumn
@@ -784,30 +603,30 @@ class CallForm extends Component {
                     style={{ flexBasis: "80%" }}
                   />
                   <Spacer style={{ marginTop: "1.25em" }} /> */}
-                  <Spacer style={{ marginTop: "1.25em" }} />
+                  <div className="rdm-call-field-gap" aria-hidden="true" />
                   <Field
                     name="callDescription"
-                    // label="Notes"
+                    // label={tNow("Notities")}
                     label={
                       <FormattedMessage id="app.notes" defaultMessage="Notes" />
-                     
+
                     }
                     isColumn
                     width={"100%"}
                     component={TextareaComponent}
                     inlineLabel
                   />
-                        <Tooltip title="Voice to Text">
-                      <span                       
+                        <Tooltip title={tNow("Spraak naar tekst")}>
+                      <span
                    onClick={()=>handleCallNotesModal(true)}>
                   {/* <FontAwesomeIcon
                    icon={solid("microphone")}/> */}
                    <MicIcon/>
-                  
+
                   </span>
                   </Tooltip>
-                      
-                  <Spacer style={{ marginTop: "1.25em" }} />
+
+                  <div className="rdm-call-field-gap" aria-hidden="true" />
                   <FlexContainer justifyContent="space-between">
                     <div style={{ width: "47%", fontWeight: "bold" }}>
                       <FlexContainer justifyContent="space-between">
@@ -835,7 +654,7 @@ class CallForm extends Component {
                           <Field
                             // isRequired
                             name="remindTime"
-                            // label="Reminder"
+                            // label={tNow("Herinnering")}
                             label={
                               <FormattedMessage id="app.reminder" defaultMessage="Reminder" />
                             }
@@ -860,13 +679,13 @@ class CallForm extends Component {
                   </FlexContainer>
                 </div>
               </div>
-              <Spacer style={{ marginTop: "1.25em" }} />
+              <div className="rdm-call-field-gap" aria-hidden="true" />
 
               <FlexContainer justifyContent="flex-end">
                 {isEditing && (
                   <>
                     <StyledPopconfirm
-                      // title="Do you want to delete?"
+                      // title={tNow("Wil je dit verwijderen?")}
                       title={
                         <FormattedMessage
                           id="app.doyouwanttodelete?"
@@ -878,7 +697,7 @@ class CallForm extends Component {
                       <Button
                         type="danger"
                         htmlType="submit"
-                        Loading={deletingCall}
+                        loading={deletingCall}
                       >
                         {/* Delete */}
                         <FormattedMessage
@@ -893,7 +712,7 @@ class CallForm extends Component {
                 <Button
                   type="primary"
                   htmlType="submit"
-                  Loading={isEditing ? updatingCall : addingCall}
+                  loading={isSubmitting || (isEditing ? updatingCall : addingCall)}
                 >
                   {isEditing ? (
                     "Update"

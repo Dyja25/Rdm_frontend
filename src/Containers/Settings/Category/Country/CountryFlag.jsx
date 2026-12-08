@@ -1,9 +1,10 @@
-import React from 'react';
+import 'react';
 import ReactCountryFlag from 'react-country-flag';
 
+import { tNow } from "../../../../Language/useT";
 const CountryFlag = ({ countryCode }) => {
   if (!countryCode || countryCode.length !== 2) {
-    return <span>Invalid Country Code</span>;
+    return <span>{tNow("Ongeldige landcode")}</span>;
   }
 
   return <ReactCountryFlag countryCode={countryCode} svg />;

@@ -1,4 +1,4 @@
-import React, { useEffect, useState,useMemo,lazy } from "react";
+import { useEffect, useState, useMemo, lazy } from "react";
 import { connect } from "react-redux"; import {
      getDeletedPartner,
  } from "../../PartnerAction";
@@ -12,8 +12,8 @@ import Highlighter from 'react-highlight-words';
 
 import { StyledTable,  } from "../../../../Components/UI/Antd";
 import { Tooltip,Button,Input,Select } from "antd";
-import { MultiAvatar,  } from "../../../../Components/UI/Elements";
-import { 
+import MultiAvatar from "../../../../Components/UI/Elements/MultiAvatar.jsx";
+import {
   // getAllPartnerListByUserId,
   // getPartnerListByUserId,
   setEditPartner,
@@ -43,7 +43,7 @@ function onChange(pagination, filters, sorter) {
 }
 
 function PartnerDeletedTable(props) {
-  
+
 
   const [selectedRowKeys, setSelectedRowKeys] = useState([]);
   const [currentOpportunityId, setCurrentOpportunityId] = useState("");
@@ -68,7 +68,7 @@ const [page, setPage] = useState(0);
             setPage(page + 1);
             props.getDeletedPartner(props.userId,page);
     }, 100);
-  
+
   }
 
   const salelist=props.sales.map((item)=> {
@@ -84,7 +84,7 @@ const [page, setPage] = useState(0);
   const newSkill=props.skillList&&props.skillList.map((item)=> {
     return { skillName:item,  };
       });
-  
+
   const mergedlist=salelist.concat(recruiterlist)
   const ownerlistType = useMemo(() => {
     if (!props.sales) return [];
@@ -98,17 +98,14 @@ const [page, setPage] = useState(0);
       })
     );
   }, [props.sales]);
- 
+
 
 
 
 function handleTransferClick (){
   setvisibleselect(true)
 }
-function handleSelected (value){
-  setselectedValue(value)
-  console.log(value)
-}
+
 function handleSend (){
   let data={
     // userId:props.userId,
@@ -143,7 +140,7 @@ function handleSelected (value){
   console.log(value)
 }
 
-  
+
 
   const [currentPartnerId, setCurrentPartnerId] = useState("");
 
@@ -176,12 +173,12 @@ function handleSelected (value){
             onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
             style={{ width: 240, marginBottom: 8, display: "block" }}
           />
-          
+
             <Button
               type="primary"
               onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
               icon={<SearchOutlined />}
-          
+
               size="small"
               style={{ width: 90 }}
             >
@@ -216,12 +213,12 @@ function handleSelected (value){
                                                                      defaultMessage="Filter"
                                                                     />
             </Button>
-          
+
         </div>
       ),
       filterIcon: (filtered) => (
         <SearchOutlined style={{ color: filtered ? "#1890ff" : undefined }} />
-       
+
       ),
       onFilter: (value, record) =>
         record[dataIndex]
@@ -345,19 +342,19 @@ function handleSelected (value){
       width: "2%",
       render: (name, item, i) => {
         //  console.log(props.candidateByUserId.address&&props.candidateByUserId.address.length&&props.candidateByUserId.address[0].address1)
-        const dataLoc =` Address : ${item.address &&item.address.length &&item.address[0].address1} 
-         Street : ${item.address && item.address.length && item.address[0].street}   
+        const dataLoc =` Address : ${item.address &&item.address.length &&item.address[0].address1}
+         Street : ${item.address && item.address.length && item.address[0].street}
         State : ${item.address && item.address.length && item.address[0].state}
        Country : ${(item.address && item.address.length && item.address[0].country
           ) ||
-          ""} 
+          ""}
          PostalCode : ${item.address && item.address.length && item.address[0].postalCode} `
         return (
           <Tooltip
           // className="ant-tooltip-inner"
-          // placement="rightTop" 
+          // placement="rightTop"
           overlayStyle={{maxWidth: '300px'}}
-      
+
           title={dataLoc}
           >
             <span
@@ -368,7 +365,7 @@ function handleSelected (value){
                 cursor: "pointer",
               }}
             >
-              <i class="fa fa-map-marker" aria-hidden="true"></i>
+              <i className="fa fa-map-marker" aria-hidden="true"></i>
             </span>
           </Tooltip>
         );
@@ -379,20 +376,20 @@ function handleSelected (value){
       title: <FormattedMessage id="app.url" defaultMessage="URL" />,
       dataIndex: "url",
       width: "12%",
-      
+
     },
     {
-      
+
       title: <FormattedMessage id="app.sector" defaultMessage="Sector" />,
       dataIndex: "sector",
       width: "15%",
       filters: sectorNameOption,
-      
+
 
       onFilter: (value, record) => {
         return record.sector === value;
       },
-      
+
 
     },
 
@@ -420,20 +417,20 @@ function handleSelected (value){
     //     return `${(item.address &&
     //       item.address.length &&
     //       item.address[0].address1) ||
-    //       ""} 
+    //       ""}
     //     ${(item.address && item.address.length && item.address[0].address2) ||
     //       ""}
     //      ${(item.address && item.address.length && item.address[0].street) ||
-    //        ""} 
+    //        ""}
     //        ${(item.address && item.address.length && item.address[0].city) || ""},
     //        ${(item.address && item.address.length && item.address[0].state) ||
-    //         ""} 
+    //         ""}
     //           ${(item.address && item.address.length && item.address[0].country
     //             ) ||
     //             ""}
     //             ${(item.address && item.address.length && item.address[0].postalCode) ||
-    //               ""}  
-          
+    //               ""}
+
 
     //         `;
     //   },
@@ -512,7 +509,7 @@ function handleSelected (value){
             </span>
             </>
       );
-      
+
     },
     // render: (name, item, i) => {
     //   return (
@@ -544,9 +541,9 @@ function handleSelected (value){
     //     </>
     //   );
     // }
- 
-  
-   
+
+
+
   },
   {
     //title: "Email",
@@ -554,7 +551,7 @@ function handleSelected (value){
     dataIndex: "ownerName",
     width: "6%",
     filters:ownerlistType,
-      
+
       onFilter: (value, record) => {
         return record.fullName === value;
       },
@@ -573,12 +570,12 @@ function handleSelected (value){
         />
         </span>
        </Tooltip>
-      
+
        </>
     );
   },
   },
-   
+
 {
   title: "",
   dataIndex: "documentId",
@@ -616,10 +613,10 @@ function handleSelected (value){
     render: (name, item, i) => {
       return (
         <>
-          <ReinstateToggleForLost 
-          partnerId={item.partnerId} 
-          
-          
+          <ReinstateToggleForLost
+          partnerId={item.partnerId}
+
+
           />
 
         </>
@@ -662,12 +659,12 @@ function handleSelected (value){
           <>
         <Select  style={{ width: 120 }} onChange={handleSelected}>
           {mergedlist.map((item)=>{
-            return <Option value={item.value}>{item.label}</Option>
+            return <Option key={item.value} value={item.value}>{item.label}</Option>
           }
           )}
     </Select>
-    <Button type="primary" 
-     onClick={handleSend} 
+    <Button type="primary"
+     onClick={handleSend}
     >
     Transfer
   </Button>
@@ -686,7 +683,7 @@ function handleSelected (value){
                 height={600}
             >
       <StyledTable
-       
+
         rowSelection={rowSelection}
         rowKey={(record) => record.partnerId}
         columns={columns}
@@ -694,8 +691,8 @@ function handleSelected (value){
         dataSource={props.deletedPartner}
         // dataSource={allpartnerByUserId}
         Loading={props.fetchingDeletedPartner || props.fetchingDeletedPartnerError}
-       
-        
+
+
       />
  </InfiniteScroll>
       <UpdatePartnerModal

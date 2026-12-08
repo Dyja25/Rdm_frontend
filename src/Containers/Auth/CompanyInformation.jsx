@@ -1,11 +1,11 @@
-import React, { useState } from "react";
-import { X, ChevronLeft } from "lucide-react";
-import Logo from "../../assets/Images/Synergy.png";
+import { useState } from "react";
+import { ChevronLeft } from "lucide-react";
+import "../../assets/Images/Synergy.png";
 import { useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import {addCompany} from "../Dashboard/DashboardAction"
-import axios from "axios";
+import "axios";
 
 const CompanyInformation = ({ formData, setFormData, addCompany,handleNextStep, loading }) => {
     const navigate = useNavigate();

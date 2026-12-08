@@ -1,7 +1,7 @@
 import * as types from "./PartnerActionTypes";
 import axios from "axios";
 import dayjs from "dayjs";
-import { message } from "antd";
+import "antd";
 import { base_url } from "../../Config/Auth";
 
 /**

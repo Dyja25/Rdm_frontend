@@ -1,4 +1,4 @@
-import React from "react";
+import "react";
 import ProfileImage from "../assets/Rectangle.png"; // <-- your rectangular photo
 import LogoIcon from "../assets/Synergy (1).png";   // <-- small circular icon/logo
 

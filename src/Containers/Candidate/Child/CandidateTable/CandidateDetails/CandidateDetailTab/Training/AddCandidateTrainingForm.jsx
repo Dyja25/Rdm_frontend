@@ -1,12 +1,10 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import {
-  Spacer,
-  StyledLabel,
-} from "../../../../../../../Components/UI/Elements";
+import { Formik, Form, Field, FastField } from "formik";
+import Spacer from "../../../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { InputComponent } from "../../../../../../../Components/Forms/Formik/InputComponent";
 import { TextareaComponent } from "../../../../../../../Components/Forms/Formik/TextareaComponent";
 import * as Yup from "yup";
@@ -84,7 +82,7 @@ class AddCandidateTrainingForm extends Component {
                       <div style={{ width: "100%" }}>
                         <FastField
                           isRequired
-                          name="courseName"                          
+                          name="courseName"
                           label={
                             <FormattedMessage
                               id="app.coursename"
@@ -102,7 +100,7 @@ class AddCandidateTrainingForm extends Component {
 
                     <Spacer />
                     <FlexContainer justifyContent="space-between">
-                      <div style={{ width: "60%" }}>                     
+                      <div style={{ width: "60%" }}>
                         <FastField
                           type="Organization"
                           name="organization"
@@ -119,7 +117,7 @@ class AddCandidateTrainingForm extends Component {
                           inlineLabel
                           />
                       </div>
-                      <div style={{ width: "30%" }}>                        
+                      <div style={{ width: "30%" }}>
                         <FastField
                           name="grade"
                           label={
@@ -141,7 +139,7 @@ class AddCandidateTrainingForm extends Component {
                     <FlexContainer justifyContent="space-between">
                       <div style={{ width: "47%" }}>
                         <Field
-                          name="startDate"                        
+                          name="startDate"
                           label={
                             <FormattedMessage
                               id="app.start"
@@ -159,7 +157,7 @@ class AddCandidateTrainingForm extends Component {
 
                       <div style={{ width: "47%" }}>
                         <Field
-                          name="endDate"                          
+                          name="endDate"
                           label={
                             <FormattedMessage
                               id="app.end"
@@ -194,7 +192,7 @@ class AddCandidateTrainingForm extends Component {
                   <div
                     style={{
                       width: "50%",
-                      
+
                     }}
                   >
                  <div
@@ -211,7 +209,7 @@ class AddCandidateTrainingForm extends Component {
                       <FlexContainer justifyContent="space-between">
                       <div style={{width:"47%"}}>
                       <Field
-                        name="documentTitle"                        
+                        name="documentTitle"
                         label={
                           <FormattedMessage
                             id="app.nameofdocument"
@@ -227,24 +225,24 @@ class AddCandidateTrainingForm extends Component {
                       <Field
                         name="documentTypeId"
                         isColumnWithoutNoCreate
-                        selectType="documentTypeName"                       
+                        selectType="documentTypeName"
                         label={
                           <FormattedMessage
                             id="app.type"
                             defaultMessage="Type"
                           />
-                        }                        
+                        }
                         component={SearchSelect}
                         isColumn
-                        
-                        value={values.documentId}                        
+
+                        value={values.documentId}
                         inlineLabel
                       />
                       </div>
                       </FlexContainer>
                       <Spacer/>
                       <Field
-                        name="documentDescription"                        
+                        name="documentDescription"
                         label={
                           <FormattedMessage
                             id="app.descriptionofdocument"

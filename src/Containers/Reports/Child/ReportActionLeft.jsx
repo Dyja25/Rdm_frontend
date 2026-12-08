@@ -2,7 +2,7 @@ import React from "react";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
-import { Tag, Tooltip, Select, Popover } from "antd";
+import { Tag } from "antd";
 import { StyledSelect, StyledRangePicker } from "../../../Components/UI/Antd";
 import dayjs from "dayjs";
 import {
@@ -14,6 +14,7 @@ import {
 } from "../ReportAction";
 import { TimeInterval } from "../../../Utils";
 import { FlexContainer } from "../../../Components/UI/Layout";
+import { tNow } from "../../../Language/useT";
 const Option = StyledSelect.Option;
 class ReportActionLeft extends React.Component {
   render() {
@@ -37,19 +38,18 @@ class ReportActionLeft extends React.Component {
       reportMileageSubTypes,
     } = this.props;
     const creationDate = user.creationDate;
-    const dynamicData = [{ userName: "Samli", id: "1" }, { userName: "priya", id: "2" }]
     console.log(selectedSubReportType)
     return (
       <>
         <div >
-          <FlexContainer justifyContent="space-between">
+          <FlexContainer className="rdm-report-controls" justifyContent="space-between">
             {reportViewType === "ME" ? (
               <StyledSelect
                 showSearch
                 width={"20%"}                
-                placeholder="Select Report"
+                placeholder={tNow("Kies een rapport")}
                 onChange={(type) => setSelectedReportType(type)}
-                defaultValue={selectedReportType}
+                defaultValue={selectedReportType === "Select Report" ? undefined : selectedReportType}
                 filterOption={(input, option) =>
                   option.props.children
                     .toLowerCase()
@@ -58,7 +58,7 @@ class ReportActionLeft extends React.Component {
               >
                 {reportTypes.map((option, i) => (
                   <Option key={i} value={option}>
-                    {option}
+                    {tNow({ Requirements: "Vacatures", Selected: "Geselecteerd talent" }[option] || option)}
                   </Option>
                 ))}
               </StyledSelect>
@@ -66,9 +66,9 @@ class ReportActionLeft extends React.Component {
               <StyledSelect
                 showSearch
                 width={"20%"}               
-                placeholder="Select Report"
+                placeholder={tNow("Kies een rapport")}
                 onChange={(type) => setSelectedReportType(type)}
-                defaultValue={selectedReportType}
+                defaultValue={selectedReportType === "Select Report" ? undefined : selectedReportType}
                 filterOption={(input, option) =>
                   option.props.children
                     .toLowerCase()
@@ -77,45 +77,30 @@ class ReportActionLeft extends React.Component {
               >
                 {reportType.map((option, i) => (
                   <Option key={i} value={option}>
-                    {option}
+                    {tNow({ Requirements: "Vacatures", Selected: "Geselecteerd talent" }[option] || option)}
                   </Option>
                 ))}
               </StyledSelect>
             )}
            
             {/* <div style={{ marginLeft: "0.31em" }}></div> */}
-            {reportViewType === "ME" ? null : <>
-
-              {selectedReportType === "Requirements" ? (
-                <>
-                  <Select
-                    value={selectedSubReportType}
-                    onChange={(type) => setSubSelectedReportType(type)}
-                  //style={{ width: "auto" }}
-                  >
-                    {dynamicData.map((option, i) => {
-                      return (
-                        <Option key={i} value={option.id}>
-                          {option.userName}
-                        </Option>
-                      );
-                    })}
-                  </Select>
-                </>
-
-              ) : null}
-            </>}
-            <div style={{ width: user.department==="MANAGEMENT" ? "41%" : "50%" }}>
+            <div className="rdm-report-intervals" style={{ width: user.department==="MANAGEMENT" ? "41%" : "50%" }}>
               <TimeInterval
                 times={dateRangeList}
                 handleClick={setSelectedTimeIntervalReport}
               />
             </div>
-            <div style={{ width: "30%" }}>
+            <div className="rdm-report-range" style={{ width: "30%" }}>
               <StyledRangePicker
                 // style={{ marginLeft: 8, marginRight: 8 }}
                 // disabled={subscriptionType !== "PROFESSIONAL"}
-                onChange={(range) => setTimeRangeReport(range[0], range[1])}
+                allowClear={false}
+                placeholder={[tNow("Begindatum"), tNow("Einddatum")]}
+                onChange={(range) => {
+                  if (range?.[0]?.isValid() && range?.[1]?.isValid()) {
+                    setTimeRangeReport(range[0].startOf("day"), range[1].endOf("day"));
+                  }
+                }}
                 disabledDate={(date) =>
                   dayjs(date).isBefore(creationDate) ||
                   dayjs(date).isAfter(dayjs())
@@ -126,7 +111,7 @@ class ReportActionLeft extends React.Component {
 
             {user.department === "Management" && (
               <>
-                <div style={{ width: "6%" }}>
+                <div className="rdm-report-view-option" style={{ width: "6%" }}>
                   <Tag
                     color={reportViewType === "ME" ? "	#FFA500" : "orange"}
                     style={{
@@ -141,7 +126,7 @@ class ReportActionLeft extends React.Component {
                   <FormattedMessage id="app.myview" defaultMessage=" My View"/>
                   </Tag>
                 </div>
-                <div style={{ width: "7%" }}>
+                <div className="rdm-report-view-option" style={{ width: "7%" }}>
                   <Tag
                     color={reportViewType === "ALL" ? "#FFA500" : "orange"}
                     style={{

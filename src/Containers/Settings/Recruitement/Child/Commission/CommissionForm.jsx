@@ -1,21 +1,23 @@
-import React, {useEffect } from "react";
+import { useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button } from "antd";
 import { Formik, Form, Field } from "formik";
-import { MainWrapper, Spacer } from "../../../../../Components/UI/Elements";
+import MainWrapper from "../../../../../Components/UI/Elements/MainWrapper.jsx";
+import "../../../../../Components/UI/Elements/Spacer.jsx";
 import { addCommission } from "../../../SettingsAction";
 import { FormattedMessage } from "react-intl";
 import { InputComponent } from "../../../../../Components/Forms/Formik/InputComponent";
 import SearchSelect from "../../../../../Components/Forms/Formik/SearchSelect";
-import { TextareaComponent } from "../../../../../Components/Forms/Formik/TextareaComponent";
+import "../../../../../Components/Forms/Formik/TextareaComponent";
 import { SelectComponent } from "../../../../../Components/Forms/Formik/SelectComponent";
 import CommissionTable from "./CommissionTable";
 import { getAllSalesList } from "../../../../Opportunity/OpportunityAction";
+import { tNow } from "../../../../../Language/useT";
 /**
  * yup validation scheme for creating a Customer
  */
-// 
+//
 
 function CommissionForm(props) {
 
@@ -52,7 +54,7 @@ console.log("orggg",props.organizationId)
                         props.organizationId,
                         "sales"
                     );
-                    
+
                 }}
             >
                 {({ values }) => (
@@ -74,7 +76,7 @@ console.log("orggg",props.organizationId)
                     name="comPersion"
                     // selectType="employee"
                     isColumnWithoutNoCreate
-                    // label="Assigned to"
+                    // label={tNow("Toegewezen aan")}
                     label={
                       <FormattedMessage
                         id="app.name"
@@ -93,7 +95,7 @@ console.log("orggg",props.organizationId)
                         <div style={{width: "40%"}}>
                             <Field
                                         name="commissionPrice"
-                                        // label="Amount"
+                                        // label={tNow("Bedrag")}
                                         label={<FormattedMessage id="app.amount" defaultMessage="Amount" />}
                                         type="text"
                                         isColumn
@@ -102,7 +104,7 @@ console.log("orggg",props.organizationId)
                                         inlineLabel
 
                                     />
-                
+
                          </div>
                          &nbsp;&nbsp;
 
@@ -134,8 +136,8 @@ console.log("orggg",props.organizationId)
                          <div style={{width: "40%"}}>
                             <Field
                                         name="calculatedOn"
-                                        // label="Calculated"
-                                        label={<FormattedMessage id="app.calculated" defaultMessage="Calculated" />}                              
+                                        // label={tNow("Berekend")}
+                                        label={<FormattedMessage id="app.calculated" defaultMessage="Calculated" />}
                                         type="text"
                                         isColumn
                                         width={"100%"}
@@ -150,7 +152,7 @@ console.log("orggg",props.organizationId)
                                     {/* <Spacer/> */}
                                     <div
                                     style={{
-                                        width: "10%",  
+                                        width: "10%",
                                         marginTop:"3%"
                                     }}
                                 >
@@ -163,7 +165,7 @@ console.log("orggg",props.organizationId)
                                     </Button>
                                 </div>
                             </div>
-                            
+
 
                         </Form>
                     </MainWrapper>

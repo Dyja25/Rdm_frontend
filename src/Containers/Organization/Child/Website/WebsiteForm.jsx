@@ -1,15 +1,16 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button } from "antd";
 import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
-import { Spacer } from "../../../../Components/UI/Elements";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
 import { InputComponent } from "../../../../Components/Forms/Formik/InputComponent";
 import { addWebsiteCredentials } from "./WebsiteAction";
 // import { addEmailCredentialsForAdmin } from "../EmailAction";
 import { FlexContainer } from "../../../../Components/UI/Layout";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../../Language/useT";
 /**
  * yup validation scheme for creating a Team
  */
@@ -67,7 +68,7 @@ class WebsiteForm extends Component {
                   >
                     <Field
                        name="website"
-                      label="URL"
+                      label={tNow("URL")}
                       inlineLabel
                       isRequired
                       component={InputComponent}
@@ -79,7 +80,7 @@ class WebsiteForm extends Component {
                       type="password"
                       isRequired
                       name="password"
-                      label="Password"
+                      label={tNow("Wachtwoord")}
                       inlineLabel
                       width={"100%"}
                       component={InputComponent}
@@ -88,7 +89,7 @@ class WebsiteForm extends Component {
                     <Spacer />
                     {/* <Field
                   name="serverType"
-                  label="Server Type"
+                  label={tNow("Servertype")}
                   component={InputComponent}
                   inlineLabel
                   style={{ flexBasis: "80%" }}
@@ -98,7 +99,7 @@ class WebsiteForm extends Component {
                       isMulti
                       isRequired
                       name="host"
-                      label="Host Name"
+                      label={tNow("Hostnaam")}
                       component={InputComponent}
                       inlineLabel
                       width={"100%"}
@@ -126,7 +127,7 @@ class WebsiteForm extends Component {
                     <Spacer />
                     {/* <Field
                       name="port"
-                      label="Port"
+                      label={tNow("Poort")}
                       inlineLabel
                       isRequired
                       width={"100%"}

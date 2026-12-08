@@ -1,14 +1,10 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
 // import { getEmailCredentials } from "../../../../../Settings/Email/EmailAction";
-import {
-  StyledTable,
-  StyledModal,
-  StyledPopconfirm,
-} from "../../../../../../../Components/UI/Antd";
-import { BundleLoader } from "../../../../../../../Components/Placeholder";
+import { StyledTable, StyledPopconfirm } from "../../../../../../../Components/UI/Antd";
+import "../../../../../../../Components/Placeholder";
 import UpdateBankModal from "./UpdateBankModal";
 import {
   handleUpdateBankModal,
@@ -21,6 +17,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import { getBankDetails } from "../../../../../../Profile/ProfileAction";
 import { deleteBankTable } from "../../../../../../Profile/ProfileAction";
 import APIFailed from "../../../../../../../Helpers/ErrorBoundary/APIFailed";
+import { tNow } from "../../../../../../../Language/useT";
 // import EditEmailForm from "../../../../../Settings/Email/Child/EditEmailForm"
 
 class BankTable extends Component {
@@ -50,7 +47,7 @@ class BankTable extends Component {
     } = this.props;
     const columns = [
       {
-        //title: "Bank Name",
+        //title: tNow("Banknaam"),
         title: (
           <FormattedMessage id="app.accountHolder" defaultMessage="Account Holder" />
         ),
@@ -58,7 +55,7 @@ class BankTable extends Component {
         // width: "35%"
       },
       {
-        //title: "Bank Name",
+        //title: tNow("Banknaam"),
         title: (
           <FormattedMessage id="app.bankname" defaultMessage="Bank Name" />
         ),
@@ -67,7 +64,7 @@ class BankTable extends Component {
       },
 
       {
-        //title: "Branch Name",
+        //title: tNow("Vestiging"),
         title: (
           <FormattedMessage id="app.branchname" defaultMessage="Branch Name" />
         ),
@@ -75,7 +72,7 @@ class BankTable extends Component {
       },
 
       {
-        //title: "A/C Number",
+        //title: tNow("Rekeningnummer"),
         title: (
           <FormattedMessage id="app.accountNo" defaultMessage=" Account#" />
         ),
@@ -83,7 +80,7 @@ class BankTable extends Component {
       },
 
       {
-        //title: "IFSC CODE",
+        //title: tNow("SWIFT-/IFSC-code"),
         title: (
           <FormattedMessage id="app.ifscCode" defaultMessage="SWIFT Code" />
         ),
@@ -115,7 +112,7 @@ class BankTable extends Component {
         render: (name, item, i) => {
           return (
             <StyledPopconfirm
-              title="Do you want to delete?"
+              title={tNow("Wil je dit verwijderen?")}
               onConfirm={() => deleteBankTable(item.id)}
             >
               <DeleteIcon type="delete" style={{ cursor: "pointer", color: "red" }} />

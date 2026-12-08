@@ -1,4 +1,4 @@
-import React from "react";
+import "react";
 import { Tooltip } from "antd";
 
 export function renderTooltip(title, jsx) {

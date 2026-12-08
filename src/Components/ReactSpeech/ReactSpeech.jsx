@@ -1,5 +1,5 @@
 import { Button, Tooltip } from 'antd';
-import React from 'react';
+import 'react';
 import { connect } from "react-redux";
 import styled from 'styled-components';
 import PlayCircleFilledIcon from '@mui/icons-material/PlayCircleFilled';
@@ -18,7 +18,7 @@ const Dictaphone = (props) => {
   } = useSpeechRecognition();
 
   if (!browserSupportsSpeechRecognition) {
-    return <span>Browser doesn't support speech recognition.</span>;
+    return <span>Deze browser ondersteunt geen spraakherkenning.</span>;
   }
 
   function callback(){
@@ -40,29 +40,29 @@ const Dictaphone = (props) => {
       <div>
       <span
       onClick={SpeechRecognition.startListening}
-      > 
+      >
       <Tooltip title="Start">
          <span style={{ fontSize: "1.5em",
     color: "red" }}>
-       
+
          <PlayCircleFilledIcon/>
         </span>
         </Tooltip>
       </span>
-     
+
       <span
-     
+
       onClick={SpeechRecognition.stopListening}
       >
          <Tooltip title="Stop">
          <span style={{ fontSize: "1.5em",color:"green",marginLeft:"3px" }}>
 
         <StopCircleIcon/>
-       
+
         </span>
         </Tooltip>
       </span>
-    
+
       {/* <button onClick={SpeechRecognition.stopListening}>Stop</button> */}
       <span
       onClick={resetTranscript}
@@ -80,12 +80,12 @@ const Dictaphone = (props) => {
         type="text"
         value={transcript}
         >
-        
+
         </textarea>
       {/* <p>{transcript}</p> */}
       </div>
-    <div class=" flex flex-row flex-wrap items-start self-start justify-end grow shrink h-auto mr-auto ">
-      <Button 
+    <div className=" flex flex-row flex-wrap items-start self-start justify-end grow shrink h-auto mr-auto ">
+      <Button
       type='primary'
       htmlType='submit'
       onClick={handleReactSpeech}

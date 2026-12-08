@@ -1,9 +1,9 @@
-import React, { Component } from 'react'
+import { Component } from 'react';
 import styled from 'styled-components';
 import { FormattedMessage } from "react-intl";
 import { Button } from "antd";
 import { FlexContainer } from "../../../Components/UI/Layout";
-import { TextInput } from "../../../Components/UI/Elements";
+import TextInput from "../../../Components/UI/Elements/TextInput.jsx";
 import { ActionIcon } from "../../../Components/Utils";
 import ViewEditCard from "../../../Components/UI/Elements/ViewEditCard";
 class SingleOpportunitySource extends Component {
@@ -66,7 +66,7 @@ class SingleOpportunitySource extends Component {
                                                 id="app.save"
                                                 defaultMessage="Save"
                                             />
-                                
+
                                     </Button>&nbsp;
                             <Button
                                     type='primary'

@@ -1,7 +1,8 @@
-import React, { lazy, Suspense, Component } from "react";
+import { lazy, Suspense, Component } from "react";
 import { BundleLoader } from "../../../../../../Components/Placeholder";
 import { StyledModal } from "../../../../../../Components/UI/Antd";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../../../../Language/useT";
 const EmploymentDocumentForm = lazy(() =>
   import("./EmploymentDocumentForm.jsx")
 );
@@ -16,7 +17,7 @@ class AddEmploymentModal extends Component {
     return (
       <>
         <StyledModal
-          // title="Employment"
+          // title={tNow("Werkervaring")}
           title={
             <FormattedMessage id="app.employment" defaultMessage="Employment" />
           }

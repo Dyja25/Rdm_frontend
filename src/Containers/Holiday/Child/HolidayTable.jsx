@@ -1,9 +1,9 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 // import { getEmailCredentials } from "../../../../../Settings/Email/EmailAction";
-import { StyledTable, StyledModal } from "../../../Components/UI/Antd";
-import { BundleLoader } from "../../../Components/Placeholder";
+import { StyledTable } from "../../../Components/UI/Antd";
+import "../../../Components/Placeholder";
 import APIFailed from "../../../Helpers/ErrorBoundary/APIFailed";
 import BorderColorIcon from '@mui/icons-material/BorderColor';
 // import { handleBankModal } from "../../../../ProfileAction";

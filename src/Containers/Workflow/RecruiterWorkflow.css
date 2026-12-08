@@ -1,0 +1,389 @@
+.rdm-flow-page {
+  min-height: calc(100vh - 50px);
+  padding: 24px;
+  background: #f4f7fb;
+  color: #111827;
+  font-family: Barlow, Arial, sans-serif;
+}
+
+.rdm-flow-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 28px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 26px;
+  background: linear-gradient(135deg, #ffffff 0%, #eef4ff 56%, #f8f2ff 100%);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+}
+
+.rdm-flow-hero h1,
+.rdm-flow-screen-header h3,
+.rdm-flow-card h4,
+.rdm-flow-card h5 {
+  margin-top: 0 !important;
+}
+
+.rdm-flow-hero p,
+.rdm-flow-screen-header p {
+  max-width: 920px;
+  color: #4b5563;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.rdm-flow-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  min-width: 250px;
+}
+
+.rdm-flow-card {
+  margin-bottom: 20px;
+  border-radius: 22px !important;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.07);
+}
+
+.rdm-flow-card .ant-card-body {
+  padding: 22px !important;
+}
+
+.rdm-flow-eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #4f46e5 !important;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rdm-flow-screen-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.rdm-flow-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 12px 0 7px;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+
+.rdm-flow-label span {
+  color: #dc2626;
+}
+
+.rdm-flow-alert {
+  margin-bottom: 20px;
+  border-radius: 14px !important;
+}
+
+.rdm-flow-kpi-row,
+.rdm-flow-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.rdm-flow-summary-grid-wide {
+  margin-bottom: 0;
+}
+
+.rdm-flow-metric-card {
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.05);
+}
+
+.rdm-flow-metric-card strong {
+  display: block;
+  color: #111827;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.rdm-flow-metric-card span {
+  display: block;
+  margin-top: 7px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.rdm-flow-choice-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+.rdm-flow-section-gap {
+  margin-top: 18px;
+}
+
+.rdm-flow-form-panel,
+.rdm-flow-list-panel {
+  padding: 18px;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  background: #f8fafc;
+}
+
+.rdm-flow-list-panel {
+  background: #ffffff;
+}
+
+.rdm-flow-form-panel .ant-input,
+.rdm-flow-form-panel .ant-input-number,
+.rdm-flow-form-panel .ant-select,
+.rdm-flow-list-panel .ant-select {
+  width: 100%;
+}
+
+.rdm-flow-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 16px;
+}
+
+.rdm-flow-grid-full {
+  grid-column: 1 / -1;
+}
+
+.rdm-flow-submit-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.rdm-flow-pipeline-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  margin-top: 8px;
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.rdm-flow-pipeline-preview p {
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.rdm-flow-opportunity-card {
+  padding: 16px;
+  margin-bottom: 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+.rdm-flow-opportunity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.rdm-flow-opportunity-header strong {
+  display: block;
+  color: #111827;
+  font-size: 16px;
+}
+
+.rdm-flow-opportunity-header span {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.rdm-kanban-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.rdm-kanban-pipeline-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.rdm-kanban-board {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(180px, 1fr));
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.rdm-kanban-column {
+  min-height: 320px;
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  background: #f8fafc;
+}
+
+.rdm-kanban-column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.rdm-kanban-column-header strong {
+  color: #111827;
+  font-size: 14px;
+}
+
+.rdm-kanban-empty {
+  padding: 20px 12px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  color: #94a3b8;
+  text-align: center;
+  font-size: 13px;
+}
+
+.rdm-kanban-card {
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 10px 18px rgba(15, 23, 42, 0.05);
+}
+
+.rdm-kanban-card strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #111827;
+}
+
+.rdm-kanban-card span {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.rdm-kanban-card-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.rdm-flow-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.rdm-flow-notes-grid > div {
+  padding: 18px;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+.rdm-flow-notes-grid span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: #4f46e5;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.rdm-flow-notes-grid strong {
+  display: block;
+  color: #111827;
+  font-size: 15px;
+}
+
+.rdm-flow-notes-grid p {
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.rdm-flow-page .ant-list-item-meta-title {
+  margin-bottom: 4px !important;
+}
+
+@media (max-width: 1200px) {
+  .rdm-flow-kpi-row,
+  .rdm-flow-summary-grid,
+  .rdm-flow-notes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .rdm-flow-page {
+    padding: 14px;
+  }
+
+  .rdm-flow-hero,
+  .rdm-flow-screen-header,
+  .rdm-flow-choice-bar,
+  .rdm-kanban-toolbar,
+  .rdm-flow-opportunity-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rdm-flow-hero-actions {
+    justify-content: flex-start;
+    min-width: unset;
+  }
+
+  .rdm-flow-kpi-row,
+  .rdm-flow-summary-grid,
+  .rdm-flow-form-grid,
+  .rdm-flow-notes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rdm-kanban-board {
+    grid-template-columns: repeat(6, 220px);
+  }
+}

@@ -1,6 +1,6 @@
 
 
-import React, { Component,Suspense } from "react";
+import { Component, Suspense } from "react";
 
 import { BundleLoader } from "../../../../../../../Components/Placeholder";
 

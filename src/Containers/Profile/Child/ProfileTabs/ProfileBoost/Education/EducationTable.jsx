@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 // import { getEmailCredentials } from "../../../../../Settings/Email/EmailAction";
@@ -6,9 +6,9 @@ import {
   StyledTable,
   StyledPopconfirm,
 } from "../../../../../../Components/UI/Antd";
-import { BundleLoader } from "../../../../../../Components/Placeholder";
-import { handleEducationModal } from "../../../../ProfileAction";
-import AddEducationModal from "./AddEducationModal";
+import "../../../../../../Components/Placeholder";
+import "../../../../ProfileAction";
+import "./AddEducationModal";
 import { base_url } from "../../../../../../Config/Auth";
 import {
   getEducationDetails,
@@ -16,13 +16,11 @@ import {
 } from "../../../../ProfileAction";
 import { handleUpdateEducationModal } from "../../../../ProfileAction";
 import UpdateEducationModal from "./UpdateEducationModal";
-import { ActionIcon } from "../../../../../../Components/Utils";
-import dayjs from "dayjs";
-import {
-  getOpportunityDocument,
-  deleteEducationTable,
-} from "../../../../ProfileAction";
+import "../../../../../../Components/Utils";
+import "dayjs";
+import { deleteEducationTable } from "../../../../ProfileAction";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../../../../Language/useT";
 class EducationTable extends Component {
   componentDidMount() {    
       this.props.getEducationDetails(this.props.employeeId);  
@@ -45,7 +43,7 @@ class EducationTable extends Component {
 
     const columns = [
       {
-        //title: "Education Type",
+        //title: tNow("Opleidingstype"),
         title: (
           <FormattedMessage
             id="app.educationtype"
@@ -56,18 +54,18 @@ class EducationTable extends Component {
         // width: "35%"
       },
       {
-        //title: "Course Name",
+        //title: tNow("Opleiding"),
         title: (
           <FormattedMessage id="app.coursename" defaultMessage="Course Name" />
         ),
         dataIndex: "courseName",
       },
       // {
-      //   title: "Course Type",
+      //   title: tNow("Opleidingsvorm"),
       //   dataIndex: "courseType",
       // },
       {
-        //title: "Year of Passing",
+        //title: tNow("Jaar van afronding"),
         title: (
           <FormattedMessage
             id="app.yearofpassing"
@@ -80,7 +78,7 @@ class EducationTable extends Component {
         // },
       },
       {
-        //title: "University/Institute Name",
+        //title: tNow("Onderwijsinstelling"),
         title: (
           <FormattedMessage
             id="app.universityinstitutename"
@@ -90,11 +88,11 @@ class EducationTable extends Component {
         dataIndex: "university",
       },
       // {
-      //   title: "Specialization",
+      //   title: tNow("Specialisatie"),
       //   dataIndex: "specialization",
       // },
       {
-        //title: "Marks Secured",
+        //title: tNow("Behaald resultaat"),
         title: (
           <FormattedMessage
             id="app.markssecured"
@@ -104,7 +102,7 @@ class EducationTable extends Component {
         dataIndex: "marksSecured",
       },
       {
-        //title: "Marks Secured",
+        //title: tNow("Behaald resultaat"),
         title: (
           <FormattedMessage
             id="app.type"
@@ -163,7 +161,7 @@ class EducationTable extends Component {
         render: (name, item, i) => {
           return (
             <StyledPopconfirm
-              title="Do you want to delete?"
+              title={tNow("Wil je dit verwijderen?")}
               onConfirm={() => deleteEducationTable(item.id)}
             >
               <div type="delete" style={{ cursor: "pointer", color: "red" }} />
@@ -184,7 +182,8 @@ class EducationTable extends Component {
           // rowKey="opportunityId"
           columns={columns}
           dataSource={eduDetails}
-          loading={fetchingEducationDetails || fetchingEducationDetailsError}
+          loading={fetchingEducationDetails}
+          loadError={fetchingEducationDetailsError}
           onChange={console.log("task onChangeHere...")}
           expandedRowRender={(record) => {
             return (

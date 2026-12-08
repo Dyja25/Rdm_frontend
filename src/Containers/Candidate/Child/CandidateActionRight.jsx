@@ -4,7 +4,8 @@ import { bindActionCreators } from "redux";
 import { base_url } from "../../../Config/Auth";
 // import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 // import { solid } from '@fortawesome/fontawesome-svg-core/import.macro';
-import { Button, Tooltip } from "antd";
+import { Button, Tooltip, message } from "antd";
+import { authenticatedDownload } from "../../../Components/Utils/authenticatedDownload";
 
 import { FlexContainer } from "../../../Components/UI/Layout";
 
@@ -18,6 +19,14 @@ const Option = StyledSelect.Option;
 const dataSource = ["Burns Bay Road", "Downing Street", "Wall Street"];
 
 class CandidateActionRight extends React.Component {
+  exportCandidates = async () => {
+    try {
+      await authenticatedDownload(`${base_url}/excel/export/user/candidate/${this.props.userId}`, "candidates.xlsx");
+      message.success("Kandidatenexport is gedownload.");
+    } catch (error) {
+      message.error(error.message || "Export mislukt.");
+    }
+  };
   
   render() {
     const {
@@ -79,10 +88,7 @@ class CandidateActionRight extends React.Component {
         //  </Button>
        
         <Tooltip placement="left" title="XL">
-        <a href={`${base_url}/excel/export/user/candidate/${userId}`}>
-        {/* <FontAwesomeIcon icon={solid('file-excel')} style={{fontSize: "x-large"}}/> */}
-        <FileExcelOutlined/>
-        </a> 
+        <Button type="text" aria-label="Kandidaten exporteren" icon={<FileExcelOutlined/>} onClick={this.exportCandidates} />
          </Tooltip>
       )}
         &nbsp;

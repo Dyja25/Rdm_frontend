@@ -1,16 +1,16 @@
-import React, { Component, lazy, Suspense } from "react";
+import { Component, Suspense } from "react";
 import { Icon } from "antd";
 // import { FileOutlined, PlusOutlined} from '@ant-design/icons';
 import { StyledTabs } from "../../../../../../../Components/UI/Antd";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
-import { ActionIcon } from "../../../../../../../Components/Utils";
+import "../../../../../../../Components/Utils";
 import { TabsWrapper } from "../../../../../../../Components/UI/Layout";
 // import LinkContactDocumentTable from "../../../../../../Contact/Child/ContactDetail/ContactTab/LinkContactDocumentTable";
 import RemarksTable from "./RemarksTable";
 // import { handleRemarksModal } from "../../../../../OpportunityAction";
-import AddRemarksModal from "./AddRemarksModal";
+import "./AddRemarksModal";
 import { Tooltip } from "antd";
 
 const TabPane = StyledTabs.TabPane;

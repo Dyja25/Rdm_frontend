@@ -1,4 +1,4 @@
-import React, { Component, lazy } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
@@ -6,12 +6,10 @@ import SkillBarChatModal from "../Recruitment/child/SkillBarChatModal.jsx"
 import AddRequirementModal from "./AddRequirementModal.jsx"
 
 
-import {
-  MultiAvatar,
-  Spacer,
-  SubTitle,
-  StyledLabel,
-} from "../../../../../../Components/UI/Elements";
+import MultiAvatar from "../../../../../../Components/UI/Elements/MultiAvatar.jsx";
+import "../../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../../Components/UI/Elements/SubTitle.jsx";
+import "../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import AddRequirementDetailModal from "../Recruitment/AddRequirementDetailModal.jsx"
 
 import {
@@ -52,18 +50,7 @@ import {
   emailSendStage,
 } from "../../../../OpportunityAction";
 import { BundleLoader } from "../../../../../../Components/Placeholder";
-import {
-
-  Popconfirm,
-  Tooltip,
-  Dropdown,
-  Menu,
-  Progress,
-  Table, Input, Button,
-  message,
- 
-  Badge
-} from "antd";
+import { Tooltip, Badge } from "antd";
 
 
 
@@ -82,12 +69,12 @@ import { elipsize } from "../../../../../../Helpers/Function/Functions";
 
 import SelectSponsorForm from "./SelectSponsorForm.jsx";
 import { addRecruitProProfile, deleteRequirementData } from "../../../../OpportunityAction";
-import { map } from "lodash";
+import "lodash";
 import SubTableClickCandidate from "../Recruitment/SubTableClickCandidate.jsx";
-import { DeleteOutlined, EditOutlined, EyeInvisibleOutlined, EyeOutlined, LockOutlined, QuestionCircleOutlined,UserSwitchOutlined,UnlockOutlined   } from "@ant-design/icons";
+import { DeleteOutlined, EditOutlined, EyeInvisibleOutlined, EyeOutlined, QuestionCircleOutlined, UserSwitchOutlined, UnlockOutlined } from "@ant-design/icons";
 // const CandidateDetailsView =lazy(()=>import("../../../../../Candidate/Child/CandidateTable/CandidateDetails/CandidateDetailsView"));
 class RecruitmentTable extends Component {
- 
+
   constructor(props) {
     super(props);
     this.state = {
@@ -146,19 +133,19 @@ class RecruitmentTable extends Component {
   handleEditModal = (data) => {
     this.setState({ editModal: data });
   };
- 
+
   // handleRecruitertModal = (data) => {
   //   this.setState({ recruiterModal: data });
   // };
   handleError = (recruitmentId, profileId) => {
-    debugger;
+
     this.setState({ recruitmentId: recruitmentId, profileId: profileId });
     this.props.handleSponsorModal(true);
     // message.error("Select sponser");
     // this.props.emailSendInvoice({ quoteId: this.props.quoteId });
   };
   handleIconClick = (profileId, candidateId, stageList,recruitmentId) => {
-    debugger;
+
     this.setState({ show: true, profileId, candidateId, stageList,recruitmentId });
     this.props.getCandidateById(candidateId);
     this.props.getTopicsByCandidateId(candidateId);
@@ -236,7 +223,7 @@ class RecruitmentTable extends Component {
             children: (
               <Tooltip
               // className="ant-tooltip-inner"
-              // placement="rightTop" 
+              // placement="rightTop"
               overlayStyle={{ maxWidth: '300px', }}
 
               title={data}
@@ -249,12 +236,12 @@ class RecruitmentTable extends Component {
                   cursor: "pointer",
                 }}
               >
-                <i class="fa fa-info-circle"></i>
+                <i className="fa fa-info-circle"></i>
               </span>
             </Tooltip>
             ),
           };
-         
+
         },
       },
       {
@@ -279,7 +266,7 @@ class RecruitmentTable extends Component {
             children: (
               <>
                 <Badge count={item.number} style={{ right: "1px" }}>
-                  <span             
+                  <span
                   >
 
                     {`${item.jobOrder} `} &nbsp;
@@ -290,11 +277,11 @@ class RecruitmentTable extends Component {
               </>
             ),
           };
-         
+
         },
 
       },
-    
+
 
       // {
       //   title:"",
@@ -328,12 +315,12 @@ class RecruitmentTable extends Component {
             children: (
               <>
               <span
-                onClick={() => {            
+                onClick={() => {
                  this.props.handleAddRequiremenDetailtModal(true);
                  this.props.setCurrentOpportunityRecruitMentData(item);
                   }}
                 style={{
-                  cursor: "pointer",                  
+                  cursor: "pointer",
                   color: "blue",
                 }}
               >
@@ -362,7 +349,7 @@ class RecruitmentTable extends Component {
             ),
           };
 
-         
+
         },
       },
       {
@@ -384,7 +371,7 @@ class RecruitmentTable extends Component {
 
               },
             },
-  
+
             children: <span>{item.category}</span>,
           };
         },
@@ -412,11 +399,11 @@ class RecruitmentTable extends Component {
                 imgHeight={"2.1em"}
               />
               </span>
-             </Tooltip>      
-         
+             </Tooltip>
+
          </>
         },
-         
+
       },
       {
         // title: "Recruiter",
@@ -436,16 +423,16 @@ class RecruitmentTable extends Component {
 
               },
             },
-  
-            children: 
-            
+
+            children:
+
               <>
-        
-              
+
+
                <FlexContainer justifyContect="space-evenly">
                {item.recruiterList && item.recruiterList.map((item, i) => {
                  return (
-                  <Tooltip
+                  <Tooltip key={item.employeeId || item.userId || item.candidateId || i}
                   title={item.fullName}
                >
                   <div style={{ margin: "2px", borderRadius: "50%",cursor:"pointer" }}>
@@ -459,14 +446,14 @@ class RecruitmentTable extends Component {
                 </div>
               </Tooltip>
                  );
-            })} 
+            })}
             </FlexContainer>
             </>
-            
-              
-           
+
+
+
           };
-        
+
         },
       },
       {
@@ -490,14 +477,14 @@ class RecruitmentTable extends Component {
 
               },
             },
-  
+
             children: <span>
-              
+
            {creationDate}
             </span>,
           };
-        
-          
+
+
         },
       },
 
@@ -524,10 +511,10 @@ class RecruitmentTable extends Component {
 
               },
             },
-  
+
             children:<span>{dayjs(item.avilableDate).format("ll")}</span>
           };
-        
+
         },
         sorter: (a, b) => {
           if (a.avilableDate < b.avilableDate) {
@@ -560,7 +547,7 @@ const date=diff+1
           {/* } */}
         </>
         },
-        
+
       },
       {
         //title: "Rate/hr",
@@ -584,13 +571,13 @@ const date=diff+1
 
               },
             },
-  
+
             children:<span>{item.billing} {item.currency}</span>
           };
-        
+
         },
       },
-  
+
       {
         //title: "Skill Set",
         title: <FormattedMessage
@@ -611,7 +598,7 @@ const date=diff+1
 
               },
             },
-  
+
             children: <span>
             <RecruitmentFilter
               handleSkillsetChoose={this.handleSkillsetChoose}
@@ -639,7 +626,7 @@ const date=diff+1
             />
           </span>,
           };
-          
+
         },
       },
       {
@@ -658,7 +645,7 @@ const date=diff+1
         //   }
         //   )
         //   const newArray = result.map(element => {
-        //     return `${element.name}  
+        //     return `${element.name}
         // -${element.value}`
         //   });
 
@@ -675,7 +662,7 @@ const date=diff+1
 
               },
             },
-  
+
             children:<span>
                 <Tooltip
               // title={text}
@@ -690,7 +677,7 @@ const date=diff+1
                   fontSize:"large"
                 }}
                 onClick={() => {
-                 
+
                   this.props.getSkillsCount(
                     item.recruitmentId,
                     this.props.organizationId,
@@ -711,7 +698,7 @@ const date=diff+1
             </span>
           };
 
-         
+
         },
       },
       // {
@@ -730,8 +717,8 @@ const date=diff+1
 
       //         },
       //       },
-  
-      //       children: 
+
+      //       children:
       //       <>
       //       {(this.state.skillSetData || item.skillName) &&
       //         <span
@@ -763,7 +750,7 @@ const date=diff+1
       //       }
       //     </>
       //     };
-          
+
       //   }
       // },
 
@@ -773,14 +760,14 @@ const date=diff+1
         render: (name, item, i) => {
           const isSubTableVisible = this.state.subTableVisible && this.state.recruitmentId === item.recruitmentId;
           const skillName = this.state.skillSetData || item.skillName;
-      
+
           return {
             props: {
               style: {
                 background: isSubTableVisible ? "rgb(158 183 223)" : null,
               },
             },
-      
+
             children:
               <span
                 style={{ cursor: "pointer", color: "tomato" }}
@@ -793,13 +780,13 @@ const date=diff+1
                     recruitmentId: item.recruitmentId,
                     profileId: item.profileId,
                   });
-      
+
                   this.props.getRecruiter(
                     skillName,
                     item.recruitmentId,
                     item.opportunityId,
                   );
-      
+
                   this.handleCandidateDataSet(item);
                   this.props.handleRecruiterModal(true);
                 }}
@@ -810,7 +797,7 @@ const date=diff+1
           };
         }
       },
-      
+
 
 
 
@@ -843,21 +830,21 @@ const date=diff+1
                 {item.candidatetList && item.candidatetList.map((candidate, i) => {
                   console.log(candidate)
                   return (
-                    
-                    <Tooltip
+
+                    <Tooltip key={candidate.candidateId || candidate.profileId || i}
                     title={candidate.fullName}
                 >
                     <div style={{ margin: "2px", borderRadius: "50%",cursor:"pointer" }}
                      onClick={() => {
                       this.handleClickCandidateName(item.recruitmentId)
                       this.props.getCandidateRequirement(
-                         item.recruitmentId, 
-    
+                         item.recruitmentId,
+
                       );
                       }}
-                 
+
                     >
-                      
+
                         <MultiAvatar
                            primaryTitle={candidate.fullName||""}
                           // imageId={item.imageId}
@@ -867,29 +854,29 @@ const date=diff+1
                         />
                       </div>
                        </Tooltip>
-  
-                  );                 
-                })} 
+
+                  );
+                })}
                 <div
-                // style={{ 
-                //   margin: "2px", 
+                // style={{
+                //   margin: "2px",
                 //   borderRadius: "50%",
                 //   cursor:"pointer" ,
                 //   background:
                 //   this.state.subTableVisible&&this.state.recruitmentId === item.recruitmentId
                 //     ? "rgb(158 183 223)"
                 //     : null,
-              
+
                 onClick={() => {
                   this.handleClickCandidateName(item.recruitmentId)
                   this.props.getCandidateRequirement(
-                     item.recruitmentId, 
+                     item.recruitmentId,
 
                   );
                   }}
-                >   
-               {item.candidateNo} 
-               </div>           
+                >
+               {item.candidateNo}
+               </div>
                </FlexContainer>
             </span>
             ),
@@ -1027,7 +1014,7 @@ const date=diff+1
             // </>
             // ),
           };
-         
+
         },
       },
       // {
@@ -1073,7 +1060,7 @@ const date=diff+1
                      this.state.subTableVisible&&this.state.recruitmentId === item.recruitmentId
                       ? "rgb(158 183 223)"
                       : null,
-  
+
                 },
               },
               children: (
@@ -1137,7 +1124,7 @@ const date=diff+1
               ),
             };
 
-          
+
         },
       },
       {
@@ -1158,7 +1145,7 @@ const date=diff+1
             children: (
               <>
               {/* {item.approveInd || item.rejectInd ? null : ( */}
-              {this.props.user.userType !== "USER" && this.props.user.department !== "Recruiter" && ( 
+              {this.props.user.userType !== "USER" && this.props.user.department !== "Recruiter" && (
               <EditOutlined
                 type="edit"
                 style={{ cursor: "pointer" }}
@@ -1173,7 +1160,7 @@ const date=diff+1
             </>
             ),
           };
-         
+
         },
       },
       {
@@ -1183,15 +1170,15 @@ const date=diff+1
         render: (name, item, i) => {
           return (
             <Tooltip title='Click to Close'>
-       
+
             <span
              onClick={() => {
               this.props.LinkClosedRequirement(
                 item.recruitmentId,
                 this.handleCallback
                 // this.props.organizationId,
-  
-  
+
+
               );
               // item.opportunityId
             }}
@@ -1206,9 +1193,9 @@ const date=diff+1
               {/* <FontAwesomeIcon icon={solid("lock-open")} /> */}
             <UnlockOutlined style={{ fontSize: '14px'}}/>
                </span>
-  
+
         </Tooltip>
-             
+
           );
         },
       },
@@ -1298,7 +1285,7 @@ const date=diff+1
               ? this.props.recruiterRequirement
               : this.props.recruitByOpportunityId
           }
-       
+
           // loading={
           //   this.props.user.department === "Recruiter"
           //     ? this.props.fetchingRecruiterRequirement || this.props.fetchingRecruiterRequirementError
@@ -1463,7 +1450,6 @@ const mapStateToProps = ({ opportunity, contact, auth, candidate }) => ({
   addRecruiterModal: opportunity.addRecruiterModal,
   addRequirementModal: opportunity.addRequirementModal,
   recruiterId: auth.userDetails.userId,
-  user: auth.userDetails,
   linkSkills:opportunity.linkSkills,
   showBarChartModal: opportunity.showBarChartModal,
   //  candidateId:candidateRequirement.candidateId,

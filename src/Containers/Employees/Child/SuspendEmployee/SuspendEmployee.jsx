@@ -1,11 +1,12 @@
-import React, { Component } from "react";
-import { Switch, Checkbox, Popconfirm, message, Select } from "antd";
+import React from "react";
+import { Switch, Popconfirm, message } from "antd";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 // import { handleLeadsConvertModal } from "../../LeadsAction";
 
 import { getEmployeelist, suspendEmployee,suspendStatus } from "../../EmployeeAction";
 
+import { tNow } from "../../../../Language/useT";
 function SuspendEmployee(props) {
   const [assignedIndicator, setAssignedIndicator] = React.useState(false);
   const [toggle, setToggle] = React.useState(props.suspendInd)
@@ -51,12 +52,12 @@ console.log(props.employeeId)
         props.getEmployeelist(props.employeeId);
       } else {
         // debugger;
-        message.success("User login disabled sucessfully");
+        message.success(tNow("Inloggen voor deze gebruiker is uitgeschakeld."));
         props.getEmployeelist(props.employeeId);
       }
     } else {
       // debugger;
-      message.error("something went wrong");
+      message.error(tNow("Er ging iets mis."));
     }
   }
   function handleCancel() {
@@ -71,11 +72,11 @@ console.log(props.employeeId)
     <>
       <div>
         <Popconfirm
-          title="Change Login Status?"
+          title={tNow("Inlogstatus wijzigen?")}
           onConfirm={() => handleToggleClick()}
           onCancel={handleCancel}
-          okText="Ok"
-          cancelText="Cancel"
+          okText={tNow("OK")}
+          cancelText={tNow("Annuleren")}
         >
           <Switch
             checked={props.suspendInd || toggle}

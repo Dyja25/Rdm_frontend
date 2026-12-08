@@ -1,4 +1,4 @@
-import React from 'react';
+import 'react';
 import SideImg1 from "../../assets/Images/Login Image [HR Management] [1.1] (1).png";
 import LogoImg from "../../assets/Images/Custom Icon.png";
 

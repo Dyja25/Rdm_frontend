@@ -25,12 +25,12 @@ export const notificationReducer = (state = initialState, action) => {
     case types.FETCHING_NOTIFICATIONS:
       return { ...state, isFetching: true };
     case types.GET_PAST_NOTIFICATIONS_REQUEST:
-      return { ...state, fetchingPastNotifications: true };
+      return { ...state, fetchingPastNotifications: true, fetchingPastNotificationsError: false };
     case types.GET_PAST_NOTIFICATIONS_SUCCESS:
       return {
         ...state,
         fetchingPastNotifications: false,
-        pastNotifications: action.payload
+        pastNotifications: Array.isArray(action.payload) ? action.payload : []
       };
     case types.GET_PAST_NOTIFICATIONS_FAILURE:
       return {
@@ -40,12 +40,12 @@ export const notificationReducer = (state = initialState, action) => {
       };
 
     case types.GET_PRESENT_NOTIFICATIONS_REQUEST:
-      return { ...state, fetchingPresentNotifications: true };
+      return { ...state, fetchingPresentNotifications: true, fetchingPresentNotificationsError: false };
     case types.GET_PRESENT_NOTIFICATIONS_SUCCESS:
       return {
         ...state,
         fetchingPresentNotifications: false,
-        presentNotifications: action.payload
+        presentNotifications: Array.isArray(action.payload) ? action.payload : []
       };
     case types.GET_PRESENT_NOTIFICATIONS_FAILURE:
       return {
@@ -70,7 +70,7 @@ export const notificationReducer = (state = initialState, action) => {
       };
 
     case types.UPDATE_NOTIFICATION_BY_ID_REQUEST:
-      return { ...state, updatingNotification: true };
+      return { ...state, updatingNotification: true, updatingNotificationError: false };
     case types.UPDATE_NOTIFICATION_BY_ID_SUCCESS:
       return {
         ...state,
@@ -96,12 +96,12 @@ export const notificationReducer = (state = initialState, action) => {
       return {
         ...state,
         updatingNotification: false,
-        updatingNotificationError: false
+        updatingNotificationError: true
       };
 
     default:
       return state;
   }
 
-  return state;
+
 };

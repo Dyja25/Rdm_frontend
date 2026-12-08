@@ -12,6 +12,7 @@ import {
   getTasksListByUserId,
 } from "../../Auth/AuthAction";
 import { StyledSelect } from "../../../Components/UI/Antd";
+import { tNow } from "../../../Language/useT";
 const Option =StyledSelect;
 
 function PlannerSharedForm(props) {
@@ -40,11 +41,11 @@ console.log("findLoginData",findLoginData&& findLoginData.userName);
         // showSearch
         defaultValue={props.fullName}
         style={{ width: 120 }}
-        placeholder="Select"
+        placeholder={tNow("Selecteer")}
         onChange={(e) => handleChange(e)}
       >
         {props.permissionsDataList.map((item) => {
-          return <Option value={item.userId}>{item.userName} </Option>;
+          return <Option key={item.userId} value={item.userId}>{item.userName} </Option>;
         })}
       </StyledSelect>
 

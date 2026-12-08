@@ -1,4 +1,4 @@
-import React,{useState} from 'react'
+import { useState } from 'react';
 //import DocumentUpload from '../../Components/Forms/Formik/DocumentUpload'
 //import UploadHeader from "../Upload/UploadHeader"
 import DocumentUploadList from "../Upload/DocumentUploadList"

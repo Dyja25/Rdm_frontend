@@ -1,24 +1,22 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
 import {  Tooltip, Button,Input } from "antd";
-import { BundleLoader } from "../../../../../../Components/Placeholder";
+import "../../../../../../Components/Placeholder";
 import { getContactListByCustomerId,deleteContactData } from "../../../../CustomerAction";
-import { FlexContainer } from "../../../../../../Components/UI/Layout";
+import "../../../../../../Components/UI/Layout";
 import {
   StyledTable,
   StyledPopconfirm,
 } from "../../../../../../Components/UI/Antd";
-import {
-  MultiAvatar,
-  SubTitle,
-} from "../../../../../../Components/UI/Elements";
+import "../../../../../../Components/UI/Elements/MultiAvatar.jsx";
+import "../../../../../../Components/UI/Elements/SubTitle.jsx";
 import Highlighter from "react-highlight-words";
 import { DeleteOutlined, SearchOutlined } from "@ant-design/icons";
-import { Link } from "../../../../../../Components/Common";
+import "../../../../../../Components/Common";
 import { ActionIcon } from "../../../../../../Components/Utils";
-import APIFailed from "../../../../../../Helpers/ErrorBoundary/APIFailed";
+import "../../../../../../Helpers/ErrorBoundary/APIFailed";
 import CustomerContactActiveToggle from "./CustomerContactActiveToggle";
 // import { ApiOutlined } from "@ant-design/icons";
 const ButtonGroup = Button.Group;
@@ -53,7 +51,7 @@ class LinkedContact extends Component {
           }
           style={{ marginBottom: 8, display: "block" }}
         />
-        
+
           <Button
             type="primary"
             onClick={() => this.handleSearch(selectedKeys, confirm, dataIndex)}
@@ -94,7 +92,7 @@ class LinkedContact extends Component {
                                                                       id="app.filter"
                                                                       defaultMessage="Filter"
                                                                     />          </Button>
-        
+
       </div>
     ),
     filterIcon: (filtered) => (
@@ -197,7 +195,7 @@ class LinkedContact extends Component {
         //   return 0;
         // },
         render: (name, item, i) => {
-          
+
           const fullName = ` ${item.salutation || ""} ${item.firstName ||
             ""} ${item.middleName || ""} ${item.lastName || ""}`;
             return(
@@ -205,9 +203,9 @@ class LinkedContact extends Component {
              {fullName}
               </>
             )
-         
+
         }
-      
+
       },
       {
         //title: "Group",
@@ -269,7 +267,7 @@ class LinkedContact extends Component {
           return 0;
         },
       },
-     
+
       // {
       //   //title: "Role",
 
@@ -340,7 +338,7 @@ class LinkedContact extends Component {
         // },
       //   onFilter: (value, record) => record.department.indexOf(value) === 0,
       // },
-      
+
       {
         title: "",
         dataIndex: "contactId",
@@ -350,23 +348,23 @@ class LinkedContact extends Component {
           console.log(item);
           return (
             <Tooltip title="LinkedIn">
-               
+
             <span
               //type="edit"
               style={{ cursor: "pointer" }}
               onClick={() => {
                 // props.setEditingCustomer(item);
                 // handleUpdateCustomerOpportunityModal(true);
-                
+
               }}
             >        <a
             href={`https://www.linkedin.com`}
           target="_blank"
-          >   
-              <i class ="fab fa-linkedin"></i>
+          >
+              <i className ="fab fa-linkedin"></i>
               </a>
             </span>
-           
+
           </Tooltip>
             );
           },
@@ -413,7 +411,7 @@ class LinkedContact extends Component {
         render: (name, item, i) => {
           console.log(item.thirdPartyAccessInd)
           return (
-           
+
             <span>
                {item.thirdPartyAccessInd===true&&(
             <CustomerContactActiveToggle
@@ -422,9 +420,9 @@ class LinkedContact extends Component {
             thirdPartyAccessInd={item.thirdPartyAccessInd}
 
             />
-          )} 
+          )}
             </span>
-        
+
           );
         },
       },
@@ -442,7 +440,7 @@ class LinkedContact extends Component {
                            )
                           }
                         >
-              
+
                         <DeleteOutlined
                 sx={{
                   verticalAlign: "middle",

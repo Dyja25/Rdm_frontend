@@ -1,9 +1,9 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
-import dayjs from "dayjs";
-import { JumpStartBox } from "../../../../Components/UI/Elements";
+import "dayjs";
+import JumpStartBox from "../../../../Components/UI/Elements/JumpStartBox.jsx";
 import { FlexContainer } from "../../../../Components/UI/Layout";
 import { CurrencySymbol } from "../../../../Components/Common";
 // import {

@@ -1,10 +1,13 @@
-import React, { Component, lazy, Suspense } from "react";
+import PageHeader from "../../Components/UI/Patterns/PageHeader";
+import { Alert, Button } from "antd";
+import { Component, lazy, Suspense } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { BundleLoader } from "../../Components/Placeholder";
 import { MainWrapper, FlexContainer } from "../../Components/UI/Layout";
 import { getOrganizationDetails } from "../Auth/AuthAction";
 
+import { tNow } from "../../Language/useT";
 const OrganizationDetailLeft = lazy(() =>
   import("./Child/OrganizationDetailLeft.jsx")
 );
@@ -18,31 +21,35 @@ class Organization extends Component {
     getOrganizationDetails();
   }
   render() {
-    const { fetchingOrganizationDetails,organizationDetails } = this.props;
-    console.log(this.props.organizationDetails.imageId)
+    const { fetchingOrganizationDetails, fetchingOrganizationDetailsError, getOrganizationDetails } = this.props;
+
     return (
     
-      <>
+      <section className="rdm-admin-page rdm-org-page">
+        <PageHeader title={tNow("Organisatie")} subtitle={tNow("Beheer bedrijfsgegevens, locatie en communicatiekanalen.")} />
         {/* <AccountDetailHeader /> */}
         {fetchingOrganizationDetails ? (
           <MainWrapper>
             <BundleLoader />
           </MainWrapper>
+        ) : fetchingOrganizationDetailsError ? (
+          <Alert type="error" showIcon message={tNow("Organisatie kon niet worden geladen.")}
+            action={<Button onClick={getOrganizationDetails}>{tNow("Opnieuw proberen")}</Button>} />
         ) : (
-            <FlexContainer>
+            <FlexContainer className="rdm-organization-layout">
               <Suspense fallback={"Loading..."}>
-                <FlexContainer flexWrap="no-wrap" style={{ width: "100%" }}>
-                  <div style={{ width: "25%" }}>
+                <FlexContainer className="rdm-organization-grid" flexWrap="no-wrap" style={{ width: "100%" }}>
+                  <div className="rdm-organization-aside">
                     <OrganizationDetailLeft />
                   </div>
-                  <div style={{ width: "75%" }}>
+                  <div className="rdm-organization-content">
                     <OrganizationDetailRight />
                   </div>
                 </FlexContainer>
               </Suspense>
             </FlexContainer>
           )}
-      </>
+      </section>
     );
   }
 }

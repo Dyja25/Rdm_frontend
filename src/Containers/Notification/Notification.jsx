@@ -1,5 +1,5 @@
-import React, { Component } from "react";
-import { Tabs, Icon, Button, List, Checkbox } from "antd";
+import { Component } from "react";
+import { Tabs, Icon } from "antd";
 import PastNotification from "./Child/PastNotification";
 import PresentNotification from "./Child/PresentNotification";
 import FutureNotification from "./Child/FutureNotification";

@@ -1,13 +1,13 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
 import { Button ,Switch,Checkbox} from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
+import { Formik, Form, Field, FastField } from "formik";
 import * as Yup from "yup";
 import { updateCustomer,setEditCustomer } from "../../CustomerAction";
-import { StyledLabel } from "../../../../Components/UI/Elements";
-import { Spacer } from "../../../../Components/UI/Elements";
+import StyledLabel from "../../../../Components/UI/Elements/StyledLabel.jsx";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
 import SearchSelect from "../../../../Components/Forms/Formik/SearchSelect";
 import { FlexContainer } from "../../../../Components/UI/Layout";
 import { TextareaComponent } from "../../../../Components/Forms/Formik/TextareaComponent";
@@ -25,7 +25,7 @@ const UpdateCustomerSchema = Yup.object().shape({
 class UpdateCustomerForm extends Component {
   constructor(props) {
     super(props);
-    this.state = {   
+    this.state = {
       whiteblue: false,
       checked:false,
     };
@@ -91,7 +91,7 @@ checked:this.props.setEditingCustomer.category==="White" || this.props.setEditin
                 // this.props.setEditingCustomer.countryDialCode
                 // country: this.props.setEditingCustomer.country || "",
                 // country:"",
-             
+
               },
             ],
              billingAddress: [
@@ -107,10 +107,9 @@ checked:this.props.setEditingCustomer.category==="White" || this.props.setEditin
                 // this.props.setEditingCustomer.countryDialCode
                 // country: this.props.setEditingCustomer.country || "",
                 // country:"",
-             
+
               },
             ],
-            category: this.state.whiteblue ?"White" : "Blue"||"Both",
           }}
           validationSchema={UpdateCustomerSchema}
           onSubmit={(values, { resetForm }) => {
@@ -174,7 +173,7 @@ checked:this.props.setEditingCustomer.category==="White" || this.props.setEditin
                   <Field
                     name="email"
                     type="text"
-                   
+
                     label={
                       <FormattedMessage id="app.emailid" defaultMessage="Email" />
                     }
@@ -191,7 +190,7 @@ checked:this.props.setEditingCustomer.category==="White" || this.props.setEditin
                         name="countryDialCode"
                         selectType="dialCode"
                         isColumnWithoutNoCreate
-                      
+
                         label={
                           <FormattedMessage
                             id="app.phone#"
@@ -222,7 +221,7 @@ checked:this.props.setEditingCustomer.category==="White" || this.props.setEditin
                         inlineLabel
                         width={"100%"}
                         style={{height:"30px"}}
-                        />                   
+                        />
                          </div>
                   </FlexContainer>
                   <Spacer style={{ marginTop: "1.25em" }} />
@@ -235,8 +234,8 @@ checked:this.props.setEditingCustomer.category==="White" || this.props.setEditin
                     width={"100%"}
                     isColumn
                     component={TextareaComponent}
-                    />                 
-                  
+                    />
+
                 </div>
                 <div
                   style={{
@@ -249,8 +248,8 @@ checked:this.props.setEditingCustomer.category==="White" || this.props.setEditin
                       <Field
                         name="vatNo"
                         type="text"
-                     
-                        
+
+
                         label={
                           <FormattedMessage
                             id="app.vatNumber"
@@ -321,11 +320,11 @@ checked:this.props.setEditingCustomer.category==="White" || this.props.setEditin
                         // }}
                       />
                     </div>
-                  </FlexContainer>           
+                  </FlexContainer>
                   <Spacer style={{ marginTop: "1.25em" }} />
                   <FlexContainer justifyContent="space-between">
                   <div style={{ width: "65%" }}>
-                  <FlexContainer justifyContent="space-between">                 
+                  <FlexContainer justifyContent="space-between">
                  <StyledLabel>
                   {/* Requirement Type */}
                   <FormattedMessage
@@ -333,7 +332,7 @@ checked:this.props.setEditingCustomer.category==="White" || this.props.setEditin
                             defaultMessage="Requirement Type"
                           />
                   </StyledLabel>
-                 <Switch                   
+                 <Switch
                    checked={this.state.whiteblue}
                     onChange={this.handleWhiteBlue}
                    disabled={this.state.checked}
@@ -347,7 +346,7 @@ checked:this.props.setEditingCustomer.category==="White" || this.props.setEditin
               checked={this.state.checked}
               onChange={() => this.handleChange()}
               style={{marginLeft:"auto"}}
-            > 
+            >
             {/* Both */}
             <FormattedMessage
                             id="app.both"
@@ -384,8 +383,8 @@ checked:this.props.setEditingCustomer.category==="White" || this.props.setEditin
                     isColumn
                     width="100%"
                   />
-                <FlexContainer justifyContent="space-between"> 
-                  <div style={{ width: "47%" }}>  
+                <FlexContainer justifyContent="space-between">
+                  <div style={{ width: "47%" }}>
                   <Field
                   //  label="House No"
                    label={
@@ -395,7 +394,7 @@ checked:this.props.setEditingCustomer.category==="White" || this.props.setEditin
                       />
                     }
                     name="address[0].address1"
-                   
+
                   // placeholder="House No"
                   component={InputComponent}
                   width={"100%"}
@@ -403,7 +402,7 @@ checked:this.props.setEditingCustomer.category==="White" || this.props.setEditin
                   inlineLabel
                 />
                 </div>
-                
+
                 <div style={{ width: "47%" }}>
                   <Field
                     name="address[0].street"
@@ -512,7 +511,7 @@ checked:this.props.setEditingCustomer.category==="White" || this.props.setEditin
                             id="app.billingaddrees"
                             defaultMessage="billingaddress"
                           /></div>
-                  
+
                   <Field
                     name="billingAddress[0].houseNo"
                     // label="Extra Input"
@@ -526,8 +525,8 @@ checked:this.props.setEditingCustomer.category==="White" || this.props.setEditin
                     isColumn
                     width="100%"
                   />
-                <FlexContainer justifyContent="space-between"> 
-                  <div style={{ width: "47%" }}>  
+                <FlexContainer justifyContent="space-between">
+                  <div style={{ width: "47%" }}>
                   <Field
                   //  label="House No"
                    label={
@@ -537,7 +536,7 @@ checked:this.props.setEditingCustomer.category==="White" || this.props.setEditin
                       />
                     }
                      name="billingAddress[0].address1"
-                  
+
                   // placeholder="House No"
                   component={InputComponent}
                   width={"100%"}
@@ -597,7 +596,7 @@ checked:this.props.setEditingCustomer.category==="White" || this.props.setEditin
                   </FlexContainer>
                   <Spacer />
                   <FlexContainer justifyContent="space-between">
-                   
+
                     <div style={{ width: "47%" }}>
                       <Field
                         name="billingAddress[0].postalCode"
@@ -617,9 +616,9 @@ checked:this.props.setEditingCustomer.category==="White" || this.props.setEditin
                   </FlexContainer>
                 </div>
               </div>
-             
-      
-              
+
+
+
               <Spacer style={{marginTop:"1.25em"}}/>
               <FlexContainer justifyContent="flex-end">
                 <Button

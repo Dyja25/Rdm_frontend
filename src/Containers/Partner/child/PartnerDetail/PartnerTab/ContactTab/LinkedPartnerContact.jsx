@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
 import {  Tooltip, Button,Input, } from "antd";
 
-import { 
-  getContactListByPartnerId, 
+import {
+  getContactListByPartnerId,
   setEditPartnerContact,
-  handleUpdatePartnerContactModal, 
+  handleUpdatePartnerContactModal,
 } from "../../../../PartnerAction";
 import UpdatePartnerContactModal from "../../../UpdatePartnerContact/UpdatePartnerContactModal.jsx";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
@@ -37,7 +37,7 @@ function LinkedContact(props) {
     setCurrentContactId(contactId);
     console.log(contactId);
   }
-  
+
   function getColumnSearchProps(dataIndex) {
     return {
       filterDropdown: ({
@@ -59,7 +59,7 @@ function LinkedContact(props) {
             onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
             style={{ width: 240, marginBottom: 8, display: "block" }}
           />
-        
+
             <Button
               type="primary"
               onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
@@ -87,7 +87,7 @@ function LinkedContact(props) {
             >
               Filter
             </Button>
-        
+
         </div>
       ),
       filterIcon: (filtered) => (
@@ -215,13 +215,13 @@ function LinkedContact(props) {
         title: <FormattedMessage id="emailid" defaultMessage="Email" />,
         width: "20%",
         dataIndex: "emailId",
-        
+
       },
       {
         title: <FormattedMessage id="linkedinid" defaultMessage="Linkedin" />,
         width: "20%",
         dataIndex: "linkedinPublicUrl",
-        
+
       },
       {
         // title: "Role",
@@ -289,7 +289,7 @@ function LinkedContact(props) {
                 />
               </ButtonGroup>
               <Tooltip title="Edit">
-              {user.userType !== "USER" && user.department !== "Recruiter" && ( 
+              {user.userType !== "USER" && user.department !== "Recruiter" && (
               <EditOutlined
               type="edit"
               style={{ cursor: "pointer",fontSize:"22px", width:"8%",
@@ -324,17 +324,17 @@ function LinkedContact(props) {
               //     unlinkContactFromOpportunity(opportunityId, name)
               //   }
             >
-               {user.userType !== "USER" && user.department !== "Recruiter" && ( 
+               {user.userType !== "USER" && user.department !== "Recruiter" && (
               <ApiOutlined
-             
-               
+
+
                 onClick={null}
                 size="16px"
                 style={{ color: "#fb8500" }}
               />
                )}
             </StyledPopconfirm>
-           
+
           );
         },
       },
@@ -357,7 +357,7 @@ function LinkedContact(props) {
         },
       },
     ];
-    
+
 
     // if (fetchingPartnerContactError) {
     //   return <APIFailed />;
@@ -380,7 +380,7 @@ function LinkedContact(props) {
           return (
             <>
               <div>
-                <i class="fa fa-phone" aria-hidden="true"></i>
+                <i className="fa fa-phone" aria-hidden="true"></i>
                 &nbsp;&nbsp;&nbsp;
                 {/* {record.mobileNumber || ""} &nbsp; */}
                 {record.countryDialCode1 || ""} {record.mobileNumber || ""} &nbsp;
@@ -417,7 +417,7 @@ const mapDispatchToProps = (dispatch) =>
       getContactListByPartnerId,
       handleUpdatePartnerContactModal,
       setEditPartnerContact,
-      
+
     },
     dispatch
   );

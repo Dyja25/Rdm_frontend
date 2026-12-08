@@ -1,12 +1,13 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import styled from "styled-components";
-import { FormattedMessage } from "react-intl";
+import "react-intl";
 import { Button } from "antd";
 import { FlexContainer } from "../../../../Components/UI/Layout";
-import { TextInput } from "../../../../Components/UI/Elements";
+import TextInput from "../../../../Components/UI/Elements/TextInput.jsx";
 import { ActionIcon } from "../../../../Components/Utils";
 import ViewEditCard from "../../../../Components/UI/Elements/ViewEditCard";
-import { Select } from "../../../../Components/UI/Elements";
+import Select from "../../../../Components/UI/Elements/SelectInput.jsx";
+import { tNow } from "../../../../Language/useT";
 const { Option } = Select;
 
 class SingleRole extends Component {
@@ -83,7 +84,7 @@ class SingleRole extends Component {
                     theme="filled"
                     style={{ color: "#666" }}
                   />*/}
-                </div> 
+                </div>
               </FlexContainer>
             ) : (
                 <FlexContainer>
@@ -94,14 +95,14 @@ class SingleRole extends Component {
                     onChange={handleChange}
                     style={{ width: "100%" }}
                   />
-                  <Select 
+                  <Select
               defaultValue={departmentName}
                style={{width:"30%"}}
-               placeholder="Select Department"
+               placeholder={tNow("Kies een afdeling")}
                onChange={handleDepartment}
                >
                            {this.props.departments.map((item) => {
-                                return <Option value={item.departmentId}>{item.departmentName} </Option>;
+                                return <Option key={item.departmentId} value={item.departmentId}>{item.departmentName} </Option>;
                             })}
                </Select>
                   <br />
@@ -115,12 +116,12 @@ class SingleRole extends Component {
                   onClick={() => handleUpdateRole(roleTypeId, value,departmentId,departmentName, toggleViewType())}
                   >
                     Update
-            
-                </Button> 
+
+                </Button>
                 &nbsp;
                   <Button type="primary" ghost onClick={() => toggleViewType()}>
-                     Cancel 
-            
+                     Cancel
+
                 </Button>
                 </FlexContainer>
                 </FlexContainer>

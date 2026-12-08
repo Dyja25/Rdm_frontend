@@ -1,0 +1,85 @@
+.rdm-login-page { min-height: 100vh; width: 100%; }
+.rdm-login-shell {
+  padding: 40px 20px 64px;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(67, 112, 226, .14), transparent 28%),
+    radial-gradient(circle at 88% 82%, rgba(255, 166, 43, .13), transparent 25%),
+    #f6f8fc !important;
+}
+.rdm-login-card {
+  padding: clamp(24px, 4vw, 38px) !important;
+  border: 1px solid #e4e9f2 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 18px 55px rgba(24, 42, 75, .12) !important;
+}
+.rdm-login-brand { text-align: center; margin-bottom: 24px; }
+.rdm-login-brand img { width: 132px; height: auto; margin-bottom: 15px; }
+.rdm-login-brand span { display: block; color: #5570a5; font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+.rdm-login-brand h1 { color: #172848; font-size: 27px; margin: 7px 0 4px; }
+.rdm-login-brand p { color: #69778f; margin: 0; }
+.rdm-login-notice { margin-bottom: 18px; padding: 11px 13px; border: 1px solid #f7d592; border-radius: 10px; background: #fff8e8; color: #805b15; font-size: 13px; }
+.rdm-login-form label { display: block; margin: 0 0 7px; color: #34445f; font-size: 13px; font-weight: 600; }
+.rdm-login-form input { height: 44px; border-radius: 9px; }
+.rdm-login-password-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 9px; }
+.rdm-login-password-field { min-width: 0; }
+.rdm-login-code-button { height: 44px; border-radius: 9px; }
+.rdm-login-submit { width: 100%; height: 44px; margin-top: 10px; border-radius: 9px; font-weight: 600; }
+.rdm-login-forgot { display: block; margin-top: 18px; text-align: center; font-size: 13px; }
+.rdm-login-footer { position: absolute; bottom: 22px; color: #7b879a; font-size: 12px; text-align: center; }
+@media (max-width: 480px) {
+  .rdm-login-shell { justify-content: flex-start !important; padding-top: 28px; }
+  .rdm-login-card { padding: 24px 20px !important; }
+  .rdm-login-password-row { grid-template-columns: 1fr; }
+  .rdm-login-code-button { width: 100%; }
+}
+
+.rdm-auth-page { min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:32px 16px; background:linear-gradient(145deg,#eef4ff,#f8fafc); }
+.rdm-auth-card { width:100%; max-width:480px; padding:36px; background:white; border:1px solid #e2e8f0; border-radius:20px; box-shadow:0 16px 50px #18345a12; }
+.rdm-auth-card .rdm-login-brand img { max-width:160px; height:auto; }
+.rdm-auth-card .rdm-login-brand { margin-bottom:24px; }
+.rdm-auth-card .ant-btn-primary { min-height:44px; }
+.rdm-auth-footer { margin-top:24px; color:#64748b; font-size:12px; }
+@media(max-width:480px) { .rdm-auth-card { padding:24px 20px; } }
+
+.rdm-auth-card .ant-input { min-height:44px; border-radius:8px; padding:10px 12px; }
+.rdm-auth-card .ant-input-affix-wrapper { min-height:44px; border-radius:8px; }
+.rdm-auth-card .ant-input-affix-wrapper .ant-input { min-height:0; padding:0; }
+.rdm-auth-card .ant-form-item-explain-error { color:#b42318; font-size:13px; margin-top:4px; }
+.rdm-template-page .ql-container { min-height:180px; }
+
+@media(max-width:680px) { .rdm-auth-card .ant-input { font-size:16px; } }
+
+/* SelectionToWork split layout (fase 6) */
+.stw-auth { min-height: 100dvh; display: flex; flex-wrap: wrap; background: #F5F7FA; font-family: Barlow, system-ui, sans-serif; color: #0F2A4A; }
+.stw-auth-brand { flex: 1 1 420px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 56px; background: #0F2A4A; color: #fff; box-sizing: border-box; }
+.stw-auth-logo { display: flex; align-items: center; gap: 12px; }
+.stw-auth-logo strong { font-family: "Barlow Semi Condensed", Barlow, sans-serif; font-size: 22px; font-weight: 600; }
+.stw-auth-logo-mark { width: 48px; height: 48px; border-radius: 12px; background: #fff; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; }
+.stw-auth-logo-mark img { width: 62px; height: 62px; object-fit: cover; object-position: 50% 28%; }
+.stw-auth-claim { margin: 0 0 14px; font-family: "Barlow Semi Condensed", Barlow, sans-serif; font-size: 42px; font-weight: 600; line-height: 1.1; max-width: 460px; }
+.stw-auth-bars { display: flex; gap: 8px; }
+.stw-auth-bars span { width: 40px; height: 6px; border-radius: 3px; }
+.stw-auth-bars span:nth-child(1) { background: #E8513A; }
+.stw-auth-bars span:nth-child(2) { background: #45BD88; }
+.stw-auth-bars span:nth-child(3) { background: #3C56A6; }
+.stw-auth-bars span:nth-child(4) { background: #E67A25; }
+.stw-auth-brand small { color: #A9B8CC; font-size: 13px; }
+.stw-auth-panel { position: relative; flex: 1 1 420px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 72px 24px 32px; box-sizing: border-box; }
+.stw-auth-form { width: 100%; max-width: 400px; }
+.stw-auth-form h1 { margin: 0 0 6px; font-family: "Barlow Semi Condensed", Barlow, sans-serif; font-size: 34px; font-weight: 600; color: #0F2A4A; }
+.stw-auth-description { margin: 0 0 24px; color: #5B6B80; font-size: 15px; }
+.stw-auth-form .ant-form-item-label > label { font-weight: 500; color: #0F2A4A; }
+.stw-auth-form .ant-input, .stw-auth-form .ant-input-affix-wrapper { min-height: 46px; border-radius: 10px; }
+.stw-auth-form .ant-input-affix-wrapper .ant-input { min-height: 0; }
+.stw-auth-form .ant-btn-primary { min-height: 46px; border-radius: 10px; background: #3C56A6; font-weight: 600; }
+.stw-auth-form .rdm-login-forgot { color: #2F4790; font-weight: 600; }
+.stw-auth-lang { position: absolute; top: 20px; right: 24px; display: flex; border: 1px solid #D5DCE6; border-radius: 999px; overflow: hidden; background: #fff; }
+.stw-auth-lang button { min-width: 44px; min-height: 36px; border: 0; background: transparent; color: #0F2A4A; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.stw-auth-lang button.active { background: #0F2A4A; color: #fff; }
+.stw-auth-mobile-logo { display: none; width: 120px; margin-bottom: 16px; }
+.stw-auth .rdm-auth-footer { margin-top: 32px; }
+@media (max-width: 860px) {
+  .stw-auth-brand { display: none; }
+  .stw-auth-mobile-logo { display: block; }
+  .stw-auth-panel { padding-top: 64px; }
+}

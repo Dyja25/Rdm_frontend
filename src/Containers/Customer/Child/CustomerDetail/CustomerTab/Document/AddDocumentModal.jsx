@@ -1,15 +1,16 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Suspense, Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
-import { Button, Switch, Tooltip } from "antd";
+import { Button, Tooltip } from "antd";
 // import { RightSquareOutlined, ToTopOutlined } from '@ant-design/icons';
-import { Formik, Form, Field, FieldArray } from "formik";
+import { Formik, Form, Field } from "formik";
 import { StyledModal } from "../../../../../../Components/UI/Antd";
-import { Spacer, StyledLabel } from "../../../../../../Components/UI/Elements";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import SearchSelect from "../../../../../../Components/Forms/Formik/SearchSelect";
-import { SelectComponent } from "../../../../../../Components/Forms/Formik/SelectComponent";
-import DocumentUpload from "../../../../../../Components/Forms/Formik/DocumentUpload";
+import "../../../../../../Components/Forms/Formik/SelectComponent";
+import "../../../../../../Components/Forms/Formik/DocumentUpload";
 import { InputComponent } from "../../../../../../Components/Forms/Formik/InputComponent";
 import { TextareaComponent } from "../../../../../../Components/Forms/Formik/TextareaComponent";
 import * as Yup from "yup";
@@ -21,8 +22,8 @@ import {
 // import { getOppoStages, getLevels } from "../../Settings/SettingsAction";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
 import DragableUpload from "../../../../../../Components/Forms/Formik/DragableUpload";
-import LazySelect from "../../../../../../Components/Forms/Formik/LazySelect";
-import { base_url } from "../../../../../../Config/Auth";
+import "../../../../../../Components/Forms/Formik/LazySelect";
+import "../../../../../../Config/Auth";
 
 const ButtonGroup = Button.Group;
 const documentSchema = Yup.object().shape({
@@ -55,7 +56,7 @@ class AddDocumentModal extends Component {
     console.log(this.state.documentshare);
   };
   handleAboveChange = (data) => {
-    debugger;
+
     this.setState({ ownerAbove: data });
     this.setState({ selectedownerAbove: data });
   };
@@ -445,8 +446,6 @@ const mapStateToProps = ({ customer, settings, auth }) => ({
     auth.userDetails &&
     auth.userDetails.metaData &&
     auth.userDetails.metaData.organization,
-  organization:
-    auth.userDetails.metaData && auth.userDetails.metaData.organization,
   //   subscriptionType: auth.userDetails.metaData.organization.subscriptionType,
 });
 

@@ -1,28 +1,26 @@
-import React, { useEffect,useState,lazy } from "react";
+import { useEffect, useState, lazy } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import dayjs from "dayjs";
 import { StyledTable } from "../../../../../../Components/UI/Antd";
-import {
-  MultiAvatar,
-  SubTitle,
-} from "../../../../../../Components/UI/Elements";
+import MultiAvatar from "../../../../../../Components/UI/Elements/MultiAvatar.jsx";
+import SubTitle from "../../../../../../Components/UI/Elements/SubTitle.jsx";
 import BorderColorIcon from '@mui/icons-material/BorderColor';
 // import { CurrencySymbol } from "../../../../Components/Common";
 // import AccountOwnerDetail from "./AccountOwnerDetail";
 // import { getAccounts } from "../../AccountAction";
 // import { accountSelector } from "../../AccountSelector";
-import { BundleLoader } from "../../../../../../Components/Placeholder";
-import APIFailed from "../../../../../../Helpers/ErrorBoundary/APIFailed";
+import "../../../../../../Components/Placeholder";
+import "../../../../../../Helpers/ErrorBoundary/APIFailed";
 // import { Link } from "../../../../Components/Common";
 // import CurrencyCompressor from "../../../../Components/Common/CurrencyCompressor";
 // import AccountInitiative from "./AccountInitiative";
 import { getOpportunityListByCustomerId,handleUpdateCustomerOpportunityModal,
   setEditCustomerOpportunity} from "../../../../CustomerAction";
 // import OpportunityDetailView from "./OpportunityDetailView";
-import { Tooltip,Button,Input } from "antd";
-const AddCustomerUpdateOpportunityModal =lazy(()=>import("./AddCustomerUpdateOpportunityModal")); 
+import { Tooltip } from "antd";
+const AddCustomerUpdateOpportunityModal =lazy(()=>import("./AddCustomerUpdateOpportunityModal"));
 
 function onChange(pagination, filters, sorter) {
   console.log("params", pagination, filters, sorter);
@@ -34,7 +32,7 @@ function OpportunityTable(props) {
   }, []);
   console.log(props.customerId);
   const [currentOpportunityId, setCurrentOpportunityId] = useState("");
-  
+
   function handleSetCurrentOpportunityId(opportunityId) {
     setCurrentOpportunityId(opportunityId);
     console.log(opportunityId);
@@ -136,7 +134,7 @@ function OpportunityTable(props) {
       dataIndex: "proposalAmount",
       width: "20%",
       onFilter: (value, record) => record.proposalAmount.indexOf(value) === 0,
-      render: (name, item, i) => {        
+      render: (name, item, i) => {
         return (
           <>
             {item.proposalAmount} {item.currency}
@@ -156,10 +154,10 @@ function OpportunityTable(props) {
       dataIndex: "sponsor",
       width: "20%",
       onFilter: (value, record) => record.contactName.indexOf(value) === 0,
-      render: (name, item, i) => {        
+      render: (name, item, i) => {
         return (
           <>
-            {item.contactName} 
+            {item.contactName}
           </>
         );
       },
@@ -179,7 +177,7 @@ function OpportunityTable(props) {
         return (
           <Tooltip title="Edit">
              {user.opportunityUpdateInd ===true && (
-   
+
   <BorderColorIcon
     style={{ cursor: "pointer" }}
     onClick={() => {
@@ -222,7 +220,7 @@ function OpportunityTable(props) {
        addUpdateCustomerOpportunityModal={addUpdateCustomerOpportunityModal}
         handleUpdateCustomerOpportunityModal={handleUpdateCustomerOpportunityModal}
         handleSetCurrentOpportunityId={handleSetCurrentOpportunityId}
-        
+
       />
     </>
   );

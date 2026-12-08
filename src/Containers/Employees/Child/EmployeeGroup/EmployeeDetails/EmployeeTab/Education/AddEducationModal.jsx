@@ -1,8 +1,9 @@
-import React, { lazy, Suspense, Component } from "react";
+import { lazy, Suspense, Component } from "react";
 import { FormattedMessage } from "react-intl";
 import { BundleLoader } from "../../../../../../../Components/Placeholder";
 import { StyledModal } from "../../../../../../../Components/UI/Antd";
 
+import { tNow } from "../../../../../../../Language/useT";
 const EducationDocumentForm = lazy(() =>
   import("./EducationDocumentForm")
 );
@@ -17,7 +18,7 @@ class AddEducationModal extends Component {
     return (
       <>
         <StyledModal
-          // title="Education"
+          // title={tNow("Opleiding")}
           title={<FormattedMessage
             id="app.education"
             defaultMessage="Education"

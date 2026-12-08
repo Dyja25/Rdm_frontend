@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { ProgressiveImage } from "../../Utils";
 import { Tooltip, Avatar } from "antd";
 import { base_url } from "../../../Config/Auth";
@@ -20,7 +20,7 @@ const MultiAvatar = ({
   const size = smallAvatar && !imageId && !imageURL ? "small" : "large";
   const avatarStyle = useMemo(() => ({
     backgroundColor: "#e97c28ba",
-    fontFamily: "Poppins",
+    fontFamily: "Barlow",
   }), []);
 
   const wrapperStyle = useMemo(() => ({

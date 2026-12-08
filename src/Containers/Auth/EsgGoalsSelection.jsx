@@ -151,7 +151,7 @@
 // export default EsgGoalsSelection;
 
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { X, ChevronLeft, Check } from "lucide-react";
 import PodcastsIcon from '@mui/icons-material/Podcasts';
 import { Leaf, Recycle, Droplet, User, ShieldCheck, FileChartColumn } from "lucide-react";

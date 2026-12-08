@@ -1,9 +1,10 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Divider, message } from "antd";
+import { Button, message } from "antd";
 import { MainWrapper, FlexContainer } from "../../../Components/UI/Layout";
-import { TextInput, Title } from "../../../Components/UI/Elements";
+import TextInput from "../../../Components/UI/Elements/TextInput.jsx";
+import "../../../Components/UI/Elements/Title.jsx";
 import SingleEvent from "./SingleEvent";
 import {
   getEvents,
@@ -11,10 +12,11 @@ import {
   // removeEvents,
   updateEvents,
 } from "./EventAction";
-import axios from "axios";
-import { base_url } from "../../../Config/Auth";
+import "axios";
+import "../../../Config/Auth";
 import { FormattedMessage } from "react-intl";
 
+import { tNow } from "../../../Language/useT";
 class Event extends Component {
   constructor(props) {
     super(props);
@@ -100,8 +102,8 @@ class Event extends Component {
       singleEvent,
       linkedEvents,
     } = this.state;
-    if (fetchingEvents) return <p>Loading ...</p>;
-    if (fetchingEventsError) return <p>Error ...</p>;
+    if (fetchingEvents) return <p>{tNow("Laden…")}</p>;
+    if (fetchingEventsError) return <p>{tNow("Fout…")}</p>;
     return (
       <>
         <FlexContainer flexWrap="nowrap">
@@ -114,7 +116,7 @@ class Event extends Component {
             }}
           >
             <FlexContainer flexDirection="column">
-              {/* <Title style={{ padding: 8 }}>Designation</Title> */}
+              {/* <Title style={{ padding: 8 }}>{tNow("Functietitel")}</Title> */}
               <MainWrapper style={{ height: "38em", marginTop: "0.625em" }}>
                 {events.length &&
                   events.map((event, i) => (
@@ -140,7 +142,7 @@ class Event extends Component {
                 <br />
                 <br />
                 <TextInput
-                  placeholder="Add Type"
+                  placeholder={tNow("Type toevoegen")}
                   name="eventType"
                   value={eventType}
                   onChange={this.handleChange}
@@ -190,29 +192,12 @@ class Event extends Component {
             )}
           </MainWrapper>
           {/* <MainWrapper>
-            <FlexContainer
-              style={{
-                border: "0.0625em solid #eee",
-                width: "100%",
-                padding: "1.6rem",
-                marginRight: 70,
-              }}
-            >
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                Here is a list of sample sources, it will help attribute
-                opportunities to their sources thereby identifying the effective
-                channels and further allocating resources accordingly.
+            <div className="rdm-help-card">
+              <p className="rdm-help-note">
+                Beheer hier de waarden van deze lijst. Ze verschijnen als keuzes in formulieren
+                binnen de organisatie. Een waarde die al in gebruik is, kan mogelijk niet worden verwijderd.
               </p>
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                Korero allows you to change the sources as per your
-                organization's requirements.
-              </p>
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                The only exception is if an opportunity is associated with a
-                source then it cannot be deleted from the list till no
-                opportunity exists in that source.
-              </p>
-            </FlexContainer>
+            </div>
           </MainWrapper> */}
         </FlexContainer>
       </>

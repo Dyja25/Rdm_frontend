@@ -1,10 +1,10 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button } from "antd";
-import { Formik, Form, Field, FastField } from "formik";
+import { Formik, Form, Field } from "formik";
 import { FlexContainer } from "../../../Components/UI/Layout";
-import { Spacer } from "../../../Components/UI/Elements";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
 import { InputComponent } from "../../../Components/Forms/Formik/InputComponent";
 import DragableUpload from "../../../Components/Forms/Formik/DragableUpload";
 import SearchSelect from "../../../Components/Forms/Formik/SearchSelect";
@@ -16,6 +16,7 @@ import {
 } from "../ExpenseAction";
 import * as Yup from "yup";
 
+import { tNow } from "../../../Language/useT";
 const FormSchema = Yup.object().shape({});
 
 class AddDocumentForm extends Component {
@@ -42,7 +43,7 @@ class AddDocumentForm extends Component {
     console.log(this.state.documentshare);
   };
   handleAboveChange = (data) => {
-    debugger;
+
     this.setState({ ownerAbove: data });
     this.setState({ selectedownerAbove: data });
   };
@@ -102,7 +103,7 @@ class AddDocumentForm extends Component {
             documentName: "", //input
             documentDescription: "",
             documentId: "",
-            documentTitle: "", 
+            documentTitle: "",
           }}
           //   validationSchema={documentSchema}
           onSubmit={(values, { resetForm }) => {
@@ -149,7 +150,7 @@ class AddDocumentForm extends Component {
                   <Field
                     name="documentTypeId"
                     selectType="documentType"
-                    label="Type"
+                    label={tNow("Type")}
                     //   label={
                     //     <FormattedMessage
                     //       id="app.contactDocumentId"
@@ -170,7 +171,7 @@ class AddDocumentForm extends Component {
                 >
                   <Field
                     name="documentTitle"
-                    label="Name"
+                    label={tNow("Naam")}
                     //   label={
                     //     <FormattedMessage
                     //       id="app.documentName"
@@ -184,7 +185,7 @@ class AddDocumentForm extends Component {
                   <Spacer />
                   <Field
                     name="documentDescription"
-                    label="Description"
+                    label={tNow("Omschrijving")}
                     //   label={
                     //     <FormattedMessage
                     //       id="app.documentDescription"
@@ -229,8 +230,6 @@ const mapStateToProps = ({ expense, auth }) => ({
     auth.userDetails &&
     auth.userDetails.metaData &&
     auth.userDetails.metaData.organization,
-  organization:
-    auth.userDetails.metaData && auth.userDetails.metaData.organization,
   //   subscriptionType: auth.userDetails.metaData.organization.subscriptionType,
 });
 

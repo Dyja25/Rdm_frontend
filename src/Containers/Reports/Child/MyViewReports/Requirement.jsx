@@ -1,23 +1,21 @@
-import React, { Component } from "react";
+import React from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import dayjs from "dayjs";
-import { base_url } from "../../../../Config/Auth";
-import { Empty, Button, Tooltip } from "antd";
-import jsPDF from "jspdf";
-import "jspdf-autotable";
+import { Alert, Empty, Button, Tooltip } from "antd";
+import { FilePdfOutlined, FileExcelOutlined, FileTextOutlined } from "@ant-design/icons";
 import { FlexContainer } from "../../../../Components/UI/Layout";
 import { StyledTable } from "../../../../Components/UI/Antd";
-import {
-  HeaderText,
-  Spacer,
-  SubTitle,
-} from "../../../../Components/UI/Elements";
+import "../../../../Components/UI/Elements/HeaderText.jsx";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../Components/UI/Elements/SubTitle.jsx";
 import { BundleLoader } from "../../../../Components/Placeholder";
 // import { getAllLatestContacts } from "../../../Contact/ContactAction";
 import { myViewReport,getSalesReports } from "../../ReportAction";
 import styled from "styled-components";
+import { exportReportCsv, exportReportExcel, exportReportPdf } from "../../reportExports";
 
+import { tNow } from "../../../../Language/useT";
 class Requirement extends React.Component {
   constructor() {
     super();
@@ -38,142 +36,150 @@ class Requirement extends React.Component {
 
     if(this.props.role==="USER"&&this.props.user.department==="Recruiter"){
       const { myViewReport, recruiterId, startDate, endDate } = this.props;
-    myViewReport(recruiterId,"Recruitment", startDate, endDate); 
-        
+    myViewReport(recruiterId,"Recruitment", startDate, endDate);
+
     }else{
       const { getSalesReports, userId, startDate, endDate } = this.props;
       getSalesReports(userId, "Recruitment", startDate, endDate);
-     
-    } 
-  
+
+    }
+
     // const { myViewReport, userId, startDate, endDate } = this.props;
     // myViewReport(userId, "Recruitment", startDate, endDate);
 
     }
-    
-  componentWillReceiveProps(nextProps) {
-    if ( 
-      
-       this.props.startDate !== nextProps.startDate ||
-      this.props.endDate !== nextProps.endDate
+
+  componentDidUpdate(previousProps) {
+    const nextProps = this.props;
+    if (
+
+       previousProps.startDate !== nextProps.startDate ||
+      previousProps.endDate !== nextProps.endDate
     ) {
-      
+
       if(this.props.role==="USER"&&this.props.user.department==="Recruiter"){
         const { myViewReport, recruiterId, startDate, endDate } = nextProps;
-      myViewReport(recruiterId,"Recruitment", startDate, endDate); 
-          
+      myViewReport(recruiterId,"Recruitment", startDate, endDate);
+
       }else{
         const { getSalesReports, userId, startDate, endDate } = nextProps;
         getSalesReports(userId, "Recruitment", startDate, endDate);
-       
-      } 
+
+      }
     }
-   
+
   }
   // componentWillReceiveProps(nextProps) {
   //   if ( this.props.startDate !== nextProps.startDate ||
   //     this.props.endDate !== nextProps.endDate
   //   ) {
-      
+
   //     const { getSalesReports, userId, startDate, endDate } = nextProps;
   //     getSalesReports(userId, "Recruitment", startDate, endDate);
   //   }
-   
+
   // }
   render() {
     const { myViewReportData, fetchingMyViewReport } = this.props;
+    const recruiterView = this.props.role === "USER" && this.props.user.department === "Recruiter";
+    const source = recruiterView ? myViewReportData : this.props.reportsSales;
+    const reportData = Array.isArray(source) ? source : [];
+    const reportLoading = recruiterView ? fetchingMyViewReport : this.props.fetchingSalesReports;
+    const reportError = recruiterView ? this.props.fetchingMyViewReportError : this.props.fetchingSalesReportsError;
     const columns = [
       {
         title: "",
         width: "2%",
       },
       {
-        title: "Requirement",
+        title: tNow("Vacature"),
         dataIndex: "requirementName",
       },
       {
-        title: "Job Id",
+        title: tNow("Job-ID"),
         dataIndex: "jobOrder",
       },
       {
-        title: "Created On",
+        title: tNow("Aangemaakt op"),
         dataIndex: "creationDate",
         render: (text, item) => {
           const endDate = dayjs(item.creationDate).format("ll");
           return <span>{endDate}</span>;
         },
       },
-  
+
     {
-      title: "Start Date",
+      title: tNow("Startdatum"),
       dataIndex: "avilableDate",
     },
     {
-      title: "Sponsor",
+      title: tNow("Sponsor"),
       dataIndex: "sponserName",
       //   defaultSortOrder: "descend",
       //   sorter: (a, b) => a.designation - b.designation,
     },
       {
-        title: "Skill Set",
+        title: tNow("Skills"),
         dataIndex: "skillName",
       },
-    
+
       {
-        title: "Submitted",
+        title: tNow("Voorgesteld"),
         dataIndex: "offered",
         //   defaultSortOrder: "descend",
         //   sorter: (a, b) => a.designation - b.designation,
       },
       {
-        title: "Selected",
+        title: tNow("Geselecteerd"),
         dataIndex: "closedPosition",
         //   defaultSortOrder: "descend",
         //   sorter: (a, b) => a.designation - b.designation,
       },
       {
-        title: "Onboarded",
+        title: tNow("In dienst"),
         dataIndex: "onBoardNo",
         //   defaultSortOrder: "descend",
         //   sorter: (a, b) => a.designation - b.designation,
       },
     ];
-    if (fetchingMyViewReport) {
+    if (recruiterView ? fetchingMyViewReport : this.props.fetchingSalesReports) {
       return <BundleLoader />;
     }
-    const tab = document.querySelector(".ant-layout-sider-children");
-  const tableHeight = tab && tab.offsetHeight - 100;
     return (
       <FlexContainer>
-        <PDFPreviewTable>
+        <PDFPreviewTable className="rdm-report-result">
+          <header className="rdm-report-result-heading"><h2>Vacatures</h2><p>{reportData.length} resultaten in de gekozen periode</p></header>
+          {reportError && <Alert type="error" showIcon message={tNow("Rapport kon niet worden geladen")} description={tNow("Controleer je verbinding en kies de periode opnieuw. Er wordt geen oud rapport geëxporteerd.")} />}
           <StyledTable
+            className="rdm-people-table"
             // rowSelection={rowSelection}
             rowKey="recruitmentId"
             columns={columns}
             // Loading={fetchingAllLatestContacts}
-            dataSource={
-              this.props.user.department === "Recruiter"
-              ? myViewReportData
-              : this.props.reportsSales
-            }
-           
+            dataSource={reportData}
+            loading={reportLoading}
+
             onChange={this.onChange}
             locale={{
               emptyText: (
-                <Empty description={"We couldn't find relevant data"} />
+                <Empty description={"Geen resultaten in deze periode"} />
               ),
             }}
             pagination={false}
-            scroll={{ y: tableHeight }}
+            scroll={{ x: "max-content" }}
           />
           <Spacer />
           <FlexContainer
+            className="rdm-report-export-actions"
             justifyContent="flex-end"
             style={{ padding: "0em 1.25em" }}
           >
             <Tooltip title={"Generate PDF"}>
               <Button
-                icon="file-pdf"
+                icon={<FilePdfOutlined />}
+                aria-label={tNow("Vacatures exporteren als PDF")}
+                disabled={reportLoading || reportError}
+                onClick={() => exportReportPdf(reportData, "requirements-report")}
                 style={{
                   color: "white",
 
@@ -182,17 +188,15 @@ class Requirement extends React.Component {
                   backgroundColor: "red",
                   padding: "0.125em",
                 }}
-              ></Button>
+              >PDF</Button>
             </Tooltip>
             &nbsp;&nbsp;
             <Tooltip title={"Generate XL"}>
               <Button
-                icon="file-excel"
-                // type="primary"
-                href={`${base_url}/excel/export/user/${this.props.userId
-                  }?type=${"expense"}&startDate=${this.props.startDate}&endDate=${this.props.endDate
-                  }=${this.props.userId}
-                `}
+                icon={<FileExcelOutlined />}
+                aria-label={tNow("Vacatures exporteren als Excel")}
+                disabled={reportLoading || reportError}
+                onClick={() => exportReportExcel(reportData, "requirements-report")}
                 style={{
                   color: "white",
                   border: "0.125em solid green",
@@ -200,13 +204,15 @@ class Requirement extends React.Component {
                   // padding: "0.4375em",
                   backgroundColor: "green",
                 }}
-              ></Button>
+              >Excel</Button>
             </Tooltip>
             &nbsp;&nbsp;
             <Tooltip title={"Generate CSV"}>
               <Button
-                icon="file-text"
-                target="blank"
+                icon={<FileTextOutlined />}
+                aria-label={tNow("Vacatures exporteren als CSV")}
+                disabled={reportLoading || reportError}
+                onClick={() => exportReportCsv(reportData, "requirements-report")}
                 style={{
                   color: "white",
                   border: "0.125em solid green",
@@ -214,7 +220,7 @@ class Requirement extends React.Component {
                   // padding: "0.4375em",
                   backgroundColor: "blue",
                 }}
-              ></Button>
+              >CSV</Button>
             </Tooltip>
           </FlexContainer>
         </PDFPreviewTable>
@@ -233,6 +239,8 @@ const mapStateToProps = ({ auth, report, contact, dashboard }) => ({
   reportsSales:report.reportsSales,
   fetchingMyViewReport: report.fetchingMyViewReport,
   fetchingSalesReports: report.fetchingSalesReports,
+  fetchingMyViewReportError: report.fetchingMyViewReportError,
+  fetchingSalesReportsError: report.fetchingSalesReportsError,
 
 });
 

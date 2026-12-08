@@ -1,20 +1,15 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import {
-  getPermissionsList,
-  shareCandidatePermission,
-  getCandidateListByUserId,
-  getRecords,
-  getCandidatePagination,
-  setChoosedtypeCandidate,
-
-} from "../CandidateAction";
+import { getPermissionsList, shareCandidatePermission, getCandidateListByUserId, getCandidatePagination, setChoosedtypeCandidate } from "../CandidateAction";
 
 import { StyledSelect } from "../../../Components/UI/Antd";
 const Option =StyledSelect;
 
 function CandidateShareForm(props) {
+  const permissionsDataList = Array.isArray(props.permissionsDataList)
+  ? props.permissionsDataList
+  : [];
   const [selectedUser, setSelectedUser] = useState(props.fullName || "all"); // Initialize state with prop
 
   useEffect(() => {
@@ -27,15 +22,13 @@ function CandidateShareForm(props) {
 
   const [page, setPage] = useState(0);
 
-  const permissionListForAll = props.permissionsDataList.map((item) => {
-    return item.userId;
-  });
+  const permissionListForAll = permissionsDataList.map(
+  (item) => item.userId
+);
 
-  const findLoginData=props.permissionsDataList.find((element)=>{
-    if(element.userId === props.userId){
-         return element.userName
-   }
-});
+  const findLoginData = permissionsDataList.find(
+  (element) => element.userId === props.userId
+);
 console.log("findLoginData",findLoginData&& findLoginData.userName);
   return (
     <>
@@ -50,9 +43,11 @@ console.log("findLoginData",findLoginData&& findLoginData.userName);
      
       >
          <Option value={"all"}>{"All"} </Option>
-        {props.permissionsDataList.map((item) => {
-          return <Option value={item.userId}>{item.userName} </Option>;
-        })}
+        {permissionsDataList.map((item) => (
+  <Option key={item.userId} value={item.userId}>
+    {item.userName}
+  </Option>
+))}
       </StyledSelect>
       )} 
     </>

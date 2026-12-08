@@ -1,11 +1,12 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Suspense, Component } from "react";
 import { BundleLoader } from "../../../../../../Components/Placeholder";
 import { StyledModal } from "../../../../../../Components/UI/Antd";
-import PersonalDocumentForm from "../Personal/PersonalDocumentForm";
+import "../Personal/PersonalDocumentForm";
 import PersonalDetailDocumentForm from "./PersonalDetailsDocumentForm.jsx";
 
 import { FormattedMessage } from "react-intl";
 
+import { tNow } from "../../../../../../Language/useT";
 // const BankDocumentForm = lazy(() =>
 //     import("../Bank/BankDocumentForm")
 // );
@@ -20,7 +21,7 @@ class AddPersonalDetailsModal extends Component {
     return (
       <>
         <StyledModal
-          // title="Personal Details"
+          // title={tNow("Persoonsgegevens")}
           title={
             <FormattedMessage
               id="app.personaldetails"

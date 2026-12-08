@@ -1,4 +1,4 @@
-import React, { Component, lazy, Suspense } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import OpportunityReportCard from "./OpportunityCards/OpportunityReportCard.jsx"

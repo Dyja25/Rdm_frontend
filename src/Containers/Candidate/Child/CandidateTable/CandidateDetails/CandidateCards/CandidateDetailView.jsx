@@ -1,6 +1,6 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
-import { SubTitle } from "../../../../../../Components/UI/Elements";
+import SubTitle from "../../../../../../Components/UI/Elements/SubTitle.jsx";
 import { FormattedMessage } from "react-intl";
 import dayjs from "dayjs";
 import { Tooltip } from "antd";
@@ -14,16 +14,16 @@ class CandidateDetailView extends Component {
     return (
       <>
 
-<CandidateItemRow //label="Mobile Number" 
+<CandidateItemRow //label="Mobile Number"
           label={<FormattedMessage
             id="app.emailid"
             defaultMessage="Email ID"
           />}
-          
-          value={emailId} 
+
+          value={emailId}
           />
 
-<CandidateItemRow //label="Mobile Number" 
+<CandidateItemRow //label="Mobile Number"
           label={<FormattedMessage
             id="app.mobile#"
             defaultMessage="Mobile #"
@@ -31,14 +31,14 @@ class CandidateDetailView extends Component {
           value= {`${countryDialCode || ""} ${mobileNumber || ""}`}/>
           {/* value=`{${countryDialCode} ${mobileNumber}}` /> */}
 
-        <CandidateItemRow 
+        <CandidateItemRow
           label={<FormattedMessage
             id="app.linkedin"
             defaultMessage="Linkedin"
           />}
            value={linkedin_public_url ? linkedin_public_url : linkedin ? linkedin :"No Data"} />
-     
-      <CandidateItemRow //label="Mobile Number" 
+
+      <CandidateItemRow //label="Mobile Number"
           label={<FormattedMessage
             id="app.availability"
             defaultMessage="Availability"
@@ -46,76 +46,76 @@ class CandidateDetailView extends Component {
 
           value={this.props.candidate.availableDate === null ? "No Data" :
           <>
-          
+
           {dayjs(availableDate).format("ll")}
           </>
           }
            />
-  
-        <CandidateItemRow //label="Company" 
+
+        <CandidateItemRow //label="Company"
           label={<FormattedMessage
             id="app.company"
             defaultMessage="Company"
           />}
           value={tag_with_company} />
-       
-            {/* <CandidateItemRow //label="Mobile Number" 
+
+            {/* <CandidateItemRow //label="Mobile Number"
           label={<FormattedMessage
             id="app.department"
             defaultMessage="Department"
           />}
           value={department} /> */}
-           <CandidateItemRow //label="Mobile Number" 
+           <CandidateItemRow //label="Mobile Number"
           label={<FormattedMessage
             id="app.designation"
             defaultMessage="Designation"
           />}
           value={designation} />
-           
-           <CandidateItemRow //label="Mobile Number" 
+
+           <CandidateItemRow //label="Mobile Number"
           label={<FormattedMessage
             id="app.identification"
             defaultMessage="Identification"
           />}
-         
+
           value={`${idProof || ""} ${idNumber || ""}`}/>
-          
-           <CandidateItemRow //label="Mobile Number" 
+
+           <CandidateItemRow //label="Mobile Number"
           label={<FormattedMessage
             id="app.nationality"
             defaultMessage="Nationality"
           />}
            value={nationality} />
 
-          
-           {/* <CandidateItemRow //label="Mobile Number" 
+
+           {/* <CandidateItemRow //label="Mobile Number"
           label={<FormattedMessage
             id="app.dateOfBirth"
             defaultMessage="Date of Birth"
           />}
            value={dateOfBirth} /> */}
-            <CandidateItemRow //label="Mobile Number" 
+            <CandidateItemRow //label="Mobile Number"
           label={<FormattedMessage
             id="app.gender"
             defaultMessage="Gender"
           />}
            value={gender} />
-            
-            <CandidateItemRow //label="Mobile Number" 
+
+            <CandidateItemRow //label="Mobile Number"
           label={<FormattedMessage
             id="app.dateofbirth"
             defaultMessage="Date Of Birth"
           />}
           value={this.props.candidate.dateOfBirth === null ? "No Data" :
           <>
-          
+
           {dayjs(dateOfBirth).format("ll")}
           </>
           }
-       
+
            />
-           
-           
+
+
       </>
     );
   }

@@ -4,6 +4,7 @@ import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { linkCountryToggle } from "./CountryAction";
 
+import { tNow } from "../../../../Language/useT";
 function CountryStatusToggle(props) {
   
   const [toggle, setToggle] = React.useState(props.mandatoryInd);
@@ -36,11 +37,11 @@ function CountryStatusToggle(props) {
     <>
       
         <Popconfirm
-          title="Confirm status change?"
+          title={tNow("Statuswijziging bevestigen?")}
           onConfirm={() => handleToggleCollection()}
           onCancel={handleCancel}
-          okText="Yes"
-          cancelText="No"
+          okText={tNow("Ja")}
+          cancelText={tNow("Nee")}
         >
           <Switch
             className="toggle-clr"

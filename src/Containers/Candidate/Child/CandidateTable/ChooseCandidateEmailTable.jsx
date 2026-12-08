@@ -1,4 +1,4 @@
-import React, { useEffect,useState,lazy } from "react";
+import { useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
@@ -174,7 +174,6 @@ function ChooseCandidateEmailTable(props) {
      hidden:tablevalue.includes("Skill") ? false : true,
       //dataIndex: "documentId",
       width:"8%",
-      hidden: true
     
     //   render: (name, item, i) => {
     //     return (

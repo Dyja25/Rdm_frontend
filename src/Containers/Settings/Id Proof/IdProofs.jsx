@@ -1,9 +1,10 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Divider, message } from "antd";
+import { Button, message } from "antd";
 import { MainWrapper, FlexContainer } from "../../../Components/UI/Layout";
-import { TextInput, Title } from "../../../Components/UI/Elements";
+import TextInput from "../../../Components/UI/Elements/TextInput.jsx";
+import "../../../Components/UI/Elements/Title.jsx";
 import SingleIdProof from "./SingleIdProof";
 import {
   getIdProofs,
@@ -11,10 +12,11 @@ import {
   // removeDesignations,
   updateIdProofs,
 } from "./IdProofAction";
-import axios from "axios";
-import { base_url } from "../../../Config/Auth";
+import "axios";
+import "../../../Config/Auth";
 import { FormattedMessage } from "react-intl";
 
+import { tNow } from "../../../Language/useT";
 class IdProofs extends Component {
   constructor(props) {
     super(props);
@@ -65,7 +67,7 @@ class IdProofs extends Component {
   handleUpdateIdProof = (IdProofType,IdProofTypeId,editInd, cb) => {
     this.props.updateIdProofs(IdProofType,IdProofTypeId,editInd,  cb);
     this.setState({ IdProofType: "", singleIdProof: "",editInd:true });
-  }; 
+  };
   componentDidMount() {
     const { getIdProofs } = this.props;
     console.log();
@@ -81,13 +83,13 @@ class IdProofs extends Component {
     } = this.props;
     const {
       IdProofType,
-      isTextInputOpen,      
+      isTextInputOpen,
       idProofTypeName,
       singleIdProof,
       linkedIdProofs,
     } = this.state;
-    // if (fetchingIdProofs) return <p>Loading ...</p>;
-    // if (fetchingIdProofsError) return <p>We are unable to load data</p>;
+    // if (fetchingIdProofs) return <p>{tNow("Laden…")}</p>;
+    // if (fetchingIdProofsError) return <p>{tNow("De gegevens konden niet worden geladen.")}</p>;
     return (
       <>
         <FlexContainer flexWrap="nowrap">
@@ -99,7 +101,7 @@ class IdProofs extends Component {
               color: "#FFFAFA",
             }}
           >
-            <FlexContainer flexDirection="column">             
+            <FlexContainer flexDirection="column">
               <MainWrapper style={{ height: "38em", marginTop: "0.625em" }}>
                 {idProofs.length &&
                   idProofs.map((idProof, i) => (
@@ -125,11 +127,11 @@ class IdProofs extends Component {
                 <br />
                 <br />
                 <TextInput
-                  placeholder="Add Type"
+                  placeholder={tNow("Type toevoegen")}
                  name="IdProofType"
                   value={IdProofType}
                   onChange={this.handleChange}
-                  width="61%"                  
+                  width="61%"
                 />
                 &nbsp;
                 <Button
@@ -174,7 +176,7 @@ class IdProofs extends Component {
                 </FlexContainer>
               </>
             )}
-          </MainWrapper>         
+          </MainWrapper>
         </FlexContainer>
       </>
     );
@@ -184,7 +186,7 @@ class IdProofs extends Component {
 const mapStateToProps = ({ idProof }) => ({
   addingIdProofs: idProof.addingIdProofs,
   addingIdProofsError: idProof.addingIdProofsError,
-  idProofs: idProof.idProofs,    
+  idProofs: idProof.idProofs,
   fetchingIdProofs: idProof.fetchingIdProofs,
   fetchingIdProofsError: idProof.fetchingIdProofsError,
   updatingIdProofs: idProof.updatingIdProofs,

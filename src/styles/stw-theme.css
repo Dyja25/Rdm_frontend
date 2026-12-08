@@ -1,0 +1,703 @@
+/* SelectionToWork theme layer. Loaded after the older workspace styles so the
+   shell, typography and shared controls follow the new design everywhere. */
+:root {
+  --stw-navy: #0F2A4A;
+  --stw-navy-active: #1C3A60;
+  --stw-navy-line: #23436B;
+  --stw-nav-text: #DCE4EF;
+  --stw-nav-muted: #8FA1B9;
+  --stw-blue: #3C56A6;
+  --stw-blue-ink: #2F4790;
+  --stw-blue-soft: #E6EBF7;
+  --stw-green: #45BD88;
+  --stw-green-ink: #1F7A52;
+  --stw-green-soft: #E2F5EC;
+  --stw-orange: #E67A25;
+  --stw-orange-ink: #A3500F;
+  --stw-orange-soft: #FCEEDF;
+  --stw-red: #E8513A;
+  --stw-red-ink: #B23A25;
+  --stw-red-soft: #FDE9E5;
+  --stw-bg: #F5F7FA;
+  --stw-surface: #FFFFFF;
+  --stw-line: #E3E8EF;
+  --stw-line-soft: #EEF1F6;
+  --stw-input-line: #D5DCE6;
+  --stw-text: #0F2A4A;
+  --stw-text-2: #3B4A5E;
+  --stw-muted: #5B6B80;
+  --stw-font: Barlow, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --stw-display: "Barlow Semi Condensed", Barlow, system-ui, sans-serif;
+  --stw-radius: 14px;
+}
+
+/* ---------- Basis ---------- */
+.rdm-v2-shell,
+.rdm-v2-shell .ant-layout {
+  background: var(--stw-bg) !important;
+  color: var(--stw-text);
+  font-family: var(--stw-font);
+}
+
+.rdm-v2-shell h1,
+.rdm-v2-shell h2,
+.rdm-v2-shell h3 {
+  font-family: var(--stw-display);
+  color: var(--stw-text);
+  letter-spacing: 0;
+}
+
+.rdm-skip-link:focus {
+  background: var(--stw-navy);
+  color: #fff;
+}
+
+.rdm-v2-shell :focus-visible {
+  outline: 2px solid var(--stw-blue);
+  outline-offset: 2px;
+}
+
+/* ---------- Zijbalk ---------- */
+.rdm-v2-sider.ant-layout-sider {
+  background: var(--stw-navy) !important;
+  border-right: 0;
+}
+
+.rdm-global-brand {
+  min-height: 76px;
+  padding: 18px 18px 14px;
+  border-bottom: 0;
+}
+
+.rdm-global-brand-logo {
+  width: 40px;
+  height: 40px;
+  flex-basis: 40px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.rdm-global-brand-logo .stw-brand-mark {
+  width: 52px;
+  height: 52px;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover;
+  object-position: 50% 28%;
+}
+
+body {
+  font-family: var(--stw-font);
+}
+
+.rdm-global-brand-copy strong {
+  font-family: var(--stw-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.rdm-global-brand-copy span {
+  color: #A9B8CC;
+  font-size: 12px;
+}
+
+.rdm-nav-scroll {
+  padding: 4px 12px 20px;
+  scrollbar-color: var(--stw-navy-line) transparent;
+}
+
+.stw-nav.ant-menu-dark,
+.stw-nav.ant-menu-dark .ant-menu-item-group-list {
+  background: transparent !important;
+}
+
+.stw-nav.ant-menu-dark .ant-menu-item-group-title {
+  padding: 14px 10px 6px;
+  color: var(--stw-nav-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.stw-nav.ant-menu-dark .ant-menu-item {
+  height: 38px;
+  min-height: 38px;
+  margin: 1px 0;
+  padding-inline: 12px !important;
+  border-radius: 10px;
+  color: var(--stw-nav-text);
+  font-size: 15px;
+  line-height: 38px;
+}
+
+.stw-nav.ant-menu-dark .ant-menu-item .anticon {
+  color: var(--stw-nav-muted);
+  font-size: 15px;
+}
+
+.stw-nav.ant-menu-dark .ant-menu-item:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #fff;
+}
+
+.stw-nav.ant-menu-dark .ant-menu-item-selected {
+  background: var(--stw-navy-active) !important;
+  color: #fff;
+  font-weight: 600;
+}
+
+.stw-nav.ant-menu-dark .ant-menu-item-selected .anticon {
+  color: #fff;
+}
+
+.stw-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stw-nav-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 4px;
+}
+
+.stw-dot-blue { background: var(--stw-blue); }
+.stw-dot-green { background: var(--stw-green); }
+.stw-dot-orange { background: var(--stw-orange); }
+
+.ant-menu-inline-collapsed .stw-nav-dot,
+.ant-menu-inline-collapsed .ant-menu-item-group-title {
+  display: none;
+}
+
+/* ---------- Bovenbalk ---------- */
+.rdm-v2-topbar.ant-layout-header {
+  height: auto;
+  min-height: 72px;
+  padding: 14px 32px;
+  background: var(--stw-surface) !important;
+  border-bottom: 1px solid var(--stw-line);
+  box-shadow: none;
+}
+
+.rdm-v2-topbar .rdm-collapse-button.ant-btn,
+.rdm-v2-topbar .ant-btn-default {
+  height: 44px;
+  border-color: var(--stw-input-line);
+  border-radius: 10px;
+}
+
+.rdm-v2-topbar .rdm-quick-action.ant-btn {
+  height: 44px;
+  padding-inline: 18px;
+  background: var(--stw-blue);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.rdm-v2-topbar .rdm-quick-action.ant-btn:hover {
+  background: var(--stw-blue-ink) !important;
+}
+
+.rdm-topbar-language.ant-select .ant-select-selector {
+  height: 44px !important;
+  align-items: center;
+  border-color: var(--stw-input-line) !important;
+  border-radius: 10px !important;
+}
+
+.rdm-role-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--stw-line-soft);
+  color: var(--stw-text-2);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ---------- Paginakop (oudere modules) ---------- */
+.rdm-page-heading {
+  margin: 0 0 20px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.rdm-page-heading h1 {
+  margin: 0 0 4px;
+  font-family: var(--stw-display);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.rdm-page-heading p {
+  margin: 0;
+  color: var(--stw-muted);
+  font-size: 15px;
+}
+
+/* ---------- Gedeelde AntD-onderdelen ---------- */
+.rdm-v2-shell .ant-card {
+  border-color: var(--stw-line);
+  border-radius: var(--stw-radius);
+  box-shadow: none;
+}
+
+.rdm-v2-shell .ant-card-head-title,
+.rdm-v2-shell .ant-modal-title,
+.rdm-v2-shell .ant-drawer-title {
+  font-family: var(--stw-display);
+  font-weight: 600;
+}
+
+.rdm-v2-shell .ant-table-wrapper .ant-table {
+  border-radius: var(--stw-radius);
+}
+
+.rdm-v2-shell .ant-table-thead > tr > th {
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.rdm-v2-shell .ant-tag {
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+  padding-inline: 10px;
+}
+
+.ant-modal .ant-modal-content {
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(15, 42, 74, 0.25);
+}
+
+.ant-modal-mask {
+  background: rgba(15, 42, 74, 0.45) !important;
+}
+
+/* ---------- Mobiel ---------- */
+@media (max-width: 920px) {
+  .rdm-v2-topbar.ant-layout-header {
+    padding: 10px 16px;
+  }
+}
+
+/* Shared refinements for management, planning and forms. */
+.rdm-global-brand { justify-content: center; }
+.rdm-global-brand-logo { display: grid; place-items: center; overflow: hidden; }
+.rdm-profile-trigger { display: inline-flex; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid var(--stw-line); border-radius: 12px; background: #fff; color: var(--stw-muted); cursor: pointer; min-height: 44px; }
+.rdm-profile-trigger:hover { background: var(--stw-blue-soft); border-color: var(--stw-blue); }
+.rdm-profile-trigger .ant-avatar { background: var(--stw-blue); }
+.rdm-notification-button.ant-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--stw-line); background: #fff; border-radius: 12px; }
+.rdm-notification-popover .ant-popover-inner { padding: 20px; border: 1px solid var(--stw-line); border-radius: 16px; }
+.rdm-notification-popover .ant-popover-title { font: 600 22px var(--stw-display); margin-bottom: 12px; }
+.rdm-notification-popover .ant-tabs-content-holder { max-height: 55vh; overflow-y: auto; }
+.rdm-attendance-button.ant-btn { min-height: 40px; border-radius: 10px; }
+.rdm-profile-page { display: block !important; width: 100%; }
+.rdm-profile-page .rdm-page-heading { margin-bottom: 24px; }
+.rdm-profile-page .rdm-dossier-shell { width: 100%; }
+.rdm-profile-page .rdm-dossier-summary > div { border: 1px solid var(--stw-line); border-radius: 14px; background: #fff; box-shadow: none; padding: 16px; margin-bottom: 16px; }
+.rdm-organization-grid.rdm-organization-grid { display: grid; grid-template-columns: minmax(260px, 320px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.rdm-organization-aside, .rdm-organization-content { width: 100% !important; min-width: 0; }
+.rdm-organization-content > div { background: #fff; border: 1px solid var(--stw-line); border-radius: 16px; padding: 24px; }
+.rdm-category-refresh .rdm-split-settings-content { border: 1px solid var(--stw-line); border-radius: 16px; background: #fff; padding: 20px; min-width: 0; }
+.rdm-category-refresh .rdm-split-settings-nav { flex-basis: 220px; }
+.rdm-category-refresh .ant-tabs-nav { margin-bottom: 24px; }
+.rdm-category-refresh input:not([type=checkbox]):not([type=radio]), .rdm-category-refresh .ant-select-selector { min-height: 42px !important; border-radius: 10px !important; }
+.rdm-category-refresh .ant-btn { min-height: 38px; border-radius: 9px; }
+.rdm-polished-form { padding: 8px 0 !important; background: transparent !important; }
+.rdm-polished-form > div:first-child { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.rdm-polished-form > div:first-child > div { width: 100% !important; min-width: 0; }
+.rdm-polished-form label { color: var(--stw-text-2) !important; font-size: 14px !important; font-weight: 600; line-height: 1.5; margin-bottom: 6px; }
+.rdm-polished-form input:not([type=checkbox]):not([type=radio]), .rdm-template-modal .ant-input, .rdm-workflow-builder .ant-input { min-height: 42px; border-radius: 10px; border-color: var(--stw-input-line); padding: 9px 12px; }
+.rdm-polished-form .ant-picker input, .rdm-polished-form .sales__input input { min-height: 0 !important; padding: 0 !important; }
+.rdm-polished-form .sales__control, .rdm-polished-form .ant-picker, .rdm-polished-form .ant-select-selector { min-height: 42px !important; border: 1px solid var(--stw-input-line) !important; border-radius: 10px !important; background: #fff !important; }
+.rdm-polished-form textarea { min-height: 120px; padding: 12px; border-radius: 10px; border: 1px solid var(--stw-input-line); }
+.rdm-polished-form .ant-btn { min-height: 42px; border-radius: 10px; padding-inline: 20px; }
+.rdm-workflow-modal .ant-modal-body, .rdm-template-modal .ant-modal-body { padding: 24px !important; }
+.rdm-form-intro { color: var(--stw-muted); font-size: 15px; line-height: 1.6; margin-bottom: 24px; }
+.rdm-form-footer { display: flex; justify-content: flex-end; gap: 12px; border-top: 1px solid var(--stw-line); padding-top: 20px; margin-top: 24px; }
+.rdm-workflow-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.rdm-section-notice { margin-bottom: 24px; border-radius: 12px; }
+.rdm-selected-row > td { background: var(--stw-blue-soft) !important; }
+.rdm-stage-form-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) 96px 80px 36px; gap: 12px; align-items: center; padding: 16px; margin-bottom: 12px; border: 1px solid var(--stw-line); border-radius: 12px; background: var(--stw-bg); }
+.rdm-stage-form-row .ant-form-item { margin-bottom: 0; }
+.rdm-stage-form-row .ant-input-number { width: 100%; border-radius: 10px; }
+.rdm-stage-number { display: grid; place-items: center; background: var(--stw-blue-soft); color: var(--stw-blue-ink); border-radius: 50%; width: 28px; height: 28px; font-weight: 600; }
+.rdm-template-modal .ql-toolbar { border-color: var(--stw-input-line); border-radius: 10px 10px 0 0; background: var(--stw-bg); padding: 12px; }
+.rdm-template-modal .ql-container { border-color: var(--stw-input-line); border-radius: 0 0 10px 10px; font-family: var(--stw-font); font-size: 15px; }
+.rdm-template-modal .ql-editor { min-height: 230px; line-height: 1.7; }
+.rdm-people-table, .rdm-claims-table { background: #fff; border: 1px solid var(--stw-line); border-radius: 16px; overflow: hidden; }
+.rdm-people-table .ant-table-thead > tr > th, .rdm-claims-table .ant-table-thead > tr > th { background: var(--stw-bg) !important; color: var(--stw-muted); padding: 16px !important; }
+.rdm-people-table .ant-table-tbody > tr > td, .rdm-claims-table .ant-table-tbody > tr > td { padding: 18px 16px !important; border-bottom-color: var(--stw-line-soft); font-size: 14px; }
+.rdm-people-table .ant-table-tbody > tr:hover > td, .rdm-claims-table .ant-table-tbody > tr:hover > td { background: #f7f9fd !important; }
+.rdm-employee-admin-drawer .ant-drawer-body { background: var(--stw-bg); padding: 24px; }
+.rdm-employee-admin-drawer .ant-tabs { background: #fff; border: 1px solid var(--stw-line); border-radius: 14px; padding: 20px; }
+.rdm-holiday-card { background: #fff; border: 1px solid var(--stw-line); border-radius: 16px; padding: 24px; }
+.rdm-holiday-card-header { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 20px; margin-bottom: 8px; border-bottom: 1px solid var(--stw-line); }
+.rdm-holiday-card-header strong { font: 600 22px var(--stw-display); }
+.rdm-holiday-card-header span { color: var(--stw-muted); }
+.rdm-holiday-row.rdm-holiday-row { border: 0; border-bottom: 1px solid var(--stw-line-soft); border-radius: 0; margin: 0; padding: 16px 0; }
+.rdm-holiday-row-content.rdm-holiday-row-content { display: flex; gap: 16px; justify-content: start; }
+.rdm-holiday-row .rdm-holiday-name { color: var(--stw-text) !important; font-weight: 600 !important; flex-basis: 40% !important; }
+.rdm-holiday-row .rdm-holiday-date { color: var(--stw-muted) !important; margin-right: 0 !important; }
+.rdm-holiday-row .rdm-holiday-type { color: var(--stw-blue-ink) !important; background: var(--stw-blue-soft); border-radius: 999px; padding: 4px 12px; flex-basis: auto !important; font-size: 13px; }
+.rdm-holiday-form { gap: 12px; padding: 20px; background: var(--stw-bg); border-radius: 12px; }
+.rdm-legacy-page .rbc-calendar { background: #fff; border: 1px solid var(--stw-line); border-radius: 16px; padding: 20px; }
+.rdm-legacy-page .rbc-toolbar { gap: 16px; margin-bottom: 24px; }
+.rdm-legacy-page .rbc-header { padding: 12px 6px; font-size: 13px; font-weight: 600; color: var(--stw-muted); background: var(--stw-bg); }
+.rdm-legacy-page .rbc-today { background: #eef2fc; }
+.rdm-legacy-page .rbc-off-range-bg { background: #fafbfd; }
+.rdm-legacy-page .rbc-date-cell { padding: 8px; }
+.rdm-legacy-page .rbc-event { border-radius: 6px; padding: 4px 8px; font-size: 13px; }
+@media (max-width: 767px) {
+  .rdm-polished-form > div:first-child { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .rdm-workflow-modal .ant-modal-body, .rdm-template-modal .ant-modal-body { padding: 16px !important; }
+  .rdm-organization-grid.rdm-organization-grid { grid-template-columns: minmax(0, 1fr); }
+  .rdm-organization-content > div { padding: 16px; }
+  .rdm-stage-form-row { grid-template-columns: 28px minmax(0, 1fr) 36px; }
+  .rdm-stage-form-row > .ant-form-item:nth-of-type(2), .rdm-stage-form-row > .ant-form-item:nth-of-type(3) { grid-column: 2; }
+  .rdm-stage-form-row > .ant-btn { grid-column: 3; grid-row: 1; }
+  .rdm-form-footer { flex-wrap: wrap; }
+  .rdm-holiday-card { padding: 16px; }
+  .rdm-holiday-row-content.rdm-holiday-row-content { flex-wrap: wrap; gap: 12px; }
+  .rdm-holiday-row .rdm-holiday-name { flex-basis: 100% !important; }
+  .rdm-holiday-row .rdm-holiday-date { flex-basis: 45% !important; }
+  .rdm-legacy-page .rbc-calendar { padding: 10px; }
+}
+
+.rdm-modern-modal .ant-modal-body, .rdm-workflow-builder .ant-modal-body { padding-top: 20px; }
+.rdm-modern-modal .ant-form-item-label > label, .rdm-customer-create-form .ant-form-item-label > label { font-weight: 600; color: var(--stw-text-2); }
+.rdm-modern-modal .ant-input, .rdm-modern-modal .ant-picker, .rdm-modern-modal .ant-input-number, .rdm-modern-modal .ant-select-selector,
+.rdm-customer-create-form .ant-input, .rdm-customer-create-form .ant-select-selector { min-height: 42px; border-radius: 10px !important; border-color: var(--stw-input-line) !important; }
+.rdm-modern-modal .ant-picker input, .rdm-modern-modal .ant-input-number-input { min-height: initial; }
+.rdm-modern-modal .rw-form-grid { gap: 4px 24px; }
+.rdm-modern-modal textarea.ant-input { min-height: 100px; }
+.rdm-customer-create-form .rw-two-column-form { gap: 32px; }
+.rdm-customer-create-form .rw-two-column-form > div { padding: 24px; background: var(--stw-bg); border: 1px solid var(--stw-line); border-radius: 14px; }
+.rdm-customer-create-form h2 { font: 600 23px var(--stw-display); margin-bottom: 24px; }
+.rdm-library-page { min-height: 0; padding: 24px; background: #fff; border: 1px solid var(--stw-line); border-radius: 16px; }
+.rdm-library-toolbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+.rdm-library-toolbar .ant-input-search { flex: 1; min-width: 180px; }
+.rdm-library-list { border: 1px solid var(--stw-line); border-radius: 12px; box-shadow: none; padding: 16px; }
+.rdm-library-list > div { padding: 10px 0; border-bottom: 1px solid var(--stw-line-soft); }
+.rdm-report-result { background: #fff; border: 1px solid var(--stw-line); border-radius: 16px; padding: 24px; margin-top: 24px; overflow: hidden; }
+.rdm-report-result-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 20px; }
+.rdm-report-result-heading h2 { font: 600 24px var(--stw-display); margin: 0; }
+.rdm-report-result-heading p { margin: 0; color: var(--stw-muted); }
+.rdm-report-export-actions { gap: 10px; padding: 20px 0 0 !important; border-top: 1px solid var(--stw-line); }
+.rdm-report-export-actions .ant-btn { background: #fff !important; color: var(--stw-blue-ink) !important; border: 1px solid var(--stw-input-line) !important; border-radius: 10px; font-size: 14px !important; padding: 8px 16px !important; height: 40px; }
+@media(max-width:767px) {
+ .rdm-customer-create-form .rw-two-column-form > div { padding: 16px; }
+ .rdm-report-result { padding: 16px; }
+ .rdm-report-result-heading { display: block; }
+ .rdm-report-export-actions { flex-wrap: wrap; }
+ .rdm-library-page { padding: 16px; }
+}
+
+.rdm-profile-page .rdm-dossier-summary > div { padding: 0; border: 0; background: transparent; margin-bottom: 0; }
+.rdm-profile-data-row { display: grid; gap: 4px; margin: 0 0 16px; overflow-wrap: anywhere; }
+.rdm-profile-data-row > span:first-child { color: var(--stw-muted); font-size: 12px; font-weight: 600; }
+.rdm-profile-data-row > span:last-child { font-size: 14px; color: var(--stw-text); }
+.rdm-global-brand-logo .stw-brand-mark { width: 40px; height: 40px; object-fit: contain; object-position: center; }
+
+.rdm-workflow-builder .ant-btn, .rdm-modern-modal .ant-btn { min-height: 40px; border-radius: 9px; font-size: 14px; }
+.rdm-workflow-builder .ant-modal-title, .rdm-modern-modal .ant-modal-title { font: 600 24px var(--stw-display); }
+.rdm-workflow-builder .ant-form-item-label > label { font-size: 14px; font-weight: 600; }
+.rdm-voucher-table { border-collapse: separate; border-spacing: 0; }
+.rdm-voucher-table th { background: var(--stw-bg); color: var(--stw-muted); font-size: 13px; padding: 14px; border-bottom: 1px solid var(--stw-line); }
+.rdm-voucher-table td { padding: 12px; border-bottom: 1px solid var(--stw-line-soft); }
+.rdm-voucher-table input, .rdm-voucher-table .ant-picker, .rdm-voucher-table .sales__control { border: 1px solid var(--stw-input-line); border-radius: 9px !important; min-height: 42px; }
+.rdm-voucher-table .ant-picker input { min-height: 0; }
+
+.rdm-notification-content { width: min(400px, calc(100vw - 64px)); }
+.rdm-notification-list { list-style: none; margin: 0 0 12px; padding: 0; max-height: 360px; overflow-y: auto; }
+.rdm-notification-list li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 16px 12px; margin-bottom: 8px; border: 1px solid var(--stw-line); border-radius: 12px; }
+.rdm-notification-list .is-unread { background: #f1f4fc; border-left: 3px solid var(--stw-blue); }
+.rdm-notification-icon { display: grid; place-items: start center; padding-top: 4px; color: var(--stw-blue); }
+.rdm-notification-list p { margin: 0 0 6px; color: var(--stw-text); font-size: 14px; line-height: 1.5; }
+.rdm-notification-list time { display: block; color: var(--stw-muted); font-size: 12px; }
+.rdm-notification-list .ant-btn-link { padding-left: 0; margin-top: 8px; }
+.rdm-notification-popover .ant-tabs-content-holder { overflow: visible; }
+
+.rdm-admin-employee-identity { display: flex; gap: 16px; align-items: center; margin-bottom: 24px; }
+.rdm-admin-employee-identity h2 { font: 600 26px var(--stw-display); margin-bottom: 8px; }
+.rdm-admin-employee-card { background: #fff; border: 1px solid var(--stw-line); border-radius: 14px; padding: 24px; margin-bottom: 20px; }
+.rdm-admin-employee-card h3 { font: 600 21px var(--stw-display); margin-bottom: 20px; }
+.rdm-admin-employee-card .ant-descriptions-item-label { color: var(--stw-muted); font-size: 13px; }
+.rdm-admin-employee-card .ant-descriptions-item-content { overflow-wrap: anywhere; }
+
+:is(.rdm-workflow-modal,.rdm-crud-modal,.rdm-modern-modal,.rdm-template-modal,.rdm-workflow-builder) .ant-modal-header { background: #fff !important; border-bottom: 1px solid var(--stw-line); padding: 22px 24px !important; margin: 0 !important; border-radius: 16px 16px 0 0; }
+:is(.rdm-workflow-modal,.rdm-crud-modal,.rdm-modern-modal,.rdm-template-modal,.rdm-workflow-builder) .ant-modal-title { color: var(--stw-text) !important; font: 600 24px var(--stw-display) !important; }
+:is(.rdm-workflow-modal,.rdm-crud-modal,.rdm-modern-modal,.rdm-template-modal,.rdm-workflow-builder) .ant-modal-close { color: var(--stw-muted); top: 18px; }
+.rdm-planner-modal .ant-tabs { box-shadow: none !important; border: 0 !important; background: transparent; }
+.rdm-planner-modal .ant-tabs-nav { box-shadow: none !important; border-bottom: 1px solid var(--stw-line); padding: 0 !important; background: transparent !important; }
+.rdm-planner-modal .ant-tabs-tab { background: transparent !important; border: 0 !important; padding: 12px 16px !important; }
+.rdm-polished-form .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled) { color: #fff !important; background: var(--stw-blue) !important; border-color: var(--stw-blue) !important; }
+.rdm-polished-form .ant-radio-button-wrapper { border-radius: 8px; }
+
+.rdm-planner-tabs.rdm-planner-tabs { box-shadow: none !important; border: 0; border-radius: 0; background: transparent; width: 100%; }
+.rdm-planner-modal .ant-modal-body > div { width: 100%; }
+
+.rdm-employee-admin-drawer :is(h2,h3) { color: var(--stw-text) !important; }
+.rdm-employee-admin-drawer .ant-btn { min-height: 40px; border-radius: 10px; font-size: 14px; }
+
+.rdm-category-navigation { display: flex; flex-direction: column; gap: 8px; }
+.rdm-category-navigation button { display: flex; justify-content: space-between; gap: 12px; align-items: center; text-align: left; padding: 16px; border: 1px solid var(--stw-line); border-radius: 12px; background: #fff; color: var(--stw-text-2); font: 600 15px var(--stw-font); cursor: pointer; }
+.rdm-category-navigation button[aria-pressed=true] { color: var(--stw-blue-ink); border-color: #b5c0e0; background: var(--stw-blue-soft); }
+.rdm-category-navigation button:hover { border-color: var(--stw-blue); }
+@media(max-width:767px) { .rdm-category-navigation { flex-direction: row; flex-wrap: wrap; } .rdm-category-navigation button { flex: 1 1 140px; } }
+
+:is(.rdm-workflow-modal,.rdm-crud-modal,.rdm-modern-modal,.rdm-template-modal,.rdm-workflow-builder) :is(h2,h3) { color: var(--stw-text) !important; }
+.rdm-employee-name-fields { min-width: 0; }
+@media(max-width:640px) {
+ .rdm-employee-name-layout.rdm-employee-name-layout { display: block !important; }
+ .rdm-employee-name-fields { margin-left: 0 !important; margin-top: 20px; }
+ .rdm-employee-name-fields > div { display: grid !important; grid-template-columns: minmax(0,1fr); gap: 12px; }
+ .rdm-employee-name-fields > div > div { width: 100% !important; }
+ .rdm-new-employee-section { padding: 16px; }
+}
+
+.rdm-organization-tabs.rdm-organization-tabs { min-height: 320px; height: auto; box-shadow: none; border: 0; border-radius: 0; }
+.rdm-organization-tabs .ant-tabs-nav { background: transparent !important; box-shadow: none !important; border: 0; border-bottom: 1px solid var(--stw-line); }
+
+.rdm-settings-tabs.rdm-settings-tabs { min-height: 260px; height: auto !important; box-shadow: none !important; border: 0; }
+.rdm-settings-tabs .ant-tabs-nav { background: transparent !important; box-shadow: none !important; padding: 0 !important; border: 0; border-bottom: 1px solid var(--stw-line); }
+.rdm-settings-tabs .ant-tabs-tab { padding: 12px !important; background: transparent !important; border: 0 !important; }
+.rdm-category-refresh .rdm-split-settings-content .rdm-view-edit-card { box-shadow: none; }
+
+/* Compact page surfaces, using the employee directory as the reference. */
+.rdm-compact-panel {
+  min-width: 0;
+  padding: 16px;
+  background: var(--stw-surface);
+  border: 1px solid var(--stw-line);
+  border-radius: 14px;
+}
+.rdm-compact-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.rdm-compact-toolbar > .ant-input-search,
+.rdm-skill-entry > .ant-input { flex: 1 1 200px; min-width: 0; max-width: 340px; }
+.rdm-compact-toolbar .ant-btn { min-height: 36px; }
+.rdm-skill-results .ant-empty { margin: 0; padding: 24px 12px; }
+.rdm-skill-results > div + div { border-top: 1px solid var(--stw-line-soft); }
+
+.rdm-profile-page .rdm-dossier-shell,
+.rdm-legacy-page .rdm-organization-grid.rdm-organization-grid { gap: 16px; }
+.rdm-profile-page .rdm-dossier-summary { gap: 10px; }
+.rdm-profile-page .rdm-dossier-section,
+.rdm-legacy-page .rdm-organization-content > div,
+.rdm-legacy-page .rdm-organization-aside .rdm-view-edit-card.rdm-view-edit-card {
+  padding: 14px;
+  border-radius: 14px;
+  box-shadow: none;
+}
+.rdm-profile-page .rdm-profile-data-row {
+  grid-template-columns: minmax(90px, 1fr) minmax(0, 1.5fr);
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 0;
+  margin: 0;
+  border-bottom: 1px solid var(--stw-line-soft);
+}
+.rdm-profile-page .rdm-profile-data-row:last-child { border-bottom: 0; }
+.rdm-organization-tabs.rdm-organization-tabs,
+.rdm-settings-tabs.rdm-settings-tabs { min-height: 0; }
+.rdm-category-refresh .rdm-split-settings-content { padding: 14px; }
+.rdm-category-navigation button { padding: 11px 12px; }
+.rdm-category-refresh .ant-tabs-nav { margin-bottom: 12px; }
+.rdm-category-refresh .rdm-settings-tabs .ant-tabs-tab { padding: 9px 10px !important; }
+
+.rdm-legacy-page .rdm-planner-surface .rbc-calendar {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+.rdm-legacy-page .rdm-planner-surface .rbc-toolbar {
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.rdm-planner-surface .rbc-time-view,
+.rdm-planner-surface .rbc-month-view { border-color: var(--stw-line); border-radius: 10px; overflow: hidden; }
+.rdm-planner-surface .rbc-calendar .rbc-event { box-shadow: none; }
+.rdm-planner-surface .rbc-time-content { border-top: 1px solid var(--stw-line); }
+
+.rdm-reports-page .rdm-report-result { padding: 16px; margin-top: 12px; }
+.rdm-report-result .rdm-report-result-heading { margin-bottom: 12px; }
+.rdm-report-result .rdm-report-export-actions { padding-top: 10px !important; }
+.rdm-people-table:is(.rdm-activity-table, .rdm-report-result *) :is(.ant-table-tbody > tr > td, .ant-table-thead > tr > th) { padding: 10px 12px !important; }
+.rdm-report-result .ant-table-cell { overflow-wrap: normal; }
+
+.rdm-legacy-page .rdm-holiday-card { padding: 16px; box-shadow: none; }
+.rdm-legacy-page .rdm-holiday-card-header { padding-bottom: 12px; margin-bottom: 0; }
+.rdm-legacy-page .rdm-holiday-list:empty::after { padding: 20px 12px; }
+.rdm-legacy-page .rdm-holiday-row { padding: 8px 0; }
+.rdm-legacy-page .rdm-holiday-form { gap: 8px; padding: 12px; }
+
+.rdm-workflow-modal .ant-modal-body:has(.rdm-compact-call, .rdm-event-form) {
+  background: #fff;
+  padding: 16px 20px !important;
+}
+.rdm-compact-call.rdm-polished-form { padding: 0 !important; }
+.rdm-compact-call.rdm-polished-form > div:first-child { column-gap: 20px; }
+.rdm-compact-call .rdm-call-field-gap { height: 8px; }
+.rdm-compact-call.rdm-polished-form label { margin-bottom: 3px; }
+.rdm-compact-call.rdm-polished-form textarea { min-height: 68px; }
+.rdm-compact-call .ant-picker { margin-bottom: 4px; }
+.rdm-event-form .rdm-event-form-grid { padding: 0; gap: 16px; }
+.rdm-event-form .rdm-event-form-section { padding: 12px; border-radius: 12px; box-shadow: none; }
+.rdm-event-form .rdm-event-section-heading { margin-bottom: 10px; }
+.rdm-event-form .rdm-event-fields { gap: 8px; }
+.rdm-event-form .rdm-event-fields > * { margin-bottom: 0; }
+.rdm-event-form textarea { min-height: 68px !important; }
+.rdm-event-form .rdm-event-form-footer { padding: 12px 0 0; margin-top: 12px; }
+.rdm-event-form .rdm-event-form-footer .ant-btn-primary { background: var(--stw-blue); box-shadow: none; }
+
+@media (max-width: 640px) {
+  .rdm-workflow-modal .ant-modal-body:has(.rdm-compact-call, .rdm-event-form) { padding: 12px !important; }
+  .rdm-compact-panel { padding: 12px; }
+  .rdm-report-result .rdm-report-result-heading { display: block; }
+}
+
+.rdm-org-page .rdm-organization-content .rdm-org-channels h2 {
+  margin: 0 0 8px;
+  font: 600 23px/1.2 var(--stw-display);
+}
+.rdm-org-page .rdm-org-channels .ant-tabs-nav-extra-content .ant-btn { min-height: 36px; }
+.rdm-org-page .rdm-org-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--stw-line-soft);
+}
+.rdm-org-page .rdm-org-field:last-child { border-bottom: 0; }
+.rdm-org-page .rdm-org-field dt { color: var(--stw-muted); }
+.rdm-org-page .rdm-org-field dd { margin: 0; overflow-wrap: anywhere; }
+.rdm-org-page .rdm-org-channels .ant-table-cell { padding: 10px 12px !important; }
+@media (max-width: 540px) {
+  .rdm-org-page .rdm-org-channels .ant-tabs-nav { flex-wrap: wrap; column-gap: 10px; }
+  .rdm-org-page .rdm-org-channels .ant-tabs-nav-extra-content { padding-block: 6px; }
+}
+
+/* A single page heading for the workspace and its management screens. */
+.rdm-v2-shell .rdm-page-heading.rdm-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+  padding: 0 0 18px;
+  border: 0;
+  border-bottom: 1px solid var(--stw-line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.rdm-v2-shell .rdm-page-header .rdm-page-header-copy { min-width: 0; }
+.rdm-v2-shell .rdm-page-header h1 {
+  margin: 0;
+  color: var(--stw-text);
+  font: 600 26px/1.2 var(--stw-display);
+  letter-spacing: 0;
+}
+.rdm-v2-shell .rdm-page-header p {
+  margin: 6px 0 0;
+  max-width: 760px;
+  color: var(--stw-muted);
+  font: 400 14px/1.5 var(--stw-font);
+}
+.rdm-page-header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* The shell owns the outer gutter, regardless of which module renders the page. */
+.rdm-v2-shell .rdm-v2-application:is(.rdm-legacy-page, .rdm-modern-page) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 26px 30px !important;
+}
+.rdm-v2-shell .rdm-v2-application .rw-shell-embedded,
+.rdm-v2-shell .rdm-v2-application .rw-shell-embedded > .rw-main,
+.rdm-v2-shell .rdm-v2-application :is(.rdm-reports-page, .rdm-template-page, .rdm-admin-page, .rdm-holiday-page) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+@media (max-width: 920px) {
+  .rdm-v2-shell .rdm-v2-application:is(.rdm-legacy-page, .rdm-modern-page) {
+    padding: 16px !important;
+  }
+}
+
+/* Planner and agenda editor. */
+.rdm-planner-surface .rbc-toolbar-label {
+  color: var(--stw-text);
+  font: 600 22px/1.25 var(--stw-display);
+}
+.rdm-planner-surface .rbc-toolbar .rbc-btn-group button {
+  min-height: 36px;
+  font-size: 14px;
+}
+.rdm-planner-surface .rbc-time-header .rbc-header {
+  padding-block: 10px;
+  color: var(--stw-text);
+  font-size: 14px;
+}
+.rdm-planner-surface .rbc-time-gutter .rbc-label { font-variant-numeric: tabular-nums; }
+.rdm-planner-surface .rbc-day-slot .rbc-timeslot-group { min-height: 44px; }
+.rdm-planner-surface .rbc-day-slot .rbc-time-slot { border-color: var(--stw-line-soft); }
+.rdm-planner-surface .rbc-today { background: #f0f4fc; }
+.rdm-planner-surface .rbc-calendar .rdm-planner-item {
+  --event-ink: var(--stw-blue-ink);
+  --event-fill: var(--stw-blue-soft);
+  background: var(--event-fill) !important;
+  color: var(--event-ink) !important;
+  border: 0;
+  border-inline-start: 3px solid var(--event-ink);
+  border-radius: 6px;
+  padding: 3px 6px;
+}
+.rdm-planner-surface .rdm-planner-item-call { --event-ink: #17566a !important; --event-fill: #def2f7 !important; }
+.rdm-planner-surface .rdm-planner-item-leave { --event-ink: var(--stw-green-ink) !important; --event-fill: var(--stw-green-soft) !important; }
+.rdm-planner-surface .rdm-planner-item-task { --event-ink: var(--stw-orange-ink) !important; --event-fill: var(--stw-orange-soft) !important; }
+.rdm-planner-surface .rdm-planner-item-holiday { --event-ink: var(--stw-red-ink) !important; --event-fill: var(--stw-red-soft) !important; }
+.rdm-planner-modal.rdm-workflow-modal .ant-modal-body { padding: 16px 20px !important; overflow-x: hidden; }
+.rdm-planner-modal .ant-tabs-nav.ant-tabs-nav { margin-bottom: 14px; }
+.rdm-planner-modal .ant-tabs-tab.ant-tabs-tab { margin: 0 4px 0 0; padding: 8px 12px !important; }
+.rdm-planner-modal .ant-tabs-tab-btn > span { display: inline-flex; align-items: center; gap: 6px; }
+.rdm-planner-modal .ant-tabs-tab-btn svg { width: 16px; height: 16px; }
+.rdm-compact-call .rdm-call-section-title {
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--stw-line);
+  font: 600 19px/1.2 var(--stw-display);
+}
+@media (max-width: 640px) {
+  .rdm-planner-surface .rbc-toolbar-label { font-size: 18px; }
+  .rdm-planner-surface .rbc-time-header .rbc-header { font-size: 11px; }
+  .rdm-planner-modal.rdm-workflow-modal .ant-modal-body { padding: 12px !important; }
+}
+
+.rdm-route-planner .rdm-page-header.rdm-page-heading { margin-bottom: 10px; padding-bottom: 10px; }
+.rdm-planner-actions { gap: 8px; }
+.rdm-planner-surface.rdm-compact-panel { padding: 10px; }
+.rdm-legacy-page .rdm-planner-surface .rbc-toolbar { margin-bottom: 8px; }
+.rdm-planner-surface .rbc-calendar .rbc-timeslot-group { min-height: 34px; }
+.rdm-planner-surface .rbc-time-header .rbc-header { padding-block: 6px; }
+.rdm-planner-surface .rbc-time-view .rbc-allday-cell { height: auto; }

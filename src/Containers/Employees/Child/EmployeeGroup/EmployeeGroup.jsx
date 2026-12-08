@@ -1,4 +1,4 @@
-import React, { Component, lazy } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 // import dayjs from "dayjs";
@@ -10,7 +10,7 @@ import { getEmployeelist } from "../../EmployeeAction";
 
 class EmployeeGroup extends Component {
   componentDidMount() {
-    debugger;
+
     this.props.getEmployeelist();
   }
   render() {

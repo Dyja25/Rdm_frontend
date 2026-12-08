@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, message, Input, Switch } from "antd";
+import { Button, Switch } from "antd";
 import { FormattedMessage } from "react-intl";
 import { Formik, Form, Field,FieldArray } from "formik";
 import {
@@ -10,13 +10,11 @@ import {
   //   getAllProcessStagesForRecruit,
 } from "../../../../../Settings/SettingsAction";
 import AddressFieldArray from "../../../../../../Components/Forms/Formik/AddressFieldArray.jsx";
-import * as Yup from "yup";
+import "yup";
 import dayjs from "dayjs";
-import {
-  Spacer,
-  StyledLabel,
-  TextInput,
-} from "../../../../../../Components/UI/Elements";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../../../../Components/UI/Elements/StyledLabel.jsx";
+import "../../../../../../Components/UI/Elements/TextInput.jsx";
 import { getAllPartnerListByUserId } from "../../../../../Partner/PartnerAction"
 
 import { SelectComponent } from "../../../../../../Components/Forms/Formik/SelectComponent";
@@ -29,7 +27,7 @@ import { DatePicker } from "../../../../../../Components/Forms/Formik/DatePicker
 import { TextareaComponent } from "../../../../../../Components/Forms/Formik/TextareaComponent";
 import SearchSelect from "../../../../../../Components/Forms/Formik/SearchSelect";
 import { Select } from "antd";
-import { BundleLoader } from "../../../../../../Components/Placeholder";
+import "../../../../../../Components/Placeholder";
 const { Option } = Select;
 
 
@@ -51,7 +49,7 @@ function RequirementForm(props) {
       const recruiterOptionNameOption = props.currentOpportunityRecruitmentData.recruiterList===null?[]:props.currentOpportunityRecruitmentData.recruiterList.map((item) => {
         return item.employeeId
       }
-  
+
       );
       const partnerOptionNameOption = props.currentOpportunityRecruitmentData.partnerList===null?[]:props.currentOpportunityRecruitmentData.partnerList.map((item) => {
         return item.partnerId
@@ -68,7 +66,7 @@ function RequirementForm(props) {
       props.getAllPartnerListByUserId(props.userId);
      props.getRecruiterName();
     }, []);
-  
+
     function handleChangeRecruiter(value) {
       setRecruters(value)
     }
@@ -81,7 +79,7 @@ function RequirementForm(props) {
     function handleWhiteBlue(checked) {
       setTypeData1(checked);
     }
-  
+
     const Sponsor = props.contactListByOpportunityId.map((item) => {
       return {
         label: `${item.firstName || ""}  ${item.middleName ||
@@ -89,13 +87,13 @@ function RequirementForm(props) {
         value: item.contactId,
       };
     });
-  
-  
-  
-  
-  
+
+
+
+
+
     const processOption = useMemo(() => {
-      debugger;
+
       if (!props.recruitProcess) return [];
       return (
         props.recruitProcess.length &&
@@ -107,8 +105,8 @@ function RequirementForm(props) {
         })
       );
     }, [props.recruitProcess]);
-  
-  
+
+
     function handleReset(resetForm) {
       resetForm();
     }
@@ -116,9 +114,9 @@ function RequirementForm(props) {
     // if (!props.currentOpportunityRecruitmentData.requirementName) {
     //   return (<BundleLoader />)
     // }
-  
+
     return (
-  
+
       <>
         <Formik
           enableReinitialize
@@ -128,17 +126,17 @@ function RequirementForm(props) {
           closeByDate: dayjs(props.currentOpportunityRecruitmentData.closeByDate) || dayjs(),
           endDate:
           dayjs(props.currentOpportunityRecruitmentData.endDate) || dayjs(),
-          avilableDate:
-              dayjs(props.currentOpportunityRecruitmentData.avilableDate) || dayjs(),
+          avilableDate: props.currentOpportunityRecruitmentData.avilableDate
+            ? dayjs(props.currentOpportunityRecruitmentData.avilableDate)
+            : dayjs(),
           workPreference:props.currentOpportunityRecruitmentData.workPreference || "",
             requirementName: props.currentOpportunityRecruitmentData.requirementName || "",
             number: props.currentOpportunityRecruitmentData.number || "",
             role:props.currentOpportunityRecruitmentData.role || "",
             department:props.currentOpportunityRecruitmentData.department || "",
-            
+
             sponserId: props.currentOpportunityRecruitmentData.sponserId || "",
             description: props.currentOpportunityRecruitmentData.description || "",
-            avilableDate: dayjs(props.currentOpportunityRecruitmentData.avilableDate) || "",
             billing: props.currentOpportunityRecruitmentData.billing || "",
             recruitersId: recruiterNames,
             // location: props.currentOpportunityRecruitmentData.location,
@@ -169,7 +167,7 @@ function RequirementForm(props) {
                 longitude: "",
               },
             ],
-          
+
           }}
           // validationSchema={OpportunitySchema}
           onSubmit={(values, { resetForm }) => {
@@ -177,10 +175,10 @@ function RequirementForm(props) {
               ...values,
             });
             let timeZoneFirst = "GMT+05:30";
-  
+
             let mytimeZone = timeZoneFirst.substring(4, 10);
             console.log(mytimeZone);
-  
+
             var a = mytimeZone.split(":");
             console.log(a);
             var timeZoneminutes = +a[0] * 60 + +a[1];
@@ -195,39 +193,39 @@ function RequirementForm(props) {
               "HH:mm:ss.SSS[Z]"
             ); // getting start time from form input
             console.log(firstStartTime);
-  
+
             let firstStartHours = firstStartTime.substring(0, 5); // getting only hours and minutes
             console.log(firstStartHours);
-  
+
             let timeEndPart = firstStartTime.substring(5, 13); // getting seconds and rest
             console.log(timeEndPart);
-  
+
             var firstStartTimeSplit = firstStartHours.split(":"); // removing the colon
             console.log(firstStartTimeSplit);
-  
+
             var minutes =
               +firstStartTimeSplit[0] * 60 + +firstStartTimeSplit[1]; // converting hours into minutes
             console.log(minutes);
-  
+
             var firstStartTimeminutes = minutes - timeZoneminutes; // start time + time zone
             console.log(firstStartTimeminutes);
-  
+
             let h = Math.floor(firstStartTimeminutes / 60); // converting to hours
             let m = firstStartTimeminutes % 60;
             h = h < 10 ? "0" + h : h;
             m = m < 10 ? "0" + m : m;
             let finalStartTime = `${h}:${m}`;
             console.log(finalStartTime);
-  
+
             let newStartTime = `${finalStartTime}${timeEndPart}`;
             console.log(newStartTime);
-  
+
             let newEndDate = dayjs(values.endDate).format("YYYY-MM-DD");
             let firstEndTime = dayjs(values.endTime).format("HH:mm:ss.SSS[Z]"); // getting start time from form input
             console.log(firstEndTime);
             let firstEndHours = firstEndTime.substring(0, 5); // getting only hours and minutes
             console.log(firstEndHours);
-  
+
             var firstEndTimeSplit = firstEndHours.split(":"); // removing the colon
             console.log(firstEndTimeSplit);
             var endMinutes = +firstEndTimeSplit[0] * 60 + +firstEndTimeSplit[1]; // converting hours into minutes
@@ -244,7 +242,7 @@ function RequirementForm(props) {
             console.log(finalEndTime);
             console.log(timeEndPart);
             console.log(`${finalEndTime}${timeEndPart}`);
-  
+
             let newEndTime = `${finalEndTime}${timeEndPart}`;
             props.updateRecruitment(
               {
@@ -293,7 +291,7 @@ function RequirementForm(props) {
                         component={InputComponent}
                       // options={Array.isArray(Sponsor) ? Sponsor : []}
                       />
-  
+
                     </div>
                     <div style={{ width: "47%", }}>
                       <Field
@@ -302,7 +300,7 @@ function RequirementForm(props) {
                           id="app.name"
                           defaultMessage="Name"
                         />}
-  
+
                         width={"100%"}
                         isRequired
                         isColumn
@@ -310,7 +308,7 @@ function RequirementForm(props) {
                         component={InputComponent}
                       />
                     </div>
-                  </FlexContainer>                  
+                  </FlexContainer>
                   <FlexContainer justifyContent="space-between">
                     <div style={{ width: "47%" }}>
                       <Field
@@ -341,7 +339,7 @@ function RequirementForm(props) {
                         inlineLabel
                         component={InputComponent}
                       />
-  
+
                     </div> */}
                   </FlexContainer>
                   <FlexContainer justifyContent="space-between">
@@ -413,7 +411,7 @@ function RequirementForm(props) {
                         width={"100%"}
                         value={values.closeByDate}
                         inlineLabel
-                       
+
                         // disabledDate={(currentDate) => {
                         //   if (values.avilableDate) {
                         //     if (
@@ -452,27 +450,27 @@ function RequirementForm(props) {
                        <StyledLabel><FormattedMessage
                           id="app.vendor"
                           defaultMessage="Vendor"
-                        /></StyledLabel> 
-  
+                        /></StyledLabel>
+
                        <Select
                         name="partnerId"
-  
+
                         mode="multiple"
                         style={{ width: '100%' }}
                         placeholder="Select"
                         defaultValue={partners}
                         onChange={handleChangePartner}
                       >
-  
+
                         {props.allpartnerByUserId.map((item, i) => {
                           return (
-                            <Option value={item.partnerId}>{item.partnerName}</Option>
+                            <Option key={item.partnerId} value={item.partnerId}>{item.partnerName}</Option>
                           )
                         })}
-                      </Select> 
-  
+                      </Select>
+
                     </div>
-                  </FlexContainer>                  
+                  </FlexContainer>
                       <FlexContainer justifyContent="space-between">
                     <div style={{ width: "47%" }}>
                       <Field
@@ -484,7 +482,7 @@ function RequirementForm(props) {
                           id="app.department"
                           defaultMessage="department"
                         />}
-                        isColumn 
+                        isColumn
                         component={SearchSelect}
                         inlineLabel
                       />
@@ -500,23 +498,23 @@ function RequirementForm(props) {
                             defaultMessage="Role"
                           />
                         }
-                        isColumnWithoutNoCreate                        
+                        isColumnWithoutNoCreate
                         isColumn
                         component={SearchSelect}
                         // value={values.designationTypeId}
                         inlineLabel
                       />
                     </div>
-                  </FlexContainer> 
-                  
+                  </FlexContainer>
+
                   <FlexContainer justifyContent="space-between">
                     <div style={{ width: "100%" }}>
                        <StyledLabel> <FormattedMessage
                             id="app.recruiter"
                             defaultMessage="recruiter"
                           />
-                        </StyledLabel> 
-  
+                        </StyledLabel>
+
                       <Select
                         name="recruitersId"
                         mode="multiple"
@@ -525,20 +523,20 @@ function RequirementForm(props) {
                         defaultValue={recruiterNames}
                         onChange={handleChangeRecruiter}
                       >
-  
+
                         {props.recruiterName.map((item, i) => {
                           return (
-                            <Option value={item.employeeId}>{item.fullName}</Option>
+                            <Option key={item.employeeId} value={item.employeeId}>{item.fullName}</Option>
                           )
                         })}
                       </Select>
-  
+
                     </div>
-  
-  
+
+
                   </FlexContainer>
-                  
-  
+
+
                   <FlexContainer justifyContent="space-between">
                     <div style={{ width: "47%" }}>
                       {" "}
@@ -569,10 +567,10 @@ function RequirementForm(props) {
                       />
                     </div>
                   </FlexContainer>
-                  
-  
-  
-                  
+
+
+
+
                   <FlexContainer justifyContent="space-between">
                     <div style={{ width: "47%" }}>
                       <Field
@@ -625,11 +623,11 @@ function RequirementForm(props) {
                           // options={Array.isArray(currency) ? currency : []}
                           />
                         </div>
-  
+
                       </FlexContainer>
                     </div>
                   </FlexContainer>
-  
+
                   {/* <Field
                       name="recruiterId"
                       //  selectType="contactList"
@@ -646,7 +644,7 @@ function RequirementForm(props) {
                       isColumn
                       margintop={"4px"}
                       options={Array.isArray(recruiterNameOption) ? recruiterNameOption : []}
-                      
+
                       //  value={values.recruiterId}
                       // defaultValue={{ label: firstName, value: documentId }}
                       // isDisabled={defaultContacts}
@@ -654,7 +652,7 @@ function RequirementForm(props) {
                       inlineLabel
                       style={{ flexBasis: "80%" }}
                     /> */}
-                  
+
                   <FlexContainer justifyContent="space-between">
                     <div style={{ width: "47%" }}>
                       {" "}
@@ -716,12 +714,12 @@ function RequirementForm(props) {
                         }}
                       />
                     </div>
-  
+
                   </FlexContainer>
                   {/*  */}
                   <Spacer style={{ marginTop: "1.25em" }} />
                   <FlexContainer style={{}}>
-  
+
                     <StyledLabel style={{ marginLeft: "0px" }}><FormattedMessage
                           id="app.category"
                           defaultMessage="Category"
@@ -779,7 +777,7 @@ function RequirementForm(props) {
                         component={TextareaComponent}
                         style={{
                           height: "27em",
-  
+
                         }}
                       />
                     </div>
@@ -797,7 +795,7 @@ function RequirementForm(props) {
                     id="app.update"
                     defaultMessage="Update"
                   />
-                
+
                 </Button>
               </FlexContainer>
             </Form>
@@ -829,7 +827,6 @@ const mapStateToProps = ({
   //   recruitProcessStages: settings.recruitProcessStages,
   //   // allProcessStagesForRecruit: settings.allProcessStagesForRecruit,
   //   organizationId: auth.userDetails.organizationId,
-  opportunityId: opportunity.opportunity.opportunityId,
   //   // currencies: opportunity.currencies,
   //   linkingRecruitToOpportunity: opportunity.linkingRecruitToOpportunity,
   contactListByOpportunityId: opportunity.contactListByOpportunityId,

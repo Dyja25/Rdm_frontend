@@ -1,25 +1,23 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import dayjs from "dayjs";
 import { base_url } from "../../../../../../Config/Auth";
-import { BundleLoader } from "../../../../../../Components/Placeholder";
+import "../../../../../../Components/Placeholder";
 import {
   StyledTable,
   StyledPopconfirm,
 } from "../../../../../../Components/UI/Antd";
-import {
-  MultiAvatar,
-  SubTitle,
-} from "../../../../../../Components/UI/Elements";
-import { Link } from "../../../../../../Components/Common";
+import "../../../../../../Components/UI/Elements/MultiAvatar.jsx";
+import "../../../../../../Components/UI/Elements/SubTitle.jsx";
+import "../../../../../../Components/Common";
 import {
   getCustomerDocument,
   deleteDocument,
 } from "../../../../CustomerAction";
 
 import { elipsize } from "../../../../../../Helpers/Function/Functions";
-import APIFailed from "../../../../../../Helpers/ErrorBoundary/APIFailed";
+import "../../../../../../Helpers/ErrorBoundary/APIFailed";
 import { FormattedMessage } from "react-intl";
 
 class LinkedDocuments extends Component {
@@ -172,8 +170,7 @@ class LinkedDocuments extends Component {
     const tableHeight = tab && tab.offsetHeight * 0.75;
     return (
       <>
-        {true && (
-          <StyledTable
+        {<StyledTable
             // rowSelection={rowSelection}
             pagination={false}
             scroll={{ y: tableHeight }}
@@ -189,8 +186,7 @@ class LinkedDocuments extends Component {
             //   fetchingDocumentsByCustomerIdError
             // }
             onChange={console.log("task onChangeHere...")}
-          />
-        )}
+          />}
       </>
     );
   }

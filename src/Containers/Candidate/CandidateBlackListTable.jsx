@@ -1,4 +1,4 @@
-import React, { Component, useEffect, useState, useMemo,lazy } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 //import SkillsLoadMore from "./SkillsLoadMore";
@@ -578,7 +578,7 @@ console.log ("SlR",salelist,recruiterlist)
     //   render: (name, item, i) => {
     //     return (
     //       <StatusToggle
-    //       type={ props.active? "primary" : "danger"}
+    //       type="default"
     //         candidateId={item.candidateId}
     //          active={item.active}
     //       />
@@ -682,7 +682,7 @@ console.log ("SlR",salelist,recruiterlist)
           <>
         <Select  style={{ width: 120 }} onChange={handleSelected}>
           {mergedlist.map((item)=>{
-            return <Option value={item.value}>{item.label}</Option>
+            return <Option key={item.value} value={item.value}>{item.label}</Option>
           }
           )}
     </Select>

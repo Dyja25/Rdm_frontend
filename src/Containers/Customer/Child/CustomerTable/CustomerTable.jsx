@@ -1,4 +1,4 @@
-import React, { useEffect, useState,useMemo,lazy } from "react";
+import { useEffect, useState, useMemo, lazy } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
@@ -11,7 +11,8 @@ import Highlighter from 'react-highlight-words';
 import DeleteIcon from '@mui/icons-material/Delete';
 import SearchIcon from '@mui/icons-material/Search';
 import BorderColorIcon from '@mui/icons-material/BorderColor';
-import { MultiAvatar, SubTitle } from "../../../../Components/UI/Elements";
+import MultiAvatar from "../../../../Components/UI/Elements/MultiAvatar.jsx";
+import "../../../../Components/UI/Elements/SubTitle.jsx";
 import {
   getCustomerListByUserId,
   handleUpdateCustomerModal,
@@ -20,7 +21,7 @@ import {
   deleteCustomerData
 } from "../../CustomerAction";
 import {getAllSalesList,getRecruiterName} from "../../../Opportunity/OpportunityAction"
-import { BundleLoader } from "../../../../Components/Placeholder";
+import "../../../../Components/Placeholder";
 import APIFailed from "../../../../Helpers/ErrorBoundary/APIFailed";
 const CustomerDetailView=lazy(()=>import("./CustomerDetailView.jsx"));
 const UpdateCustomerModal=lazy(()=>import("../UpdateCustomer/UpdateCustomerModal.jsx"));
@@ -73,10 +74,10 @@ function handleSend (){
   useEffect(() => {
     props.getCustomerListByUserId(props.userId);
     props.getAllSalesList();
-    props.getRecruiterName(); 
+    props.getRecruiterName();
   }, []);
 
-  
+
 
   const [currentCustomerId, setCurrentCustomerId] = useState("");
   // const [isShown, setIsShown] = useState(false);
@@ -110,7 +111,7 @@ function handleSend (){
             onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
             style={{ width: 240, marginBottom: 8, display: "block" }}
           />
-          
+
             <Button
               type="primary"
               onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
@@ -151,7 +152,7 @@ function handleSend (){
                                                                      defaultMessage="Filter"
                                                                     />
             </Button>
-          
+
         </div>
       ),
       filterIcon: (filtered) => (
@@ -198,7 +199,7 @@ function handleSend (){
         };
       })
     );
-  }, [props.sales]); 
+  }, [props.sales]);
 
   function handleReset(clearFilters) {
     clearFilters();
@@ -246,14 +247,14 @@ function handleSend (){
   const columns = [
     {
       title: "",
-      width: "2%",
+      width: 40,
     },
     {
       //title: "Name",
       title: <FormattedMessage id="app.name" defaultMessage="Name" />,
       dataIndex: "name",
       ...getColumnSearchProps('name'),
-      width: "19%",
+      width: 200,
       // defaultSortOrder: "ascend",
       sorter: (a, b) => {
         var nameA = a.name; // ignore upper and lowercase
@@ -296,22 +297,22 @@ function handleSend (){
       //title: "URL",
       title: <FormattedMessage id="app.category" defaultMessage="Category" />,
       dataIndex: "category",
-      width:"8%",
+      width: 110,
     },
     {
       //title: "URL",
       title: <FormattedMessage id="app.url" defaultMessage="URL" />,
       dataIndex: "url",
-      width:"15%",
+      width: 170,
     },
-   
+
     {
       //title: "Group",
       title: <FormattedMessage id="app.sector" defaultMessage="Sector" />,
       dataIndex: "sector",
-       width: "13%",
+       width: 130,
        filters: sectorsNameOption,
-      
+
 
        onFilter: (value, record) => {
          return record.sector === value;
@@ -322,7 +323,7 @@ function handleSend (){
       //title: "Email",
       title: <FormattedMessage id="app.email" defaultMessage="Email" />,
       dataIndex: "email",
-      width: "19%",
+      width: 220,
       ...getColumnSearchProps('email'),
     },
 
@@ -340,29 +341,29 @@ function handleSend (){
         return `${(item.address &&
           item.address.length &&
           item.address[0].address1) ||
-          ""} 
+          ""}
         ${(item.address && item.address.length && item.address[0].address2) ||
           ""}
          ${(item.address && item.address.length && item.address[0].street) ||
-           ""} 
-           ${(item.address && item.address.length && item.address[0].city) || 
+           ""}
+           ${(item.address && item.address.length && item.address[0].city) ||
             ""},
            ${(item.address && item.address.length && item.address[0].state) ||
-            ""} 
+            ""}
             ${(item.address && item.address.length && item.address[0].country
               ) ||
-              ""} 
+              ""}
             ${(item.address && item.address.length && item.address[0].postalCode) ||
-              ""} 
+              ""}
             `;
       },
-      width: "30%",
+      width: 240,
     },
     {
       //title: "Email",
       title: <FormattedMessage id="app.country" defaultMessage="Country" />,
       dataIndex: "country",
-      width: "10%",
+      width: 120,
       sorter: (a, b) => {
         var nameA = a.country; // ignore upper and lowercase
         var nameB = b.country; // ignore upper and lowercase
@@ -380,7 +381,7 @@ function handleSend (){
       //title: "Email",
       title: <FormattedMessage id="app.owner" defaultMessage="Owner" />,
       dataIndex: "ownerName",
-      width: "10%",
+      width: 90,
       //...getColumnSearchProps('ownerName'),
       filters:ownerlistType,
       render: (name, item, i) => {
@@ -397,7 +398,7 @@ function handleSend (){
             />
             </span>
            </Tooltip>
-          
+
            </>
         );
       },
@@ -406,13 +407,13 @@ function handleSend (){
     {
       title: "",
       dataIndex: "documentId",
-      width:"3%",
-     
+      width: 48,
+
       render: (name, item, i) => {
         // const IconShowhover = item.documentId !== null ? true : false;
-       
+
         return (
-           
+
           <>
           {/* {IconShowhover && */}
           <Tooltip title="Edit">
@@ -428,19 +429,19 @@ function handleSend (){
 
             />
           )}
-           
+
           </Tooltip>
          {/* }  */}
             </>
-           
+
         );
-     
+
       },
     },
     {
       title: "",
       dataIndex: "id",
-      width: "2%",
+      width: 48,
       render: (name, item, i) => {
         return (
           <StyledPopconfirm
@@ -502,12 +503,12 @@ function handleSend (){
           <>
         <Select  style={{ width: 120 }} onChange={handleSelected}>
           {mergedlist.map((item)=>{
-            return <Option value={item.value}>{item.label}</Option>
+            return <Option key={item.value} value={item.value}>{item.label}</Option>
           }
           )}
     </Select>
-    <Button type="primary" 
-    onClick={handleSend} 
+    <Button type="primary"
+    onClick={handleSend}
     >
     Transfer
   </Button>
@@ -522,13 +523,13 @@ function handleSend (){
         loading={fetchingCustomers || fetchingCustomersError || fetchingAllCustomers}
         // scroll={{ y: 500 }}
         // pagination={false
-        scroll={{ y: tableHeight }}
-       
+        scroll={{ x: 1400, y: tableHeight }}
+
         pagination={false}
           // defaultPageSize: 15,
           // showSizeChanger: true,
           // pageSizeOptions: ["15", "25", "40", "50"],
-        
+
       />
 
       <UpdateCustomerModal

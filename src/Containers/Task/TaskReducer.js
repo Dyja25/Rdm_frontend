@@ -342,7 +342,7 @@ export const TaskReducer = (state = initialState, action) => {
           return item;
         }
       }),
-    
+
     };
     case types.UPDATE_TASK_BY_ID_FAILURE:
       return { ...state, updatingTask: false, updatingTaskError: false,
@@ -478,15 +478,15 @@ export const TaskReducer = (state = initialState, action) => {
         fetchingTaskById: false,
         fetchingTaskByIdError: true,
       };
-      
+
       case types.SET_TASK_EDIT:
         return { ...state, setEditingTask: action.payload };
-    
+
         case types.HANDLE_UPDATE_TASK_MODAL:
           return { ...state, updateTaskModal: action.payload };
-    
+
         default:
       return state;
   }
-  return state;
+
 };

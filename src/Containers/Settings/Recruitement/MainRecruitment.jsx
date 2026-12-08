@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useState, useEffect, useMemo } from "react";
+import { Suspense, useEffect, useMemo } from "react";
 import { getProcessForRecruit } from "../SettingsAction";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
@@ -11,10 +11,10 @@ function MainRecruitment(props) {
   }, [props.organizationId]);
   const data = useMemo(() => {
     console.log("Re render.......when state changes");
-    debugger;
+
     if (!props.recruitProcess.length) return false;
 
-    debugger;
+
     return props.recruitProcess.map((item) => {
       return {
         recruitmentProcessName: item.recruitmentProcessName,

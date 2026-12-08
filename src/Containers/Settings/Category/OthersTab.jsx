@@ -1,14 +1,14 @@
-import React, { Component, lazy, Suspense } from "react";
+import { Component, Suspense } from "react";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import { StyledTabs } from "../../../Components/UI/Antd";
 import { TabsWrapper } from "../../../Components/UI/Layout";
-import { MainWrapper, FlexContainer } from "../../../Components/UI/Layout";
+import { FlexContainer } from "../../../Components/UI/Layout";
 import { connect } from "react-redux";
 import Documents from "../Documents/Documents"
 import Education from "../Educations/Education"
 import Expense from "../Expense/Expense";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import '@fortawesome/react-fontawesome';
 import IdProofs from "../Id Proof/IdProofs";
 const TabPane = StyledTabs.TabPane;
 
@@ -31,13 +31,13 @@ class OthersTab extends Component {
       <>
         <FlexContainer flexWrap="nowrap">
         <div style= {{width:"100%"}}>
-          <TabsWrapper style={{height:"90.3vh"}}>
+          <TabsWrapper className="rdm-settings-tabs">
             <StyledTabs defaultActiveKey="0" onChange={this.handleTabChange}>
-             
+
               <TabPane
                 tab={
                   <>
-                    <i class="fas fa-vector-square"></i>
+                    <i className="fas fa-vector-square"></i>
                     <span style={{ marginLeft: "0.25em" }}>
                       {/* Documents */}
                       <FormattedMessage
@@ -50,14 +50,14 @@ class OthersTab extends Component {
                 key="1"
               >
                 <Suspense>
-                  
+
                   <Documents/>
                 </Suspense>
               </TabPane>
               <TabPane
                 tab={
                   <>
-                    <i class="fa fa-graduation-cap"></i>
+                    <i className="fa fa-graduation-cap"></i>
                     <span style={{ marginLeft: "0.25em" }}>
                       {/* Education */}
                        <FormattedMessage
@@ -77,8 +77,8 @@ class OthersTab extends Component {
               <TabPane
                 tab={
                   <>
-                    
-                    <span 
+
+                    <span
                     // style={{ marginLeft: "0.25em" }}
                     >
                     {/* Expense */}
@@ -123,7 +123,7 @@ class OthersTab extends Component {
     );
   }
 }
-const mapStateToProps = ({}) => ({});
+const mapStateToProps = (_unused) => ({});
 const mapDispatchToProps = (dispatch) => bindActionCreators({}, dispatch);
 
 export default connect(mapStateToProps, mapDispatchToProps)(OthersTab);

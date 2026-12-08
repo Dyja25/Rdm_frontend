@@ -1,12 +1,9 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import {
-  Spacer,
- 
-} from "../../../../../../../Components/UI/Elements";
+import { Formik, Form, Field, FastField } from "formik";
+import Spacer from "../../../../../../../Components/UI/Elements/Spacer.jsx";
 import { InputComponent } from "../../../../../../../Components/Forms/Formik/InputComponent";
 import { TextareaComponent } from "../../../../../../../Components/Forms/Formik/TextareaComponent";
 import * as Yup from "yup";
@@ -85,7 +82,7 @@ class CandidateEmploymentForm extends Component {
                   <div
                     style={{
                       width: "45%",
-                     
+
                     }}
                   >
                     <FlexContainer justifyContent="space-between">
@@ -102,13 +99,13 @@ class CandidateEmploymentForm extends Component {
                             id="app.organization"
                             defaultMessage="Organization"
                           />
-                    
+
                         }
                         component={InputComponent}
                         inlineLabel
-                        
+
                       />
-                    
+
                     </div>
                     <div style={{width:"47%"}}>
                     <div>
@@ -205,7 +202,7 @@ class CandidateEmploymentForm extends Component {
                           inlineLabel
                         />
                       </div>
-                   
+
                     <div style={{ width: "38%" }}>
                         <Field
                           // isRequired
@@ -233,7 +230,7 @@ class CandidateEmploymentForm extends Component {
         }}
                           />
                       </div>
-                    
+
                     <div style={{ width: "30%" }}>
                         <Field
                           name="currency"
@@ -319,12 +316,12 @@ class CandidateEmploymentForm extends Component {
                         // isRequired
                         component={SearchSelect}
                         isColumn
-                     
+
                         value={values.documentId}
                         // defaultValue={{ label: firstName, value: documentId }}
                         inlineLabel
                         />
-                        
+
                         </div>
                         </FlexContainer>
                       <Spacer/>

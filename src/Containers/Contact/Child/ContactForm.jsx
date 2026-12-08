@@ -1,11 +1,11 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Select, Tag, Switch, Popconfirm, Modal } from "antd";
+import { Button, Select, Switch, Modal } from "antd";
 import { FormattedMessage } from "react-intl";
 import { Formik, Form, FastField, Field, FieldArray } from "formik";
 import * as Yup from "yup";
-import { Spacer } from "../../../Components/UI/Elements";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
 import SearchSelect from "../../../Components/Forms/Formik/SearchSelect";
 import { FlexContainer } from "../../../Components/UI/Layout";
 import AddressFieldArray from "../../../Components/Forms/Formik/AddressFieldArray.jsx";
@@ -14,7 +14,7 @@ import { SelectComponent } from "../../../Components/Forms/Formik/SelectComponen
 import { addContact, addLinkContactByOpportunityId } from "../ContactAction";
 import Upload from "../../../Components/Forms/Formik/Upload";
 import { TextareaComponent } from "../../../Components/Forms/Formik/TextareaComponent";
-import dayjs from "dayjs";
+import "dayjs";
 import {getDesignations} from "../../Settings/Designation/DesignationAction";
 import {getDepartments} from "../../Settings/Department/DepartmentAction";
 
@@ -111,7 +111,7 @@ class ContactForm extends Component {
       opportunityId,
       addLinkContactByOpportunityId,
       defaultCustomers,
-      
+
       // tagWithCompany,
     } = this.props;
     console.log(linkContact);
@@ -134,7 +134,7 @@ class ContactForm extends Component {
             departmentId:this.props.departmentId,
             departmentDetails: "",
             userId: this.props.userId,
-            customerId: this.props.customerId, 
+            customerId: this.props.customerId,
            opportunityId: this.props.opportunityId,
 
             // tagWithCompany: tagWithCompany ? tagWithCompany : "",
@@ -316,7 +316,7 @@ class ContactForm extends Component {
                       </FlexContainer>
                     </div>
                   </FlexContainer>
-                  <Spacer />                 
+                  <Spacer />
                   <FlexContainer justifyContent="space-between">
                     <div style={{ width: "100%" }}>
                       <FastField
@@ -386,7 +386,7 @@ class ContactForm extends Component {
                       }}
                     >
                       WhatsApp
-                      <Switch                       
+                      <Switch
                          onChange={this.handleWhatsApp}
                         checked={this.state.whatsapp}
                         checkedChildren="Different"
@@ -398,7 +398,7 @@ class ContactForm extends Component {
                   <FlexContainer justifyContent="space-between">
                     <div style={{ width: "47%" }}>
                     {" "}
-                         {this.state.whatsapp && ( 
+                         {this.state.whatsapp && (
                       <FastField
                         name="countryDialCode1"
                         selectType="dialCode"
@@ -421,7 +421,7 @@ class ContactForm extends Component {
                          )}
                     </div>
                     <div style={{ width: "47%" }}>
-                    {this.state.whatsapp && ( 
+                    {this.state.whatsapp && (
                       <FastField
                         type="text"
                         name="phoneNumber"
@@ -439,7 +439,7 @@ class ContactForm extends Component {
                         />
                     )}
                     </div>
-                  </FlexContainer>                  
+                  </FlexContainer>
                   <Spacer />
                   <FlexContainer justifyContent="space-between">
                     <div style={{ width: "100%" }}>
@@ -459,7 +459,7 @@ class ContactForm extends Component {
                         inlineLabel
                         />
                     </div>
-                  </FlexContainer>  
+                  </FlexContainer>
                   <Spacer style={{ marginTop: "1.25em" }} />
                   <Field
                     name="notes"
@@ -470,8 +470,8 @@ class ContactForm extends Component {
                     width={"100%"}
                     isColumn
                     component={TextareaComponent}
-                    />                               
-                  
+                    />
+
                 </div>
                 <div
                   style={{
@@ -500,8 +500,8 @@ class ContactForm extends Component {
                           defaultValue={defaultCustomers ? defaultCustomers : null}
                           inlineLabel
                          />
-                    </div>                   
-                
+                    </div>
+
                     <div style={{ width: "47%" }}>
                       <FastField
                         name="designationTypeId"
@@ -566,8 +566,8 @@ class ContactForm extends Component {
                       selectType="departmentName"
                       inlineLabel
                       />
-                  </div> 
-                  <Spacer style={{marginTop:"1.25em"}}/>   
+                  </div>
+                  <Spacer style={{marginTop:"1.25em"}}/>
                   <FieldArray
                     name="address"
                     label="Address"
@@ -630,7 +630,7 @@ class ContactForm extends Component {
                         // name="address[0].country"
                         name="countryName"
                         isColumnWithoutNoCreate
-                       
+
                         // label="Country"
 
                         label={
@@ -690,7 +690,7 @@ class ContactForm extends Component {
               </div>
               <Spacer />
               <FlexContainer justifyContent="flex-end">
-              
+
                 <Button
                   type="primary"
                   htmlType="submit"
@@ -703,12 +703,12 @@ class ContactForm extends Component {
                           defaultMessage="Create"
                         />
                 </Button>
-          
-                
-              
-                
+
+
+
+
               </FlexContainer>
-              
+
             </Form>
           )}
         </Formik>

@@ -1,10 +1,10 @@
-import React, { Component } from "react";
+import { Component } from "react";
 // import AsyncSelect from "react-select/lib/Async";
 import PropTypes from "prop-types";
 import axios from "axios";
 import { get } from "lodash";
 import { FlexContainer } from "../../UI/Layout";
-import {   StyledAsync } from "../../UI/Elements";
+import StyledAsync from "../../UI/Elements/StyledAsync.jsx";
 
 class LazySelect extends Component {
   constructor(props) {
@@ -53,7 +53,7 @@ class LazySelect extends Component {
     if (isColumn) {
       return (
         <>
-          <div class=" text-xs font-bold font-poppins" >{label}</div>
+          <div className=" text-xs font-bold font-poppins" >{label}</div>
           <StyledAsync
             isRequired={isRequired}
             classNamePrefix="sales"
@@ -80,7 +80,7 @@ class LazySelect extends Component {
       <>
         <FlexContainer>
           <FlexContainer alignItems="center" flexWrap={inlineLabel && "nowrap"}>
-            <div class=" text-xs font-bold font-poppins" >{label}</div>
+            <div className=" text-xs font-bold font-poppins" >{label}</div>
             <StyledAsync
               isRequired={isRequired}
               classNamePrefix="sales"

@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { ActionHeader } from "../../../../Components/Utils";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";

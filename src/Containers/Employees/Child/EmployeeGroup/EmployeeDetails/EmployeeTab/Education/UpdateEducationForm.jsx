@@ -1,27 +1,26 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
-import { Button, Switch, Tooltip, Icon } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import {
-  Spacer,
-  StyledLabel,
-} from "../../../../../../../Components/UI/Elements";
+import { Button, Tooltip } from "antd";
+import { Formik, Form, Field, FastField } from "formik";
+import Spacer from "../../../../../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { InputComponent } from "../../../../../../../Components/Forms/Formik/InputComponent";
 // import { TextareaComponent } from "../../../../../../Components/Forms/Formik/TextareaComponent";
 import * as Yup from "yup";
 import { FlexContainer } from "../../../../../../../Components/UI/Layout";
 // import DragableUpload from "../../../../../../Components/Forms/Formik/DragableUpload";
 import { SelectComponent } from "../../../../../../../Components/Forms/Formik/SelectComponent";
-import { DatePicker } from "../../../../../../../Components/Forms/Formik/DatePicker";
+import "../../../../../../../Components/Forms/Formik/DatePicker";
 import ButtonGroup from "antd/lib/button/button-group";
 // import dayjs from "dayjs";
 import { updateEducationDetails } from "../../../../../../Profile/ProfileAction";
 // import { addEducationDetails } from "../../../../ProfileAction";
-import dayjs from "dayjs";
+import "dayjs";
 import { getEducations } from "../../../../../../Settings/Educations/EducationAction";
 import SearchSelect from "../../../../../../../Components/Forms/Formik/SearchSelect";
+import { tNow } from "../../../../../../../Language/useT";
 function onChange(date) {}
 
 const documentSchema = Yup.object().shape({
@@ -58,7 +57,7 @@ class UpdateEducationForm extends Component {
             marksType: this.props.setEditingEducation.marksType || "",
           }}
           onSubmit={(values, { resetForm }) => {
-            debugger;
+
             console.log({
               ...values,
               // yearOfPassing: dayjs(values.yearOfPassing).toISOString(),
@@ -103,7 +102,7 @@ class UpdateEducationForm extends Component {
                 <FastField
                   name="educationTypeId"
                   type="text"
-                  //label="Type"
+                  //label={tNow("Type")}
                   label={
                     <FormattedMessage
                       id="app.educationTypeId"
@@ -133,7 +132,7 @@ class UpdateEducationForm extends Component {
                     type="text"
                     isColumn
                     width={"100%"}
-                    //label="Course Name"
+                    //label={tNow("Opleiding")}
                     label={
                       <FormattedMessage
                         id="app.courseName"
@@ -146,14 +145,14 @@ class UpdateEducationForm extends Component {
                 </div>
                 <Spacer />
                 <div>
-                  <StyledLabel>Course Type</StyledLabel>
+                  <StyledLabel>{tNow("Opleidingsvorm")}</StyledLabel>
                   <Spacer />
                   <ButtonGroup>
                     <StatusIcon
                       color="blue"
                       type="Full Time"
                       iconType="fa-hourglass-start"
-                      tooltip="Full Time"
+                      tooltip={tNow("Voltijd")}
                       status={this.state.active}
                       onClick={() => this.glassButtoClick("Full Time")}
                     />
@@ -161,7 +160,7 @@ class UpdateEducationForm extends Component {
                     <StatusIcon
                       type="Part Time"
                       iconType="fa-hourglass-half"
-                      tooltip="Part Time"
+                      tooltip={tNow("Deeltijd")}
                       status={this.state.active}
                       onClick={() => this.glassButtoClick("Part Time")}
                     />
@@ -169,7 +168,7 @@ class UpdateEducationForm extends Component {
                     <StatusIcon
                       type="Distance"
                       iconType="fa-hourglass"
-                      tooltip="Distance"
+                      tooltip={tNow("Afstand")}
                       status={this.state.active}
                       onClick={() => this.glassButtoClick("Distance")}
                       //  status={item.taskStatus}
@@ -187,7 +186,7 @@ class UpdateEducationForm extends Component {
                     type="text"
                     isColumn
                     width={"100%"}
-                    //label="Specialization"
+                    //label={tNow("Specialisatie")}
                     label={
                       <FormattedMessage
                         id="app.specialization"
@@ -206,7 +205,7 @@ class UpdateEducationForm extends Component {
                     type="text"
                     isColumn
                     width={"100%"}
-                    //label="University/Institute"
+                    //label={tNow("Onderwijsinstelling")}
                     label={
                       <FormattedMessage
                         id="app.university"
@@ -222,7 +221,7 @@ class UpdateEducationForm extends Component {
                   <div style={{ width: "50%" }}>
                     <Field
                       name="yearOfPassing"
-                      // label="Year of Passing"
+                      // label={tNow("Jaar van afronding")}
                       label={
                         <FormattedMessage
                           id="app.yearOfPassing"
@@ -240,7 +239,7 @@ class UpdateEducationForm extends Component {
                   <div style={{ width: "49%" }}>
                     <Field
                       isRequired
-                      //label="Marks Secured"
+                      //label={tNow("Behaald resultaat")}
                       label={
                         <FormattedMessage
                           id="app.marksSecured"
@@ -291,7 +290,7 @@ class UpdateEducationForm extends Component {
 
                   <Field
                     name="documentTitle"
-                    label="Name"
+                    label={tNow("Naam")}
                     width={"100%"}
                     isColumn
                     component={InputComponent}
@@ -300,7 +299,7 @@ class UpdateEducationForm extends Component {
                   <Spacer />
                   <Field
                     name="documentDescription"
-                    label="Description"
+                    label={tNow("Omschrijving")}
                     isRequired
                     isColumn
                     width={"100%"}

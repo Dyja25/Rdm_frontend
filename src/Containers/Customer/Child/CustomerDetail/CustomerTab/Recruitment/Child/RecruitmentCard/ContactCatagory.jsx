@@ -1,8 +1,8 @@
 import React from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Tag, Input, Tooltip, Icon } from "antd";
-import axios from "axios";
+import { Tag, Tooltip } from "antd";
+import "axios";
 // import {
 //   getCatagoryByContactId,
 //   // addCatagoryByContactId,

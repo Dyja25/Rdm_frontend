@@ -1,11 +1,13 @@
-import React, { Component } from "react";
-import { Button, Upload } from "antd";
-import { CompassOutlined, PaperClipOutlined } from "@ant-design/icons";
+import { EditorState, convertToRaw } from 'draft-js';
+import { Component } from "react";
+import { Button } from "antd";
+import "@ant-design/icons";
 import { FormattedMessage } from "react-intl";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import SearchSelect from "../../../../Components/Forms/Formik/SearchSelect";
-import { Spacer, StyledLabel } from "../../../../Components/UI/Elements";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../../Components/UI/Elements/StyledLabel.jsx";
 import { Formik, Form, Field } from "formik";
 // import { Editor } from "react-draft-wysiwyg";
 // import { EditorState, convertToRaw, ContentState } from "draft-js";
@@ -13,7 +15,7 @@ import draftToHtml from "draftjs-to-html";
 import { getCustomerListByUserId } from "../../../../Containers/Customer/CustomerAction";
 import { StyledDrawer } from "../../../../Components/UI/Antd";
 import { FlexContainer } from "../../../../Components/UI/Layout";
-import { StyledModal } from "../../../../Components/UI/Antd";
+import "../../../../Components/UI/Antd";
 import { InputComponent } from "../../../../Components/Forms/Formik/InputComponent";
 import { addCandidateEmail ,getFilteredEmailContact} from "../../CandidateAction";
 import { SelectComponent } from "../../../../Components/Forms/Formik/SelectComponent";
@@ -37,13 +39,13 @@ class AddEmailCandidateModal extends Component {
     };
   }
 
-  
+
   handleReset = (resetForm) => {
     this.props.setEmailModalVisible(false);
     resetForm();
     this.setState({ editorState: EditorState.createEmpty() });
   };
-  handleRemove = ({}) => {
+  handleRemove = (_unused) => {
     ////debugger
     console.log(this.state.flag);
     if (this.state.flag === true) {
@@ -93,7 +95,7 @@ class AddEmailCandidateModal extends Component {
     //         label: option.departmentName || "",
     //         value: option.departmentId,
     //       }));
-  
+
     //   return departmentOptions;
     // }
     console.log(this.state.editorState);
@@ -131,7 +133,7 @@ class AddEmailCandidateModal extends Component {
         onClose={() => this.props.handleCandidateEmailModal(false)}
           //style={{ top: 40 }}
         //   footer={null}
-        
+
         >
           <Formik
             enableReinitialize
@@ -150,10 +152,10 @@ class AddEmailCandidateModal extends Component {
               contact3:"",
               customer3:"",
               emailInd: this.props.chooseCandidateEmail.length&&this.props.chooseCandidateEmail[0].emailInd,
-              
+
               mobileNoInd: this.props.chooseCandidateEmail.length&&this.props.chooseCandidateEmail[0].mobileNoInd,
               nameInd:this.props.chooseCandidateEmail.length&&this.props.chooseCandidateEmail[0].nameInd,
-         
+
               roleInd:this.props.chooseCandidateEmail.length&&this.props.chooseCandidateEmail[0].roleInd,
               skillInd:this.props.chooseCandidateEmail.length&&this.props.chooseCandidateEmail[0].skillInd,
               availableDateInd: this.props.chooseCandidateEmail.length&&this.props.chooseCandidateEmail[0].availableDateInd,
@@ -189,11 +191,11 @@ class AddEmailCandidateModal extends Component {
             //   );
 
             addCandidateEmail({
-               ...values, 
-              //  cc: [values.cc], 
-              //  bcc: [values.bcc], 
-               //attachment: this.state.file 
-              }, 
+               ...values,
+              //  cc: [values.cc],
+              //  bcc: [values.bcc],
+               //attachment: this.state.file
+              },
               //  () => setEmailModalVisible(false)
                )
             }}
@@ -214,7 +216,7 @@ class AddEmailCandidateModal extends Component {
                 <Form className="form-background">
                   <FlexContainer justifyContent="space-between">
                     <div style={{width:"43%"}}>
-                   
+
                     {/* <Field
                       name="to"
                        inlineLabel
@@ -229,7 +231,7 @@ class AddEmailCandidateModal extends Component {
                     /> */}
                     <StyledLabel>To</StyledLabel>
                    </div>
-                  
+
                     <div style={{width:"26%"}}>
                   <Field
                   // style={{ width: "7%" }}
@@ -246,15 +248,15 @@ class AddEmailCandidateModal extends Component {
                     component={SelectComponent}
                     options={Array.isArray(customerOption) ? customerOption : []}
                     isColumn
-                    
+
                    // margintop={"0"}
                     value={values.customerId}
                     inlineLabel
                     //style={{ width: "80%" }}
-                    
+
                   />
                   </div>
-                 
+
                   <div style={{width:"29%"}}>
                   <Field
                     name="contact1"
@@ -280,11 +282,11 @@ class AddEmailCandidateModal extends Component {
                     //style={{ flexBasis: "7%" }}
                   />
                   </div>
-                  
+
                   </FlexContainer>
 
-                  <Spacer /> 
-                  
+                  <Spacer />
+
                   <FlexContainer  justifyContent="space-between">
                   <div style={{width:"43%"}}>
                     {/* <Field
@@ -317,12 +319,12 @@ class AddEmailCandidateModal extends Component {
                     component={SelectComponent}
                     options={Array.isArray(customerOption) ? customerOption : []}
                     isColumn
-                    
+
                    // margintop={"0"}
                     value={values.customerId}
                     inlineLabel
                     //style={{ width: "80%" }}
-                    
+
                   />
                   </div>
                   <div style={{width:"29%"}}>
@@ -382,12 +384,12 @@ class AddEmailCandidateModal extends Component {
                     }
                     component={SearchSelect}
                     isColumn
-                    
+
                    // margintop={"0"}
                     value={values.customerId}
                     inlineLabel
                     //style={{ width: "80%" }}
-                    
+
                   />
                   </div>
                   <div style={{width:"29%"}}>
@@ -450,13 +452,13 @@ class AddEmailCandidateModal extends Component {
                     }}
                     onEditorStateChange={this.onEditorStateChange}
                     placeholder={placeholder || "Type here"}
-                   
+
                   /> */}
 
-                 
+
                   <FlexContainer justifyContent="flex-end">
-                  
-                     
+
+
 
                       <Button
                         type="primary"
@@ -469,7 +471,7 @@ class AddEmailCandidateModal extends Component {
                         {/* Send */}
                         <FormattedMessage id="app.send" defaultMessage="Send" />
                       </Button>
-                     
+
                   </FlexContainer>
                 </Form>
               );

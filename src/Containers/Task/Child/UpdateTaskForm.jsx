@@ -1,14 +1,14 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Tooltip, Switch } from "antd";
-import { base_url } from "../../../Config/Auth";
-import LazySelect from "../../../Components/Forms/Formik/LazySelect";
+import { Button, Switch } from "antd";
+import "../../../Config/Auth";
+import "../../../Components/Forms/Formik/LazySelect";
 import { FormattedMessage } from "react-intl";
-import { Formik, Form, Field, FastField } from "formik";
-import * as Yup from "yup";
+import { Formik, Form, Field } from "formik";
+import "yup";
 import dayjs from "dayjs";
-import { Spacer } from "../../../Components/UI/Elements";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
 
 import SearchSelect from "../../../Components/Forms/Formik/SearchSelect";
 import { InputComponent } from "../../../Components/Forms/Formik/InputComponent";
@@ -25,12 +25,13 @@ import {
   // deleteTask,
 } from "../TaskAction";
 import { handleChooserModal } from "../../Planner/PlannerAction";
-import { StyledLabel } from "../../../Components/UI/Elements";
+import StyledLabel from "../../../Components/UI/Elements/StyledLabel.jsx";
 // import { getOppoStages } from "../../Settings/SettingsAction";
 import { FlexContainer } from "../../../Components/UI/Layout";
 import { TextareaComponent } from "../../../Components/Forms/Formik/TextareaComponent";
-import ButtonGroup from "antd/lib/button/button-group";
-import { StyledPopconfirm } from "../../../Components/UI/Antd";
+import { Radio } from "antd";
+import "../../../Components/UI/Antd";
+import { tNow } from "../../../Language/useT";
 // import { getEmployeelist } from "../../Employees/EmployeeAction";
 
 /**
@@ -70,7 +71,7 @@ class UpdateTaskForm extends Component {
   }
 
   handleTypeChange = (data) => {
-    debugger;
+
     this.setState({ Type: data });
     this.setState({ selectedType: data });
   };
@@ -164,7 +165,7 @@ class UpdateTaskForm extends Component {
         <Formik
           enableReinitialize
           initialValues={
-            // isEditing ? prefillTask : 
+            // isEditing ? prefillTask :
             {
               taskType: this.props.setEditingTask.taskType || "",
               taskName: this.props.setEditingTask.taskName || "",
@@ -259,10 +260,9 @@ class UpdateTaskForm extends Component {
 
             let newEndTime = `${finalEndTime}${timeEndPart}`;
 
-            // isEditing? 
+            // isEditing?
             // updateTask
-            this.props.updateTask
-              (
+            this.props.updateTask(
                 // prefillTask.taskId,
                 this.props.setEditingTask.taskId,
                 {
@@ -270,12 +270,7 @@ class UpdateTaskForm extends Component {
                   taskType: this.state.Type,
                   taskStatus: this.state.active,
                   priority: this.state.priority,
-                  taskStatus: this.state.active,
-                  taskType: this.state.Type,
-                  priority: this.state.priority,
                   ownerIds: userId === userId ? [userId] : [],
-                  startDate: dayjs(values.startDate).toISOString(),
-                  endDate: dayjs(values.endDate).toISOString(),
                   startDate: `${newStartDate}T${newStartTime}`,
                   endDate: `${newEndDate}T${newEndTime}`,
                   startTime: 0,
@@ -311,7 +306,7 @@ class UpdateTaskForm extends Component {
                       <Field
                         isRequired
                         name="taskName"
-                        //label="Name"
+                        //label={tNow("Naam")}
                         label={
                           <FormattedMessage
                             id="app.name"
@@ -340,54 +335,18 @@ class UpdateTaskForm extends Component {
                       </StyledLabel>
 
                       <div style={{ width: "100%" }}>
-                        <ButtonGroup>
-                          <StatusIcon
-                            color="blue"
-                            type="To Start"
-                            iconType="fa-hourglass-start"
-                            // tooltip="To Start"
-                            tooltipTitle={
-                              <FormattedMessage
-                                id="app.tostart"
-                                defaultMessage="To Start"
-                              />
-                            }
-                            status={this.state.active}
-                            onClick={() => this.glassButtoClick("To Start")}
-                          />
-
-                          <StatusIcon
-                            type="In Progress"
-                            iconType="fa-hourglass-half"
-                            // tooltip="In Progress"
-                            tooltipTitle={
-                              <FormattedMessage
-                                id="app.inprogress"
-                                defaultMessage="In Progress"
-                              />
-                            }
-                            status={this.state.active}
-                            onClick={() => this.glassButtoClick("In Progress")}
-                          />
-
-                          <StatusIcon
-                            type="Completed"
-                            iconType="fa-hourglass"
-                            // tooltip="Completed"
-                            tooltipTitle={
-                              <FormattedMessage
-                                id="app.completed"
-                                defaultMessage="Completed"
-                              />
-                            }
-                            status={this.state.active}
-                            onClick={() => this.glassButtoClick("Completed")}
-                          //  status={item.taskStatus}
-                          //  onClick={() =>
-                          //    patchTask(item.taskId, { ...item, taskStatus: "Completed" })
-                          //  }
-                          />
-                        </ButtonGroup>
+                        <Radio.Group
+                          aria-label={tNow("Status")}
+                          optionType="button"
+                          buttonStyle="solid"
+                          value={this.state.active}
+                          onChange={(event) => this.glassButtoClick(event.target.value)}
+                          options={[
+                            { value: "To Start", label: <FormattedMessage id="app.tostart" defaultMessage="To Start" /> },
+                            { value: "In Progress", label: <FormattedMessage id="app.inprogress" defaultMessage="In Progress" /> },
+                            { value: "Completed", label: <FormattedMessage id="app.completed" defaultMessage="Completed" /> },
+                          ]}
+                        />
                       </div>
                     </div>
                   </div>
@@ -396,7 +355,7 @@ class UpdateTaskForm extends Component {
                     justifyContent="spcae-between"
                     style={{ width: "100%" }}
                   >
-                    <div style={{ width: "45%" }}>
+                    <div style={{ width: "100%" }}>
                       <FlexContainer
                         justifyContent="spcae-between"
                         style={{ width: "100%" }}
@@ -412,81 +371,18 @@ class UpdateTaskForm extends Component {
 
                           </StyledLabel>
 
-                          <FlexContainer>
-                            <Tooltip
-                              //title="High"
-                              title={
-                                <FormattedMessage
-                                  id="app.high"
-                                  defaultMessage="High"
-                                />
-                              }
-                            >
-                              <Button
-                               // type="primary"
-                                shape="circle"
-                                onClick={() => this.handleButtonClick("High")}
-                                style={{
-                                  borderRadius: "50%",
-                                      height: "2.1875em",
-                                      width: "2.1875em",
-                                  backgroundColor:
-                                    this.state.priority === "High"
-                                      ? "red"
-                                      : "white",
-                                }}
-                              />
-                            </Tooltip>
-                            &nbsp;
-                            <Tooltip
-                              //title="Medium"
-                              title={
-                                <FormattedMessage
-                                  id="app.medium"
-                                  defaultMessage="Medium"
-                                />
-                              }
-                            >
-                              <Button
-                               // type="primary"
-                                shape="circle"
-                                onClick={() => this.handleButtonClick("Medium")}
-                                style={{
-                                  borderRadius: "50%",
-                                      height: "2.1875em",
-                                      width: "2.1875em",
-                                  backgroundColor:
-                                    this.state.priority === "Medium"
-                                      ? "Orange"
-                                      : "white",
-                                }}
-                              />
-                            </Tooltip>
-                            &nbsp;
-                            <Tooltip //title="Low"
-                              title={
-                                <FormattedMessage
-                                  id="app.low"
-                                  defaultMessage="Low"
-                                />
-                              }
-                            >
-                              <Button
-                               // type="primary"
-                                shape="circle"
-                                onClick={() => this.handleButtonClick("Low")}
-                                style={{
-                                  borderRadius: "50%",
-                                      height: "2.1875em",
-                                      width: "2.1875em",
-                                  backgroundColor:
-                                    this.state.priority === "Low"
-                                      ? "teal"
-                                      : "white",
-                                }}
-                              ></Button>
-                            </Tooltip>
-                          </FlexContainer>
+                          <Radio.Group
+                            aria-label={tNow("Prioriteit")}
+                            optionType="button"
+                            buttonStyle="solid"
+                            value={this.state.priority}
+                            onChange={(event) => this.handleButtonClick(event.target.value)}
+                            options={[
+                              { value: "High", label: <FormattedMessage id="app.high" defaultMessage="High" /> },
+                              { value: "Medium", label: <FormattedMessage id="app.medium" defaultMessage="Medium" /> },
+                              { value: "Low", label: <FormattedMessage id="app.low" defaultMessage="Low" /> },
+                            ]}
+                          />
                         </div>
                       </FlexContainer>
                     </div>
@@ -506,7 +402,7 @@ class UpdateTaskForm extends Component {
                             justifyContent="space-between"
                             style={{ width: "100%" }}
                           >
-                            {/* <Tooltip //title="Email"
+                            {/* <Tooltip //title={tNow("E-mail")}
                               title={
                                 <FormattedMessage id="app.email" defaultMessage="Email" />
                               }
@@ -526,7 +422,7 @@ class UpdateTaskForm extends Component {
                               </div>
                             </Tooltip>
 
-                            <Tooltip //title="LinkedIn post"
+                            <Tooltip //title={tNow("LinkedIn-post")}
                               title={
                                 <FormattedMessage id="app." defaultMessage="" />
                               }
@@ -548,7 +444,7 @@ class UpdateTaskForm extends Component {
                               </div>
                             </Tooltip>
 
-                            <Tooltip //title="Ticket"
+                            <Tooltip //title={tNow("Ticket")}
                               title={
                                 <FormattedMessage id="app." defaultMessage="" />
                               }
@@ -568,7 +464,7 @@ class UpdateTaskForm extends Component {
                               </div>
                             </Tooltip>
 
-                            <Tooltip //title="Documentation"
+                            <Tooltip //title={tNow("Documentatie")}
                               title={
                                 <FormattedMessage id="app." defaultMessage="" />
                               }
@@ -590,7 +486,7 @@ class UpdateTaskForm extends Component {
                               </div>
                             </Tooltip>
 
-                            <Tooltip //title="Research"
+                            <Tooltip //title={tNow("Onderzoek")}
                               title={
                                 <FormattedMessage id="app." defaultMessage="" />
                               }
@@ -612,7 +508,7 @@ class UpdateTaskForm extends Component {
                               </div>
                             </Tooltip>
 
-                            <Tooltip //title="Collaborate"
+                            <Tooltip //title={tNow("Samenwerken")}
                               title={
                                 <FormattedMessage id="app.collaborate" defaultMessage="Collaborate" />
                               }
@@ -634,7 +530,7 @@ class UpdateTaskForm extends Component {
                               </div>
                             </Tooltip>
 
-                            <Tooltip //title="Other"
+                            <Tooltip //title={tNow("Overig")}
                               title={
                                 <FormattedMessage id="app." defaultMessage="" />
                               }
@@ -656,9 +552,9 @@ class UpdateTaskForm extends Component {
                             <Field
                               isRequired
                               name="taskTypeId"
-                              label="Type"
+                              label={tNow("Type")}
                               isColumnWithoutNoCreate
-                              // placeholder="Search or Create"
+                              // placeholder={tNow("Zoek of maak aan")}
                               // optionLabel="fullName"
                               // optionValue="fullName"
                               component={SearchSelect}
@@ -676,7 +572,7 @@ class UpdateTaskForm extends Component {
                   {/* <div style={{ width: "50%" }}>
                       <Field
                         name="taskType"
-                        label="Type"
+                        label={tNow("Type")}
                         isColumn
                         component={SelectComponent}
                         options={[
@@ -703,7 +599,7 @@ class UpdateTaskForm extends Component {
                       <Field
                         isRequired
                         name="startDate"
-                        // label="Start "
+                        // label={tNow("Start")}
                         label={
                           <FormattedMessage
                             id="app.startDate"
@@ -730,7 +626,7 @@ class UpdateTaskForm extends Component {
                       <Field
                         isRequired
                         name="endDate"
-                        // label="End "
+                        // label={tNow("Einde")}
                         label={
                           <FormattedMessage
                             id="app.endDate"
@@ -768,7 +664,7 @@ class UpdateTaskForm extends Component {
                         <Field
                           isRequired
                           name="startDate"
-                          //label="Start "
+                          //label={tNow("Start")}
                           label={
                             <FormattedMessage
                               id="app.startdate"
@@ -791,7 +687,7 @@ class UpdateTaskForm extends Component {
                         <Field
                           // isRequired
                           name="startTime"
-                          // label="Start Time"
+                          // label={tNow("Starttijd")}
                           label={
                             <FormattedMessage
                               id="app.starttime"
@@ -817,7 +713,7 @@ class UpdateTaskForm extends Component {
                         <Field
                           isRequired
                           name="endDate"
-                          // label="End "
+                          // label={tNow("Einde")}
                           label={
                             <FormattedMessage
                               id="app.enddate"
@@ -854,7 +750,7 @@ class UpdateTaskForm extends Component {
                         <Field
                           // isRequired
                           name="endTime"
-                          //label="End Time"
+                          //label={tNow("Eindtijd")}
                           label={
                             <FormattedMessage
                               id="app.endtime"
@@ -881,7 +777,7 @@ class UpdateTaskForm extends Component {
                       isRequired
                       defaultValue={{ label: timeZone, value: userId }}
                       name="timeZone"
-                      label="TimeZone "
+                      label={tNow("Tijdzone")}
                       isColumn
                       margintop={"0.25em"}
                       selectType="timeZone"
@@ -913,7 +809,7 @@ class UpdateTaskForm extends Component {
                   </div>
                   {/* <div>
                       <Spacer style={{ marginBottom: "2.8125em" }} />
-                     
+
                     </div> */}
                 </div>
 
@@ -927,7 +823,7 @@ class UpdateTaskForm extends Component {
                     name="employeesId"
                     selectType="employee"
                     isColumnWithoutNoCreate
-                    // label="Assigned to"
+                    // label={tNow("Toegewezen aan")}
                     label={
                       <FormattedMessage
                         id="app.assignedto"
@@ -950,9 +846,9 @@ class UpdateTaskForm extends Component {
                   <Field
                     isRequired
                     name="candidateId"
-                    label="Talent"
-                    placeholder="Start typing to search..."
-                    isColumnWithoutNoCreate                    
+                    label={tNow("Talent")}
+                    placeholder={tNow("Begin met typen om te zoeken…")}
+                    isColumnWithoutNoCreate
                     component={SearchSelect}
                     selectType="candidateList"
                     isColumn
@@ -962,7 +858,7 @@ class UpdateTaskForm extends Component {
                   <Spacer />
                   <Field
                     name="taskDescription"
-                    //label="Notes"
+                    //label={tNow("Notities")}
                     label={
                       <FormattedMessage
                         id="app.notes"
@@ -1010,7 +906,7 @@ class UpdateTaskForm extends Component {
                         <Field
                           isRequired
                           name="remindTime"
-                          // label="Reminder"
+                          // label={tNow("Herinnering")}
                             label={<FormattedMessage
                         id="app.reminder"
                         defaultMessage="Reminder"
@@ -1043,7 +939,7 @@ class UpdateTaskForm extends Component {
                 <Button
                   type="primary"
                   htmlType="submit"
-                  Loading={updatingTask}
+                  loading={updatingTask}
                 >
 
 
@@ -1091,28 +987,3 @@ const mapDispatchToProps = (dispatch) =>
 
 export default connect(mapStateToProps, mapDispatchToProps)(UpdateTaskForm);
 
-function StatusIcon({ type, iconType, tooltip, status, size, onClick, role }) {
-  const start = type;
-  console.log(start);
-  //////debugger;
-  if (status === type) {
-    size = "1.875em";
-  } else {
-    size = "1em";
-  }
-  return (
-    <Tooltip title={tooltip}>
-      <Button
-        ghost={status !== type}
-        style={{
-          padding: "0.375em",
-          borderColor: "transparent",
-          color: status === type ? "orange" : "grey",
-        }}
-        onClick={onClick}
-      >
-        <i className={`fas ${iconType}`} style={{ fontSize: "1.375em" }}></i>
-      </Button>
-    </Tooltip>
-  );
-}

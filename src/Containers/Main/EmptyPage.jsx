@@ -12,7 +12,7 @@ const EmptyPage = (props) => {return (
                 /> 
                <div className=" text-base font-poppins  font-semibold">Nothing there for now</div>
   <div
-    className="text-xs cursor-pointer  font-Poppins font-medium"
+    className="text-xs cursor-pointer  font-Barlow font-medium"
   >
       Create a new one to get Started.
   </div>

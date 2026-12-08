@@ -1,6 +1,6 @@
-import React, { lazy, Suspense, Component } from "react";
+import { lazy, Component } from "react";
 import { FormattedMessage } from "react-intl";
-import { BundleLoader } from "../../../Components/Placeholder";
+import "../../../Components/Placeholder";
 import { StyledModal, StyledTabs } from "../../../Components/UI/Antd";
 const HolidayForm=lazy(()=>import("./HolidayForm"));
 // const EducationDocumentForm = lazy(() => import("../../Profile/Child/ProfileTabs/ProfileBoost/Education/EducationDocumentForm"));

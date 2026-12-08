@@ -150,10 +150,10 @@
 
 // export default connect(mapStateToProps, mapDispatchToProps)(ClearbitImage);
 
-import React, { Component } from "react";
+import { Component } from "react";
 import axios from "axios";
-import { get } from "lodash";
-import { StyledAsync } from "../../UI/Elements";
+import "lodash";
+import {   StyledAsync } from "../../UI/Elements";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
 import { setClearbitData } from "../../../Containers/Main/Account/AccountAction";
@@ -300,7 +300,7 @@ class ClearbitImage extends Component {
     return (
       <>
         <div className="flex flex-row flex-wrap items-start self-start justify-start grow shrink h-auto mr-auto">
-          <div className="items-center" flexwrap={inlineLabel && "nowrap"}>
+          <div className="items-center" style={{ flexWrap: inlineLabel ? "nowrap" : undefined }}>
             <div className="text-xs font-bold font-poppins">{label}</div>
             <StyledAsync
               isRequired={isRequired}

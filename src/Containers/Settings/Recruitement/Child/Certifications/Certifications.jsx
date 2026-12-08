@@ -1,9 +1,10 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Divider, message,Input } from "antd";
+import { Button, Input } from "antd";
 import { MainWrapper, FlexContainer } from "../../../../../Components/UI/Layout";
-import { TextInput, Title } from "../../../../../Components/UI/Elements";
+import TextInput from "../../../../../Components/UI/Elements/TextInput.jsx";
+import "../../../../../Components/UI/Elements/Title.jsx";
 import SingleCertification from "./SingleCertification";
 import {
   getCertification,
@@ -12,11 +13,12 @@ import {
   updateCertification,
   searchCertificationName,
 } from "./CertificationAction";
-import axios from "axios";
-import { base_url } from "../../../../../Config/Auth";
-import dayjs from "dayjs";
+import "axios";
+import "../../../../../Config/Auth";
+import "dayjs";
 import { FormattedMessage } from "react-intl";
 
+import { tNow } from "../../../../../Language/useT";
 class Certification extends Component {
   constructor(props) {
     super(props);
@@ -45,7 +47,7 @@ class Certification extends Component {
     // console.log(e.target.value)
     // this.setState({ text: e.target.value });
     this.setState({ currentData: e.target.value })
-   
+
   };
   toggleInput = () =>
     this.setState((prevState) => ({
@@ -129,8 +131,8 @@ class Certification extends Component {
       singleCertification,
       linkedCertification,
     } = this.state;
-    if (fetchingCertifications) return <p>Loading ...</p>;
-    if (fetchingCertificationsError) return <p>Error ...</p>;
+    if (fetchingCertifications) return <p>{tNow("Laden…")}</p>;
+    if (fetchingCertificationsError) return <p>{tNow("Fout…")}</p>;
     return (
       <>
         <FlexContainer flexWrap="nowrap">
@@ -145,7 +147,7 @@ class Certification extends Component {
 
              <div style={ {width: "18vw",display:"flex"}} >
           <Input
-            placeholder="Search by Name"
+            placeholder={tNow("Zoek op naam")}
             width={"100%"}
             // onSearch={(value) => {
             //   props.inputCandidateDataSearch(value);
@@ -156,7 +158,7 @@ class Certification extends Component {
             value={this.props.currentData}
           />
            <Button
-          type={this.props.currentData ? "primary" : "danger"}
+          type="default"
           onClick={() => {
             this.props.searchCertificationName(this.state.currentData);
 
@@ -170,7 +172,7 @@ class Certification extends Component {
         </Button>
         &nbsp;
         <Button
-          type={this.props.currentData ? "primary" : "danger"}
+          type="default"
           onClick={() => {
             this.handleClear();
           }}
@@ -183,7 +185,7 @@ class Certification extends Component {
         </Button>
         </div>
             <FlexContainer flexDirection="column">
-             
+
               <MainWrapper style={{ height: "30em"}}>
                 {certifications.length &&
                   certifications.map((certification, i) => (
@@ -202,7 +204,7 @@ class Certification extends Component {
                       currentData={this.state.currentData}
                       setCurrentData={this.setCurrentData}
                     />
-                   ))} 
+                   ))}
               </MainWrapper>
             </FlexContainer>
             {isTextInputOpen ? (
@@ -213,7 +215,7 @@ class Certification extends Component {
                 <br />
                 <br />
                 <TextInput
-                  placeholder="Add More"
+                  placeholder={tNow("Meer toevoegen")}
                   name="name"
                   value={name}
                   onChange={this.handleChange}
@@ -267,33 +269,15 @@ class Certification extends Component {
             )}
           </MainWrapper>
           <MainWrapper>
-            <FlexContainer
-              style={{
-                border: "0.0625em solid #eee",
-                width: "86%",
-                padding: "1.6rem",
-                marginRight: 70,
-                overflowX:"hidden"
-              }}
-            >
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                Here is a list of sample sources, it will help attribute
-                opportunities to their sources thereby identifying the effective
-                channels and further allocating resources accordingly.
+            <div className="rdm-help-card">
+              <p className="rdm-help-note">
+                Beheer hier de waarden van deze lijst. Ze verschijnen als keuzes in formulieren
+                binnen de organisatie. Een waarde die al in gebruik is, kan mogelijk niet worden verwijderd.
               </p>
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                Korero allows you to change the sources as per your
-                organization's requirements.
-              </p>
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                The only exception is if an opportunity is associated with a
-                source then it cannot be deleted from the list till no
-                opportunity exists in that source.
-              </p>
-            </FlexContainer>
+            </div>
           </MainWrapper>
         </FlexContainer>
-      
+
       </>
     );
   }
@@ -315,7 +299,7 @@ const mapStateToProps = ({ certifications,auth }) => ({
 const mapDispatchToProps = (dispatch) =>
   bindActionCreators(
     {
-      getCertification, 
+      getCertification,
        addCertification,
        removeCertification,
        updateCertification,

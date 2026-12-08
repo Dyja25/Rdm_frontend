@@ -1,11 +1,7 @@
-import React, { Component,lazy } from "react";
+import { Component, lazy } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import {
-  StyledTable,
-  StyledModal,
-  StyledPopconfirm,
-} from "../../../../../../../Components/UI/Antd";
+import { StyledTable, StyledPopconfirm } from "../../../../../../../Components/UI/Antd";
 
 import {getBankDetails, handleUpdateBankModal, setEditBank, deleteBankTable } from "../../../../../CandidateAction";
 import APIFailed from "../../../../../../../Helpers/ErrorBoundary/APIFailed";

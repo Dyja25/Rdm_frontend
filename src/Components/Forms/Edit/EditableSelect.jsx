@@ -1,5 +1,5 @@
-import React from "react";
-import { SelectInput } from "../../UI/Elements";
+import "react";
+import SelectInput from "../../UI/Elements/SelectInput.jsx";
 const Option = SelectInput.Option;
 const EditableSelect = ({
   field,

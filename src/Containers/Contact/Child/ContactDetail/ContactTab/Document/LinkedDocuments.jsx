@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 
@@ -194,8 +194,7 @@ class LinkedDocuments extends Component {
   const tableHeight = tab && tab.offsetHeight * 0.75;
     return (
       <>
-        {true && (
-          <StyledTable
+        {<StyledTable
             // rowSelection={rowSelection}
             pagination={false}
             scroll={{ y: tableHeight }}
@@ -210,8 +209,7 @@ class LinkedDocuments extends Component {
               fetchingDocumentsByContactId || fetchingDocumentsByContactIdError
             }
             onChange={console.log("task onChangeHere...")}
-          />
-        )}
+          />}
       </>
     );
   }

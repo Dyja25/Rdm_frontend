@@ -1,11 +1,12 @@
 import React from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { base_url } from "../../../Config/Auth";
-import {  Button, Tooltip } from "antd";
+import "../../../Config/Auth";
+import { Button } from "antd";
 import AddIcon from '@mui/icons-material/Add';
 import { FlexContainer } from "../../../Components/UI/Layout";
-import { Spacer, TextInput } from "../../../Components/UI/Elements";
+import "../../../Components/UI/Elements/Spacer.jsx";
+import "../../../Components/UI/Elements/TextInput.jsx";
 import { StyledSelect } from "../../../Components/UI/Antd";
 import { handleHolidayModal } from "../HolidayAction"
 // import AddLeavesModal from "./Tab/AddLeavesModal";

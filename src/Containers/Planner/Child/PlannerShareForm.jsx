@@ -2,11 +2,12 @@ import { useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Formik, Form, Field } from "formik";
-import { Spacer } from "../../../Components/UI/Elements";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
 import { getEmployeelist } from "../../Employees/EmployeeAction";
 import { SelectComponent } from "../../../Components/Forms/Formik/SelectComponent";
 import { DatePicker } from "../../../Components/Forms/Formik/DatePicker";
 
+import { tNow } from "../../../Language/useT";
 function PlannerShareForm(props) {
   useEffect(() => {
     props.getEmployeelist();
@@ -61,7 +62,7 @@ function PlannerShareForm(props) {
                     mode
                     // isRequired
                     // width={"100%"}
-                    placeholder="Select colleague"
+                    placeholder={tNow("Kies een collega")}
                     style={{
                     flexBasis: "100%",
                     height: "2em",
@@ -78,13 +79,13 @@ function PlannerShareForm(props) {
               </div>
 
               {/* <Popconfirm
-                title="Do you wish to share?"
+                title={tNow("Wil je delen?")}
                 // onConfirm={() => {
                 //   props.sharePartner(values);
                 // }}
                 // onCancel={props.getOrganizationLeadsUser}
-                okText="Ok"
-                cancelText="Cancel"
+                okText={tNow("OK")}
+                cancelText={tNow("Annuleren")}
               >
                 <Button
                   type="primary"
@@ -96,7 +97,7 @@ function PlannerShareForm(props) {
                     marginLeft: "0.5em",
                   }}
                 >
-                  Share
+                  {tNow("Delen")}
                 </Button>
               </Popconfirm> */}
             </div>

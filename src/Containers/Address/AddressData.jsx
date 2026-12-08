@@ -24,7 +24,7 @@
 //   const [currentAddress, setCurrentAddress] = useState("");
 //   const [translatedMenuItems, setTranslatedMenuItems] = useState([]);
 //   const [loading, setLoading] = useState(true);
-//   const apiKey = "AIzaSyAQdQZU6zRL9w32DH2_9al-kkXnK38fnJY";
+//   const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY?.trim() || null;
 //   const { isLoaded } = useGoogleMapsLoader(apiKey, 'places');
 
 //   const fetchMenuTranslations = async () => {

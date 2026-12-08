@@ -1,11 +1,11 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import * as Yup from "yup";
-import { Button, Switch, Tooltip, Popconfirm, Popover,Select } from "antd";
-import { Formik, Form, Field, FastField } from "formik";
+import "yup";
+import { Button, Select } from "antd";
+import { Field } from "formik";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
-import { Spacer } from "../../../../../Components/UI/Elements";
+import Spacer from "../../../../../Components/UI/Elements/Spacer.jsx";
 import { SelectComponent } from "../../../../../Components/Forms/Formik/SelectComponent";
 import {
   addApproval,
@@ -13,6 +13,7 @@ import {
 } from "../../../SettingsAction";
 import { functions } from "lodash";
 import { CloseOutlined } from "@ant-design/icons";
+import { tNow } from "../../../../../Language/useT";
 const { Option } = Select;
 function StandardApprovalForm(props) {
 
@@ -74,13 +75,13 @@ function StandardApprovalForm(props) {
                 <div className="InputBox">
                     {rows.map((row, i) => {
                         return (
-                            
-                            <div style={{ width: "100%", display: "flex", fontWeight: "bold" }}>
-                                
+
+                            <div key={row.id} style={{ width: "100%", display: "flex", fontWeight: "bold" }}>
+
                                 <div style={{ width: "16%" }}>
                                     <p>{`Level ${i + 1}`}</p>
                                 </div>
-                                        
+
                                 <div style={{ width: "47%" }}>
                                     <Select
                                         name={`${row.id}_value`}
@@ -91,11 +92,11 @@ function StandardApprovalForm(props) {
                                     // placeholder={`select`}
                                     >
                                        {/* <Option value={"Raj"}></Option>; */}
-                                       <Option value="jack">Jack</Option>
-                                        <Option value="lucy">Lucy</Option>
-                                        
+                                       <Option value="jack">{tNow("Jack")}</Option>
+                                        <Option value="lucy">{tNow("Lucy")}</Option>
+
                                     </Select>
-                          
+
                                 </div>
                                 {rows.length > 1 && (row.id + 1 > row.id) ? (
                                     <CloseOutlined onClick={() => handleDelete(row)} />
@@ -108,7 +109,7 @@ function StandardApprovalForm(props) {
                             <div style={{ width: "47%" }}>
                               <Field
                                 name="reportingTo"
-                                label="Threshold"
+                                label={tNow("Drempel")}
                                 isRequired
                                 isColumn
                                 component={SelectComponent}
@@ -118,16 +119,16 @@ function StandardApprovalForm(props) {
                                   "Skill set matches primary skill requirement",
                                   " Approval not required for all cases" ,
                                 ]}
-                               
+
                               />
                             </div>
                             </FlexContainer>
-                            
+
                     <Spacer />
                     <FlexContainer justifyContent="flex-end">
                         <div className="button">
                             <Button type="primary" onClick={handleAddRowClick}>
-                                Add Row
+                                {tNow("Rij toevoegen")}
                             </Button>
                         </div>
                     </FlexContainer>

@@ -1,15 +1,15 @@
 import dayjs from "dayjs";
-import React,{component,lazy} from "react";
+import React, { lazy } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Tooltip,Button,Input } from "antd";
+import { Button, Tooltip } from "antd";
 import { StyledTable,StyledPopconfirm } from "../../../Components/UI/Antd";
 import { FormattedMessage } from "react-intl";
 import { getExpenseByVoucherId, 
   handleDocumentUploadModal,
   setEditExpense,handleUpdateExpenseModal,
   deleteExpense } from "../ExpenseAction";
-import { expenseReducer } from "../ExpenseReducer";
+import "../ExpenseReducer";
 import { CurrencySymbol } from "../../../Components/Common";
 import APIFailed from "../../../Helpers/ErrorBoundary/APIFailed";
 import { base_url } from "../../../Config/Auth";
@@ -18,6 +18,7 @@ import BorderColorIcon from '@mui/icons-material/BorderColor';
 import FileUploadIcon from '@mui/icons-material/FileUpload';
 import GetAppIcon from '@mui/icons-material/GetApp';
 
+import { tNow } from "../../../Language/useT";
 const AddDocumentModal=lazy(()=>import("./AddDocumentModal"));
 const UpdateExpenseModal=lazy(()=>import("./UpdateExpense/UpdateExpenseModal"));
 
@@ -58,7 +59,7 @@ class ExpenseTable2 extends React.Component {
         width: "2%",
       },
       {
-        // title: "Expense #",
+        // title: tNow("Declaratienummer"),
         title: <FormattedMessage
           id="app.expense"
           defaultMessage="Expense #"
@@ -67,7 +68,7 @@ class ExpenseTable2 extends React.Component {
       },
 
       {
-        //title: "Expense Type",
+        //title: tNow("Declaratietype"),
         title: <FormattedMessage
           id="app.type"
           defaultMessage="Type"
@@ -75,7 +76,7 @@ class ExpenseTable2 extends React.Component {
         dataIndex: "expenseType",
       },
       {
-        // title: "Date",
+        // title: tNow("Datum"),
          title: <FormattedMessage
           id="app.date"
           defaultMessage="Date"
@@ -86,7 +87,7 @@ class ExpenseTable2 extends React.Component {
       },
 
       {
-        // title: "Attributed To",
+        // title: tNow("Toegerekend aan"),
         title: <FormattedMessage
           id="app.customer"
           defaultMessage="Customer"
@@ -95,7 +96,7 @@ class ExpenseTable2 extends React.Component {
       },
 
       {
-        //title: "Particulars",
+        //title: tNow("Omschrijving"),
         title: <FormattedMessage
           id="app.particular"
           defaultMessage="Particulars"
@@ -104,7 +105,7 @@ class ExpenseTable2 extends React.Component {
       },
 
       {
-        // title: "Amount",
+        // title: tNow("Bedrag"),
         title: <FormattedMessage
           id="app.amount"
           defaultMessage="Amount"
@@ -132,7 +133,7 @@ class ExpenseTable2 extends React.Component {
         render: (name, item, i) => {
           //debugger
           return (
-            <Tooltip title="Upload Document">
+            <Tooltip title={tNow("Document uploaden")}>
               <FileUploadIcon
                 type="upload"
                 style={{ cursor: "pointer" }}
@@ -150,8 +151,10 @@ class ExpenseTable2 extends React.Component {
       // dataIndex: "documentTypeId",
       width: "5%",
       render: (name, item, i) => {
+        if (!item.documentId || item.documentId === 'null') return null;
         return (
           <a
+            aria-label={tNow("Declaratiedocument downloaden")}
             href={`${base_url}/document/${item.documentId}`}
           // target="_blank"
           >
@@ -172,10 +175,12 @@ class ExpenseTable2 extends React.Component {
           return (
             <>
             {this.props.particularRowData.status === "Pending" && 
-            <Tooltip title="Edit">
-              <BorderColorIcon
-                type="edit"
-                style={{ cursor: "pointer" }}
+            <Tooltip title={tNow("Wijzigen")}>
+              <Button
+                type="text"
+                size="small"
+                aria-label={tNow("Onkostenregel bewerken")}
+                icon={<BorderColorIcon fontSize="small" />}
                 onClick={() => {
                  this.props.setEditExpense(item);
                   handleUpdateExpenseModal(true);
@@ -198,7 +203,7 @@ class ExpenseTable2 extends React.Component {
             <>
              {this.props.particularRowData.status === "Pending" && 
             <StyledPopconfirm
-              // title="Do you want to delete?"
+              // title={tNow("Wil je dit verwijderen?")}
                title={
                               <FormattedMessage
                                 id="app.doyouwanttodelete"

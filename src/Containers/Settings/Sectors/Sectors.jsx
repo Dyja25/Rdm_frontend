@@ -1,10 +1,11 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
-import { Button, Divider, message, Input } from "antd";
+import { Button, message } from "antd";
 import { MainWrapper, FlexContainer } from "../../../Components/UI/Layout";
-import { TextInput, Title } from "../../../Components/UI/Elements";
+import TextInput from "../../../Components/UI/Elements/TextInput.jsx";
+import "../../../Components/UI/Elements/Title.jsx";
 import SingleSectors from "./SingleSector";
 import {
   getSectors,
@@ -12,9 +13,10 @@ import {
   removeSectors,
   updateSectors,
 } from "./SectorsAction";
-import axios from "axios";
-import { base_url } from "../../../Config/Auth";
+import "axios";
+import "../../../Config/Auth";
 
+import { tNow } from "../../../Language/useT";
 class Sectors extends Component {
   constructor(props) {
     super(props);
@@ -115,8 +117,8 @@ class Sectors extends Component {
       singleSector,
       linkedSectors,
     } = this.state;
-    if (fetchingSectors) return <p>Loading ...</p>;
-    if (fetchingSectorsError) return <p>We are unable to load data</p>;
+    if (fetchingSectors) return <p>{tNow("Laden…")}</p>;
+    if (fetchingSectorsError) return <p>{tNow("De gegevens konden niet worden geladen.")}</p>;
     return (
       <>
         <FlexContainer flexWrap="nowrap">
@@ -128,12 +130,12 @@ class Sectors extends Component {
               color: "#FFFAFA",
             }}
           >
-            
+
 
             <FlexContainer flexDirection="column">
-              {/* <Title style={{ padding: 8 }}>Types Of Documents</Title> */}
-              <MainWrapper style={{ height: "38em", marginTop: "0.625em" }}>
-                {sectors.length &&
+              {/* <Title style={{ padding: 8 }}>{tNow("Documenttypes")}</Title> */}
+              <MainWrapper style={{ minHeight: "5em", marginTop: "0.625em" }}>
+                {sectors.length > 0 ?
                   sectors.map((sector, i) => (
                     <SingleSectors
                       key={i}
@@ -150,7 +152,7 @@ class Sectors extends Component {
                       currentData={this.state.currentData}
                       setCurrentData={this.setCurrentData}
                     />
-                  ))}
+                  )) : <p role="status">{tNow("Nog geen sectoren ingesteld.")}</p>}
               </MainWrapper>
             </FlexContainer>
             {isTextInputOpen ? (
@@ -161,7 +163,7 @@ class Sectors extends Component {
                 <br />
                 <br />
                 <TextInput
-                  placeholder="Add Type"
+                  placeholder={tNow("Type toevoegen")}
                   name="sectorName"
                   value={sectorName}
                   onChange={this.handleChange}
@@ -204,34 +206,17 @@ class Sectors extends Component {
                     />
                   </Button>
                 </FlexContainer>
-               
+
               </>
             )}
           </MainWrapper>
           {/* <MainWrapper>
-            <FlexContainer
-              style={{
-                border: "0.0625em solid #eee",
-                width: "100%",
-                padding: "1.6rem",
-                marginRight: 70,
-              }}
-            >
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                Here is a list of sample sources, it will help attribute
-                opportunities to their sources thereby identifying the effective
-                channels and further allocating resources accordingly.
+            <div className="rdm-help-card">
+              <p className="rdm-help-note">
+                Beheer hier de waarden van deze lijst. Ze verschijnen als keuzes in formulieren
+                binnen de organisatie. Een waarde die al in gebruik is, kan mogelijk niet worden verwijderd.
               </p>
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                Korero allows you to change the sources as per your
-                organization's requirements.
-              </p>
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                The only exception is if an opportunity is associated with a
-                source then it cannot be deleted from the list till no
-                opportunity exists in that source.
-              </p>
-            </FlexContainer>
+            </div>
           </MainWrapper> */}
         </FlexContainer>
       </>

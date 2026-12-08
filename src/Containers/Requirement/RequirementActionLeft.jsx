@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FlexContainer } from "../../Components/UI/Layout";
@@ -16,7 +16,7 @@ import { StyledSelect } from "../../Components/UI/Antd";
 import { useIntl } from "react-intl";
 
 
-import { Button,Tooltip } from "antd";
+import { Button } from "antd";
 const Option = StyledSelect.Option;
 const item = [{ type: "Hot" }, { type: "Warm" }, { type: "Cold" }];
 const { Search } = Input;
@@ -37,8 +37,7 @@ return (
 <FlexContainer alignItems="center">
 <div >
           <Input
-            placeholder="Search By Job ID"
-             placeholder={intl.formatMessage({
+            placeholder={intl.formatMessage({
             id: "app.searchByJobID",
             defaultMessage: "Search By Job ID",
           })}
@@ -57,7 +56,7 @@ return (
         </div>
         &nbsp;
         <Button
-          type={props.currentData ? "primary" : "danger"}
+          type="default"
           onClick={() => {
             props.inputJobOrderSearch(props.currentData);
 
@@ -71,7 +70,7 @@ return (
         </Button>
         &nbsp;
         <Button
-          type={props.currentData ? "primary" : "danger"}
+          type="default"
           onClick={() => {
             props.handleClear();
             props.getAllRequirementTable(props.orgId,0);

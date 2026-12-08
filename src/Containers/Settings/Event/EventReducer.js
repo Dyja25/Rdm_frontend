@@ -1,5 +1,5 @@
 import * as types from "./EventActionTypes";
-import dayjs from "dayjs";
+import "dayjs";
 
 
 const initialState = {

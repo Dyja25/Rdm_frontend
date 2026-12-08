@@ -1,24 +1,24 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import { getCountries,  } from "../../../../Containers/Auth/AuthAction";
-import { Button, Select,Tag, Switch,Checkbox} from "antd";
+import { Button, Select, Switch, Checkbox } from "antd";
 import { Formik, Form, FastField, Field, FieldArray } from "formik";
 import AddressFieldArray from "../../../../Components/Forms/Formik/AddressFieldArray.jsx";
-import { Spacer } from "../../../../Components/UI/Elements";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
 import SearchSelect from "../../../../Components/Forms/Formik/SearchSelect";
 import { InputComponent } from "../../../../Components/Forms/Formik/InputComponent";
 import { SelectComponent } from "../../../../Components/Forms/Formik/SelectComponent";
 import { updateCandidate,setEditCandidate } from "../../CandidateAction";
 import Upload from "../../../../Components/Forms/Formik/Upload";
-import { StyledLabel } from "../../../../Components/UI/Elements";
+import StyledLabel from "../../../../Components/UI/Elements/StyledLabel.jsx";
 import { FlexContainer } from "../../../../Components/UI/Layout";
 import { TextareaComponent } from "../../../../Components/Forms/Formik/TextareaComponent";
 import { DatePicker } from "../../../../Components/Forms/Formik/DatePicker";
 import dayjs from "dayjs";
 import * as Yup from "yup";
-import { SwitchComponent } from "../../../../Components/Forms/Formik/SwitchComponent";
+import "../../../../Components/Forms/Formik/SwitchComponent";
 import {getDesignations} from "../../../Settings/Designation/DesignationAction";
 const { Option } = Select;
 const phoneRegExp = /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/;
@@ -45,7 +45,7 @@ class UpdateCandidateForm extends Component {
       whatsapp: whatsApp === "Same",
     };
   }
- 
+
 
   handleWhiteBlue = (checked) => {
     this.setState({ whiteblue: checked , checked: false });
@@ -64,30 +64,17 @@ class UpdateCandidateForm extends Component {
       checked: !this.state.checked, whiteblue: false
     });
   };
-  componentDidMount () {
-    this.setState({whiteblue:this.props.setEditingCandidate.category==="White"?true : false,whatsapp:this.props.setEditingCandidate.whatsApp==="Same"?true : false,billing:this.props.setEditingCandidate.workType==="Permanent"?true : false,
-  checked:this.props.setEditingCandidate.category==="White" || this.props.setEditingCandidate.category==="Blue"? false  : true||this.props.setEditingCandidate.whatsApp==="Different"? false  : true||this.props.setEditingCandidate.workType==="Contract"? false  : true
-  ||this.props.setEditingCandidate.active === true? true  : false
-  })
-};
-
-// componentDidMount () {
-//   this.setState({whatsapp:this.props.setEditingCandidate.whatsApp==="Different"?"Different":"Same",
-// checked:this.props.setEditingCandidate.whatsApp==="Different"?"Different":"Same",
-// })
-// };
-
   componentDidMount() {
     this.props.getCountries();
   }
- 
+
   render() {
     const {
       user: { userId, firstName, lastName },
       updateCandidateById,
       updateCandidate,
       availableDate,
-    } = this.props;   
+    } = this.props;
     console.log("wp",this.props.setEditingCandidate.active )
     return (
       <>
@@ -113,7 +100,7 @@ class UpdateCandidateForm extends Component {
             firstName: this.props.setEditingCandidate.firstName || "",
              middleName: this.props.setEditingCandidate.middleName || "",
              lastName: this.props.setEditingCandidate.lastName || "",
-             gender:  this.props.setEditingCandidate.gender || "", 
+             gender:  this.props.setEditingCandidate.gender || "",
             countryDialCode: this.props.setEditingCandidate.countryDialCode || this.props.user.countryDialCode,
             phoneNumber: this.props.setEditingCandidate.phoneNumber || "",
             mobileNumber: this.props.setEditingCandidate.mobileNumber || "",
@@ -141,8 +128,8 @@ class UpdateCandidateForm extends Component {
              category: this.props.setEditingCandidate.category || "",
             whatsApp: this.state.whatsapp? "Same" : "Different",
             active: this.state.availability ? "Yes" : "No",
-           // active: this.props.setEditingCandidate.active ? true : false,   
-            // whiteblue: this.state.setEditingCandidate.whiteblue || "",         
+           // active: this.props.setEditingCandidate.active ? true : false,
+            // whiteblue: this.state.setEditingCandidate.whiteblue || "",
             address: [
               {
                 addressId: this.props.setEditingCandidate.address.length ? this.props.setEditingCandidate.address[0].addressId : "",
@@ -171,11 +158,11 @@ class UpdateCandidateForm extends Component {
                  whatsApp: this.state.whatsapp? "Same" : "Different",
                  availableDate: dayjs(values.availableDate).toISOString(),
                  emailId:this.props.setEditingCandidate.emailId === values.emailId? null : values.emailId,
-                 
-                
+
+
               },
               this.props.candidateId,
-             
+
             );
           }}
         >
@@ -306,7 +293,7 @@ class UpdateCandidateForm extends Component {
                     </div>
                   </FlexContainer>
                   <FlexContainer justifyContent="space-between">
-                    
+
                     <div style={{ width: "70%" }}>
                       <FastField
                         isRequired
@@ -326,7 +313,7 @@ class UpdateCandidateForm extends Component {
                         inlineLabel
                         />
                     </div>
-                  
+
                     <div style={{ width: "28%" }}>
                       <FastField
                         // isRequired
@@ -339,7 +326,6 @@ class UpdateCandidateForm extends Component {
                             defaultMessage="Work Preference"
                           />
                         }
-                        className="field"
                         isColumn
                         width={"100%"}
                         component={SelectComponent}
@@ -382,7 +368,7 @@ class UpdateCandidateForm extends Component {
     style={{ width: "100%" }}
                       />
                     </div>
-                  </FlexContainer>             
+                  </FlexContainer>
                   <FlexContainer justifyContent="space-between">
                     <div style={{ width: "100%" }}>
                       <FastField
@@ -407,10 +393,10 @@ class UpdateCandidateForm extends Component {
                     </div>
                     {/* <div style={{ width: "47%" }}>
                       <div>
-                      <StyledLabel >Allow sharing info?</StyledLabel> 
-                      </div>                      
+                      <StyledLabel >Allow sharing info?</StyledLabel>
+                      </div>
                       <div>
-                      <Switch                                              
+                      <Switch
                          checked={this.state.share}
                          onChange={this.handleShare}
                         // disabled={this.state.availability}
@@ -467,7 +453,7 @@ class UpdateCandidateForm extends Component {
                     >
                       WhatsApp
                       <Switch
-                        style={{                      
+                        style={{
                         marginLeft: "0.3125em"
                        }}
                          onChange={this.handleWhatsApp}
@@ -477,11 +463,11 @@ class UpdateCandidateForm extends Component {
                       />
                     </div> */}
                   </FlexContainer>
-                 
+
                   <FlexContainer justifyContent="space-between">
                       <div style={{ width: "47%" }}>
                         {" "}
-                         {this.state.whatsapp && ( 
+                         {this.state.whatsapp && (
                           <Field
                             name="countryDialCode1"
                             isColumnWithoutNoCreate
@@ -494,7 +480,7 @@ class UpdateCandidateForm extends Component {
                                 defaultMessage="WhatsApp #"
                               />
                             }
-                            
+
                             // disabled={!this.state.availability}
                             component={SearchSelect}
                             isColumn
@@ -504,13 +490,13 @@ class UpdateCandidateForm extends Component {
                             }}
                             // width={"100%"}
                             // value={values.availableDate}
-                            inlineLabel                            
-                           
+                            inlineLabel
+
                           />
-                         )} 
+                         )}
                       </div>
                       <div style={{ width: "47%" }}>
-                      {this.state.whatsapp && ( 
+                      {this.state.whatsapp && (
                         <FastField
                           name="phoneNumber"
                           //label="Email"
@@ -528,11 +514,11 @@ class UpdateCandidateForm extends Component {
                           inlineLabel
                         />
                       )}
-                         
+
                       </div>
-                         
+
                       </FlexContainer>
-                     
+
                   <FlexContainer justifyContent="space-between">
                   <div style={{ width: "100%",marginTop:"3px" }}>
                       <FastField
@@ -552,7 +538,7 @@ class UpdateCandidateForm extends Component {
                         />
                     </div>
                     </FlexContainer>
-                     
+
                   <FlexContainer justifyContent="space-between">
                     <div style={{ width: "47%",marginTop:"3px" }}>
                     <FastField
@@ -594,11 +580,11 @@ class UpdateCandidateForm extends Component {
                         component={InputComponent}
                         inlineLabel
                         width={"100%"}
-                        
+
                         isColumn
                         />
                     </div>
-                  </FlexContainer>                  
+                  </FlexContainer>
                   <FlexContainer justifyContent="space-between">
                     <div style={{ width: "47%" }}>
                       <Field
@@ -643,7 +629,7 @@ class UpdateCandidateForm extends Component {
         }}
                         />
                     </div>
-                  </FlexContainer> 
+                  </FlexContainer>
                   <Spacer />
                   <FieldArray
                     name="address"
@@ -654,9 +640,9 @@ class UpdateCandidateForm extends Component {
                         values={values}
                       />
                     )}
-                  />                  
+                  />
                   <FlexContainer justifyContent="space-between">
-                   
+
                     <div style={{ width: "47%" }}>
                       {/* <Field
                         // name="address[0].country"
@@ -687,7 +673,7 @@ class UpdateCandidateForm extends Component {
                             id="app.country"
                             defaultMessage="Country"
                           />
-                          </StyledLabel> 
+                          </StyledLabel>
                         <Select
                         name="country"
                         //mode="multiple"
@@ -696,23 +682,23 @@ class UpdateCandidateForm extends Component {
                         //defaultValue={recruiterNames}
                         //onChange={handleChangeRecruiter}
                       >
-  
+
                         {this.props.countries.map((item, i) => {
                           return (
-                            <Option value={item.countryName}>{item.countryName}</Option>
+                            <Option key={item.countryName} value={item.countryName}>{item.countryName}</Option>
                           )
                         })}
                       </Select>
                     </div>
                   </FlexContainer>
                 </div>
-                
+
                 <div
                   style={{
                     height: "70%",
                     width: "45%",
                   }}
-                >                 
+                >
                    <Spacer style={{ marginTop: "1em" }} />
                    <FlexContainer justifyContent="space-between">
                   <div style={{ width: "47%" }}>
@@ -727,26 +713,26 @@ class UpdateCandidateForm extends Component {
                           id="app.sector"
                           defaultMessage="Sector"
                         />
-                      }                      
+                      }
                       isColumn
                       component={SearchSelect}
                        value={values.sectorId}
                       inlineLabel
                       />
                   </div>
-                
+
                      <div style={{ width: "47%" }}>
                       <FastField
                         name="departmentId"
                         selectType="departmentName"
-                        // label="Department"   
+                        // label="Department"
                          label={
                         <FormattedMessage
                           id="app.department"
                           defaultMessage="Department"
                         />
-                      }                   
-                        isColumnWithoutNoCreate                        
+                      }
+                        isColumnWithoutNoCreate
                         isColumn
                         component={SearchSelect}
                         // value={values.designationTypeId}
@@ -766,8 +752,8 @@ class UpdateCandidateForm extends Component {
                             defaultMessage="Role"
                           />
                         }
-                        isColumnWithoutNoCreate                       
-                        isColumn                       
+                        isColumnWithoutNoCreate
+                        isColumn
                         component={SearchSelect}
                         // value={values.designationTypeId}
                         inlineLabel
@@ -784,7 +770,7 @@ class UpdateCandidateForm extends Component {
                           />
                         }
                         selectType="designationType"
-                        isColumnWithoutNoCreate                       
+                        isColumnWithoutNoCreate
                         isColumn
                         component={SearchSelect}
                         // value={values.designation}
@@ -826,12 +812,12 @@ class UpdateCandidateForm extends Component {
                             defaultMessage="Vendor"
                           />
                         }
-                        isColumn                       
+                        isColumn
                         selectType="partnerListName"
-                        component={SearchSelect}                       
+                        component={SearchSelect}
                         inlineLabel
                       />
-                    </div> 
+                    </div>
                   </FlexContainer>
                   <Spacer style={{ marginTop: "1em" }} />
                   <FlexContainer
@@ -872,7 +858,7 @@ class UpdateCandidateForm extends Component {
          style={{ width: "100%" }}
        />
 
-   
+
   </div>
 
   {/* Checkbox */}
@@ -926,11 +912,11 @@ class UpdateCandidateForm extends Component {
                           // }
                           width={"100%"}
                           isColumn
-                          component={InputComponent}                         
+                          component={InputComponent}
                         />
                       </div>
                       <div style={{ width: "47%" }}>
-                     
+
                       <FastField
                         name="costType"
                         //label="Email"
@@ -948,10 +934,10 @@ class UpdateCandidateForm extends Component {
                          className="w-full"
     style={{ width: "100%" }}
                         />
-                        </div> 
-                     
+                        </div>
+
                     </FlexContainer>
-                   
+
                     <FlexContainer justifyContent="space-between">
                   <div style={{ width: "47%" }}>
                   <FastField
@@ -1021,7 +1007,7 @@ class UpdateCandidateForm extends Component {
                           <FormattedMessage
                             id="app.notice"
                             defaultMessage="Notice (months)"
-                            
+
                           />
                         }
                         // className="field"
@@ -1032,7 +1018,7 @@ class UpdateCandidateForm extends Component {
                         />
                     </div>
                     </FlexContainer>
-                    
+
                     <FlexContainer >
                     <div style={{ width: "100%" }}>
                     <Field
@@ -1046,10 +1032,10 @@ class UpdateCandidateForm extends Component {
                         }
                         isRequired
                         isColumn
-                       
+
                         component={TextareaComponent}
                         />
-                        </div>                       
+                        </div>
                     </FlexContainer>
                           <FlexContainer justifyContent="space-between">
                                                <div style={{ width: "47%", marginTop:"0.2rem" }}>
@@ -1080,16 +1066,16 @@ class UpdateCandidateForm extends Component {
                                             //     defaultMessage="Benefits"
                                             //   />
                                             // }
-                                           
+
                                             component={InputComponent}
                                             isColumn
                                             width="100%"
                                           />
-                                        </div>                    
-                                       
-                                        </FlexContainer> 
+                                        </div>
+
+                                        </FlexContainer>
                                                                   <FlexContainer justifyContent="space-between">
-                                                            
+
                                                             <div style={{ width: "47%" }}>
                                                               <Field
                                                                 name="instrument"
@@ -1100,17 +1086,17 @@ class UpdateCandidateForm extends Component {
                                                                 //     defaultMessage="Benefits"
                                                                 //   />
                                                                 // }
-                                                               
+
                                                                 component={InputComponent}
                                                                 isColumn
                                                                 width="100%"
                                                               />
-                                                            </div>                    
-                                                           
-                                                            </FlexContainer> 
-                                        
+                                                            </div>
+
+                                                            </FlexContainer>
+
                                                                    <FlexContainer justifyContent="space-between">
-                                                            
+
                                                             <div style={{ width: "47%" }}>
                                                               <Field
                                                                 name="interest"
@@ -1121,25 +1107,25 @@ class UpdateCandidateForm extends Component {
                                                                 //     defaultMessage="Benefits"
                                                                 //   />
                                                                 // }
-                                                               
+
                                                                 component={InputComponent}
                                                                 isColumn
                                                                 width="100%"
                                                               />
-                                                            </div>                    
-                                                           
-                                                            </FlexContainer> 
+                                                            </div>
+
+                                                            </FlexContainer>
                 </div>
-                </div> 
+                </div>
               <Spacer style={{ marginTop: "1.25em" }} />
-              
-              
+
+
             <FlexContainer justifyContent="flex-end">
                 <Button
                   type="primary"
                   htmlType="submit"
                   loading={updateCandidateById}
-                >                
+                >
                   <FormattedMessage id="app.update" defaultMessage="Update" />
                 </Button>
               </FlexContainer>

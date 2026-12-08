@@ -1,16 +1,8 @@
-import React from "react";
-import { X, Check } from "lucide-react";
+import "react";
+import "lucide-react";
 import Logo from "../../assets/Images/Synergy.png";
 import { UserRoundPlus } from 'lucide-react';
-import {
-  LineChart,
-  Line,
-  CartesianGrid,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-} from "recharts";
+import { LineChart, Line, Tooltip, ResponsiveContainer } from "recharts";
 import { useNavigate } from "react-router-dom";
 
 // Dummy data for graphs

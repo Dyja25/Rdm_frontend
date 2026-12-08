@@ -1,8 +1,9 @@
-import React, { Component, lazy, useEffect } from "react";
+import "react";
 import { StyledTabs } from "../../../../../Components/UI/Antd";
 import { TabsWrapper } from "../../../../../Components/UI/Layout";
 import CommissionForm from "./CommissionForm";
 import RecruiterForm from "./RecruiterForm";
+import { tNow } from "../../../../../Language/useT";
 const TabPane = StyledTabs.TabPane;
 
 function CattleFeedTab(props) {
@@ -21,7 +22,7 @@ function CattleFeedTab(props) {
                         </div>
                     </TabPane>
                 </StyledTabs>
-                {/* <h1>Approval</h1> */}
+                {/* <h1>{tNow("Goedkeuring")}</h1> */}
             </TabsWrapper>
         </>
     );

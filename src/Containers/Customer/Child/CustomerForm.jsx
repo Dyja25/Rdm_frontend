@@ -1,18 +1,18 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button ,Switch,Checkbox} from "antd";
 import { FormattedMessage } from "react-intl";
 import { Formik, Form, Field, FieldArray, FastField } from "formik";
 import * as Yup from "yup";
-import { base_url } from "../../../Config/Auth";
-import { StyledLabel } from "../../../Components/UI/Elements";
-import { Spacer } from "../../../Components/UI/Elements";
-import Clearbit from "../../../Components/Forms/Autocomplete/Clearbit";
-import LazySelect from "../../../Components/Forms/Formik/LazySelect";
+import "../../../Config/Auth";
+import StyledLabel from "../../../Components/UI/Elements/StyledLabel.jsx";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
+import "../../../Components/Forms/Autocomplete/Clearbit";
+import "../../../Components/Forms/Formik/LazySelect";
 import SearchSelect from "../../../Components/Forms/Formik/SearchSelect";
 import AddressFieldArray from "../../../Components/Forms/Formik/AddressFieldArray.jsx";
-import ProgessiveImage from "../../../Components/Utils/ProgressiveImage";
+import "../../../Components/Utils/ProgressiveImage";
 import {
   addCustomer,
   // setClearbitData,
@@ -21,7 +21,7 @@ import {
 import { FlexContainer } from "../../../Components/UI/Layout";
 import { TextareaComponent } from "../../../Components/Forms/Formik/TextareaComponent";
 import { InputComponent } from "../../../Components/Forms/Formik/InputComponent";
-import { SelectComponent } from "../../../Components/Forms/Formik/SelectComponent";
+import "../../../Components/Forms/Formik/SelectComponent";
 import AddressFieldArray2 from "../../../Components/Forms/Formik/AddressFieldArray2.jsx";
 /**
  * yup validation scheme for creating a account
@@ -36,7 +36,7 @@ const CustomerSchema = Yup.object().shape({
 class CustomerForm extends Component {
   constructor(props) {
     super(props);
-    this.state = {   
+    this.state = {
       whiteblue: true,
       checked:true,
     };
@@ -86,7 +86,6 @@ class CustomerForm extends Component {
             // sector: this.props.user.sectorName,
             countryDialCode: this.props.user.countryDialCode,
             phoneNumber: "",
-            category:this.state.checked?"Both": this.state.whiteblue ? "White" : "Blue",
             userId: this.props.userId,
             notes: "",
             department: "",
@@ -100,7 +99,7 @@ class CustomerForm extends Component {
                 postalCode: "",
                 houseNo:"",
                 country: this.props.user.countryName,
-              }, 
+              },
             ],
              billingAddress: [
               {
@@ -112,11 +111,15 @@ class CustomerForm extends Component {
                 postalCode: "",
                 houseNo:"",
                 country1: this.props.user.countryName,
-              }, 
+              },
             ],
-            category: this.state.whiteblue ?"White" : "Blue"||"Both",
+            category: this.state.checked
+              ? "Both"
+              : this.state.whiteblue
+                ? "White"
+                : "Blue",
           }}
-          // validationSchema={CustomerSchema}
+          validationSchema={CustomerSchema}
           onSubmit={(values, { resetForm }) => {
             console.log(values);
             addCustomer(
@@ -184,7 +187,7 @@ class CustomerForm extends Component {
                     width={"100%"}
                     component={InputComponent}
                     inlineLabel
-                    />                                  
+                    />
                   <Spacer />
                   <FlexContainer justifyContent="space-between">
                     <div style={{ width: "27%" }}>
@@ -245,7 +248,7 @@ class CustomerForm extends Component {
                     width: "45%",
                     }}
                 >
-                  
+
                   <FlexContainer justifyContent="space-between">
                     <div style={{ width: "37%" }}>
                       <Field
@@ -282,7 +285,7 @@ class CustomerForm extends Component {
                         }
                         isColumn
                         component={SearchSelect}
-                      
+
                         value={values.sectorId}
                         />
                     </div>
@@ -290,7 +293,7 @@ class CustomerForm extends Component {
                   <Spacer style={{ marginTop: "1.25em" }} />
                   <FlexContainer justifyContent="space-between">
                   <div style={{ width: "65%" }}>
-                  <FlexContainer justifyContent="space-between">                 
+                  <FlexContainer justifyContent="space-between">
                  <StyledLabel>
                   {/* Requirement Type */}
                         <FormattedMessage
@@ -298,7 +301,7 @@ class CustomerForm extends Component {
                             defaultMessage="Requirement Type"
                           />
                  </StyledLabel>
-                 <Switch                                 
+                 <Switch
                    checked={this.state.whiteblue}
                     onChange={this.handleWhiteBlue}
                    disabled={this.state.checked}
@@ -321,7 +324,7 @@ class CustomerForm extends Component {
             </Checkbox>
             </div>
                   </FlexContainer>
-                  <Spacer style={{marginTop:"1.25em"}}/>   
+                  <Spacer style={{marginTop:"1.25em"}}/>
                   <FieldArray
                     name="address"
                     label="Address"
@@ -359,12 +362,12 @@ class CustomerForm extends Component {
                       />
                     </div>
                   </FlexContainer>
-                  <Spacer style={{marginTop:"1.25em"}}/>   
+                  <Spacer style={{marginTop:"1.25em"}}/>
                   <div className="text-base underline"> <FormattedMessage
                             id="app.billingaddrees"
                             defaultMessage="billingaddress"
                           /></div>
-                   <Spacer style={{marginTop:"1.25em"}}/>   
+                   <Spacer style={{marginTop:"1.25em"}}/>
                   <FieldArray
                     name="billingAddress"
                     label="Address"
@@ -375,12 +378,12 @@ class CustomerForm extends Component {
                       />
                     )}
                   />
-                   
-                  <Spacer />                  
-                 
-                </div>              
-              </div>              
-              <Spacer style={{marginTop:"1.25em"}}/>              
+
+                  <Spacer />
+
+                </div>
+              </div>
+              <Spacer style={{marginTop:"1.25em"}}/>
               <FlexContainer justifyContent="flex-end">
                 <Button
                   type="primary"
@@ -388,7 +391,7 @@ class CustomerForm extends Component {
                   loading={addingCustomer}
                 >
                   <FormattedMessage id="app.create" defaultMessage="Create" />
-                  {/*                     
+                  {/*
                     Create */}
                 </Button>
               </FlexContainer>

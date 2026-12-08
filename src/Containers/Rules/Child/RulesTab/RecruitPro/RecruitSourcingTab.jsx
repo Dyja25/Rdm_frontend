@@ -1,9 +1,9 @@
-import React from "react";
+import "react";
 import { StyledTabs } from "../../../../../Components/UI/Antd";
 import { TabsWrapper } from "../../../../../Components/UI/Layout";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import RecruitCommunicationForm from "./RecruitCommunicationForm";
+import "./RecruitCommunicationForm";
 import OutReachForm from "./OutReachForm";
 import JobPortalForm from "./JobPortalForm";
 

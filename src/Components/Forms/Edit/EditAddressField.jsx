@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
@@ -7,8 +7,8 @@ import { Formik, Form, Field } from "formik";
 import axios from "axios";
 import { base_url } from "../../../Config/Auth";
 import { FlexContainer } from "../../UI/Layout";
-import { ActionIcon } from "../../Utils";
-import { Spacer } from "../../UI/Elements";
+import "../../Utils";
+import Spacer from "../../UI/Elements/Spacer.jsx";
 import { InputComponent } from "../Formik/InputComponent";
 // import { SelectComponent } from "../Formik/SelectComponent";
 import FormikPlacesAutoComplete from "../Formik/FormikPlacesAutoComplete";
@@ -59,7 +59,7 @@ class EditAddressField extends Component {
           updatePartnerAddress(partnerId, res.data);
         }
         if (editAddressType === "employee") {
-          debugger;
+
           updateEmployeeAddress(employeeId, res.data);
         }
         if (editAddressType === "emergency") {
@@ -219,7 +219,7 @@ class EditAddressField extends Component {
     );
   }
 }
-const mapStateToProps = ({ }) => ({});
+const mapStateToProps = (_unused) => ({});
 const mapDispatchToProps = (dispatch) =>
   bindActionCreators(
     {

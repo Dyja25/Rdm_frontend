@@ -1,15 +1,11 @@
-import React, { Component,lazy } from "react";
+import { Component, lazy } from "react";
 import { ActionHeader } from "../../../Components/Utils";
 const MileageActionLeft=lazy(()=>import("./MileageActionLeft"));
 const MileageActionRight=lazy(()=>import("./MileageActionRight"));
 
 class MileageHeader extends Component {
     render() {
-        const {
-            //   handleOpportunityModal,
-            //   viewType,
-            //   setOpportunityViewType,
-        } = this.props;
+        
         return (
             <>
                 <div>

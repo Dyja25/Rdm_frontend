@@ -1,12 +1,13 @@
-import React, { Component } from "react";
+import { leaveSchema } from '../../leaveValidation';
+import { Component } from "react";
 import { FormattedMessage } from "react-intl";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button,  Radio } from "antd";
-import { Formik, Form, Field, FieldArray } from "formik";
-import * as Yup from "yup";
+import { Button } from "antd";
+import { Formik, Form, Field } from "formik";
+import "yup";
 import dayjs from "dayjs";
-import { Spacer } from "../../../../Components/UI/Elements";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
 import { TextareaComponent } from "../../../../Components/Forms/Formik/TextareaComponent";
 // import SearchSelect from "../../../../Components/Forms/Formik/SearchSelect";
 import { InputComponent } from "../../../../Components/Forms/Formik/InputComponent";
@@ -23,43 +24,13 @@ import { DatePicker } from "../../../../Components/Forms/Formik/DatePicker";
 import { handleChooserModal } from "../../../Planner/PlannerAction";
 import { FlexContainer } from "../../../../Components/UI/Layout";
 import { updateLeaves } from "../../LeavesAction";
+import { tNow } from "../../../../Language/useT";
 // import { TextareaComponent } from "../../../../Components/Forms/Formik/TextareaComponent";
 // import { StyledPopconfirm } from "../../../../Components/UI/Antd";
 /**
  * yup validation scheme for creating a opportunity
  */
-const EventSchema = Yup.object().shape({
-  eventType: Yup.string().required("Select event type"),
-  eventSubject: Yup.string().required("This field is required !"),
-  timeZone: Yup.string().required("Input required !"),
-  // endDate: Yup.string()
-  //   .nullable()
-  //   .required("Input required !"),
-  startTime: Yup.string()
-    .nullable()
-    .required("Input required !"),
-  endTime: Yup.string()
-    .nullable()
-    .required("Input required !"),
-  startDate: Yup.string()
-    .nullable()
-    .required("Input required !"),
-  // association: Yup.object()
-  //   .shape(
-  //     {
-  //       contactIds: Yup.string().when("accountIds", {
-  //         is: (accountIds) => !accountIds,
-  //         then: Yup.string().required("Contact or Company required"),
-  //       }),
-  //       accountIds: Yup.string().when("contactIds", {
-  //         is: (contactIds) => !contactIds,
-  //         then: Yup.string().required("Company or Contact required"),
-  //       }),
-  //     },
-  //     ["contactIds", "accountIds"]
-  //   )
-  // .required(""),
-});
+
 
 class UpdateLeaveForm extends Component {
   constructor(props) {
@@ -97,7 +68,7 @@ class UpdateLeaveForm extends Component {
         <Formik
           // enableReinitialize
           initialValues={
-            // isEditing  ? prefillLeave: 
+            // isEditing  ? prefillLeave:
             {
               startDate: dayjs(this.props.setEditingLeave.startDate),
 
@@ -110,21 +81,18 @@ class UpdateLeaveForm extends Component {
               leaveId: this.props.leaveId,
             }
           }
-          // validationSchema={documentSchema}
+          validationSchema={leaveSchema}
           onSubmit={(values, { resetForm }) => {
             console.log(values);
 
-            this.props.updateLeaves(
+            return this.props.updateLeaves(
               {
                 ...values,
                 startDate: dayjs(values.startDate).toISOString(),
                 endDate: dayjs(values.endDate).toISOString(),
                 leaveId: this.props.leaveId
               },
-              this.props.leaveId,
-              this.props.userId,
-
-              resetForm()
+              (status) => { if (status === 'Success') resetForm(); }
             );
           }}
         >
@@ -151,28 +119,28 @@ class UpdateLeaveForm extends Component {
                                                 checked={this.state.Project}
                                                 onChange={this.handleProject}
                                             >
-                                                Project
+                                                {tNow("Project")}
                         </Radio>
                                             <Radio
                                                 value={this.state.Travel}
                                                 checked={this.state.Travel}
                                                 onChange={this.handleTravel}
                                             >
-                                                Travel
+                                                {tNow("Reizen")}
                         </Radio>
                                             <Radio
                                                 value={this.state.Holiday}
                                                 checked={this.state.Holiday}
                                                 onChange={this.handleHoliday}
                                             >
-                                                Holiday
+                                                {tNow("Vakantie")}
                         </Radio>
                                             <Radio
                                                 value={this.state.Account}
                                                 checked={this.state.Account}
                                                 onChange={this.handleAccount}
                                             >
-                                                Account
+                                                {tNow("Account")}
                         </Radio>
                                         </Radio.Group> */}
 
@@ -186,7 +154,7 @@ class UpdateLeaveForm extends Component {
                         isRequired
                         name="startDate"
 
-                        // label="Start Date"
+                        // label={tNow("Startdatum")}
                         label={<FormattedMessage
                           id="app.startdate"
                           defaultMessage="Start Date"
@@ -211,7 +179,7 @@ class UpdateLeaveForm extends Component {
                       <Field
                         isRequired
                         name="endDate"
-                        // label="End Date "
+                        // label={tNow("Einddatum")}
 
                         label={<FormattedMessage
                           id="app.enddate"
@@ -247,7 +215,7 @@ class UpdateLeaveForm extends Component {
 
                   <Field
                     name="coverDetails"
-                    //label="Cover"
+                    //label={tNow("Vervanger")}
                     label={<FormattedMessage
                       id="app.cover"
                       defaultMessage="Cover"
@@ -265,7 +233,7 @@ class UpdateLeaveForm extends Component {
                   <Field
                     isRequired
                     name="reason"
-                    //  / label="Reason"
+                    //  / label={tNow("Reden")}
                     label={<FormattedMessage
                       id="app.reason"
                       defaultMessage="Reason"
@@ -287,7 +255,7 @@ class UpdateLeaveForm extends Component {
               <FlexContainer justifyContent="flex-end">
                 &nbsp;
                 <Button htmlType="submit" type="primary"
-                  Loading={updatingLeave}>
+                  loading={updatingLeave || isSubmitting}>
                   {/* Submit */}
                    <FormattedMessage id="app.submit" defaultMessage="Submit" />
                 </Button>
@@ -306,7 +274,7 @@ const mapStateToProps = ({ auth, leave }) => ({
   userId: auth.userDetails.userId,
   // deletingEvent: event.deleteEvent,
   setEditingLeave: leave.setEditingLeave,
-  updatingLeave: leave.updatingLeaveError,
+  updatingLeave: leave.updatingLeave,
   updatingLeaveError: leave.updatingLeaveError,
 });
 

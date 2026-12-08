@@ -1,7 +1,8 @@
-import React, { lazy, Suspense, Component } from "react";
+import { lazy, Suspense, Component } from "react";
 import { BundleLoader } from "../../../../Components/Placeholder";
 import { StyledModal } from "../../../../Components/UI/Antd";
 
+import { tNow } from "../../../../Language/useT";
 const UpdateEmailForm = lazy(() => import("./UpdateEmailForm"));
 
 class UpdateEmailModal extends Component {
@@ -14,7 +15,7 @@ class UpdateEmailModal extends Component {
     return (
       <>
         <StyledModal
-          title="Configure"
+          title={tNow("Instellen")}
           width="35%"
           visible={addUpdateEmailModal}
           destroyOnClose

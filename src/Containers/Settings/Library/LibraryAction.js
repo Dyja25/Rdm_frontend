@@ -1,6 +1,5 @@
 import * as types from "./LibraryActionTypes";
 import axios from "axios";
-import dayjs from "dayjs";
 import { base_url } from "../../../Config/Auth";
 import { message } from "antd";
 /**
@@ -36,7 +35,7 @@ import { message } from "antd";
   /**
  * add a new LIBRARYS
  */
-export const addLibrarys = (name) => (dispatch,getState) => {
+export const addLibrarys = (name, cb) => (dispatch,getState) => {
   const orgId = getState().auth.userDetails.organizationId;
     //console.log(name);
     dispatch({
@@ -49,15 +48,13 @@ export const addLibrarys = (name) => (dispatch,getState) => {
         },
       })
       .then((res) => {
-
-       
-        dispatch(getLibrarys(orgId));
-             dispatch({
+          dispatch({
             type: types.ADD_LIBRARYS_SUCCESS,
             payload: res.data,
           });
-      
-        console.log(res);
+          dispatch(getLibrarys(orgId));
+          message.success("Skill added successfully");
+          cb?.();
         })
       .catch((err) => {
         console.log(err);
@@ -105,7 +102,7 @@ export const addLibrarys = (name) => (dispatch,getState) => {
 /**
  *update label of LIBRARYS
  */
- export const updateLibrarys = (definationId, name, cb) => (dispatch) => {
+ export const updateLibrarys = (definationId, name, cb) => (dispatch, getState) => {
     // console.log(leadDocumentsId, DocumentsName);
     dispatch({
       type: types.UPDATE_LIBRARYS_REQUEST,
@@ -128,7 +125,9 @@ export const addLibrarys = (name) => (dispatch,getState) => {
           type: types.UPDATE_LIBRARYS_SUCCESS,
           payload: res.data,
         });
+        dispatch(getLibrarys(getState().auth.userDetails.organizationId));
         message.success("Skills updated successfully")
+        cb?.();
       })
       .catch((err) => {
         console.log(err);
@@ -143,7 +142,7 @@ export const addLibrarys = (name) => (dispatch,getState) => {
       type: types.GET_LIBRARY_SEARCH_REQUEST,
     });
     axios
-      .get(`${base_url}/candidate/defination/search/${name}`, {
+      .get(`${base_url}/candidate/defination/search/${encodeURIComponent(name)}`, {
         headers: {
           Authorization: "Bearer " + sessionStorage.getItem("token") || "",
         },

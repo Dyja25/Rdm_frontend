@@ -1,14 +1,15 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import styled from "styled-components";
 import { FormattedMessage } from "react-intl";
 import { Button } from "antd";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import "@fortawesome/react-fontawesome";
 import { FlexContainer } from "../../../Components/UI/Layout";
-import { TextInput } from "../../../Components/UI/Elements";
-import { ActionIcon } from "../../../Components/Utils";
+import TextInput from "../../../Components/UI/Elements/TextInput.jsx";
+import "../../../Components/Utils";
 import ViewEditCard from "../../../Components/UI/Elements/ViewEditCard";
 import { EditOutlined } from "@ant-design/icons";
 
+import { tNow } from "../../../Language/useT";
 class SingleLibrary extends Component {
   constructor(props) {
     super(props);
@@ -40,12 +41,10 @@ class SingleLibrary extends Component {
                 <LibraryName style={{ flexBasis: "90%" }}>{name}</LibraryName>
                 <div>
                   {this.props.library.editInd ? (
-                       <EditOutlined
-                      tooltipTitle="Edit"
-                      iconType="edit"
-                      onClick={toggleViewType}
-                      size="0.75em"
-                    />
+                    <Button type="text" aria-label={`Vaardigheid ${name} bewerken`} icon={<EditOutlined />} onClick={() => {
+                      handleChange({ target: { name: data, value: name } });
+                      toggleViewType();
+                    }} />
                   ) : null}
                   &nbsp;
                   {/* {disableDelete && <ActionIcon
@@ -69,6 +68,7 @@ class SingleLibrary extends Component {
             ) : (
               <FlexContainer>
                 <TextInput
+                  aria-label={tNow("Vaardigheid wijzigen")}
                   name={data}
                   // value={value || libraryType}
                   defaultValue={name}
@@ -76,15 +76,16 @@ class SingleLibrary extends Component {
                   style={{ width: "61%" }}
                 />
                 <br />
-             
+
                 <FlexContainer justifyContent="flex-end">
                   <Button
                     type="primary"
                     htmlType="submit"
-                    Loading={updatingLibrarys}
+                    loading={updatingLibrarys}
+                    disabled={updatingLibrarys || !String(value || '').trim()}
                     // disabled={!value}
                     onClick={() =>
-                      handleUpdateLibrary(definationId, value, toggleViewType())
+                      handleUpdateLibrary(definationId, value, toggleViewType)
                     }
                   >
                     {/* Save */}

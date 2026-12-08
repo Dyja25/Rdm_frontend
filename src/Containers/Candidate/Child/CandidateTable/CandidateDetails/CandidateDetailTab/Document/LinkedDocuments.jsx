@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
@@ -17,6 +17,8 @@ import {
 
 import { elipsize } from "../../../../../../../Helpers/Function/Functions";
 import { DeleteOutlined, DownloadOutlined } from "@ant-design/icons";
+import { message } from "antd";
+import { authenticatedDownload } from "../../../../../../../Components/Utils/authenticatedDownload";
 
 
 class LinkedDocuments extends Component {
@@ -136,16 +138,27 @@ class LinkedDocuments extends Component {
         width: "5%",
         render: (name, item, i) => {
           return (
-            <a
-              href={`${base_url}/document/${item.documentId}`}
-            // target="_blank"
+            <button
+              type="button"
+              aria-label={`Download ${item.documentTitle || "document"}`}
+              onClick={async () => {
+                try {
+                  await authenticatedDownload(
+                    `${base_url}/document/${item.documentId}`,
+                    item.documentTitle || "document",
+                  );
+                } catch (error) {
+                  message.error(error.message);
+                }
+              }}
+              style={{ border: 0, background: "transparent", padding: 0 }}
             >
               <DownloadOutlined
                 type="download"
                 // onClick={() => startDownload()}
                 style={{ cursor: "pointer" }}
               />
-            </a>
+            </button>
           );
         },
       },
@@ -174,8 +187,7 @@ class LinkedDocuments extends Component {
     // }
     return (
       <>
-        {true && (
-          <StyledTable
+        {<StyledTable
             // rowSelection={rowSelection}
             pagination={false}
             scroll={{ y: 280 }}
@@ -191,8 +203,7 @@ class LinkedDocuments extends Component {
               fetchingDocumentsByCandidateIdError
             }
             onChange={console.log("task onChangeHere...")}
-          />
-        )}
+          />}
       </>
     );
   }

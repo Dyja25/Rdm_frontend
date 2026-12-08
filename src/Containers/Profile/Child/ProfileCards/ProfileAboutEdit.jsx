@@ -1,13 +1,13 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import { Button } from "antd";
 import { updateUserById } from "../../../Auth/AuthAction";
 import { FlexContainer } from "../../../../Components/UI/Layout";
-import { Spacer } from "../../../../Components/UI/Elements";
-import EditableInput from "../../../../Components/Forms/Edit/EditableInput";
-import EditSearchSelect from "../../../../Components/Forms/Edit/EditSearchSelect";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../Components/Forms/Edit/EditableInput";
+import "../../../../Components/Forms/Edit/EditSearchSelect";
 import EditableSelect from "../../../../Components/Forms/Edit/EditableSelect";
 class ProfileAboutEdit extends Component {
   constructor(props) {

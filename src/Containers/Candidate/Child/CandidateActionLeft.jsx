@@ -1,4 +1,4 @@
-import React, { useEffect,useState } from "react";
+import { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 // import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -13,7 +13,7 @@ import { FlexContainer } from "../../../Components/UI/Layout";
 import GroupsIcon from '@mui/icons-material/Groups';
 import ManageAccountsIcon from "@mui/icons-material/ManageAccounts";
 import PermIdentityIcon from '@mui/icons-material/PermIdentity';
-import { Input, Menu, Dropdown, Button, Tooltip, Radio, Space, Badge } from "antd";
+import { Input, Menu, Button, Tooltip, Radio, Badge } from "antd";
 import {
   inputCandidateDataSearch,
   inputCandidateSkillDataSearch,
@@ -320,7 +320,7 @@ const CandidateActionLeft = (props) => {
       
       {user.userType !== "USER" && user.department !== "Vendor" && props.currentData  && (
         <Button
-          type={props.currentData ? "primary" : "danger"}
+          type="default"
           onClick={() => {
             props.inputCandidateDataSearch(props.currentData);
             props.getCandidateCountSearch(props.currentData)
@@ -343,7 +343,7 @@ const CandidateActionLeft = (props) => {
       &nbsp;
       {user.userType !== "USER" && user.department !== "Vendor" && (
         <Button
-          type={props.currentData ? "primary" : "danger"}
+          type="default"
           // onClick={props.handleClear}
           onClick={() => {
             props.handleClear();
@@ -386,7 +386,7 @@ const CandidateActionLeft = (props) => {
         null}
         
         
-        <div alignItems="centre">
+        <div style={{ alignItems: "center" }}>
                   <StyledSelect
                     // placeholder="Select Skills"
                      placeholder={intl.formatMessage({
@@ -398,7 +398,7 @@ const CandidateActionLeft = (props) => {
                   >
                     {props.librarys.map((item) => {
                       return (
-                        <Option value={item.definationId}>
+                        <Option key={item.definationId} value={item.definationId}>
                           {item.name}
                         </Option>
                       );

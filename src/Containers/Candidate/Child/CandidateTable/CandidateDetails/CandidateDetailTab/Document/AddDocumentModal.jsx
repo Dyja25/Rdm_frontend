@@ -1,14 +1,12 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Suspense, Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Switch, Tooltip } from "antd";
+import { Button, Tooltip } from "antd";
 // import { RightSquareOutlined, ToTopOutlined } from '@ant-design/icons';
-import { Formik, Form, Field, FieldArray } from "formik";
+import { Formik, Form, Field } from "formik";
 import { StyledModal } from "../../../../../../../Components/UI/Antd";
-import {
-  Spacer,
-  StyledLabel,
-} from "../../../../../../../Components/UI/Elements";
+import Spacer from "../../../../../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import SearchSelect from "../../../../../../../Components/Forms/Formik/SearchSelect";
 
 import { InputComponent } from "../../../../../../../Components/Forms/Formik/InputComponent";
@@ -22,8 +20,8 @@ import {
 // import { getOppoStages, getLevels } from "../../Settings/SettingsAction";
 import { FlexContainer } from "../../../../../../../Components/UI/Layout";
 import DragableUpload from "../../../../../../../Components/Forms/Formik/DragableUpload";
-import LazySelect from "../../../../../../../Components/Forms/Formik/LazySelect";
-import { base_url } from "../../../../../../../Config/Auth";
+import "../../../../../../../Components/Forms/Formik/LazySelect";
+import "../../../../../../../Config/Auth";
 import { FormattedMessage } from "react-intl";
 import { RightSquareOutlined, ToTopOutlined } from "@ant-design/icons";
 const ButtonGroup = Button.Group;
@@ -57,7 +55,7 @@ class AddDocumentModal extends Component {
     console.log(this.state.documentshare);
   };
   handleAboveChange = (data) => {
-    debugger;
+
     this.setState({ ownerAbove: data });
     this.setState({ selectedownerAbove: data });
   };
@@ -224,7 +222,7 @@ class AddDocumentModal extends Component {
                         value={values.documentId}
                         // defaultValue={{ label: firstName, value: documentId }}
                         inlineLabel
-                        
+
                       />
                       </div>
                       <div style={{width:"47%"}}>
@@ -240,7 +238,7 @@ class AddDocumentModal extends Component {
                         width={"100%"}
                         isColumn
                         component={InputComponent}
-                       
+
                       />
                       </div>
                       </FlexContainer>
@@ -284,7 +282,7 @@ class AddDocumentModal extends Component {
                       <Spacer />
                       {this.state.documentshare && (
                         <FlexContainer
-                          justifyContent="space-between"                        
+                          justifyContent="space-between"
                         >
                           {/* {organization &&
                             organization.subscriptionType ===
@@ -313,7 +311,7 @@ class AddDocumentModal extends Component {
                                 <div
                                   style={{
                                     width: "30%",
-                                   
+
                                   }}
                                 >
                                   <Field
@@ -457,8 +455,6 @@ const mapStateToProps = ({ candidate, settings, auth }) => ({
     auth.userDetails &&
     auth.userDetails.metaData &&
     auth.userDetails.metaData.organization,
-  organization:
-    auth.userDetails.metaData && auth.userDetails.metaData.organization,
   //   subscriptionType: auth.userDetails.metaData.organization.subscriptionType,
 });
 

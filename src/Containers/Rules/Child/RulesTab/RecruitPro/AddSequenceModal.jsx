@@ -1,8 +1,9 @@
-import React, { lazy, Suspense, Component } from "react";
+import { lazy, Suspense, Component } from "react";
 import { BundleLoader } from "../../../../../Components/Placeholder";
 import { StyledModal } from "../../../../../Components/UI/Antd";
 
 
+import { tNow } from "../../../../../Language/useT";
 const SequenceForm = lazy(() => import("./SequenceForm"));
 
 class AddSequenceModal extends Component {
@@ -11,7 +12,7 @@ class AddSequenceModal extends Component {
     return (
       <>
         <StyledModal
-          title="Sequence"
+          title={tNow("Volgorde")}
           width="50%"
           height="20vh"
           visible={addSequenceModal}

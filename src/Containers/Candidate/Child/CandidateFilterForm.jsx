@@ -1,28 +1,28 @@
-import React, { Component,useMemo ,useState} from "react";
+import { useState } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import { Select } from "antd";
-import { StyledLabel } from "../../../Components/UI/Elements";
+import StyledLabel from "../../../Components/UI/Elements/StyledLabel.jsx";
 import { Button ,Switch} from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import * as Yup from "yup";
-import { base_url } from "../../../Config/Auth";
-import { Spacer } from "../../../Components/UI/Elements";
+import { Formik, Form, Field, FastField } from "formik";
+import "yup";
+import "../../../Config/Auth";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
 
 import SearchSelect from "../../../Components/Forms/Formik/SearchSelect";
 
 import {
   getCandidateFilter ,
-   
-} 
+
+}
 from "../CandidateAction";
 import { FlexContainer } from "../../../Components/UI/Layout";
 
 import { InputComponent } from "../../../Components/Forms/Formik/InputComponent";
 import { SelectComponent } from "../../../Components/Forms/Formik/SelectComponent";
-import { DatePicker } from "../../../Components/Forms/Formik/DatePicker";
-import dayjs from "dayjs";
+import "../../../Components/Forms/Formik/DatePicker";
+import "dayjs";
 const { Option } = Select;
 
 /**
@@ -66,12 +66,12 @@ function CandidateFilterForm(props){
   //     // checked: true,
   //     value:false,
   //   };
-  
+
 
   // handleFilterBy = (value) => {
   //   this.setState({ value });
   // };
-  
+
   // handleReset = (resetForm) => {
   //   resetForm();
   // };
@@ -81,8 +81,8 @@ function CandidateFilterForm(props){
 //      this.props.getAllSalesList();
 // }
 
-  
-    
+
+
 //     const recruiterNameOption = this.props.recruiterName.map((item) => {
 //       return {
 //           label: `${item.fullName || ""}`,
@@ -96,9 +96,9 @@ function CandidateFilterForm(props){
 //         value: item.employeeId,
 //     };
 // });
- 
- 
-  
+
+
+
     // const {
     //   user:{userId},
     //   addingOpportunity,
@@ -126,30 +126,30 @@ function CandidateFilterForm(props){
             billing:"",
             // startDate: dayjs(),
             // endDate: "",
-          
-             
-           
+
+
+
           }}
         //   validationSchema={OpportunitySchema}
           onSubmit={(values, { resetForm }) => {
-          
 
-           
 
-           
 
-            
-            
-           
-   
+
+
+
+
+
+
+
            props.getCandidateFilter(
               {
                 ...values,
                 // roleType:props.roleTypeId
                 // startDate: dayjs(values.startDate).toISOString(),
                 // endDate: dayjs(values.endDate).toISOString(),
-               
-               
+
+
                 // orgId: this.props.organizationId,
                 // userId: this.props.userId,
               },
@@ -182,17 +182,17 @@ function CandidateFilterForm(props){
                                 id="app.parameter"
                                 defaultMessage="Parameter"
                               />
-                      </StyledLabel> 
-  
+                      </StyledLabel>
+
   <Select
-  
+
    style={{ width: '100%' }}
    placeholder="Select"
   //  defaultValue={partners}
   onChange={handleFilterBy}
  >
 
-   
+
 <Option value="Role">
   {/* Role */}
   <FormattedMessage
@@ -207,19 +207,19 @@ function CandidateFilterForm(props){
       defaultMessage="Cost"
     />
       </Option>
-    
-   
- </Select> 
-                  
-                   
-                    
-                    
+
+
+ </Select>
+
+
+
+
 
                     <Spacer style={{marginTop:"1.25em"}}/>
                       <FlexContainer justifyContent="space-between">
-                     
+
                       <div style={{ width: "47%",flexBasis:"44%" }}>
-                      {selectType==="Role" ? ( 
+                      {selectType==="Role" ? (
                       <FastField
                         name="roleType"
                         selectType="roleType"
@@ -237,9 +237,9 @@ function CandidateFilterForm(props){
                         // value={values.designationTypeId}
                         inlineLabel
                       />
-                        
-                      ):selectType==="Cost" ? ( 
-                        
+
+                      ):selectType==="Cost" ? (
+
                         <Field
                           name="billing"
                           label="Billing"
@@ -247,7 +247,7 @@ function CandidateFilterForm(props){
 
                           width={"100%"}
                           isColumn
-                          component={InputComponent}                          
+                          component={InputComponent}
                         />
                         ) : null}
                       </div>
@@ -275,16 +275,16 @@ function CandidateFilterForm(props){
                         component={SearchSelect}
                       />
                         }
-                      
+
                     </div>
                           </FlexContainer>
-                    
-                 
+
+
                  &nbsp;&nbsp;
                 </div>
-                
-             
-              
+
+
+
               <div
                   style={{
                     height: "100%",
@@ -292,9 +292,8 @@ function CandidateFilterForm(props){
                   }}
                 >
                 <Switch
-                   style={{
+                  style={{
                      //  width: "5em",
-                      marginLeft:"-44px" ,
                     marginLeft:"118px" }}
                    checked={selectParameter}
                   onChange={handleChange}
@@ -315,7 +314,7 @@ function CandidateFilterForm(props){
                     width: "24%",
                   }}
                 >
-                  
+
                      {/* <StyledLabel>Parameter</StyledLabel>  */}
                      {selectParameter && (
                          <StyledLabel>
@@ -326,14 +325,14 @@ function CandidateFilterForm(props){
                               />
   <Select
   // label="Parameter"
-  
+
    style={{ width: '100%' }}
    placeholder="Select"
-  
+
    onChange={handleFilter}
  >
 
-   
+
 <Option value="Work Preference">
   {/* Work Preference */}
    <FormattedMessage
@@ -348,17 +347,17 @@ function CandidateFilterForm(props){
                                 defaultMessage="Location"
                               />
   </Option>
-    
-    
-   
- </Select> 
- </StyledLabel>   
+
+
+
+ </Select>
+ </StyledLabel>
                      )}
                       <Spacer style={{marginTop:"1.25em"}}/>
                       <FlexContainer justifyContent="space-between">
-                     
+
                       <div style={{ flexBasis:"68%" }}>
-                      {selectFilter==="Work Preference"&&  ( 
+                      {selectFilter==="Work Preference"&&  (
                       <FastField
                         name="workPreference"
                         // selectType="roleType"
@@ -406,10 +405,10 @@ function CandidateFilterForm(props){
                         // value={values.designationTypeId}
                         inlineLabel
                       />
-                      
 
-                      )} 
-                        {selectFilter==="Location"&&  ( 
+
+                      )}
+                        {selectFilter==="Location"&&  (
                        <FastField
                         name="workLocation"
                         // selectType="roleType"
@@ -420,7 +419,7 @@ function CandidateFilterForm(props){
                             defaultMessage="Location"
                           />
                         }
-                        
+
                         isColumn
 
                         component={InputComponent}
@@ -428,31 +427,31 @@ function CandidateFilterForm(props){
                         inlineLabel
                       />
                         )}
-                     
-                        
-                       
-                    </div>
-                      
-                          </FlexContainer>
-                  
-                   
-                    
-                    
 
-                    
-                 
-                
-                 
-                
-                
-                
-                   
-              
-                 
+
+
+                    </div>
+
+                          </FlexContainer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 </div>
                 </div>
               <Spacer />
-    
+
               <FlexContainer justifyContent="flex-end">
                 <Button
                   type="primary"
@@ -468,7 +467,7 @@ function CandidateFilterForm(props){
         </Formik>
       </>
     );
-  
+
 }
 
 const mapStateToProps = ({ auth, opportunity, candidate, customer }) => ({
@@ -493,8 +492,8 @@ const mapDispatchToProps = (dispatch) =>
     //   addOpportunity,
     //    getRecruiterName,
     //    getAllSalesList,
-       
-      
+
+
     },
     dispatch
   );

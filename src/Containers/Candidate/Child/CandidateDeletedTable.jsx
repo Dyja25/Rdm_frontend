@@ -1,4 +1,4 @@
-import React, { Component, useEffect, useState, useMemo,lazy } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import dayjs from "dayjs";
@@ -7,13 +7,11 @@ import { CompassOutlined, DragOutlined, EditOutlined, GlobalOutlined, PhoneOutli
 // import { solid, regular, brands } from '@fortawesome/fontawesome-svg-core/import.macro';
 import { FormattedMessage } from "react-intl";
 import { StyledTable, StyledPopconfirm } from "../../../Components/UI/Antd";
-import { Button, Empty, Select, Tooltip,Input} from "antd";
-import {
-  MultiAvatar,
-  Spacer,
-  SubTitle,
-  StyledLabel,
-} from "../../../Components/UI/Elements";
+import { Button, Select, Tooltip, Input } from "antd";
+import MultiAvatar from "../../../Components/UI/Elements/MultiAvatar.jsx";
+import "../../../Components/UI/Elements/Spacer.jsx";
+import SubTitle from "../../../Components/UI/Elements/SubTitle.jsx";
+import "../../../Components/UI/Elements/StyledLabel.jsx";
 import InfiniteScroll from "react-infinite-scroll-component";
 
 import {
@@ -53,7 +51,7 @@ useEffect(() => {
   props.getRecruiterName();
   props.getRoles(props.organizationId);
   // props.getCandidatePagination(props.userId);
-  
+
       setPage(page + 1);
       // props.shareCandidatePermission(page);
       props.getDeletedCandidate(props.userId,page);
@@ -64,7 +62,7 @@ useEffect(() => {
 //   props.getAllSalesList();
 //           setPage(page + 1);
 //               props.getDeletedCandidate(props.userId,page);
-            
+
 //   }, 100);
 
 // }
@@ -124,9 +122,9 @@ function handleSend (){
   };
   const hasSelected = selectedRowKeys.length > 0;
 
- 
 
- 
+
+
 
   const [currentCandidateId, setCurrentCandidateId] = useState("");
   const [isViewAll, setIsViewAll] = useState(false);
@@ -165,12 +163,12 @@ function handleSend (){
             onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
             style={{ width: 240, marginBottom: 8, display: "block" }}
           />
-          
+
             <Button
               type="primary"
               onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
               icon={<SearchOutlined />}
-             
+
               size="small"
               style={{ width: 90 }}
             >
@@ -197,12 +195,12 @@ function handleSend (){
               {/* Filter */}
               <FormattedMessage id="app.filter" defaultMessage="Filter" />
             </Button>
-          
+
         </div>
       ),
       filterIcon: (filtered) => (
         <SearchOutlined style={{ color: filtered ? "#1890ff" : undefined }} />
-       
+
       ),
       onFilter: (value, record) =>
         record[dataIndex]
@@ -264,7 +262,7 @@ console.log ("SlR",salelist,recruiterlist)
         };
       })
     );
-  }, [props.sales]); 
+  }, [props.sales]);
 
   const designationTypeOption = useMemo(() => {
     if (!props.designations) return [];
@@ -347,7 +345,7 @@ console.log ("SlR",salelist,recruiterlist)
         //   if (nameA > nameB) {
         //     return 1;
         //   }
-  
+
         //   return 0;
         // },
         render: (name, item, i) => {
@@ -379,19 +377,19 @@ console.log ("SlR",salelist,recruiterlist)
       width: "2%",
       render: (name, item, i) => {
         //  console.log(props.candidateByUserId.address&&props.candidateByUserId.address.length&&props.candidateByUserId.address[0].address1)
-        const dataLoc =` Address : ${item.address &&item.address.length &&item.address[0].address1} 
-         Street : ${item.address && item.address.length && item.address[0].street}   
+        const dataLoc =` Address : ${item.address &&item.address.length &&item.address[0].address1}
+         Street : ${item.address && item.address.length && item.address[0].street}
         State : ${item.address && item.address.length && item.address[0].state}
        Country : ${(item.address && item.address.length && item.address[0].country
           ) ||
-          ""} 
+          ""}
          PostalCode : ${item.address && item.address.length && item.address[0].postalCode} `
         return (
           <Tooltip
           // className="ant-tooltip-inner"
-          // placement="rightTop" 
+          // placement="rightTop"
           overlayStyle={{maxWidth: '300px'}}
-      
+
           title={dataLoc}
           >
             <span
@@ -402,14 +400,14 @@ console.log ("SlR",salelist,recruiterlist)
                 cursor: "pointer",
               }}
             >
-              <i class="fa fa-map-marker" aria-hidden="true"></i>
+              <i className="fa fa-map-marker" aria-hidden="true"></i>
             </span>
           </Tooltip>
         );
       },
     },
     {
-      // title: <FormattedMessage 
+      // title: <FormattedMessage
       // id="app.category" defaultMessage=""
       //  />,
       dataIndex: "category",
@@ -418,7 +416,7 @@ console.log ("SlR",salelist,recruiterlist)
         //debugger;
         return (
           <div>
-          
+
               <Tooltip title={item.category}>
               <div
                 style={{
@@ -432,11 +430,11 @@ console.log ("SlR",salelist,recruiterlist)
               >
               </div>
               </Tooltip>
-          
-          
-          
-         
-          
+
+
+
+
+
           </div>
         );
       },
@@ -449,7 +447,7 @@ console.log ("SlR",salelist,recruiterlist)
         return (record.category = value);
       },
     },
-   
+
     {
       title: (
         <FormattedMessage id="app.vendor" defaultMessage="Vendor" />
@@ -459,12 +457,12 @@ console.log ("SlR",salelist,recruiterlist)
       ...getColumnSearchProps('partnerName'),
     },
      {
-     
+
       title: <FormattedMessage id="app.role" defaultMessage="Role" />,
        dataIndex: "roleType",
       width: "8%",
       filters:roleTypeOption,
-      
+
       onFilter: (value, record) => {
         return record.roleType === value;
       },
@@ -488,10 +486,10 @@ console.log ("SlR",salelist,recruiterlist)
       width: "2%",
       render: (name, item, i) => {
         return (
-         
+
           <Tooltip>
              {item.doNotCallInd !==true && (
-     
+
           <span
           onClick={() =>{
              props.handleDonotCallModal(true);
@@ -505,7 +503,7 @@ console.log ("SlR",salelist,recruiterlist)
             }}
           >
          <VerifiedOutlined/>
-       
+
             </span>
               )}
                {item.doNotCallInd ===true && (
@@ -522,13 +520,13 @@ console.log ("SlR",salelist,recruiterlist)
             }}
           >
 <PhoneOutlined/>
-       
+
             </span>
                )}
 
       </Tooltip>
-        
-           
+
+
         );
       },
     },
@@ -577,9 +575,9 @@ console.log ("SlR",salelist,recruiterlist)
         return <>
         <Tooltip
           // className="ant-tooltip-inner"
-          // placement="rightTop" 
+          // placement="rightTop"
           overlayStyle={{maxWidth: '300px'}}
-      
+
           title={SkillTitle}
           >
             <span
@@ -635,19 +633,19 @@ console.log ("SlR",salelist,recruiterlist)
         );
       },
     },
-    
+
     {
-    
+
       title: <FormattedMessage id="app.expectation" defaultMessage="Expectation" />,
        dataIndex: "billing",
       align: "left",
       width: "7%",
-      render: (name, item, i) => { 
+      render: (name, item, i) => {
         // const data1= item.currency
         const data=(item.billing)+(item.benifit)
-        
-       
-        console.log("dff",data) 
+
+
+        console.log("dff",data)
         return (
           <>
             {/* {item.billing} {item.currency} */}
@@ -661,13 +659,13 @@ console.log ("SlR",salelist,recruiterlist)
       },
     },
 
-    
+
 
     // {
     //   title: <FormattedMessage id="app.benefits" defaultMessage="Benefits" />,
     //    dataIndex: "benifit",
-    //   width: "6%", 
-    //   render: (name, item, i) => {        
+    //   width: "6%",
+    //   render: (name, item, i) => {
     //     return (
     //       <>
     //         {/* {item.billing} {item.currency} */}
@@ -694,8 +692,8 @@ console.log ("SlR",salelist,recruiterlist)
         }
       </>
       },
-      
-      
+
+
     },
 
     {
@@ -705,7 +703,7 @@ console.log ("SlR",salelist,recruiterlist)
       width: "6%",
       // ...getColumnSearchProps('ownerName'),
       filters:ownerlistType,
-      
+
       onFilter: (value, record) => {
         return record.fullName === value;
       },
@@ -724,7 +722,7 @@ console.log ("SlR",salelist,recruiterlist)
             />
             </span>
            </Tooltip>
-          
+
            </>
         );
       },
@@ -736,8 +734,8 @@ console.log ("SlR",salelist,recruiterlist)
       width:"2%",
       render: (name, item, i) => {
         //debugger
-        
-       
+
+
         return (
         <>
           {user.talentUpdateInd ===true && (
@@ -748,18 +746,18 @@ console.log ("SlR",salelist,recruiterlist)
                props.setEditCandidate(item);
               handleupdateCandidateResumeModal(true);
                handleSetCurrentCandidateId(item.candidateId);
-             
+
             }}
-            
+
           />
           )}
           </>
-          
-        
+
+
         );
-        
-       
-        
+
+
+
       },
     },
 
@@ -795,11 +793,11 @@ console.log ("SlR",salelist,recruiterlist)
           return (
             <>
               <ReinstateToggleForCandidate
-              candidateId={item.candidateId} 
-              
-              
+              candidateId={item.candidateId}
+
+
               />
-    
+
             </>
           );
         },
@@ -819,13 +817,13 @@ console.log ("SlR",salelist,recruiterlist)
     //               {record.address[0].street || ""} &nbsp;{record.address[0].city || ""}&nbsp;
     //               {record.address[0].postalCode || ""}&nbsp;{record.address[0].state || ""} &nbsp;
     //             {record.address[0].country || ""} */}
-                 
+
     //           </div>
     //           </>
     //     );
     //   },
     // },
-  
+
   ];
 
   // if (fetchingCandidatesError) {
@@ -853,12 +851,12 @@ console.log ("SlR",salelist,recruiterlist)
           {/* Select */}
            <FormattedMessage id="app.select" defaultMessage="Select" />
         </Button>
-      
+
         {visibleselect && hasSelected && (
           <>
         <Select  style={{ width: 120 }} onChange={handleSelected}>
           {mergedlist.map((item)=>{
-            return <Option value={item.value}>{item.label}</Option>
+            return <Option key={item.value} value={item.value}>{item.label}</Option>
           }
           )}
     </Select>
@@ -867,7 +865,7 @@ console.log ("SlR",salelist,recruiterlist)
      <FormattedMessage id="app.transfer" defaultMessage="Transfer" />
   </Button>
   <Button
-        type="primary" 
+        type="primary"
          onClick={props.handleChoiceCandidateModal}
         //  handlePreview={() =>
         //   this.props.handleContactDrawer()
@@ -875,31 +873,31 @@ console.log ("SlR",salelist,recruiterlist)
         >
   Email
 </Button>
-  
+
   </>
- 
+
 )}
 
                 <InfiniteScroll
                       dataLength={props.deletedCandidate.length}
                       next={handleLoadMore}
                       hasMore={hasMore}
-                      loader={props.fetchingDeletedCandidate?<div class="flex justify-center"><BundleLoader/></div>:null}
+                      loader={props.fetchingDeletedCandidate?<div className="flex justify-center"><BundleLoader/></div>:null}
                       height={603}
                       style={{scrollbarWidth:"thin"}}
-                      endMessage={ <div class="flex text-center font-poppins font-bold text-xs text-red-500">End of the page</div>}
-                    > 
+                      endMessage={ <div className="flex text-center font-poppins font-bold text-xs text-red-500">End of the page</div>}
+                    >
       <StyledTable
         rowKey={(record) => record.candidateId}
         rowSelection={rowSelection}
         columns={columns}
         // scroll={{ y: tableHeight }}
-       
+
          pagination={false}
         dataSource={props.deletedCandidate}
         loading={props.fetchingDeletedCandidate || props.fetchingDeletedCandidateError}
         // scroll={{ y: tableHeight }}
-       
+
         // pagination={false}
         // loading={
         //   fetchingContactsLazyLoading ||
@@ -919,16 +917,16 @@ console.log ("SlR",salelist,recruiterlist)
         //         {record.address[0].street || ""} &nbsp;{record.address[0].city || ""}&nbsp;
         //         {record.address[0].postalCode || ""}&nbsp;{record.address[0].state || ""} &nbsp;
         //         {record.address[0].country || ""}
-               
+
         //       </div>
         //     </>
         //   );
         // }}
       />
       </InfiniteScroll>
-   
 
- 
+
+
     </>
   );
 }
@@ -946,7 +944,6 @@ const mapStateToProps = ({ auth,role, candidate, account,designations,opportunit
   designations: designations.designations,
   addCandidateChoiceModal:candidate.addCandidateChoiceModal,
   roles: role.roles,
-  candidateByUserId:candidate.candidateByUserId,
   updateCandidateResumeModal:candidate.updateCandidateResumeModal,
   organizationId: auth.userDetails.organizationId,
   sales: opportunity.sales,
@@ -958,7 +955,7 @@ const mapStateToProps = ({ auth,role, candidate, account,designations,opportunit
   fetchingDeletedCandidate: candidate.fetchingDeletedCandidate,
   fetchingDeletedCandidateError: candidate.fetchingDeletedCandidateError,
   deletedCandidate: candidate.deletedCandidate,
-  
+
 });
 const mapDispatchToProps = (dispatch) =>
   bindActionCreators(
@@ -973,7 +970,6 @@ const mapDispatchToProps = (dispatch) =>
       getRecruiterName,
       updateOwnershipById,
       shareCandidatePermission,
-      getCandidateListByUserId,
       deleteCandidateData
     },
     dispatch

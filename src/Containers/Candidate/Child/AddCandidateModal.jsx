@@ -1,4 +1,4 @@
-import React, { lazy, Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { FormattedMessage } from "react-intl";
 import { StyledModal } from "../../../Components/UI/Antd";
 import { BundleLoader } from "../../../Components/Placeholder";
@@ -9,6 +9,7 @@ const AddCandidateModal = props => {
   return (
     <>
       <StyledModal
+        className="rdm-crud-modal rdm-candidate-detail-modal"
         //title="Candidate"
         title={<FormattedMessage
           id="app.candidate"

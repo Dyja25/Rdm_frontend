@@ -1,4 +1,4 @@
-import React from "react";
+import "react";
 import { Tooltip } from "antd";
 import { Field, ErrorMessage } from "formik";
 import AddLocationAltIcon from "@mui/icons-material/AddLocationAlt";
@@ -8,7 +8,7 @@ import useGoogleMapsLoader from '../../../Components/CustomMap/useGoogleMapsLoad
 
 const AddressFieldArray1 = ({ arrayHelpers, values, singleAddress }) => {
   console.log({ arrayHelpers, values, singleAddress });
-  const apiKey = "AIzaSyAQdQZU6zRL9w32DH2_9al-kkXnK38fnJY";
+  const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY?.trim() || null;
   const { isLoaded, error } = useGoogleMapsLoader(apiKey, 'places');
 
   return (

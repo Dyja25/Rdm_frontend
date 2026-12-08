@@ -1,11 +1,13 @@
-import React from "react";
+import "react";
 import styled from "styled-components";
 import moment from "moment";
-import { SubTitle, Spacer } from "../UI/Elements";
+import SubTitle from "../UI/Elements/SubTitle.jsx";
+import Spacer from "../UI/Elements/Spacer.jsx";
+import { noteText } from '../../Helpers/noteText';
 
 const NotesWrapper = styled.div``;
+
 export default function SingleNote(props) {
-  console.log(props);
   const {
     notes,
     creationDate,
@@ -20,7 +22,7 @@ export default function SingleNote(props) {
       {/* <SubTitle fontSize='1.125em' whiteSpace='normal' fontFamily='Abel' style={{ color: '#393a3a' }}>
                 {description}
             </SubTitle> */}
-      <div dangerouslySetInnerHTML={{ __html: notes }} />
+      <div style={{ whiteSpace: "pre-wrap" }}>{noteText(notes)}</div>
       <SubTitle
         fontSize="0.875em"
         fontFamily="Karla"

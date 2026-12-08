@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 
@@ -58,20 +58,19 @@ console.log("findLoginData",findLoginData&& findLoginData.userName);
       >
          <Option value={"all"}>{"All"} </Option>
         {props.permissionsDataList.map((item) => {
-          return <Option value={item.userId}>{item.userName} </Option>;
+          return <Option key={item.userId} value={item.userId}>{item.userName} </Option>;
         })}
       </StyledSelect>
     </>
   );
 }
 
-const mapStateToProps = ({ partner, team, permissions,auth }) => ({
+const mapStateToProps = ({ partner, auth }) => ({
   addSharingPartner: partner.addSharingPartner,
   userId:auth.userDetails.userId,
   fullName:
   (auth.userDetails.fullName),
   permissionsDataList: partner.permissionsDataList,
-  permissionsDataList: permissions.permissionsDataList,
 });
 
 const mapDispatchToProps = (dispatch) =>

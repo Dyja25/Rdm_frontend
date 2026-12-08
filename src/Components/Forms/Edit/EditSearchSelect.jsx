@@ -1,9 +1,9 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { StyledReactSelect } from "../../UI/Elements";
+import StyledReactSelect from "../../UI/Elements/StyledReactSelect";
 
-import { get, uniqBy } from "lodash";
+import { uniqBy } from "lodash";
 
 import { getCountries,getCurrency, getTimeZone } from "../../../Containers/Auth/AuthAction";
 
@@ -18,7 +18,7 @@ class EditSearchSelect extends Component {
       getTimeZone,
     } = this.props;
 
-    if (selectType === "country" || "currency" || "dialCode") {
+    if (["country", "currency", "dialCode"].includes(selectType)) {
       getCountries();
       getCurrency();
     }
@@ -35,11 +35,11 @@ class EditSearchSelect extends Component {
       handleSelectChange(name, arr);
     } else {
       handleSelectChange(name, option.value);
-     
+
     }
   };
 
- 
+
 
   render() {
     // console.log(this.props)
@@ -114,7 +114,7 @@ class EditSearchSelect extends Component {
 
       // const customOption = ({ label, value }) => <h3>{`${label}---${value}`}</h3>
     }
-    
+
     // if (selectType === "source") {
     //   options = sources.map((item, i) => ({
     //     value: item.leadSourceId,
@@ -141,7 +141,7 @@ class EditSearchSelect extends Component {
         value: item.currencyName,
         label: item.currencyName,
       }));
-     
+
     }
     if (selectType === "timeZone") {
       options = timeZone.map((item, i) => ({
@@ -162,7 +162,7 @@ class EditSearchSelect extends Component {
       // const customOption = ({ label, value }) => <h3>{`${label}-----${value}`}</h3>
     }
     return (
-     
+
       <StyledReactSelect
         classNamePrefix="sales"
         width={width}
@@ -182,7 +182,7 @@ class EditSearchSelect extends Component {
         value={options ? options.find((option) => option.value === value) : ""}
       // onBlur={(option) => this.handleBlur(option, name)}
       />
-      
+
     );
   }
 }

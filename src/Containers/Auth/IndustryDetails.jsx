@@ -189,9 +189,9 @@
 // export default IndustryDetails;
 
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { ChevronLeft, Factory, Zap, Landmark, Heart, Leaf, Monitor } from "lucide-react";
-import axios from "axios";
+import "axios";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import {addIndustry} from "../Dashboard/DashboardAction"

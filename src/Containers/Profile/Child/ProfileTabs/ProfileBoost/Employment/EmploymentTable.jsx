@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
@@ -12,16 +12,13 @@ import { handleUpdateEmploymentModal } from "../../../../ProfileAction";
 // import { handleEmploymentModal } from "../../../../ProfileAction";
 // import AddEmploymentModal from "./AddEmploymentModal";
 // import { profileReducer } from "../../../../ProfileReducer";
-import {
-  getEmploymentDetails,
-  setEditEmployment,
-  deleteDocument,
-} from "../../../../ProfileAction";
+import { getEmploymentDetails, setEditEmployment } from "../../../../ProfileAction";
 // import EditEmailForm from "../../../../../Settings/Email/Child/EditEmailForm"
 import UpdateEmploymentModal from "./UpdateEmploymentModal";
 import dayjs from "dayjs";
 import { base_url } from "../../../../../../Config/Auth";
 import { deleteEmploymentTable } from "../../../../ProfileAction";
+import { tNow } from "../../../../../../Language/useT";
 // import APIFailed from "../../../../../../Helpers/ErrorBoundary/APIFailed";
 class EmploymentTable extends Component {
   // constructor(props) {
@@ -54,7 +51,7 @@ class EmploymentTable extends Component {
     // const { emailCredential, fetchingEmailCredential } = this.props;
     const columns = [
       {
-        // title: "Company Name",
+        // title: tNow("Bedrijfsnaam"),
         title: (
           <FormattedMessage
             id="app.companyname"
@@ -65,14 +62,14 @@ class EmploymentTable extends Component {
         // width: "35%"
       },
       {
-        //title: "Designation",
+        //title: tNow("Functietitel"),
         title: (
           <FormattedMessage id="app.designation" defaultMessage="Designation" />
         ),
         dataIndex: "designation",
       },
       {
-        //title: "Start Date",
+        //title: tNow("Startdatum"),
         title: (
           <FormattedMessage id="app.startdate" defaultMessage="Start Date" />
         ),
@@ -82,7 +79,7 @@ class EmploymentTable extends Component {
         },
       },
       {
-        //title: "End Date",
+        //title: tNow("Einddatum"),
         title: <FormattedMessage id="app.enddate" defaultMessage="End Date" />,
         dataIndex: "endDate",
         render: (name, item, i) => {
@@ -91,7 +88,7 @@ class EmploymentTable extends Component {
       },
       //combine and show salary +curr+type
       {
-        // title: "Salary",
+        // title: tNow("Salaris"),
         title: <FormattedMessage id="app.salary" defaultMessage="Salary" />,
         render: (name, item, i) => {
           return (
@@ -101,14 +98,14 @@ class EmploymentTable extends Component {
       },
 
       {
-        //title: "Description",
+        //title: tNow("Omschrijving"),
         title: (
           <FormattedMessage id="app.description" defaultMessage="Description" />
         ),
         dataIndex: "description",
       },
       {
-        //title: "Marks Secured",
+        //title: tNow("Behaald resultaat"),
         title: (
           <FormattedMessage
             id="app.type"
@@ -147,7 +144,7 @@ class EmploymentTable extends Component {
         render: (name, item, i) => {
           return (
             <StyledPopconfirm
-              title="Do you want to delete?"
+              title={tNow("Wil je dit verwijderen?")}
               onConfirm={() => deleteEmploymentTable(item.id)}
             >
               <div type="delete" style={{ cursor: "pointer", color: "red" }} />
@@ -186,7 +183,8 @@ class EmploymentTable extends Component {
           // rowKey="opportunityId"
           columns={columns}
           dataSource={employment}
-          loading={fetchingEmploymentDetails || fetchingEmploymentDetailsError}
+          loading={fetchingEmploymentDetails}
+          loadError={fetchingEmploymentDetailsError}
           onChange={console.log("task onChangeHere...")}
         />
 

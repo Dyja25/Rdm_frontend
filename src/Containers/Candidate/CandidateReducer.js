@@ -86,8 +86,8 @@ const initialState = {
   fetchingDocumentsByCandidateIdError: false,
   documentsByCandidateId: [],
 
-  
-  deleteCandidateData: false, 
+
+  deleteCandidateData: false,
   deleteCandidateDataError: false,
   //skills
   fetchingTopicsByCandidateId: false,
@@ -100,7 +100,7 @@ const initialState = {
   // Experience add
   addingSkillExperince: false,
   addingSkillExperinceError: false,
-  //Experience update  
+  //Experience update
   updatingSkillExperince: false,
   updatingSkillExperinceError: false,
 
@@ -119,7 +119,7 @@ const initialState = {
   fetchingValidEmailError:false,
   validEmail:{},
 
-  
+
   //Experience delete
   deleteExperienceTable: false,
 
@@ -332,10 +332,10 @@ export const candidateReducer = (state = initialState, action) => {
     case types.ADD_CANDIDATE_REQUEST:
       return { ...state, addingCandidate: true };
     case types.ADD_CANDIDATE_SUCCESS:
-      return { 
+      return {
         ...state,
-         addingCandidate: false, 
-        addCandidateModal: false, 
+         addingCandidate: false,
+        addCandidateModal: false,
         addCandidateResumeModal: false,
 
         candidateByUserId:[action.payload,...state.candidateByUserId]
@@ -789,8 +789,7 @@ export const candidateReducer = (state = initialState, action) => {
         candidateByUserId: action.payload,
         // serachedData: action.payload,
       };
-    case types.INPUT_CANDIDATE_SEARCH_DATA_FAILURE:
-      return { ...state, fetchingCandidateInputSkillSearchDataError: true };
+
 
     case types.HANDLE_CANDIDATE_BANK_MODAL:
       return { ...state, addCandidateBankModal: action.payload };
@@ -992,7 +991,7 @@ export const candidateReducer = (state = initialState, action) => {
             fetchingRecordsByDelete: false,
             fetchingRecordsByDeleteError: true,
           };
-      
+
 
     case types.DELETE_DOCUMENT_REQUEST:
       return { ...state, deleteDocument: true };
@@ -1200,7 +1199,7 @@ export const candidateReducer = (state = initialState, action) => {
       return {
         ...state,
         fetchingSkillExperince: false,
-        skillExperince: action.payload, 
+        skillExperince: action.payload,
       };
     case types.GET_EXPERIENCE_BY_CANDIDATE_ID_FAILURE:
       return {
@@ -1231,7 +1230,7 @@ case types.ADD_EXPERIENCE_BY_CANDIDATE_ID_REQUEST:
     case types.UPDATE_EXPERIENCE_BY_CANDIDATE_ID_SUCCESS:
       return {
         ...state,
-        updatingSkillExperince: false,        
+        updatingSkillExperince: false,
         skillExperince: state.skillExperince.map((experience, i) => {
           if (experience.candidateId === action.payload.candidateId) {
             return action.payload;
@@ -1245,8 +1244,8 @@ case types.ADD_EXPERIENCE_BY_CANDIDATE_ID_REQUEST:
         ...state,
         updatingSkillExperince: false,
         updatingSkillExperinceError: true,
-      };  
-      
+      };
+
       case types.CANDIDATE_COUNT_SEARCH_DATA_REQUSET:
       return { ...state, fetchingCandidateCountSearchData: true };
     case types.CANDIDATE_COUNT_SEARCH_DATA_SUCCESS:
@@ -1265,18 +1264,18 @@ case types.ADD_EXPERIENCE_BY_CANDIDATE_ID_REQUEST:
           ...state,
           fetchingCandidateFilter: true,
         };
-  
+
       case types.GET_CANDIDATE_FILTER_SUCCESS:
         return {
-          
+
           ...state,
           fetchingCandidateFilter: false,
           addCandidateFilterModal:false,
           candidateByUserId: action.payload,
-      
+
           // remark: action.payload,
         };
-  
+
       case types.GET_CANDIDATE_FILTER_FAILURE:
         return {
           ...state,
@@ -1301,16 +1300,11 @@ case types.ADD_EXPERIENCE_BY_CANDIDATE_ID_REQUEST:
               (item)=>{
                 console.log("abc",item,action.payload);
 
-              return !action.payload.includes(item.candidateId)  
+              return !action.payload.includes(item.candidateId)
               }
             )
           };
-        case types.UPDATE_CANDIDATE_OWNERSHIP_SUCCESS:
-          return {
-            ...state,
-            updatingCandidateOwenership: false,
-            updatingCandidateOwenershipError: true,
-          };
+
 
           case types.HANDLE_CANDIDATE_REACT_SPEECH_MODAL:
             return { ...state, addCandidateSpeechModal: action.payload };
@@ -1318,7 +1312,7 @@ case types.ADD_EXPERIENCE_BY_CANDIDATE_ID_REQUEST:
             case types.ADD_CANDIDATE_NOTES_REQUEST:
               return {
                 ...state,
-                addingNotesByCandidateId: true,          
+                addingNotesByCandidateId: true,
               };
             case types.ADD_CANDIDATE_NOTES_SUCCESS:
               return {
@@ -1332,7 +1326,7 @@ case types.ADD_EXPERIENCE_BY_CANDIDATE_ID_REQUEST:
                 ...state,
                 addingNotesByCandidateId: false,
                 addingNotesByCandidateIdError: true,
-              }; 
+              };
 
 
               case types.CHOOSE_CANDIDATE_REQUEST:
@@ -1344,7 +1338,7 @@ case types.ADD_EXPERIENCE_BY_CANDIDATE_ID_REQUEST:
                   chooseCandidate: false,
                   addCandidateChoiceModal:false
                   // updateCandidateEmploymentModal: false,
-                 
+
                 };
               case types.CHOOSE_CANDIDATE_FAILURE:
                 return {
@@ -1368,7 +1362,7 @@ case types.ADD_EXPERIENCE_BY_CANDIDATE_ID_REQUEST:
                   return {
                     ...state,
                     fetchingBlacklistCandidate: false,
-                   
+
                     candidateByUserId: state.candidateByUserId.filter(
                       (item) => item.candidateId !== action.payload
                     ),
@@ -1387,7 +1381,7 @@ case types.ADD_EXPERIENCE_BY_CANDIDATE_ID_REQUEST:
                   return {
                     ...state,
                     fetchingUnblockCandidate: false,
-                   
+
                     blackList: state.blackList.filter(
                       (item) => item.candidateId !== action.payload
                     ),
@@ -1472,8 +1466,8 @@ case types.ADD_EXPERIENCE_BY_CANDIDATE_ID_REQUEST:
 
                         case types.HANDLE_RECRUITER_DRAWER_MODAL:
             return { ...state, addDrawerRecruiterModal: action.payload };
-      
-    
+
+
             case types.GET_CANDIDATES_WHITE_PAGINATION_REQUEST:
               return { ...state, fetchingCandidatesWhitePagination: true };
             case types.GET_CANDIDATES_WHITE_PAGINATION_SUCCESS:
@@ -1504,14 +1498,9 @@ case types.ADD_EXPERIENCE_BY_CANDIDATE_ID_REQUEST:
                   //   ...state.candidatePagination,
                   //   ...action.payload],
                 };
-              case types.GET_CANDIDATES_PAGINATION_REQUEST:
-                return {
-                  ...state,
-                  fetchingCandidatesPagination: false,
-                  fetchingCandidatesPaginationError: true,
-                };
 
-              
+
+
               case types.ADD_CERTIFICATION_BY_CANDIDATE_ID_REQUEST:
                 return { ...state, addingCertificationByCandidateId: true };
               case types.ADD_CERTIFICATION_BY_CANDIDATE_ID_SUCCESS:
@@ -1544,7 +1533,7 @@ case types.ADD_EXPERIENCE_BY_CANDIDATE_ID_REQUEST:
                     fetchingCertificationByCandidateId: false,
                     fetchingCertificationByCandidateIdError: true,
                   };
-            
+
                   case types.DELETE_CERTIFICATION_BY_CANDIDATE_ID_REQUEST:
                     return { ...state, deletingCertificationByCandidateId: true };
                   case types.DELETE_CERTIFICATION_BY_CANDIDATE_ID_SUCCESS:
@@ -1557,14 +1546,14 @@ case types.ADD_EXPERIENCE_BY_CANDIDATE_ID_REQUEST:
                     };
 
 
-                    
+
           case types.DELETE_CANDIDATE_DATA_REQUEST:
             return { ...state, deleteCandidateData: true };
           case types.DELETE_CANDIDATE_DATA_SUCCESS:
             return {
               ...state,
               deleteCandidateData: false,
-            
+
               candidateByUserId: state.candidateByUserId.filter(
                 (item) => item.candidateId !== action.payload
               ),
@@ -1581,7 +1570,7 @@ case types.ADD_EXPERIENCE_BY_CANDIDATE_ID_REQUEST:
                 fetchingDeletedCandidate: false,
                 deletedCandidate: [...state.deletedCandidate, ...action.payload],
 
-              
+
               };
             case types.GET_DELETED_CANDIDATE_FAILURE:
               return {

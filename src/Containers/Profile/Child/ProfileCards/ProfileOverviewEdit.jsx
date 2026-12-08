@@ -1,12 +1,14 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
 import { updateUserById } from "../../../Auth/AuthAction";
 import { Button } from "antd";
 import { FlexContainer } from "../../../../Components/UI/Layout";
-import { TextInput, Spacer } from "../../../../Components/UI/Elements";
+import TextInput from "../../../../Components/UI/Elements/TextInput.jsx";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
 import EditUpload from "../../../../Components/Forms/Edit/EditUpload";
+import { tNow } from "../../../../Language/useT";
 class ProfileDetailEdit extends Component {
   constructor(props) {
     super(props);
@@ -65,7 +67,7 @@ class ProfileDetailEdit extends Component {
             defaultValue={user.firstName}
             handleChange={this.handleChange}
             name={"firstName"}
-            placeholder="First name"
+            placeholder={tNow("Voornaam")}
             value={this.state.fields.firstName}
             width="100%"
           />
@@ -79,7 +81,7 @@ class ProfileDetailEdit extends Component {
             defaultValue={user.lastName}
             handleChange={this.handleChange}
             name={"lastName"}
-            placeholder="Last name"
+            placeholder={tNow("Achternaam")}
             value={this.state.fields.lastName}
             width="100%"
           />
@@ -96,7 +98,7 @@ class ProfileDetailEdit extends Component {
               id="app.save"
               defaultMessage="Save"
             />
-            
+
           </Button>
           &nbsp;
           <Button type="ghost" onClick={() => toggleViewType()}>

@@ -1,19 +1,21 @@
-import React, { lazy, Suspense } from "react";
+import { Suspense } from "react";
 import { StyledModal } from "../../../Components/UI/Antd";
 import { BundleLoader } from "../../../Components/Placeholder";
 import CallForm from "./CallForm";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../Language/useT";
 const AddCallModal = (props) => {
   const { addCallModal, handleCallModal, ...formProps } = props;
   return (
     <>
       <StyledModal
-        // title="Schedule Call"
+        className="rdm-workflow-modal"
+        // title={tNow("Gesprek plannen")}
         title={<FormattedMessage
           id="app.schedulecall"
           defaultMessage="Schedule Call"
         />}
-        width="55vw"
+        width={760}
         visible={addCallModal}
         maskClosable={false}
         destroyOnClose

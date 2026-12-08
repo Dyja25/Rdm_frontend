@@ -1,10 +1,11 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Divider, message } from "antd";
+import { Button, message } from "antd";
 import { MainWrapper, FlexContainer } from "../../../../Components/UI/Layout";
-import { TextInput, Title } from "../../../../Components/UI/Elements";
- import SingleRole from "./SingleRole";
+import TextInput from "../../../../Components/UI/Elements/TextInput.jsx";
+import "../../../../Components/UI/Elements/Title.jsx";
+ import "./SingleRole";
 import {
     getTalentRoles,
     addTalentRoles,
@@ -13,11 +14,12 @@ import {
 //   updateDepartments,
 } from "./RoleAction";
 
-import axios from "axios";
+import "axios";
 // import { base_url } from "../../../Config/Auth";
-import { Select } from "../../../../Components/UI/Elements";
+import Select from "../../../../Components/UI/Elements/SelectInput.jsx";
 import SingleRoleTalent from "./SingleRoleTalent";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../../Language/useT";
 const { Option } = Select;
 
 class RoleTalent extends Component {
@@ -44,7 +46,7 @@ class RoleTalent extends Component {
     this.setState({ [name]: value });
 
     handleDepartment = (value) =>
-    this.setState({ departmentId: value });  
+    this.setState({ departmentId: value });
 
     handleAddTalentRole = () => {
     const { addTalentRoles, roles,} = this.props;
@@ -86,7 +88,7 @@ class RoleTalent extends Component {
   };
 
   componentDidMount() {
-    this.props.getTalentRoles(this.props.orgId); 
+    this.props.getTalentRoles(this.props.orgId);
     // this.props.getDepartments();
   }
   render() {
@@ -106,8 +108,8 @@ class RoleTalent extends Component {
       linkedRoles
       // linkedRole,
     } = this.state;
-    if (fetchingTalentRoles) return <p>Loading ...</p>;
-    if (fetchingTalentRolesError) return <p>Error ...</p>;
+    if (fetchingTalentRoles) return <p>{tNow("Laden…")}</p>;
+    if (fetchingTalentRolesError) return <p>{tNow("Fout…")}</p>;
     return (
       <>
         <FlexContainer flexWrap="nowrap">
@@ -120,9 +122,9 @@ class RoleTalent extends Component {
             }}
           >
             <FlexContainer flexDirection="column">
-              {/* <Title style={{ padding: 8 }}>Designation</Title> */}
-             <MainWrapper style={{ height: "38em", marginTop: "0.625em" }}>
-                {talentRoles.length &&
+              {/* <Title style={{ padding: 8 }}>{tNow("Functietitel")}</Title> */}
+             <MainWrapper style={{ minHeight: "5em", marginTop: "0.625em" }}>
+                {talentRoles.length > 0 ?
                   talentRoles.map((talentRole, i) => (
                     <SingleRoleTalent
                       key={i}
@@ -134,10 +136,10 @@ class RoleTalent extends Component {
                        updatinRoles={updatingRoles}
                        handleChange={this.handleChange}
                        handleUpdateRole={this.handleUpdateRole}
-                      
+
                     />
-                  ))}
-              </MainWrapper> 
+                  )) : <p role="status">{tNow("Nog geen talentfuncties ingesteld.")}</p>}
+              </MainWrapper>
             </FlexContainer>
             {isTextInputOpen ? (
               <FlexContainer
@@ -147,14 +149,14 @@ class RoleTalent extends Component {
                 <br />
                 <br />
                 <TextInput
-                  placeholder="Add Role"
+                  placeholder={tNow("Functie toevoegen")}
                    name="roleType"
                   value={roleType}
                    onChange={this.handleChange}
                   width="61%"
                   style={{ marginRight: "0.125em" }}
                 />
-              
+
                 &nbsp;
                 <Button
                   type="primary"
@@ -200,8 +202,8 @@ class RoleTalent extends Component {
               </>
             )}
           </MainWrapper>
-     
-   
+
+
         </FlexContainer>
       </>
     );
@@ -227,7 +229,7 @@ const mapDispatchToProps = (dispatch) =>
         addTalentRoles,
         // updateRoles,
         // removeRoles,
-       
+
     },
     dispatch
   );

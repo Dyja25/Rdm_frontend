@@ -7,7 +7,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 
 import SearchIcon from "@mui/icons-material/Search";
 import dayjs from "dayjs";
-import { BundleLoader } from "../../../../Components/Placeholder";
+import "../../../../Components/Placeholder";
 import { StyledTable, StyledPopconfirm } from "../../../../Components/UI/Antd";
 
 import "../../../../App.css";
@@ -23,6 +23,7 @@ import { FlexContainer } from "../../../../Components/UI/Layout";
 import APIFailed from "../../../../Helpers/ErrorBoundary/APIFailed";
 import Highlighter from "react-highlight-words";
 
+import { tNow } from "../../../../Language/useT";
 class CallTable extends React.Component {
   componentDidMount() {
     const {
@@ -164,7 +165,7 @@ class CallTable extends React.Component {
         width: "2%",
       },
       {
-        // title: "Type",
+        // title: tNow("Type"),
         title: <FormattedMessage id="app.type" defaultMessage="Type" />,
         dataIndex: "callType",
         render: (name, item, i) => {
@@ -172,21 +173,21 @@ class CallTable extends React.Component {
           return (
             <span>
               {item.callType === "Inbound" && (
-                <Tooltip title="Inbound">
+                <Tooltip title={tNow("Inkomend")}>
                   <span>
                     <i className="fas fa-sign-in-alt"></i>
                   </span>
                 </Tooltip>
               )}
               {item.callType === "Outbound" && (
-                <Tooltip title="Outbound">
+                <Tooltip title={tNow("Uitgaand")}>
                   <span>
                     <i className="fas fa-sign-out-alt"></i>
                   </span>
                 </Tooltip>
               )}
               {item.callType === "Conference" && (
-                <Tooltip title="Conference">
+                <Tooltip title={tNow("Conferentie")}>
                   <span>
                     <i className="fas fa-network-wired"></i>
                   </span>
@@ -201,7 +202,7 @@ class CallTable extends React.Component {
         sorter: (a, b) => a.callType > b.callType,
       },
       {
-        // title: "Topic",
+        // title: tNow("Onderwerp"),
         title: <FormattedMessage id="app.subject" defaultMessage="Subject" />,
         dataIndex: "callPurpose",
         render: (name, item, i) => {
@@ -218,14 +219,14 @@ class CallTable extends React.Component {
             : -1,
       },
       {
-        // title: "Contact",
+        // title: tNow("Contactpersoon"),
         title: <FormattedMessage id="app.contact" defaultMessage="Contact" />,
         dataIndex: "contactName",
         defaultSortOrder: "descend",
         ...this.getColumnSearchProps("contactName"),
       },
       {
-        // title: "Start",
+        // title: tNow("Start"),
         title: (
           <FormattedMessage id="app.date" defaultMessage="Date" />
         ),
@@ -246,7 +247,7 @@ class CallTable extends React.Component {
       },
 
       {
-        // title: "Contact",
+        // title: tNow("Contactpersoon"),
         title: <FormattedMessage id="app.talent" defaultMessage="Talent" />,
         dataIndex: "candidateName",
         ...this.getColumnSearchProps("candidateName"),
@@ -255,7 +256,7 @@ class CallTable extends React.Component {
   
 
       // {
-      //   // title: "End",
+      //   // title: tNow("Einde"),
       //   title: <FormattedMessage id="app.end" defaultMessage="End" />,
       //   dataIndex: "endDate",
       //   render: (text, item) => {
@@ -271,7 +272,7 @@ class CallTable extends React.Component {
         render: (name, item, i) => {
           return (
             <StyledPopconfirm
-              // title="Do you want to delete?"
+              // title={tNow("Wil je dit verwijderen?")}
               title={
                 <FormattedMessage
                   id="app.doyouwanttodelete"
@@ -296,11 +297,10 @@ class CallTable extends React.Component {
     if (fetchingCallListRangeByUserIdError) {
       return <APIFailed />;
     }
-    const tab = document.querySelector(".ant-layout-sider-children");
-  const tableHeight = tab && tab.offsetHeight * 0.75;
     return (
       <>
         <StyledTable
+          className="rdm-people-table rdm-activity-table"
           // rowSelection={rowSelection}
           rowKey="callId"
           columns={columns}
@@ -309,7 +309,7 @@ class CallTable extends React.Component {
             fetchingCallListRangeByUserId || fetchingCallListRangeByUserIdError
           }
           onChange={this.onChange}
-          scroll={{ y: tableHeight }}
+          scroll={{ x: 920 }}
           pagination={false
             // defaultPageSize: 15,
             // showSizeChanger: true,
@@ -331,7 +331,7 @@ class CallTable extends React.Component {
               <Empty
                 description={
                   <NoDataComponent
-                    description="No calls "
+                    description={tNow("Geen gesprekken")}
                     buttonText="Create call"
                     onClick={() => this.props.handleCallModal(true)}
                   />

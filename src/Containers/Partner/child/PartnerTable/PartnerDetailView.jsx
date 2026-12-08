@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { Link } from "../../../../Components/Common";
 class PartnerDetailView extends Component {
   render() {

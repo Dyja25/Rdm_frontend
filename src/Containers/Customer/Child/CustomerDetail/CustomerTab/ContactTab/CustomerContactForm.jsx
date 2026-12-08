@@ -1,22 +1,22 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
-import { Button, Select, Tag, Switch } from "antd";
+import { Button, Select } from "antd";
 import { Formik, Form, FastField, Field, FieldArray } from "formik";
 import * as Yup from "yup";
-import { Spacer } from "../../../../../../Components/UI/Elements";
-import { ShowOrCollapse } from "../../../../../../Components/Common";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../../Components/Common";
 import SearchSelect from "../../../../../../Components/Forms/Formik/SearchSelect";
 import { InputComponent } from "../../../../../../Components/Forms/Formik/InputComponent";
 import { SelectComponent } from "../../../../../../Components/Forms/Formik/SelectComponent";
 import { addCustomerContact } from "../../../../CustomerAction";
 import Upload from "../../../../../../Components/Forms/Formik/Upload";
-import { StyledLabel } from "../../../../../../Components/UI/Elements";
+import "../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
 import { TextareaComponent } from "../../../../../../Components/Forms/Formik/TextareaComponent";
-import { DatePicker } from "../../../../../../Components/Forms/Formik/DatePicker";
-import dayjs from "dayjs";
+import "../../../../../../Components/Forms/Formik/DatePicker";
+import "dayjs";
 import {getDesignations} from "../../../../../Settings/Designation/DesignationAction";
 import {getDepartments} from "../../../../../Settings/Department/DepartmentAction";
 import AddressFieldArray from "../../../../../../Components/Forms/Formik/AddressFieldArray.jsx";
@@ -528,7 +528,7 @@ class ContactForm extends Component {
                       isColumn
                       component={TextareaComponent}
                       />
-                     <Spacer style={{marginTop:"1.25em"}}/>   
+                     <Spacer style={{marginTop:"1.25em"}}/>
                   <FieldArray
                     name="address"
                     label="Address"
@@ -539,7 +539,7 @@ class ContactForm extends Component {
                       />
                     )}
                   />
-                   
+
                   </div>
                 </div>
                 <Spacer style={{ marginTop: "1.25em" }} />
@@ -551,7 +551,7 @@ class ContactForm extends Component {
                     loading={addingCustomerContact}
                   >
                     <FormattedMessage id="app.create" defaultMessage="Create" />
-                    {/*                     
+                    {/*
                     Create */}
                   </Button>
                 </FlexContainer>

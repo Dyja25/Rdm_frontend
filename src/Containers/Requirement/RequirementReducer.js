@@ -1,5 +1,16 @@
 import * as types from "./RequirementActionTypes";
-import dayjs from "dayjs";
+
+const mergeUniqueRequirements = (current, incoming) => {
+  const byId = new Map();
+
+  [...current, ...incoming].forEach((requirement) => {
+    const key = requirement.recruitmentId
+      || `${requirement.opportunityId || ""}:${requirement.jobOrder || ""}`;
+    byId.set(key, requirement);
+  });
+
+  return Array.from(byId.values());
+};
 
 const initialState = {
 
@@ -46,14 +57,15 @@ export const requirementReducer = (state = initialState, action) => {
             fetchingAllRequirementTable: true,
           };
         case types. GET_ALL_REQUIREMENT_TABLE_SUCCESS:
+          {
+          const incoming = Array.isArray(action.payload) ? action.payload : [];
+          const current = action.meta?.pageNo === 0 ? [] : state.requirementTable;
           return {
             ...state,
             fetchingAllRequirementTable: false,
-            requirementTable: [
-              ...state.requirementTable,
-              ...action.payload],
-            // requirementTable: action.payload,
+            requirementTable: mergeUniqueRequirements(current, incoming),
           };
+          }
         case types. GET_ALL_REQUIREMENT_TABLE_FAILURE:
           return {
             ...state,
@@ -89,4 +101,3 @@ export const requirementReducer = (state = initialState, action) => {
         return state;
     }
   };
-     

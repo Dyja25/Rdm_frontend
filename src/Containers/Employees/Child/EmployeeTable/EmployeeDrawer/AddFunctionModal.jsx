@@ -1,14 +1,15 @@
-import React, { lazy, Suspense } from "react";
+import { Suspense } from "react";
 import { FormattedMessage } from "react-intl";
 import { BundleLoader } from "../../../../Components/Placeholder";
 import { StyledModal } from "../../../../Components/UI/Antd";
+import { tNow } from "../../../../../Language/useT";
 // const AccountForm = lazy(() => import("./AccountForm"));
 
 const AddFunctionModal = (props) => {
   return (
     <>
       <StyledModal
-        //title="Customer"
+        //title={tNow("Klant")}
         title={<FormattedMessage
           id="app.customer"
           defaultMessage="Customer"

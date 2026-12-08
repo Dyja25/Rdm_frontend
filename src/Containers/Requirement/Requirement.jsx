@@ -1,4 +1,5 @@
-import React, { Component} from "react";
+import PageHeader from "../../Components/UI/Patterns/PageHeader";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import RequirementHeader from "./RequirementHeader.jsx";
@@ -29,7 +30,9 @@ class Requirement extends Component  {
             setRequirementViewType,
           } = this.props;
     return (
-        <>
+        <section className="rdm-legacy-module-page rdm-requirement-page">
+        <PageHeader title={'Requirements'} subtitle={'Bekijk aanvragen, voortgang en gekoppelde kandidaten.'} />
+        <div className="rdm-module-toolbar">
         <RequirementHeader
         viewType={viewType}
         setRequirementViewType={setRequirementViewType}
@@ -39,8 +42,9 @@ class Requirement extends Component  {
         text={this.state.text}
         setCurrentData={this.setCurrentData}
         />
+        </div>
        <AllRequirementTable/>
-        </>
+        </section>
     ); 
  }
 }

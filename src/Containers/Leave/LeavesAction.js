@@ -2,6 +2,7 @@ import * as types from "./LeavesActionType";
 import axios from "axios";
 import { base_url } from "../../Config/Auth";
 import { getLeavesByUserId } from "../Auth/AuthAction";
+import { message } from "antd";
 export const handleLeavesModal = (modalProps) => (dispatch) => {
     dispatch({
         type: types.HANDLE_LEAVES_MODAL,
@@ -9,11 +10,11 @@ export const handleLeavesModal = (modalProps) => (dispatch) => {
     });
 };
 
-export const addLeaves = (data) => (dispatch, getState) => {
+export const addLeaves = (data, cb) => (dispatch, getState) => {
     const { userId } = getState("auth").auth.userDetails;
     dispatch({ type: types.ADD_LEAVES_REQUEST });
 
-    axios
+    return axios
         .post(`${base_url}/employee/leave`, data, {
             headers: {
                 Authorization: "Bearer " + sessionStorage.getItem("token") || "",
@@ -28,14 +29,18 @@ export const addLeaves = (data) => (dispatch, getState) => {
                 type: types.ADD_LEAVES_SUCCESS,
                 payload: res.data,
             });
-            // cb && cb("Success");
+            cb && cb("Success");
         }) 
         .catch((err) => {
             console.log(err);
+            const errorMessage = typeof err.response?.data === "string" && err.response.data.trim()
+                ? err.response.data.trim()
+                : err.response?.data?.message || "Verlofaanvraag kon niet worden opgeslagen.";
+            message.error(errorMessage);
             dispatch({
                 type: types.ADD_LEAVES_FAILURE,
             });
-            // cb && cb("Failure");
+            cb && cb("Failure");
         });
 };
 
@@ -116,9 +121,9 @@ export const handleUpdateLeaveModal = (modalProps) => (dispatch) => {
     });
   };
   
-  export const updateLeaves = (data,) => (dispatch) => {
+  export const updateLeaves = (data, cb) => (dispatch) => {
     dispatch({ type: types.UPDATE_LEAVE_REQUEST });
-    axios
+    return axios
       .put(`${base_url}/employee/leave`,data, {
         headers: {
           Authorization: "Bearer " + sessionStorage.getItem("token") || "",
@@ -130,6 +135,7 @@ export const handleUpdateLeaveModal = (modalProps) => (dispatch) => {
           type: types.UPDATE_LEAVE_SUCCESS,
           payload: res.data,
         });
+        if (typeof cb === 'function') cb('Success');
       })
       .catch((err) => {
         console.log(err);
@@ -137,6 +143,6 @@ export const handleUpdateLeaveModal = (modalProps) => (dispatch) => {
           type: types.UPDATE_LEAVE_FAILURE,
           payload: err,
         });
+        if (typeof cb === 'function') cb('error');
       });
   };
-  

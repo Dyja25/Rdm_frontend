@@ -1,13 +1,14 @@
-import React, { Component } from "react";
+import { Component, useId } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import {
   getFunctions,
 
 } from "../../../Containers/Settings/Function/FunctionAction";
-import { StyledCreatable, StyledLabel } from "../../UI/Elements";
+import StyledCreatable from "../../UI/Elements/StyledCreatable.jsx";
+import StyledLabel from "../../UI/Elements/StyledLabel.jsx";
 import { FlexContainer } from "../../UI/Layout";
-import { functions, get, uniqBy } from "lodash";
+import { get, uniqBy } from "lodash";
 // import AddUserModal from "../../../Containers/Team/Child/AddUserModal";
 import ValidationError from "../../UI/Elements/ValidationError";
 import {
@@ -38,12 +39,12 @@ import { getCountries, getCurrency } from "../../../Containers/Auth/AuthAction";
 //   getOnlySalesUser,
 // } from "../../../Containers/Team/TeamAction";
 import { getTimeZone } from "../../../Containers/Auth/AuthAction";
-import { callReducer } from "../../../Containers/Call/CallReducer";
+import "../../../Containers/Call/CallReducer";
 // import {
 //   getProcess,
 //   getProcessStages,
 //   getAllProcessStages,
-//   getDepartments, 
+//   getDepartments,
 //   getLevels,
 // } from "../../../Containers/Settings/SettingsAction";
 import { getDocuments } from "../../../Containers/Settings/Documents/DocumentsAction";
@@ -54,13 +55,22 @@ import { getPartnerListByUserId, getAllPartnerListByUserId } from "../../../Cont
 import {
   getDesignations,
 } from "../../../Containers/Settings/Designation/DesignationAction";
-import { candidateReducer } from "../../../Containers/Candidate/CandidateReducer";
-import { getTasks } from "../../../Containers/Settings/Task/TaskAction";
+import "../../../Containers/Candidate/CandidateReducer";
+import { addTasks, getTasks } from "../../../Containers/Settings/Task/TaskAction";
 import { getExpenses } from "../../../Containers/Settings/Expense/ExpenseAction";
-import { getEvents } from "../../../Containers/Settings/Event/EventAction";
+import { addEvents, getEvents } from "../../../Containers/Settings/Event/EventAction";
 import { getDepartments } from "../../../Containers/Settings/Department/DepartmentAction";
 import { getEducations } from "../../../Containers/Settings/Educations/EducationAction";
 import { getRoles } from "../../../Containers/Settings/Category/Role/RoleAction"
+
+const asList = (value) => {
+  if (Array.isArray(value)) return value;
+  if (Array.isArray(value?.data)) return value.data;
+  if (Array.isArray(value?.content)) return value.content;
+  if (Array.isArray(value?.items)) return value.items;
+  return [];
+};
+
 class SearchSelect extends Component {
   componentDidMount() {
     // const id = "PRIN8195435358122020" = this.props;
@@ -171,7 +181,7 @@ class SearchSelect extends Component {
     if (selectType === "source") {
       getSources();
     }
-    if (selectType === "country" || "dialCode") {
+    if (selectType === "country" || selectType === "dialCode") {
       getCountries();
     }
     if (selectType === "currencyName") {
@@ -271,6 +281,14 @@ class SearchSelect extends Component {
     this.props.onBlur(this.props.name, true);
   };
   handleCreate = (option) => {
+    if (this.props.selectType === "taskType") {
+      this.props.addTasks({ taskType: option.trim(), editInd: false }, this.props.getTasks);
+      return;
+    }
+    if (this.props.selectType === "eventType") {
+      this.props.addEvents({ eventType: option.trim(), editInd: false }, this.props.getEvents);
+      return;
+    }
     if (this.props.selectType === "user") {
       this.props.handleUserModal(true);
     }
@@ -293,7 +311,7 @@ class SearchSelect extends Component {
         return defaultValue;
       } else {
         console.log(defaultValue);
-        if (!defaultValue.hasOwnProperty("label")) {
+        if (!Object.prototype.hasOwnProperty.call(defaultValue, "label")) {
           const newDefaultValue =
             options && options.find((l) => l.value === defaultValue.value);
           return newDefaultValue;
@@ -385,7 +403,7 @@ class SearchSelect extends Component {
 
     if (selectType === "contactListFilter") {
       if (notLinked) {
-        options = contactByUserId
+        options = asList(contactByUserId)
           .filter((contact) => {
             if (!contact.customerId) {
               console.log("inside >>>>>>>", notLinked);
@@ -402,9 +420,9 @@ class SearchSelect extends Component {
       } else {
         if (filterOption && filterOption.filterType === "account") {
           console.log(filterOption.filterValue)
-          options = contactByUserId
+          options = asList(contactByUserId)
             .filter((contact) => {
-              debugger;
+
               if (
                 !filterOption.filterValue ||
                 !filterOption.filterValue.length
@@ -430,7 +448,7 @@ class SearchSelect extends Component {
             }));
         } else {
           console.log("##################   account is not selected");
-          options = contactByUserId
+          options = asList(contactByUserId)
             .sort((a, b) => (a.firstName < b.firstName ? -1 : 1))
             .map((item, i) => ({
               value: item.contactId,
@@ -458,7 +476,7 @@ class SearchSelect extends Component {
           .map((item, i) => ({
             value: item.departmentId,
             label:item.departmentName,
-              
+
             color: "#FF8B00",
           }));
       } else {
@@ -466,7 +484,7 @@ class SearchSelect extends Component {
           console.log(filterOption.filterValue)
           options = departments
             .filter((department) => {
-              debugger;
+
               if (
                 !filterOption.filterValue ||
                 !filterOption.filterValue.length
@@ -547,19 +565,19 @@ class SearchSelect extends Component {
       // const customOption = ({ label, value }) => <h3>{`${label}----${value}`}</h3>
     }
     if (selectType === "user") {
-      options = allUsersListByOrganizationId
+      options = asList(allUsersListByOrganizationId)
         .sort((a, b) => (a.fullName < b.fullName ? -1 : 1))
         .filter((a) => a.emailValidationInd)
         .map((item, i) => ({
           value: item.userId,
           label: item.fullName,
-            
+
           color: "#FF8B00",
         }));
     }
     if (selectType === "salesuser") {
       console.log(this.props.onlySalesUsers);
-      debugger;
+
       options = this.props.onlySalesUsers
         // .sort((a, b) => (a.firstName < b.firstName ? -1 : 1))
         // .filter((a) => a.emailValidationInd)
@@ -722,7 +740,7 @@ class SearchSelect extends Component {
       // const customOption = ({ label, value }) => <h3>{`${label}----${value}`}</h3>
     }
     if (selectType === "country") {
-      debugger;
+
       options = countries.map((item, i) => ({
         value: item.countryAlpha3Code,
         label: item.countryName,
@@ -737,7 +755,7 @@ class SearchSelect extends Component {
       // const customOption = ({ label, value }) => <h3>{`${label}-----${value}`}</h3>
     }
     if (selectType === "currencyName") {
-      debugger;
+
       options = currencies
 
         .map((item, i) => ({
@@ -798,7 +816,7 @@ class SearchSelect extends Component {
       // const customOption = ({ label, value }) => <h3>{`${label}----${value}`}</h3>
     }
     if (selectType === "sectorName") {
-      debugger;
+
       options = sectors
         // .sort((a, b) => (a.sourceName < b.sourceName ? -1 : 1))
         .map((item, i) => ({
@@ -810,7 +828,7 @@ class SearchSelect extends Component {
       // const customOption = ({ label, value }) => <h3>{`${label}----${value}`}</h3>
     }
     if (selectType === "designationType") {
-      debugger;
+
       options = designations
         // .sort((a, b) => (a.sourceName < b.sourceName ? -1 : 1))
         .map((item, i) => ({
@@ -822,7 +840,7 @@ class SearchSelect extends Component {
       // const customOption = ({ label, value }) => <h3>{`${label}----${value}`}</h3>
     }
     if (selectType === "roleType") {
-      debugger;
+
       options = roles
         // .sort((a, b) => (a.sourceName < b.sourceName ? -1 : 1))
         .map((item, i) => ({
@@ -835,7 +853,7 @@ class SearchSelect extends Component {
     }
 
     if (selectType === "educationType") {
-      debugger;
+
       options = educations
         // .sort((a, b) => (a.sourceName < b.sourceName ? -1 : 1))
         .map((item, i) => ({
@@ -848,7 +866,7 @@ class SearchSelect extends Component {
     }
 
     if (selectType === "contactList") {
-      options = contactByUserId
+      options = asList(contactByUserId)
         // .sort((a, b) => (a.sourceName < b.sourceName ? -1 : 1))
         .map((item, i) => ({
           value: item.contactId,
@@ -873,7 +891,7 @@ class SearchSelect extends Component {
     }
 
     if (selectType === "customerList") {
-      options = customerByUserId
+      options = asList(customerByUserId)
         // .sort((a, b) => (a.sourceName < b.sourceName ? -1 : 1))
         .map((item, i) => ({
           value: item.customerId,
@@ -885,7 +903,7 @@ class SearchSelect extends Component {
     }
 
     if (selectType === "employee") {
-      options = employees
+      options = asList(employees)
         // .sort((a, b) => (a.sourceName < b.sourceName ? -1 : 1))
         .map((item, i) => ({
           value: item.employeeId,
@@ -899,7 +917,7 @@ class SearchSelect extends Component {
     }
 
     if (selectType === "partnerList") {
-      options = partnerByUserId
+      options = asList(partnerByUserId)
         // .sort((a, b) => (a.sourceName < b.sourceName ? -1 : 1))
         .map((item, i) => ({
           value: item.partnerId,
@@ -910,7 +928,7 @@ class SearchSelect extends Component {
       // const customOption = ({ label, value }) => <h3>{`${label}----${value}`}</h3>
     }
     if (selectType === "partnerListName") {
-      options = allpartnerByUserId
+      options = asList(allpartnerByUserId)
         // .sort((a, b) => (a.sourceName < b.sourceName ? -1 : 1))
         .map((item, i) => ({
           value: item.partnerId,
@@ -922,7 +940,7 @@ class SearchSelect extends Component {
     }
 
     if (selectType === "candidateList") {
-      options = allcandidatesByUserId
+      options = asList(allcandidatesByUserId)
         // .sort((a, b) => (a.sourceName < b.sourceName ? -1 : 1))
         .map((item, i) => ({
           value: item.candidateId,
@@ -934,7 +952,7 @@ class SearchSelect extends Component {
     }
 
     if (selectType === "name") {
-      options = allcustomersByUserId
+      options = asList(allcustomersByUserId)
         // .sort((a, b) => (a.sourceName < b.sourceName ? -1 : 1))
         .map((item, i) => ({
           value: item.customerId,
@@ -958,7 +976,7 @@ class SearchSelect extends Component {
       }));
     }
     if (selectType === "taskType") {
-      debugger;
+
       options = tasks
         // .sort((a, b) => (a.sourceName < b.sourceName ? -1 : 1))
         .map((item, i) => ({
@@ -969,7 +987,7 @@ class SearchSelect extends Component {
     }
 
     if (selectType === "expenseType") {
-      debugger;
+
       options = tasks
         // .sort((a, b) => (a.sourceName < b.sourceName ? -1 : 1))
         .map((item, i) => ({
@@ -979,7 +997,7 @@ class SearchSelect extends Component {
         }));
     }
     if (selectType === "functionType") {
-      debugger;
+
       options = functions
         // .sort((a, b) => (a.sourceName < b.sourceName ? -1 : 1))
         .map((item, i) => ({
@@ -990,7 +1008,7 @@ class SearchSelect extends Component {
     }
 
     if (selectType === "eventType") {
-      debugger;
+
       options = events
         // .sort((a, b) => (a.sourceName < b.sourceName ? -1 : 1))
         .map((item, i) => ({
@@ -1001,7 +1019,7 @@ class SearchSelect extends Component {
     }
 
     if (selectType === "departmentName") {
-      debugger;
+
       options = departments
         // .sort((a, b) => (a.sourceName < b.sourceName ? -1 : 1))
         .map((item, i) => ({
@@ -1017,12 +1035,13 @@ class SearchSelect extends Component {
       return (
         <>
           {!noLabel && (
-            <StyledLabel style={{ flexBasis: "20%" }}>{label}</StyledLabel>
+            <StyledLabel htmlFor={this.props.inputId} style={{ flexBasis: "20%" }}>{label}</StyledLabel>
           )}
           <StyledCreatable
             classNamePrefix="sales"
             label={placeholder}
-            formatCreateLabel={() => undefined}
+            formatCreateLabel={(inputValue) => ["taskType", "eventType"].includes(selectType) ? `Nieuw type "${inputValue}" toevoegen` : undefined}
+            isValidNewOption={(inputValue) => ["taskType", "eventType"].includes(selectType) && Boolean(inputValue.trim())}
             isRequired={isRequired}
             placeholder={placeholder}
             options={options}
@@ -1056,7 +1075,7 @@ class SearchSelect extends Component {
             //   fetchingOpportunities ||
             //   fetchingStages ||
             //   fetchingSources ||
-            //   fetchingCountries 
+            //   fetchingCountries
             //   // ||
             //   // fetchingCurrencies
             // }
@@ -1098,7 +1117,7 @@ class SearchSelect extends Component {
         <FlexContainer>
           <FlexContainer alignItems="center" flexWrap={inlineLabel && "nowrap"}>
             {!noLabel && (
-              <StyledLabel style={{ flexBasis: "20%" }}>{label}</StyledLabel>
+              <StyledLabel htmlFor={this.props.inputId} style={{ flexBasis: "20%" }}>{label}</StyledLabel>
             )}
             <StyledCreatable
               classNamePrefix="sales"
@@ -1243,12 +1262,18 @@ const mapDispatchToProps = (dispatch) =>
       getSectors,
       getRoles,
       getDesignations,
+      addTasks,
       getTasks,
       getExpenses,
+      addEvents,
       getEvents,
       getEducations,
       getFunctions
     },
     dispatch
   );
-export default connect(mapStateToProps, mapDispatchToProps)(SearchSelect);
+const ConnectedSearchSelect = connect(mapStateToProps, mapDispatchToProps)(SearchSelect);
+export default function AccessibleSearchSelect(props) {
+  const generatedId = useId();
+  return <ConnectedSearchSelect {...props} inputId={props.inputId || `select-${generatedId}`} />;
+}

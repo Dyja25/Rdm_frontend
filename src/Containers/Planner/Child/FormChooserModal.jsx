@@ -8,6 +8,7 @@ import { FlexContainer } from "../../../Components/UI/Layout";
 import { handleChooserModal } from "../PlannerAction";
 import PlannerTab from "./PlannerTab.jsx";
 
+import { tNow } from "../../../Language/useT";
 class FormChooserModal extends React.Component {
   render() {
     const {
@@ -20,16 +21,16 @@ class FormChooserModal extends React.Component {
     return (
       <>
         <StyledModal
-          //    title="Schedule"
+          //    title={tNow("Plannen")}
 
           title={<FormattedMessage
             id="app.schedule"
             defaultMessage="Schedule"
           />}
-          visible={chooserModal}
-          width={"55vw"}
-          bodyStyle={{ padding: 0 }}
-          style={{ overflow: "visible", top: 40 }}
+          open={chooserModal}
+          className="rdm-workflow-modal rdm-planner-modal"
+          width={"min(960px, calc(100vw - 24px))"}
+          style={{ top: 20 }}
           maskClosable={false}
           destroyOnClose
           onCancel={() => handleChooserModal(false)}

@@ -19,10 +19,8 @@ import { FormattedMessage } from "react-intl";
 import { StyledTable, StyledPopconfirm } from "../../../../Components/UI/Antd";
 import { Button, Select, Tooltip, Input } from "antd";
 import PhoneDisabledIcon from "@mui/icons-material/PhoneDisabled";
-import {
-  MultiAvatar,
-  SubTitle,
-} from "../../../../Components/UI/Elements";
+import MultiAvatar from "../../../../Components/UI/Elements/MultiAvatar.jsx";
+import SubTitle from "../../../../Components/UI/Elements/SubTitle.jsx";
 import InfiniteScroll from "react-infinite-scroll-component";
 
 import {
@@ -53,7 +51,7 @@ import {
   getAllSalesList,
   getRecruiterName,
 } from "../../../Opportunity/OpportunityAction";
-import ConstructionTwoToneIcon from '@mui/icons-material/ConstructionTwoTone';import { UpCircleFilled, CompassOutlined, DeleteOutlined, EditOutlined, MailOutlined, SearchOutlined, WalletOutlined } from "@ant-design/icons";
+import ConstructionTwoToneIcon from '@mui/icons-material/ConstructionTwoTone';import { UpCircleFilled, CompassOutlined, DeleteOutlined, EditOutlined, MailOutlined, SearchOutlined } from "@ant-design/icons";
 const Option = Select;
 
 const UpdateCandidateModal = lazy(() =>
@@ -261,7 +259,7 @@ const rowSelection = {
       filterIcon: (filtered) => (
         // <SearchOutlined style={{ color: filtered ? "#1890ff" : undefined }} />
         <SearchOutlined
-        
+
           style={{ color: filtered ? "#1890ff" : undefined }}
         />
       ),
@@ -390,17 +388,17 @@ const rowSelection = {
       },
     },
     {
-     
+
       title: <FormattedMessage id="app.name" defaultMessage="Name" />,
       dataIndex: "fullName",
       width: "10%",
       ...getColumnSearchProps("fullName"),
-   
+
       render: (name, item, i) => {
-       
+
         const currentdate = dayjs().format("DD/MM/YYYY");
         const date = dayjs(item.creationDate).format("DD/MM/YYYY");
-       
+
         return (
           <>
             <CandidateDetailsView
@@ -423,18 +421,18 @@ const rowSelection = {
       width: "2%",
       render: (name, item, i) => {
         //  console.log(props.candidateByUserId.address&&props.candidateByUserId.address.length&&props.candidateByUserId.address[0].address1)
-        const dataLoc = ` 
+        const dataLoc = `
          Street : ${item.address &&
            item.address.length &&
-           item.address[0].street}  
+           item.address[0].street}
            City : ${
             item.address && item.address.length && item.address[0].city
-          }  
+          }
         State : ${item.address && item.address.length && item.address[0].state}
        Country : ${(item.address &&
          item.address.length &&
          item.address[0].country) ||
-         ""} 
+         ""}
          House No : ${(item.address &&
           item.address.length &&
           item.address[0].houseNo) ||
@@ -442,7 +440,7 @@ const rowSelection = {
          PostalCode : ${item.address &&
            item.address.length &&
            item.address[0].postalCode} `;
-           
+
         return (
           <Tooltip
             overlayStyle={{ maxWidth: "300px" }}
@@ -572,8 +570,8 @@ const rowSelection = {
                   cursor: "pointer",
                 }}
               >
-              
-               
+
+
                 <PhoneDisabledIcon />
               </span>
             )}
@@ -641,9 +639,9 @@ const rowSelection = {
         //     )}
         //     {/* <Tooltip
         //   // className="ant-tooltip-inner"
-        //   // placement="rightTop" 
+        //   // placement="rightTop"
         //   overlayStyle={{maxWidth: '300px'}}
-      
+
         //   title={SkillTitle}
         //   >
         //     <span
@@ -661,7 +659,7 @@ const rowSelection = {
         // );
       },
     },
- 
+
     {
       title: "",
       width: "5%",
@@ -715,7 +713,7 @@ const rowSelection = {
     fontSize: "18px",
     color: "#555",
     cursor: "pointer",
-  }}/>             
+  }}/>
               </span>
             </Tooltip>
           </>
@@ -860,7 +858,7 @@ const rowSelection = {
       render: (name, item, i) => {
         return (
           <StatusToggle
-            type={props.active ? "primary" : "danger"}
+            type="default"
             candidateId={item.candidateId}
             active={item.active}
           />
@@ -876,11 +874,11 @@ const rowSelection = {
 
         return (
           <>
-            <Tooltip title={item.noticeDetail}>
+            <Tooltip title={`${item.noticeDetail} DGR-${item.dgr} Uitkering-${item.allowance} Instrumenten-${item.instrument} Interest-${item.interest}`}>
               <InfoIcon
-               
+
                 style={{ cursor: "pointer",width:"1rem" }}
-               
+
               />
           </Tooltip>
           </>
@@ -898,7 +896,7 @@ const rowSelection = {
           <>
             {user.talentUpdateInd === true && (
               <MailOutlined
-               
+
                 style={{ cursor: "pointer" }}
                 onClick={() => {
                   props.handleCandidateRowEmailModal(true);
@@ -923,7 +921,7 @@ const rowSelection = {
           <>
             {user.talentUpdateInd === true && (
               <EditOutlined
-                
+
                 style={{ cursor: "pointer" }}
                 onClick={() => {
                   props.setEditCandidate(item);
@@ -944,7 +942,7 @@ const rowSelection = {
       render: (name, item, i) => {
         //debugger
         return (
-         
+
           <StyledPopconfirm
   title="Do you want to blacklist?"
   onConfirm={() => props.getBlackListCandidate(item.candidateId)}
@@ -966,9 +964,6 @@ const rowSelection = {
       width: "2%",
       render: (name, item, i) => {
         return (
-           <>
-          {item.onbaordInd !== true && (
-       
           <StyledPopconfirm
             title="Do you want to delete?"
             onConfirm={() =>
@@ -989,8 +984,6 @@ const rowSelection = {
   }}
 />
           </StyledPopconfirm>
-          )}
-          </>
         );
         // <Tooltip title="Delete">
         //               <FontAwesomeIcon
@@ -1061,7 +1054,7 @@ const rowSelection = {
         <>
           <Select style={{ width: 120 }} onChange={handleSelected}>
             {mergedlist.map((item) => {
-              return <Option value={item.value}>{item.label}</Option>;
+              return <Option key={item.value} value={item.value}>{item.label}</Option>;
             })}
           </Select>
           <Button type="primary" onClick={handleSend}>
@@ -1107,7 +1100,7 @@ const rowSelection = {
         height={652}
         style={{scrollbarWidth:"thin"}}
         endMessage={ <div class="flex text-center font-poppins font-bold text-xs text-red-500">End of the page</div>}
-      > 
+      >
         <StyledTable
           rowKey={(record) => record.candidateId}
           rowSelection={rowSelection}
@@ -1220,7 +1213,6 @@ const mapStateToProps = ({
   designations: designations.designations,
   addCandidateChoiceModal: candidate.addCandidateChoiceModal,
   roles: role.roles,
-  candidateByUserId: candidate.candidateByUserId,
   updateCandidateResumeModal: candidate.updateCandidateResumeModal,
   organizationId: auth.userDetails.organizationId,
   sales: opportunity.sales,
@@ -1249,7 +1241,6 @@ const mapDispatchToProps = (dispatch) =>
       handleCandidateEmailModal,
       handleCandidateRowEmailModal,
       shareCandidatePermission,
-      getCandidateListByUserId,
       deleteCandidateData,
       emptyCandidate,
     },

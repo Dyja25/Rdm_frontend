@@ -1,12 +1,10 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Switch, Tooltip } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import {
-  Spacer,
-  StyledLabel,
-} from "../../../../../../../Components/UI/Elements";
+import { Button } from "antd";
+import { Formik, Form, Field, FastField } from "formik";
+import Spacer from "../../../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { InputComponent } from "../../../../../../../Components/Forms/Formik/InputComponent";
 
 import * as Yup from "yup";
@@ -70,14 +68,14 @@ class UpdateCandidateTrainingForm extends Component {
             <Form className="form-background">
              <div
                 style={{
-                  width: "100%",                  
+                  width: "100%",
                 }}
               >
                 <FlexContainer justifyContent="space-between">
                   <div style={{ width: "100%" }}>
                     <FastField
                       isRequired
-                      name="courseName"                      
+                      name="courseName"
                       label={
                         <FormattedMessage
                           id="app.coursename"
@@ -91,7 +89,7 @@ class UpdateCandidateTrainingForm extends Component {
                       inlineLabel
                       style={{
                         height: "2.0625em",
-                        flexBasis: "80%",                      
+                        flexBasis: "80%",
                       }}
                     />
                   </div>
@@ -99,7 +97,7 @@ class UpdateCandidateTrainingForm extends Component {
 
                 <Spacer />
                 <FlexContainer justifyContent="space-between">
-                  <div style={{ width: "60%" }}>                    
+                  <div style={{ width: "60%" }}>
                     <FastField
                       type="Organization"
                       name="organization"
@@ -116,12 +114,12 @@ class UpdateCandidateTrainingForm extends Component {
                       inlineLabel
                       style={{
                         flexBasis: "80%",
-                        height: "2.0625em",                       
+                        height: "2.0625em",
                         width: "100%",
                       }}
                     />
                   </div>
-                  <div style={{ width: "30%" }}>                    
+                  <div style={{ width: "30%" }}>
                     <FastField
                       name="grade"
                       label={
@@ -137,7 +135,7 @@ class UpdateCandidateTrainingForm extends Component {
                       inlineLabel
                       style={{
                         flexBasis: "80%",
-                        height: "2.0625em",                      
+                        height: "2.0625em",
                         width: "100%",
                       }}
                     />
@@ -147,7 +145,7 @@ class UpdateCandidateTrainingForm extends Component {
                 <FlexContainer justifyContent="space-between">
                   <div style={{ width: "47%" }}>
                     <Field
-                      name="startDate"                      
+                      name="startDate"
                       label={
                         <FormattedMessage
                           id="app.startdate"
@@ -163,14 +161,14 @@ class UpdateCandidateTrainingForm extends Component {
                       style={{
                         flexBasis: "80%",
                         height: "2.0625em",
-                        width: "100%",                       
+                        width: "100%",
                       }}
                     />
                   </div>
 
                   <div style={{ width: "47%" }}>
                     <Field
-                      name="endDate"                      
+                      name="endDate"
                       label={
                         <FormattedMessage
                           id="app.enddate"
@@ -199,15 +197,15 @@ class UpdateCandidateTrainingForm extends Component {
                       style={{
                         flexBasis: "80%",
                         height: "2.0625em",
-                        width: "100%",                       
+                        width: "100%",
                       }}
                     />
                   </div>
                 </FlexContainer>
                 <Spacer />
-              </div>             
+              </div>
 
-              <Spacer style={{ marginBottom: "0.9375em" }} />              
+              <Spacer style={{ marginBottom: "0.9375em" }} />
               <Spacer />
               <FlexContainer justifyContent="flex-end">
                 <Button

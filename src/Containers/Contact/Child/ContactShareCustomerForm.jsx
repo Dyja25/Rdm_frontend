@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 
@@ -65,7 +65,7 @@ function ContactShareCustomerForm(props) {
     >
        <Option value={"all"}>{"All"} </Option>
       {props.permissionsDataListContactCustomer.map((item) => {
-        return <Option value={item.userId}>{item.userName} </Option>;
+        return <Option key={item.userId} value={item.userId}>{item.userName} </Option>;
       })}
     </StyledSelect>
     )} 

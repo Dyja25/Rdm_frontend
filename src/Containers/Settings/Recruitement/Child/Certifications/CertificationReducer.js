@@ -1,5 +1,5 @@
 import * as types from "./CertificationActionTypes";
-import dayjs from "dayjs";
+import "dayjs";
 
 
 const initialState = {
@@ -8,13 +8,13 @@ const initialState = {
     fetchingCertificationsError: false,
     certifications: [],
 
-    addingCertifications: false, 
+    addingCertifications: false,
     addingCertificationsError: false,
 
-    removingCertifications: false, 
+    removingCertifications: false,
     removingCertificationsError: false,
 
-    updatingCertifications: false, 
+    updatingCertifications: false,
     updatingCertificationsError: false ,
 
 
@@ -32,7 +32,7 @@ export const certificationReducer = (state = initialState, action) => {
     case types.GET_CERTIFICATION_REQUEST:
         return { ...state, fetchingCertifications: true };
       case types.GET_CERTIFICATION_SUCCESS:
-        return { ...state, fetchingCertifications: false, 
+        return { ...state, fetchingCertifications: false,
             certifications: action.payload };
       case types.GET_CERTIFICATION_FAILURE:
         return { ...state,
@@ -41,20 +41,12 @@ export const certificationReducer = (state = initialState, action) => {
 
 
          /**
-     * add a new document 
+     * add a new document
      */
     case types.ADD_CERTIFICATION_REQUEST:
         return { ...state, addingCertifications: true };
-      case types.ADD_CERTIFICATION_REQUEST:
-        return {
-          ...state,
-          addingCertifications: false,
-          certifications: [...state.certifications, action.payload],
-        };
-      case types.ADD_CERTIFICATION_REQUEST:
-        return { ...state, 
-            addingCertifications: false, 
-            addingCertificationsError: true };
+
+
 
 
          /**
@@ -71,8 +63,8 @@ export const certificationReducer = (state = initialState, action) => {
         ),
         };
       case types.REMOVE_CERTIFICATION_FAILURE:
-        return { ...state, 
-            removingCertifications: false, 
+        return { ...state,
+            removingCertifications: false,
             removingCertificationsError: true };
 
 
@@ -95,7 +87,7 @@ export const certificationReducer = (state = initialState, action) => {
         };
       case types.UPDATE_CERTIFICATION_FAILURE:
         return { ...state,
-             updatingCertifications: false, 
+             updatingCertifications: false,
             updatingCertificationsError: true };
 
         case types.GET_CERTIFICATION_SEARCH_REQUEST:

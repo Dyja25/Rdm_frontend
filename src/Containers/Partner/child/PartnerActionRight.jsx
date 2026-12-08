@@ -1,10 +1,11 @@
-import React, { lazy, Suspense } from "react";
+import React, { lazy } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 
 import { base_url } from "../../../Config/Auth";
 
-import { Button, Tooltip} from "antd";
+import { Button, Tooltip, message} from "antd";
+import { authenticatedDownload } from "../../../Components/Utils/authenticatedDownload";
 import { FlexContainer } from "../../../Components/UI/Layout";
 import { StyledSelect } from "../../../Components/UI/Antd";
 import { FileExcelOutlined } from "@ant-design/icons";
@@ -14,6 +15,12 @@ const PartnerShareForm=lazy(()=>import("./PartnerShareForm.jsx"));
 const Option = StyledSelect.Option;
 
 class PartnerActionRight extends React.Component {
+  exportPartners = async () => {
+    try {
+      await authenticatedDownload(`${base_url}/excel/export/user/partner/${this.props.userId}`, "partners.xlsx");
+      message.success("Partnerexport is gedownload.");
+    } catch (error) { message.error(error.message || "Export mislukt."); }
+  };
   render() {
     const { handlePartnerModal,userId,user,role } = this.props;
     return (
@@ -34,10 +41,7 @@ class PartnerActionRight extends React.Component {
         //   Export
         // </Button>
         <Tooltip placement="left" title="XL">
-        <a
-        href={`${base_url}/excel/export/user/partner/${userId}`}>
-           <FileExcelOutlined/>
-         </a>
+        <Button type="text" aria-label="Partners exporteren" icon={<FileExcelOutlined/>} onClick={this.exportPartners} />
          </Tooltip>
       )}
         &nbsp; &nbsp;

@@ -1,12 +1,14 @@
-import React, { useEffect, useState, lazy, Suspense } from "react";
+import { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Icon, Switch, Button, Popconfirm } from "antd";
+import { Switch, Popconfirm } from "antd";
 import { FlexContainer, MainWrapper } from "../../../../../Components/UI/Layout";
-import { StyledLabel,Spacer } from "../../../../../Components/UI/Elements";
+import "../../../../../Components/UI/Elements/StyledLabel.jsx";
+import Spacer from "../../../../../Components/UI/Elements/Spacer.jsx";
 import { addingSourcingAccess, getSourcingAccess } from "../../../../Settings/SettingsAction";
 
 
+import { tNow } from "../../../../../Language/useT";
 function SourcingForm(props) {
   useEffect(() => {
     props.getSourcingAccess(props.orgId);
@@ -40,27 +42,27 @@ function SourcingForm(props) {
       setToggle(false);
     }
   }
- 
+
   return (
     <MainWrapper style={{ height: "446px", width:"", overflow: "auto" }}>
-      
+
        <div>
-      {/* <StyledLabel> 
-           Click To Share                   
+      {/* <StyledLabel>
+           {tNow("Klik om te delen")}
       </StyledLabel> */}
       {/* <PermissionForm /> */}
       </div>
-      
+
       <Spacer />
        <FlexContainer style={{ width: "52%", justifyContent: "space-between" }}>
-        <p>Talent out reach</p>
+        <p>{tNow("Talent benaderen")}</p>
         <div>
           <Popconfirm
-            title="Do you wish to change Status ? "
+            title={tNow("Wil je de status wijzigen?")}
              onConfirm={handleCandidateClick}
             onCancel={handleCancel}
-            okText="Ok"
-            cancelText="Cancel"
+            okText={tNow("OK")}
+            cancelText={tNow("Annuleren")}
           >
             <Switch
               style={{ width: "5em" }}
@@ -71,11 +73,11 @@ function SourcingForm(props) {
           </Popconfirm>
         </div>
         <Spacer marginTop="30px" />
-       
+
       </FlexContainer>
           </MainWrapper>
-   
-    
+
+
   );
 
 }
@@ -87,7 +89,7 @@ const mapStateToProps = ({ settings, auth }) => ({
      sourcingAccess:settings.sourcingAccess,
   fetchingSourcingAccess:settings.fetchingSourcingAccess,
   fetchingSourcingAccessError:settings.fetchingSourcingAccessError,
-  
+
 });
 
 const mapDispatchToProps = (dispatch) =>
@@ -95,7 +97,7 @@ const mapDispatchToProps = (dispatch) =>
     {
       getSourcingAccess,
       addingSourcingAccess,
-      
+
     },
     dispatch
   );

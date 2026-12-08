@@ -1,22 +1,23 @@
-import React, { useEffect } from "react";
+import "react";
 import { FormattedMessage } from "react-intl";
 // import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 // import { solid, regular, brands } from '@fortawesome/fontawesome-svg-core/import.macro';
-import { ActionIcon } from "../../../Components/Utils";
+import "../../../Components/Utils";
 import GroupIcon from '@mui/icons-material/Group';
 import PersonIcon from '@mui/icons-material/Person';
 
 import { FlexContainer } from "../../../Components/UI/Layout";
-import { StyledSelect, StyledRangePicker } from "../../../Components/UI/Antd";
-import { TimeInterval } from "../../../Utils";
-import dayjs from "dayjs";
-import { Button ,Tooltip,Badge } from "antd";
+import { StyledSelect } from "../../../Components/UI/Antd";
+import "../../../Utils";
+import "dayjs";
+import { Tooltip } from "antd";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 // import { inputCustomerDataSearch,getRecords,getCategoryRecords } from "../PublishAction";
 // import { getAccountTopicList } from "../AccountAction";
 import { Input } from "antd";
 
+import { tNow } from "../../../Language/useT";
 const Option = StyledSelect.Option;
 const { Search } = Input;
 
@@ -86,7 +87,7 @@ const PublishActionLeft = (props) => {
 
       {/* <div style={{ marginLeft: "30px" }}>
         <Search
-          placeholder="Search By Name"
+          placeholder={tNow("Zoek op naam")}
           onSearch={(value) => {
             props.inputCustomerDataSearch(value);
             props.setCurrentData(value);

@@ -88,24 +88,3 @@ export const updateNotifcation = (notificationId, data, cb) => dispatch => {
       cb && cb("error");
     });
 };
-export const getFutureNotifications = () => dispatch => {
-  dispatch({
-    type: types.GET_FUTURE_NOTIFICATIONS_REQUEST
-  });
-  return axios
-    .get(`${notificationURL}`)
-    .then(res => {
-      console.log(res);
-      dispatch({
-        type: types.GET_FUTURE_NOTIFICATIONS_SUCCESS,
-        payload: res.data
-      });
-    })
-    .catch(err => {
-      console.log(err);
-      dispatch({
-        type: types.GET_FUTURE_NOTIFICATIONS_FAILURE,
-        payload: err
-      });
-    });
-};

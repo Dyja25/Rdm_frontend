@@ -1140,19 +1140,9 @@ export const settingsReducer = (state = initialState, action) => {
       };
 
     //ADD SCHEDULER VENDOR
-    case types.ADD_SCHEDULER_BY_ORG_ID_REQUEST:
-      return { ...state, addingVendor: true };
-    case types.ADD_SCHEDULER_BY_ORG_ID_SUCCESS:
-      return {
-        ...state,
-        addingVendor: false,
-      };
-    case types.ADD_SCHEDULER_BY_ORG_ID_FAILURE:
-      return {
-        ...state,
-        addingVendor: false,
-        addingVendorError: false,
-      };
+
+
+
 
     case types.ADDING_THIRD_PARTY_ACCESS_REQUEST:
       return { ...state, addingThirdPartyAccess: true };

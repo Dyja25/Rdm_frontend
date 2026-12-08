@@ -1,14 +1,10 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 // import { getEmailCredentials } from "../../../../../Settings/Email/EmailAction";
-import {
-  StyledTable,
-  StyledModal,
-  StyledPopconfirm,
-} from "../../../../../../Components/UI/Antd";
-import { BundleLoader } from "../../../../../../Components/Placeholder";
-import { handleEducationModal } from "../../../../ProfileAction";
+import { StyledTable, StyledPopconfirm } from "../../../../../../Components/UI/Antd";
+import "../../../../../../Components/Placeholder";
+import "../../../../ProfileAction";
 // import AddEducationModal from "./AddEducationModal";
 import { base_url } from "../../../../../../Config/Auth";
 import {
@@ -17,12 +13,13 @@ import {
   setEditDocument,
   deletePersonalTable,
 } from "../../../../ProfileAction";
-import { handleUpdateEducationModal } from "../../../../ProfileAction";
+import "../../../../ProfileAction";
 import UpdatePersonalDetailsModal from "./UpdatePersonalDetailsModal";
 import { ActionIcon } from "../../../../../../Components/Utils";
-import dayjs from "dayjs";
+import "dayjs";
 // import APIFailed from "../../../../../../Helpers/ErrorBoundary/APIFailed";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../../../../Language/useT";
 class EducationTable extends Component {
   componentDidMount() {
     const { getDocumentDetails, employeeId } = this.props;
@@ -48,7 +45,7 @@ class EducationTable extends Component {
         // width: "35%"
       },
       {
-        //title: "Document ID number",
+        //title: tNow("Documentnummer"),
         title: (
           <FormattedMessage id="app.documentidnumber" defaultMessage="Document ID number" />
         ),
@@ -103,7 +100,7 @@ class EducationTable extends Component {
         render: (name, item, i) => {
           return (
             <StyledPopconfirm
-              title="Do you want to delete?"
+              title={tNow("Wil je dit verwijderen?")}
               onConfirm={() => deletePersonalTable(item.id)}
             >
               <div type="delete" style={{ cursor: "pointer", color: "red" }} />
@@ -124,7 +121,8 @@ class EducationTable extends Component {
           // rowKey="opportunityId"
           columns={columns}
           dataSource={documentDetails}
-          loading={fetchingDocumentDetails || fetchingDocumentDetailsError}
+          loading={fetchingDocumentDetails}
+          loadError={fetchingDocumentDetailsError}
           onChange={console.log("task onChangeHere...")}
         />
 

@@ -1,7 +1,7 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import styled from "styled-components";
+import "styled-components";
 import { Tooltip } from "antd";
 
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
@@ -16,7 +16,7 @@ class RecruitmentStages extends Component {
   };
 
   render() {
-  
+
     const { rec } = this.props;
 if (!rec || !rec.stageList) return null; // prevent crash
 
@@ -41,7 +41,7 @@ if (!rec || !rec.stageList) return null; // prevent crash
             // let backgroundColor =
             //   index >= i ? `rgba(3, 89, 30, 0.${i + 1})` : "lightgray";
             return (
-              <div
+              <div key={item.stageId || item.recruitmentStageId || i}
                 style={{
                   cursor:
                     this.props.approveInd || this.props.rejectInd
@@ -85,7 +85,7 @@ if (!rec || !rec.stageList) return null; // prevent crash
                       >
                         <rect
                           fill="url(#gridpattern)"
-                          stroke-width="0"
+                          strokeWidth="0"
                           y="0"
                           x="0"
                           height="100%"
@@ -99,7 +99,7 @@ if (!rec || !rec.stageList) return null; // prevent crash
                         stroke="#5f5f5c"
                         id="svg_1"
                         d="m0.74999,0.75001l14.25,0l4.75001,7.49998l-4.75001,7.50001l-14.25,0l4.75001,-7.50001l-4.75001,-7.49998z"
-                        stroke-width="0.5"
+                        strokeWidth="0.5"
                         fill={
                           item.stageId === rec.stageId
                             ? "rgba(3, 89, 30, 0.6)"
@@ -143,7 +143,7 @@ if (!rec || !rec.stageList) return null; // prevent crash
                       </g>
                     </g>
                     <g>
-                  
+
                       <path
                         id="svg_1"
                         d="m1,0.99999l22.5,0l7.50001,12.99998l-7.50001,13.00004l-22.5,0l7.50001,-13.00004l-7.50001,-12.99998z"

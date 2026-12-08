@@ -1,4 +1,4 @@
-import React, { useEffect, useState,useMemo,lazy } from "react";
+import { useEffect, useState, useMemo, lazy } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
@@ -7,7 +7,8 @@ import dayjs from "dayjs";
 import { StyledTable } from "../../../Components/UI/Antd";
 import { Tooltip,Button,Input } from "antd";
 import Highlighter from 'react-highlight-words';
-import { MultiAvatar, SubTitle } from "../../../Components/UI/Elements";
+import MultiAvatar from "../../../Components/UI/Elements/MultiAvatar.jsx";
+import SubTitle from "../../../Components/UI/Elements/SubTitle.jsx";
 import {
     getCandidateListByCategory,
     handleUpdateCandidateModal,
@@ -37,7 +38,7 @@ function CandidateWhiteTable(props) {
   useEffect(() => {
     props.getCandidateListByCategory("white",page,props.userId);
     setPage(page + 1);
-    // props.getRoles(props.organizationId); 
+    // props.getRoles(props.organizationId);
     props.getAllSalesList();
   }, []);
 
@@ -61,7 +62,7 @@ const handleLoadMore = () => {
       }
     }, 100);
   };
- 
+
 
   const [currentCandidateId, setCurrentCandidateId] = useState("");
   // const [isShown, setIsShown] = useState(false);
@@ -95,12 +96,12 @@ const handleLoadMore = () => {
             onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
             style={{ width: 240, marginBottom: 8, display: "block" }}
           />
-          
+
             <Button
               type="primary"
               onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
               icon={<SearchOutlined />}
-             
+
               size="small"
               style={{ width: 90 }}
             >
@@ -127,12 +128,12 @@ const handleLoadMore = () => {
                {/* Filter */}
                             <FormattedMessage id="app.filter" defaultMessage="Filter" />
             </Button>
-          
+
         </div>
       ),
       filterIcon: (filtered) => (
         <SearchOutlined style={{ color: filtered ? "#1890ff" : undefined }} />
-        
+
       ),
       onFilter: (value, record) =>
         record[dataIndex]
@@ -180,8 +181,8 @@ const handleLoadMore = () => {
         };
       })
     );
-  }, [props.sales]); 
-  
+  }, [props.sales]);
+
 
   const roleTypeOption = useMemo(() => {
     if (!props.roles) return [];
@@ -196,7 +197,7 @@ const handleLoadMore = () => {
     );
   }, [props.roles]);
 
- 
+
 
 
   const {
@@ -280,14 +281,14 @@ const handleLoadMore = () => {
       width: "2%",
       render: (name, item, i) => {
         //  console.log(props.candidateByCategory.address&&props.candidateByCategory.address.length&&props.candidateByCategory.address[0].address1)
-        const dataLoc =` Address : ${item.address &&item.address.length &&item.address[0].address1}  Street : ${item.address && item.address.length && item.address[0].street}   
+        const dataLoc =` Address : ${item.address &&item.address.length &&item.address[0].address1}  Street : ${item.address && item.address.length && item.address[0].street}
         State : ${item.address && item.address.length && item.address[0].state} PostalCode : ${item.address && item.address.length && item.address[0].postalCode} `
         return (
           <Tooltip
           // className="ant-tooltip-inner"
-          // placement="rightTop" 
+          // placement="rightTop"
           overlayStyle={{maxWidth: '300px'}}
-      
+
           title={dataLoc}
           >
             <span
@@ -298,16 +299,16 @@ const handleLoadMore = () => {
                 cursor: "pointer",
               }}
             >
-              <i class="fa fa-map-marker" aria-hidden="true"></i>
+              <i className="fa fa-map-marker" aria-hidden="true"></i>
             </span>
           </Tooltip>
         );
       },
     },
-  
-   
+
+
     {
-      
+
       title: (
         <FormattedMessage id="app.vendor" defaultMessage="Vendor" />
       ),
@@ -316,16 +317,16 @@ const handleLoadMore = () => {
       ...getColumnSearchProps('partnerName'),
     },
      {
-     
+
       title: <FormattedMessage id="app.role" defaultMessage="Role" />,
        dataIndex: "roleType",
       width: "10%",
       filters:roleTypeOption,
-      
+
       onFilter: (value, record) => {
         return record.roleType === value;
       },
-    
+
     },
 
     {
@@ -359,7 +360,7 @@ const handleLoadMore = () => {
         return 0;
       },
       width: "7%",
-    
+
     },
    {
   title: <FormattedMessage id="app.skills" defaultMessage="Skills" />,
@@ -383,14 +384,14 @@ const handleLoadMore = () => {
   },
 },
 
-  
+
     {
       // title: "Designation",
       title: <FormattedMessage id="app.cost" defaultMessage="Cost" />,
        dataIndex: "billing",
       align: "left",
       width: "6%",
-      render: (name, item, i) => {        
+      render: (name, item, i) => {
         return (
           <>
             {/* {item.billing} {item.currency} */}
@@ -405,8 +406,8 @@ const handleLoadMore = () => {
     {
       title: <FormattedMessage id="app.benefits" defaultMessage="Benefits" />,
        dataIndex: "benifit",
-      width: "6%", 
-      render: (name, item, i) => {        
+      width: "6%",
+      render: (name, item, i) => {
         return (
           <>
             {/* {item.billing} {item.currency} */}
@@ -428,12 +429,12 @@ const handleLoadMore = () => {
         return <>
         {item.availableDate === null ? "No Data" :
           <span>
-            {dayjs(item.availableDate).format("l")} 
+            {dayjs(item.availableDate).format("l")}
           </span>
         }
       </>
       },
-      
+
     },
 
     // {
@@ -457,7 +458,7 @@ const handleLoadMore = () => {
     //         />
     //         </span>
     //        </Tooltip>
-          
+
     //        </>
     //     );
     //   },
@@ -489,7 +490,7 @@ const handleLoadMore = () => {
          />
          </span>
         </Tooltip>
-       
+
         </>
      );
    },
@@ -502,7 +503,7 @@ const handleLoadMore = () => {
       render: (name, item, i) => {
         return (
           <StatusToggle
-          type={ props.active? "primary" : "danger"}
+          type="default"
             candidateId={item.candidateId}
              active={item.active}
           />
@@ -519,13 +520,13 @@ const handleLoadMore = () => {
         //debugger
         return (
           <EditOutlined
-            
+
             style={{ cursor: "pointer" }}
             onClick={() => {
               props.setEditCandidate(item);
               handleUpdateCandidateModal(true);
               handleSetCurrentCandidateId(item.candidateId);
-             
+
             }}
           />
         );
@@ -539,16 +540,16 @@ const handleLoadMore = () => {
   const tableHeight = tab && tab.offsetHeight * 0.75;
   return (
     <>
-   
+
               <InfiniteScroll
                       dataLength={props.candidateByCategory.length}
                       next={handleLoadMore}
                       hasMore={hasMore}
-                      loader={props.fetchingCandidatesCategory?<div class="flex justify-center"><BundleLoader/></div>:null}
+                      loader={props.fetchingCandidatesCategory?<div className="flex justify-center"><BundleLoader/></div>:null}
                       height={626}
                       style={{scrollbarWidth:"thin"}}
-                      endMessage={ <div class="flex text-center font-poppins font-bold text-xs text-red-500">End of the page</div>}
-                    > 
+                      endMessage={ <div className="flex text-center font-poppins font-bold text-xs text-red-500">End of the page</div>}
+                    >
       <StyledTable
         rowKey="accountId"
         columns={columns}
@@ -557,13 +558,13 @@ const handleLoadMore = () => {
         // scroll={{ y: 500 }}
         // pagination={false
         //scroll={{ y: tableHeight }}
-       
+
         pagination={false}
         sticky={true}
           // defaultPageSize: 15,
           // showSizeChanger: true,
           // pageSizeOptions: ["15", "25", "40", "50"],
-        
+
       />
       </InfiniteScroll>
 
@@ -593,7 +594,7 @@ const mapDispatchToProps = (dispatch) =>
       getCandidateListByCategory,
       handleUpdateCandidateModal,
       setEditCandidate,
-    // getRoles, 
+    // getRoles,
       getAllSalesList,
       emptyWhiteCandidate
 

@@ -59,11 +59,12 @@ export default defineConfig({
   },
   build: {
     sourcemap: false,
+
   },
   server: {
     proxy: {
       '/api': {
-        target: 'https://erpkorero.tekorero.com',
+        target: 'http://localhost:3000',
         changeOrigin: true,
         secure: false,
         rewrite: (path) => path.replace(/^\/api/, ''),
@@ -72,6 +73,6 @@ export default defineConfig({
     hmr: true,
   },
   optimizeDeps: {
-    force: true,
+    force: false,
   },
 })

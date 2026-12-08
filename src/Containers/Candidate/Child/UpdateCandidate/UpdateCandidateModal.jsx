@@ -1,7 +1,7 @@
-import React, { lazy, Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { StyledModal } from "../../../../Components/UI/Antd";
 import { BundleLoader } from "../../../../Components/Placeholder";
-import { FormattedMessage } from "react-intl";
+import "react-intl";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { setEditCandidate } from "../../CandidateAction";
@@ -14,6 +14,7 @@ const UpdateCandidateModal = props => {
   return (
     <>
       <StyledModal
+        className="rdm-crud-modal rdm-candidate-detail-modal"
         // title=" Update Candidate"
         title={props.setEditingCandidate.fullName}
         width="65%"

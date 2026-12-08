@@ -25,8 +25,10 @@ export const plannerReducer = (state = initialState, action) => {
             return { ...state, viewType: action.payload };
 
         case types.SET_PLANNER_DATE:
-            const { startDate, endDate, startTime, endTime } = action.payload;
+            {
+const { startDate, endDate, startTime, endTime } = action.payload;
             return { ...state, plannerStartDate: startDate, plannerEndDate: endDate, plannerStartTime: startTime, plannerEndTime: endTime };
+}
         case types.HANDLE_EVENT_MODAL:
             return { ...state, addEventModal: action.payload };
         case types.HANDLE_VIEW_EDIT_MODAL:
@@ -38,7 +40,7 @@ export const plannerReducer = (state = initialState, action) => {
         case types.HANDLE_CHOOSER_MODAL:
             return { ...state, chooserModal: action.payload };
 
-    
+
 
     case types.GET_PERMISSIONS_LIST_REQUEST:
     return { ...state, fetchingPermissionsList: true };
@@ -57,17 +59,17 @@ export const plannerReducer = (state = initialState, action) => {
 
     case types.SHARE_PLANNER_PERMISSION_REQUEST:
         return { ...state, addingSharingPlanner: true };
-    
+
       case types.SHARE_PLANNER_PERMISSION_SUCCESS:
         return { ...state, addingSharingPlanner: false, sharingPlanner: action.payload };
-    
+
       case types.SHARE_PLANNER_PERMISSION_FAILURE:
         return {
           ...state,
           addingSharingPlanner: false,
           addingSharingPlannerError: true,
         };
-    
+
     default:
     return state;
 }

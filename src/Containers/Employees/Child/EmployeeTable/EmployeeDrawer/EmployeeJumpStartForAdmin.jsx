@@ -1,11 +1,12 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
-import dayjs from "dayjs";
-import { JumpStartBox } from "../../../../../Components/UI/Elements";
+import "dayjs";
+import JumpStartBox from "../../../../../Components/UI/Elements/JumpStartBox.jsx";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
 import { CurrencySymbol } from "../../../../../Components/Common";
+import { tNow } from "../../../../../Language/useT";
 // import { getLevels } from "../../../Settings/SettingsAction";
 
 class EmployeeJumpStartForAdmin extends Component {
@@ -32,7 +33,7 @@ class EmployeeJumpStartForAdmin extends Component {
       <FlexContainer flexDirection="column" style={{ width: "100%" }}>
         <FlexContainer style={{ width: "100%" }}>
           <JumpStartBox
-            //title="Created on"
+            //title={tNow("Aangemaakt op")}
             title={<FormattedMessage
               id="app.createdon"
               defaultMessage="Created on"
@@ -48,7 +49,7 @@ class EmployeeJumpStartForAdmin extends Component {
             noProgress
             stringValue
             // handleEdit={this.props.handleEdit}
-            //title="Level"
+            //title={tNow("Niveau")}
             title={<FormattedMessage
               id="app.level"
               defaultMessage="Level"
@@ -74,7 +75,7 @@ const mapStateToProps = ({ contact, account, settings }) => ({
 });
 const mapDispatchToProps = (dispatch) =>
   bindActionCreators({
-    // getLevels 
+    // getLevels
   }, dispatch);
 export default connect(
   mapStateToProps,

@@ -1,11 +1,8 @@
-import React, { Component,lazy } from "react";
+import { Component, lazy } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
-import {
-  StyledTable,
-  StyledPopconfirm,
-} from "../../../../../../../Components/UI/Antd";
+import { StyledTable } from "../../../../../../../Components/UI/Antd";
 // import { BundleLoader } from "../../../../../../../Components/Placeholder";
 
 import {

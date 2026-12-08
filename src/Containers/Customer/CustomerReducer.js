@@ -344,15 +344,15 @@ export const customerReducer = (state = initialState, action) => {
                               return {
                                 ...state,
                                 deleteContactData: false,
-                              
+
                               contactByCustomerId:
-        
+
           state.contactByCustomerId.filter(
               (item) => item.contactId !== action.payload
             )
-        
-      
-   
+
+
+
                               };
                             case types.DELETE_CONTACT_DATA_FAILURE:
                               return { ...state, deleteContactData: false, deleteContactDataError: false };
@@ -719,7 +719,7 @@ export const customerReducer = (state = initialState, action) => {
         fetchingCategoryRecords: false,
         fetchingCategoryRecordsError: true,
       };
-        
+
       //ADD COMMERCIALS
 
       case types.ADD_COMMERCIALS_BY_CUSTOMER_ID_REQUEST:
@@ -806,22 +806,16 @@ case types.UPDATE_CUSTOMER_OWNERSHIP_SUCCESS:
       }
     }),
   };
-case types.UPDATE_CUSTOMER_OWNERSHIP_SUCCESS:
-  return {
-    ...state,
-    updatingCustomerOwenership: false,
-    updatingCustomerOwenershipError: true,
-  };
+
 
   case types.ADD_CUSTOMER_NOTES_REQUEST:
     return {
       ...state,
-      addingNotesByCustomerId: true,          
+      addingNotesByCustomerId: true,
     };
   case types.ADD_CUSTOMER_NOTES_SUCCESS:
     return {
       ...state,
-      addingNotesByCustomerId: false,
       addingNotesByCustomerId: false,
       addCustomerSpeechModal:false,
     };
@@ -875,7 +869,7 @@ case types.UPDATE_CUSTOMER_OWNERSHIP_SUCCESS:
                   return {
                     ...state,
                     deleteCustomerData: false,
-                  
+
                     customerByUserId: state.customerByUserId.filter(
                       (item) => item.customerId !== action.payload
                     ),
@@ -884,7 +878,7 @@ case types.UPDATE_CUSTOMER_OWNERSHIP_SUCCESS:
                     ),
                   };
                 case types.DELETE_CUSTOMER_DATA_FAILURE:
-                  return { ...state, 
+                  return { ...state,
                     deleteCustomerData: false,
                     deleteCustomerDataError: false };
 
@@ -914,9 +908,9 @@ return state;
 
 
 
-  
 
-   
+
+
 
 
 

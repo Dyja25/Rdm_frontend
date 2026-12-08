@@ -1,28 +1,31 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
-import { Button, Switch, Tooltip } from "antd";
-import { Formik, Form, Field, FastField } from "formik";
+import { Alert, Button } from "antd";
+import { Formik, Form, Field } from "formik";
 import { InputComponent } from "../../../../Components/Forms/Formik/InputComponent";
-import { SelectComponent } from "../../../../Components/Forms/Formik/SelectComponent";
+import "../../../../Components/Forms/Formik/SelectComponent";
 import { FlexContainer } from "../../../../Components/UI/Layout";
-import { StyledLabel } from "../../../../Components/UI/Elements";
-import { Spacer } from "../../../../Components/UI/Elements";
+import "../../../../Components/UI/Elements/StyledLabel.jsx";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
 import { addLeaves, getLeavesDetails } from "../../../Settings/SettingsAction";
+import { leaveRulesSchema } from '../../ruleValidation';
 
 
+import { tNow } from "../../../../Language/useT";
 function LeadsForm(props) {
+  const { getLeavesDetails } = props;
   const [visible, setVisible] = useState(false);
 
   const handleChange = (checked) => {
-    debugger;
+
     setVisible(checked);
   };
   useEffect(() => {
-    props.getLeavesDetails();
+    getLeavesDetails();
     // props.getOnlySalesUser();
-  }, []);
+  }, [getLeavesDetails]);
 
   // const teamOption = useMemo(() => {
   //   if (!props.onlySalesUsers) return [];
@@ -37,6 +40,7 @@ function LeadsForm(props) {
   //   );
   // }, [props.onlySalesUsers]);
 
+  if (props.loadError) return <Alert type="error" showIcon message={tNow("De verlofregels konden niet worden geladen.")} action={<Button onClick={getLeavesDetails}>{tNow("Opnieuw proberen")}</Button>} />;
   return (
     <>
       <Formik
@@ -44,34 +48,34 @@ function LeadsForm(props) {
         initialValues={{
           // employeeId: props.userId,
 
-          maximumLeaves: props.leaveData.maximumLeaves || "",
-          carryForward: props.leaveData.carryForward || "",
+          maximumLeaves: props.leaveData.maximumLeaves ?? "",
+          carryForward: props.leaveData.carryForward ?? "",
 
-          maximumCarryForward: props.leaveData.maximumCarryForward || "",
+          maximumCarryForward: props.leaveData.maximumCarryForward ?? "",
           // organizationId: props.organizationId,
         }}
+        validationSchema={leaveRulesSchema}
         onSubmit={(values) => {
+          if (props.addingLeaves) return;
           props.addLeaves(values);
         }}
       >
         {({ values }) => (
           <Form className="form-background">
+            {props.saveError && <Alert type="error" showIcon message={tNow("Opslaan is mislukt. Je invoer is behouden.")} />}
+            <fieldset disabled={props.loading || props.addingLeaves} style={{ border: 0, padding: 0, minWidth: 0 }}>
             <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <div
-                style={{
-                  height: "100%",
-                  width: "100%",
-                }}
-              >
+              <div className="rdm-rules-form">
                 <Field
                   isRequired
                   name="maximumLeaves"
-                  // label="Max leaves (in days)"
+                  // label={tNow("Maximaal verlof (dagen)")}
                   label={<FormattedMessage
                     id="app.maxleavesindays"
                     defaultMessage="Max leaves (in days)"
                   />}
-                  width={"10%"}
+                  width={"100%"}
+                  isColumn
                   component={InputComponent}
                   inlineLabel
                 // style={{
@@ -84,13 +88,14 @@ function LeadsForm(props) {
                 <Field
                   isRequired
                   name="carryForward"
-                  //label="Carry Forward(%)"
+                  //label={tNow("Meenemen (%)")}
                   label={<FormattedMessage
                     id="app.carryforward%"
                     defaultMessage="Carry Forward(%)"
                   />}
                   inlineLabel
-                  width={"10%"}
+                  width={"100%"}
+                  isColumn
                   component={InputComponent}
                 // style={{
                 //   flexBasis: "80%",
@@ -102,13 +107,14 @@ function LeadsForm(props) {
                 <Field
                   isRequired
                   name="maximumCarryForward"
-                  //label="Max Carry Forward(%)"
+                  //label={tNow("Maximaal meenemen (%)")}
                   label={<FormattedMessage
                     id="app.maxcarryforward%"
                     defaultMessage="Max Carry Forward(%)"
                   />}
                   inlineLabel
-                  width={"10%"}
+                  width={"100%"}
+                  isColumn
                   component={InputComponent}
                 // style={{
                 //   flexBasis: "80%",
@@ -120,7 +126,7 @@ function LeadsForm(props) {
 
                 {/* <FlexContainer justifyContent="space-between">
                   <div style={{ width: "50%", marginTop: "0.625em" }}>
-                    <StyledLabel>Assign To</StyledLabel>
+                    <StyledLabel>{tNow("Toewijzen aan")}</StyledLabel>
                     <Switch
                       style={{ width: "7.5em", marginLeft: "0.625em" }}
                       onChange={handleChange}
@@ -134,7 +140,7 @@ function LeadsForm(props) {
                 <Spacer />
                 {/* <Field
                   name="userId"
-                  label="Sales User"
+                  label={tNow("Salesgebruiker")}
                   isRequired
                   isColumn
                   style={{
@@ -150,7 +156,7 @@ function LeadsForm(props) {
                   <Button
                     type="primary"
                     htmlType="submit"
-                    Loading={props.addingLeaves}
+                    loading={props.addingLeaves}
                   >
                     {/* Submit */}
                     <FormattedMessage
@@ -163,6 +169,7 @@ function LeadsForm(props) {
                 <Spacer />
               </div>
             </div>
+            </fieldset>
           </Form>
         )}
       </Formik>
@@ -174,6 +181,9 @@ const mapStateToProps = ({ auth, settings, team }) => ({
   userId: auth.userDetails.userId,
   addingLeaves: settings.addingLeaves,
   leaveData: settings.leaveData,
+  loading: settings.fetchingLeaveDetails,
+  loadError: settings.fetchingLeaveDetailsError,
+  saveError: settings.addingLeavesError,
 });
 
 const mapDispatchToProps = (dispatch) =>

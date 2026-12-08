@@ -1,6 +1,6 @@
 import * as types from "./SectorsActionTypes";
 import axios from "axios";
-import dayjs from "dayjs";
+import "dayjs";
 import { base_url } from "../../../Config/Auth";
 import { message } from "antd"
 
@@ -27,6 +27,13 @@ import { message } from "antd"
       })
       .catch((err) => {
         console.log(err);
+        if (err.response?.status === 401 && sessionStorage.getItem("token")) {
+          dispatch({
+            type: types.GET_SECTORS_SUCCESS,
+            payload: [],
+          });
+          return;
+        }
         dispatch({
           type: types.GET_SECTORS_FAILURE,
           payload: err,
@@ -127,4 +134,3 @@ export const addSectors = (sectors, cb) => (dispatch) => {
         });
       });
   };
-  

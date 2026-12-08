@@ -1,4 +1,4 @@
-import React, { Component, useEffect, useState,useMemo, lazy } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import dayjs from "dayjs";
@@ -9,8 +9,9 @@ import Highlighter from 'react-highlight-words';
 import { getAllSalesList } from "../../../Opportunity/OpportunityAction";
 import PartnerDetailView from "./PartnerDetailView";
 import { StyledTable, StyledPopconfirm } from "../../../../Components/UI/Antd";
-import { Button, Empty,  Tooltip,Input } from "antd";
-import { MultiAvatar,SubTitle } from "../../../../Components/UI/Elements";
+import { Button, Tooltip, Input } from "antd";
+import MultiAvatar from "../../../../Components/UI/Elements/MultiAvatar.jsx";
+import SubTitle from "../../../../Components/UI/Elements/SubTitle.jsx";
 import {getContactPartnerListByUserId,deleteContactData} from "../../ContactAction";
 
 
@@ -20,7 +21,7 @@ import ReactPartnerSpeechModal from "../../../Opportunity/Child/OpportunityDetai
 import {
   handlePartnerReactSpeechModal
 } from "../../../Partner/PartnerAction";
-import { DeleteOutlined, FilterOutlined, PhoneOutlined } from "@ant-design/icons";
+import { DeleteOutlined } from "@ant-design/icons";
 import SearchIcon from '@mui/icons-material/Search';
 import MicIcon from '@mui/icons-material/Mic';
 function ContactTable(props) {
@@ -53,12 +54,12 @@ function ContactTable(props) {
             onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
             style={{ width: 240, marginBottom: 8, display: "block" }}
           />
-          
+
             <Button
               type="primary"
               onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
               // icon={<SearchOutlined />}
-          
+
               size="small"
               style={{ width: 90 }}
             >
@@ -96,7 +97,7 @@ function ContactTable(props) {
                                           defaultMessage="Filter"
                                         />
             </Button>
-          
+
         </div>
       ),
       filterIcon: (filtered) => (
@@ -285,7 +286,7 @@ function ContactTable(props) {
       dataIndex: "department",
       // dataIndex:"secor",
       filters: sectorNameOption,
-      
+
 
        onFilter: (value, record) => {
          return record.sector === value;
@@ -318,7 +319,7 @@ function ContactTable(props) {
       width: "8%",
 
       filters:ownerlistType,
-      
+
       onFilter: (value, record) => {
         return record.fullName === value;
       },
@@ -348,14 +349,14 @@ function ContactTable(props) {
           <Tooltip
           title="Voice to Text">
 
-        <span                       
+        <span
                   onClick={()=>handlePartnerReactSpeechModal(true)}
                >
                   {/* <FontAwesomeIcon
                    icon={solid("microphone")}/> */}
                    <MicIcon
                 style={{ cursor: "pointer",fontSize:"17px" }} />
-                  
+
                   </span>
           </Tooltip>
         );
@@ -378,7 +379,7 @@ function ContactTable(props) {
                          )
                         }
                       >
-            
+
                       <DeleteOutlined
               sx={{
                 verticalAlign: "middle",
@@ -412,7 +413,7 @@ function ContactTable(props) {
                     //             </Tooltip>
                   },
                 },
-   
+
 
      ];
 
@@ -437,16 +438,16 @@ function ContactTable(props) {
         scroll={{ y: tableHeight }}
         // pagination={false}
         // scroll={{ y: tableHeight }}
-       
+
         pagination={false}
         expandedRowRender={(record) => {
           return (
             <>
               <div>
-                <i class="fa fa-map-marker" aria-hidden="true"></i>
+                <i className="fa fa-map-marker" aria-hidden="true"></i>
                 &nbsp;&nbsp;&nbsp;
                 {record.address1 || ""} &nbsp;
-                {record.city || ""} 
+                {record.city || ""}
                 {record.state || ""} &nbsp;
                 {record.country || ""} &nbsp;
                 {record.postalCode || ""}&nbsp;
@@ -461,7 +462,7 @@ function ContactTable(props) {
           handlePartnerReactSpeechModal={handlePartnerReactSpeechModal}
           addPartnerSpeechModal={addPartnerSpeechModal}
           />
-      
+
     </>
   );
 }

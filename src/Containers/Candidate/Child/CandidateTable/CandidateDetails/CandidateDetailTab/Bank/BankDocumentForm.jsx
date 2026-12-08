@@ -1,9 +1,10 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button, Switch } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import { Spacer, StyledLabel } from "../../../../../../../Components/UI/Elements";
+import { Formik, Form, FastField } from "formik";
+import Spacer from "../../../../../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { InputComponent } from "../../../../../../../Components/Forms/Formik/InputComponent";
 import * as Yup from "yup";
 import { FlexContainer } from "../../../../../../../Components/UI/Layout";
@@ -64,7 +65,7 @@ class BankDocumentForm extends Component {
               <div
                 style={{
                   width: "100%",
-                  
+
                 }}
               >
                  <FlexContainer justifyContent="space-between">
@@ -80,12 +81,12 @@ class BankDocumentForm extends Component {
                     }
                     isColumn
                     width={"100%"}
-                    
+
                     component={InputComponent}
                     inlineLabel
                     />
                 </div>
-                
+
                 <div style={{ width: "47%" }}>
                   <FastField
                     name="accountNo"
@@ -123,7 +124,7 @@ class BankDocumentForm extends Component {
                       inlineLabel
                     />
                   </div>
-                  
+
                   <div style={{ width: "47%" }}>
                     <FastField
                       name="branchName"
@@ -163,9 +164,9 @@ class BankDocumentForm extends Component {
                     />
                 </div>
                 <Spacer style={{marginTop:"1.5em"}}/>
-                
+
                 <div style={{width:"47%"}}>
-                <FlexContainer justifyContent="space-between"> 
+                <FlexContainer justifyContent="space-between">
                 <StyledLabel>
                   {/* Default Bank? */}
                   <FormattedMessage
@@ -174,7 +175,7 @@ class BankDocumentForm extends Component {
                       />
                   </StyledLabel>
                 <Switch
-                 
+
                   checked={this.state.defaultBank}
                   onChange={this.handleDefaultbank}
                   checkedChildren={<FormattedMessage

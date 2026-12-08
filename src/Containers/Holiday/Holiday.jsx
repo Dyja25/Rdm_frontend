@@ -1,12 +1,12 @@
-import React, { Component, lazy, Suspense } from "react";
+import { Component, lazy } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { BundleLoader } from "../../Components/Placeholder";
-import { MainWrapper, FlexContainer } from "../../Components/UI/Layout";
-import HolidayHeader from "./Child/HolidayHeader";
+import "../../Components/Placeholder";
+import "../../Components/UI/Layout";
+import "./Child/HolidayHeader";
 import { handleHolidayModal } from "./HolidayAction";
 // import HolidayTable from "./Child/HolidayTable";
-import HolidayForm from "./Child/HolidayForm";
+import "./Child/HolidayForm";
 // import HolidayDetailLeft from "./Child/HolidayDetailLeft";
 // import LeaveHeader from "./Child/LeaveHeader";
 // const LeaveDetailLeft = lazy(() => import("./Child/LeaveDetailLeft"));

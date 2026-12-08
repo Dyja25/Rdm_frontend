@@ -1,6 +1,6 @@
-import React, { Component, useMemo } from "react";
+import { Component } from "react";
 import styled from "styled-components";
-import { TextInput } from "../../../../Components/UI/Elements";
+import TextInput from "../../../../Components/UI/Elements/TextInput.jsx";
 import ViewEditCard from "../../../../Components/UI/Elements/ViewEditCard";
 import CountryStatusToggle from "./CountryStatusToggle";
 import { FlexContainer } from "../../../../Components/UI/Layout";
@@ -10,7 +10,7 @@ class SingleCountry extends Component {
     super(props);
     this.state = {
       countryName: "",
-      
+
     };
   }
   render() {
@@ -29,7 +29,7 @@ class SingleCountry extends Component {
               <div>
                <FlexContainer justifyContent="space-evenly">
                   <div style={{width:"50%"}}>
-                    
+
                   <CountryName style={{ flexBasis: "90%" }}>
                   {/* <input
                 type="checkbox"
@@ -47,9 +47,9 @@ class SingleCountry extends Component {
                       mandatoryInd={mandatoryInd}
                       countryName={countryName}
                       countryId={countryId}
-                    />  
+                    />
                     </div>
-                  
+
                 </FlexContainer>
               </div>
             ) : (
@@ -60,7 +60,7 @@ class SingleCountry extends Component {
                   onChange={handleChange}
                   style={{ width: "60%" }}
                 />
-               
+
               </FlexContainer>
             )
           }

@@ -1,16 +1,17 @@
-import React, { lazy, Suspense } from "react";
+import { Suspense } from "react";
 import { FormattedMessage } from "react-intl";
 import { StyledModal } from "../../../Components/UI/Antd";
 import { BundleLoader } from "../../../Components/Placeholder";
 import UpdateTaskForm from "./UpdateTaskForm.jsx";
 
+import { tNow } from "../../../Language/useT";
 const UpdateTaskModal = (props) => {
     //   console.log(props.leadsId);
     const { updateTaskModal, handleUpdateTaskModal, ...formProps } = props;
     return (
       <>
         <StyledModal
-          // title="Update Task"
+          // title={tNow("Taak bijwerken")}
           title={<FormattedMessage
             id="app.updatetask"
             defaultMessage="Update Task"

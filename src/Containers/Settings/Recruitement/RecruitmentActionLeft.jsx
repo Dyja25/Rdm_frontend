@@ -1,4 +1,4 @@
-import React from "react";
+import "react";
 import { FlexContainer } from "../../../Components/UI/Layout";
 import RecruitmentProfileCard from "./Child/RecruitmentCard/RecruitmentProfileCard";
 

@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import { Component } from 'react';
 import PlacesAutocomplete, { geocodeByAddress, getLatLng } from 'react-places-autocomplete';
 import styled from 'styled-components';
 
@@ -95,7 +95,7 @@ class GooglePlace extends Component {
                                         ? { cursor: 'pointer' }
                                         : { cursor: 'pointer' };
                                     return (
-                                        <div {...getSuggestionItemProps(suggestion, { className, style })}>
+                                        <div key={suggestion.placeId || suggestion.description} {...getSuggestionItemProps(suggestion, { className, style })}>
                                             <StyledSuggestion>{suggestion.description}</StyledSuggestion>
                                         </div>
                                     )

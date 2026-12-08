@@ -1,4 +1,4 @@
-import React from 'react'
+import 'react';
 import FWLogo1 from "../../assets/Images/stw-logo_page_1.png";
 
 const BundleLoader = () => {

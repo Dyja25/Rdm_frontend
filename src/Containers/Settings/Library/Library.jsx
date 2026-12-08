@@ -1,9 +1,8 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Divider, message,Input } from "antd";
-import { MainWrapper, FlexContainer } from "../../../Components/UI/Layout";
-import { TextInput, Title } from "../../../Components/UI/Elements";
+import { Alert, Button, Empty, message, Input } from "antd";
+import "../../../Components/UI/Elements/Title.jsx";
 import SingleLibrary from "./SingleLibrary";
 import {
   getLibrarys,
@@ -13,9 +12,10 @@ import {
   updateLibrarys,
   searchLibraryName,
 } from "./LibraryAction";
-import axios from "axios";
-import { base_url } from "../../../Config/Auth";
+import "axios";
+import "../../../Config/Auth";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../Language/useT";
 const { Search } = Input;
 class Library extends Component {
   constructor(props) {
@@ -44,7 +44,7 @@ class Library extends Component {
     // console.log(e.target.value)
     // this.setState({ text: e.target.value });
     this.setState({ currentData: e.target.value })
-   
+
   };
   toggleInput = () =>
     this.setState((prevState) => ({
@@ -53,37 +53,29 @@ class Library extends Component {
   handleChange = ({ target: { name, value } }) =>
     this.setState({ [name]: value });
   handleAddLibrary = () => {
-    const { addLibrarys, librarys } = this.props;
-    const { name,editInd, addingLibrarys, isTextInputOpen } = this.state;
-    let library = { name,editInd,userId: this.props.userId, orgId: this.props.organizationId};
-
-    let exist =
-    librarys &&
-    librarys.some((element) => element.name == name);
-
-    // if (exist) {
-    //   message.error(
-    //     "Can't create as another library type exists with same name!"
-    //   );
-    // } else {
-    //   addLibrarys(library, () => console.log("add library callback"));
-    // }
-    addLibrarys(library, () => console.log("add library callback"));
-
-    this.setState({
-      name: "",
-      singleLibrary: "",
-      isTextInputOpen: false,
-      editInd:true,
+    if (this.props.addingLibrarys) return;
+    const name = this.state.name.trim();
+    if (!name) { message.error('Vul een vaardigheid in.'); return; }
+    if (this.props.librarys.some(item => String(item.name || '').trim().toLowerCase() === name.toLowerCase())) {
+      message.error('Deze vaardigheid bestaat al.'); return;
+    }
+    this.props.addLibrarys({ name, editInd: true, userId: this.props.userId, orgId: this.props.organizationId }, () => {
+      this.setState({ name: '', singleLibrary: '', isTextInputOpen: false });
     });
+  };
+  handleSearch = (value = this.state.currentData) => {
+    const query = String(value || '').trim();
+    if (query) this.props.searchLibraryName(query);
+    else this.handleClear();
   };
   // handleDeleteLibrary = (id) => {
   //   this.props.removeDocuments(id);
   //   this.setState({ documentTypeName: "", singleDocument: "" });
   // };
-  handleUpdateLibrary = (name,definationId, cb) => {
-    this.props.updateLibrarys(name,definationId,  cb);
-    this.setState({ name: "", singleLibrary: "" });
+  handleUpdateLibrary = (definationId, name, cb) => {
+    if (this.props.updatingLibrarys) return;
+    if (!String(name || '').trim()) { message.error('Vul een vaardigheid in.'); return; }
+    this.props.updateLibrarys(definationId, name.trim(), () => { this.setState({ singleLibrary: '' }); cb?.(); });
    // let library = { name,userId: this.props.userId, orgId: this.props.organizationId};
   };
   // getLinkedDocuments = () => {
@@ -121,172 +113,38 @@ class Library extends Component {
       singleLibrary,
       linkedLibrarys,
     } = this.state;
-    if (fetchingLibrarys) return <p>Loading ...</p>;
-    if (fetchingLibrarysError) return <p>Error ...</p>;
+    if (fetchingLibrarys) return <p>{tNow("Laden…")}</p>;
+    if (fetchingLibrarysError) return <Alert type="error" showIcon message={tNow("De bibliotheek kon niet worden geladen.")} action={<Button onClick={this.handleClear}>{tNow("Opnieuw proberen")}</Button>} />;
     return (
-      <>
-        <FlexContainer flexWrap="nowrap">
-          <MainWrapper
-            style={{
-              flexBasis: "100%",
-              // height: "30.625em",
-              overflow: "auto",
-              color: "#FFFAFA",
-            }}
-          >
-
-             <div style={ {width: "18vw",display:"flex"}} >
-          <Search
-            placeholder="Search by Name"
-            // width={"100%"}
-            // onSearch={(value) => {
-            //   props.inputCandidateDataSearch(value);
-            //   props.setCurrentData(value);
-
-            // }}
-             onChange={(e) => this.handleSearchChange(e)}
-            // onSearch={value => console.log(value)}
-             value={this.state.currentData}
-            enterButton
-          />
-           <Button
-          type={this.props.currentData ? "primary" : "danger"}
-          onClick={() => {
-            this.props.searchLibraryName(this.state.currentData);
-
-          }}
-        >
-          {/* Submit */}
-          <FormattedMessage
-                                        id="app.submit"
-                                        defaultMessage="Submit"
-                                      />
-        </Button>
-        &nbsp;
-        <Button
-          type={this.props.currentData ? "primary" : "danger"}
-          onClick={() => {
-            this.handleClear();
-          }}
-        >
-          {/* Clear */}
-           <FormattedMessage
-                                        id="app.clear"
-                                        defaultMessage="Clear"
-                                      />
-        </Button>
+      <section className="rdm-compact-panel rdm-skill-catalog">
+        <div className="rdm-compact-toolbar">
+          <Search aria-label={tNow("Vaardigheden zoeken")} placeholder={tNow("Zoek op naam")}
+            value={this.state.currentData} onChange={this.handleSearchChange}
+            onSearch={this.handleSearch} allowClear enterButton />
+          <Button type="primary" onClick={this.toggleInput} disabled={isTextInputOpen}>
+            <FormattedMessage id="app.addSkill" defaultMessage="Add skill" />
+          </Button>
         </div>
-            <FlexContainer flexDirection="column">
-             
-              <MainWrapper style={{ height: "30em", marginTop: "0.625em" }}>
-                {librarys.length &&
-                  librarys.map((library, i) => (
-                    <SingleLibrary
-                      key={i}
-                      value={singleLibrary}
-             s         data="singleLibrary"
-                      library={library}
-                      linkedLibrarys={linkedLibrarys}
-                      updatingLibrarys={updatingLibrarys}
-                      handleChange={this.handleChange}
-                      handleUpdateLibrary={this.handleUpdateLibrary}
-                      // handleDeleteDocument={this.handleDeleteDocument}
-                      handleClear={this.handleClear}
-                      handleSearchChange={this.handleSearchChange}
-                      currentData={this.state.currentData}
-                      setCurrentData={this.setCurrentData}
-                    />
-                   ))} 
-              </MainWrapper>
-            </FlexContainer>
-            {isTextInputOpen ? (
-              <FlexContainer
-                alignItems="center"
-                style={{ marginLeft: "0.3125em", marginTop: "0.3125em" }}
-              >
-                <br />
-                <br />
-                <TextInput
-                  placeholder="Add Type"
-                  name="name"
-                  value={name}
-                  onChange={this.handleChange}
-                  width="61%"
-                  style={{ marginRight: "0.125em", color:"black" }}
-                />
-                &nbsp;
-                <Button
-                  type="primary"
-                  htmlType="submit"
-                  disabled={!name}
-                  Loading={addingLibrarys}
-                  onClick={this.handleAddLibrary}
-                  style={{ marginRight: "0.125em" }}
-                >
-                  {/* Save */}
-                    <FormattedMessage
-                                                          id="app.save"
-                                                          defaultMessage="Save"
-                                                        />
-                </Button>
-                &nbsp;
-                <Button type="primary" ghost onClick={this.toggleInput}>
-                  {/* Cancel */}
-                  <FormattedMessage
-                                                          id="app.cancel"
-                                                          defaultMessage="Cancel"
-                                                        />
-                </Button>
-              </FlexContainer>
-            ) : (
-              <>
-                <br />
-                <FlexContainer justifyContent="flex-end">
-                  <Button
-                    type="primary"
-                    ghost
-                    htmlType="button"
-                    Loading={addingLibrarys}
-                    onClick={this.toggleInput}
-                  >
-                    {/* Add Skill */}
-                    <FormattedMessage
-                                    id="app.addSkill"
-                                      defaultMessage=" Add Skill"
-                                                          />
-                  </Button>
-                </FlexContainer>
-              </>
-            )}
-          </MainWrapper>
-          <MainWrapper>
-            <FlexContainer
-              style={{
-                border: "0.0625em solid #eee",
-                width: "86%",
-                padding: "1.6rem",
-                marginRight: 70,
-                overflowX:"hidden"
-              }}
-            >
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                Here is a list of sample sources, it will help attribute
-                opportunities to their sources thereby identifying the effective
-                channels and further allocating resources accordingly.
-              </p>
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                Korero allows you to change the sources as per your
-                organization's requirements.
-              </p>
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                The only exception is if an opportunity is associated with a
-                source then it cannot be deleted from the list till no
-                opportunity exists in that source.
-              </p>
-            </FlexContainer>
-          </MainWrapper>
-        </FlexContainer>
-      </>
+        {isTextInputOpen && (
+          <form className="rdm-compact-toolbar rdm-skill-entry" onSubmit={event => { event.preventDefault(); this.handleAddLibrary(); }}>
+            <Input aria-label={tNow("Nieuwe vaardigheid")} placeholder={tNow("Nieuwe vaardigheid")}
+              name="name" value={name} onChange={this.handleChange} autoFocus />
+            <Button onClick={this.toggleInput}>{tNow("Annuleren")}</Button>
+            <Button type="primary" htmlType="submit" disabled={!name.trim()} loading={addingLibrarys}>{tNow("Opslaan")}</Button>
+          </form>
+        )}
+        {this.props.fetchingLibrarySearchDataError && <Alert type="error" showIcon message={tNow("Zoeken is mislukt. De eerder geladen lijst staat hieronder.")} />}
+        {this.props.addingLibrarysError && <Alert type="error" showIcon message={tNow("Opslaan mislukt. Je invoer is behouden.")} />}
+        {this.props.updatingLibrarysError && <Alert type="error" showIcon message={tNow("Wijzigen mislukt. Probeer opnieuw.")} />}
+        <div className="rdm-skill-results">
+          {librarys.length ? librarys.map(skill => (
+            <SingleLibrary key={skill.definationId || skill.name} value={singleLibrary}
+              data="singleLibrary" library={skill} linkedLibrarys={linkedLibrarys}
+              updatingLibrarys={updatingLibrarys} handleChange={this.handleChange}
+              handleUpdateLibrary={this.handleUpdateLibrary} />
+          )) : <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={tNow(this.state.currentData ? "Geen vaardigheden gevonden" : "Nog geen vaardigheden")} />}
+        </div>
+      </section>
     );
   }
 }
@@ -302,6 +160,7 @@ const mapStateToProps = ({ librarys,auth }) => ({
      updatingLibrarysError: librarys.updatingLibrarysError,
   fetchingLibrarys: librarys.fetchingLibrarys,
   fetchingLibrarysError: librarys.fetchingLibrarysError,
+  fetchingLibrarySearchDataError: librarys.fetchingLibrarySearchDataError,
   userId: auth.userDetails.userId,
   organizationId: auth.userDetails.organizationId,
   orgId: auth.userDetails.organizationId,
@@ -309,7 +168,7 @@ const mapStateToProps = ({ librarys,auth }) => ({
 const mapDispatchToProps = (dispatch) =>
   bindActionCreators(
     {
-      getLibrarys, 
+      getLibrarys,
       getSkillsRecords,
       addLibrarys,
       // removeLibrarys,

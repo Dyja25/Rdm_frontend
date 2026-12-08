@@ -1,7 +1,8 @@
-import React, {useEffect} from "react";
+import React from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { JumpStartBox, Spacer } from "../../../../Components/UI/Elements";
+import JumpStartBox from "../../../../Components/UI/Elements/JumpStartBox.jsx";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
 import { FlexContainer } from "../../../../Components/UI/Layout";
 import {getDateWiseList} from "../../DashboardAction";
 import { FormattedMessage } from "react-intl";
@@ -25,26 +26,27 @@ componentDidMount() {
   const { getDateWiseList, recruiterId, startDate, endDate } = this.props;
   getDateWiseList(recruiterId,  startDate, endDate);
 }
-componentWillReceiveProps(nextProps) {
+componentDidUpdate(previousProps) {
+  const nextProps = this.props;
   if (
-    this.props.startDate !== nextProps.startDate ||
-    this.props.endDate !== nextProps.endDate
+    previousProps.startDate !== nextProps.startDate ||
+    previousProps.endDate !== nextProps.endDate
   ) {
     const { getDateWiseList, recruiterId, startDate, endDate } = nextProps;
     getDateWiseList(recruiterId, startDate, endDate);
   }
 }
 
-//   useEffect(() => { 
+//   useEffect(() => {
 //    props.getDateWiseList(props.recruiterId,props.startDate, props.endDate);
 // }, [props.startDate, props.endDate, props.type]);
-  
+
 render() {
   const { showDatelist, fetchingDatewiseReport } = this.props;
   return(
       <FlexContainer flexDirection="column" style={{ width: "100%"}}>
         <FlexContainer style={{ width: "100%"}}>
-        
+
           <JumpStartBox
             noProgress
             // title="Requirements"
@@ -57,7 +59,7 @@ render() {
             value={this.props.showDatelist.openRequirement}
             isLoading={this.props.fetchingDatewiseReport}
           />
-       
+
           <JumpStartBox
             noProgress
             // title="Positions "
@@ -88,7 +90,7 @@ render() {
             bgColor="linear-gradient(269.97deg, #FFFFFF 0.02%, #000000 0.03%)"
             value={this.props.showDatelist.selectted}
             isLoading={this.props.fetchingDatewiseReport}
-            
+
           />
           <JumpStartBox
             noProgress
@@ -98,12 +100,12 @@ render() {
           defaultMessage="On Boarded"
         />}
             bgColor="linear-gradient(269.97deg, #FFFFFF 0.02%, #27175a 0.03%)"
-            
+
             value={this.props.showDatelist.onboarded}
             isLoading={this.props.fetchingDatewiseReport}
-            
+
           />
-           
+
            {/* <JumpStartBox
             noProgress
             title="DashBoard6"
@@ -150,8 +152,8 @@ render() {
           <JumpStartBox noProgress title="Total Visitors" bgColor="#8791a1" />
         </FlexContainer> */}
       </FlexContainer>
-    
-  ); 
+
+  );
 }
 }
 const mapStateToProps = ({ dashboard,auth }) => ({

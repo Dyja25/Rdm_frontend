@@ -1,11 +1,11 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button, Select} from "antd";
 import { FormattedMessage } from "react-intl";
-import { Formik, Form, FastField, Field, FieldArray } from "formik";
+import { Formik, Form, FastField, Field } from "formik";
 import * as Yup from "yup";
-import { Spacer } from "../../../../Components/UI/Elements";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
 
 import SearchSelect from "../../../../Components/Forms/Formik/SearchSelect";
 
@@ -281,7 +281,7 @@ class UpdatePartnerContactForm extends Component {
                             isColumn
                             component={InputComponent}
                             inlineLabel
-                           
+
                           />
                         </div>
                       </FlexContainer>
@@ -700,7 +700,7 @@ class UpdatePartnerContactForm extends Component {
                   loading={updatePartnerContactById}
                 >
                   <FormattedMessage id="app.update" defaultMessage="Update" />
-                  {/*                     
+                  {/*
                     Create */}
                 </Button>
               </FlexContainer>
@@ -727,9 +727,9 @@ const mapStateToProps = ({ auth, partner,sector,designations }) => ({
 const mapDispatchToProps = (dispatch) =>
   bindActionCreators(
     {
-    
+
       updatePartnerContact,
-   
+
       getSectors,
       setEditPartnerContact,
       getDesignations,

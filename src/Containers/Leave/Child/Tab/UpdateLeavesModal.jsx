@@ -1,7 +1,8 @@
-import React, { lazy, Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { FormattedMessage } from "react-intl";
 import { StyledModal } from "../../../../Components/UI/Antd";
 import { BundleLoader } from "../../../../Components/Placeholder";
+import { tNow } from "../../../../Language/useT";
 const UpdateLeavesForm = lazy(() => import("./UpdateLeavesForm"));
 
 const UpdateLeavesModal = (props) => {
@@ -9,12 +10,13 @@ const UpdateLeavesModal = (props) => {
   return (
     <>
       <StyledModal
-        //title="Apply for Leaves"
+        className="rdm-crud-modal rdm-leave-modal"
+        //title={tNow("Verlof aanvragen")}
         title={<FormattedMessage
           id="app.applyforleaves"
           defaultMessage="Update Leaves"
         />}
-        width="30vw"
+        width={620}
         visible={updateLeaveModal}
         maskClosable={false}
         destroyOnClose

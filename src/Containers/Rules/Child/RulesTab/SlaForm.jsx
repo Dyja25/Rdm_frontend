@@ -1,16 +1,17 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Switch, Icon, Tooltip } from "antd";
+import { Button, Switch } from "antd";
 import { Formik, Form, Field, FastField } from "formik";
 import { InputComponent } from "../../../../Components/Forms/Formik/InputComponent";
 import { SelectComponent } from "../../../../Components/Forms/Formik/SelectComponent";
 import { FlexContainer } from "../../../../Components/UI/Layout";
-import { StyledLabel } from "../../../../Components/UI/Elements";
-import { Spacer } from "../../../../Components/UI/Elements";
+import StyledLabel from "../../../../Components/UI/Elements/StyledLabel.jsx";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
 import { getProcess } from "../../../Settings/SettingsAction";
 import { addSla, getSla } from "../../RulesAction";
 import { StyledTabs } from "../../../../Components/UI/Antd";
+import { tNow } from "../../../../Language/useT";
 // import { getRiskManagementUser } from "../../../Team/TeamAction";
 const TabPane = StyledTabs.TabPane;
 
@@ -20,16 +21,16 @@ function SlaForm(props) {
   const [lowVisible, setLowVisible] = useState(false);
 
   function handleChangeHigh(checked) {
-    debugger;
+
     setHighVisible(checked);
   }
   function handleChangMedium(checked) {
-    debugger;
+
     setMediumVisible(checked);
   }
 
   function handleChangLow(checked) {
-    debugger;
+
     setLowVisible(checked);
   }
   useEffect(() => {
@@ -131,7 +132,7 @@ function SlaForm(props) {
                     <FlexContainer justifyContent="space-between">
                       <div style={{ width: "0%" }}>
                         <StyledLabel style={{ marginLeft: "1.5625em" }}>
-                          Priority
+                          {tNow("Prioriteit")}
                         </StyledLabel>
                       </div>
                       <div
@@ -151,7 +152,7 @@ function SlaForm(props) {
                         ></div>
                         &nbsp;&nbsp;
                         <StyledLabel style={{ marginTop: "0.375em" }}>
-                          High
+                          {tNow("Hoog")}
                         </StyledLabel>
                       </div>
 
@@ -161,11 +162,11 @@ function SlaForm(props) {
                       >
                         <div style={{ width: "55%" }}>
                           <StyledLabel style={{ marginLeft: "1.5625em" }}>
-                            To Start
+                            {tNow("Te starten")}
                           </StyledLabel>
                           <Field
                             name="highPriorityMapper.startUnit"
-                            // label="To Start"
+                            // label={tNow("Te starten")}
 
                             isColumn
                             width={"100%"}
@@ -215,7 +216,7 @@ function SlaForm(props) {
                           <div style={{ width: "55%" }}>
                             <Field
                               name="highPriorityMapper.endUnit"
-                              // label="To Start"
+                              // label={tNow("Te starten")}
                               isColumn
                               width={"100%"}
                               component={InputComponent}
@@ -266,7 +267,7 @@ function SlaForm(props) {
                         ></div>
                         &nbsp;&nbsp;
                         <StyledLabel style={{ marginTop: "0.375em" }}>
-                          Medium
+                          {tNow("Middel")}
                         </StyledLabel>
                       </div>
 
@@ -277,7 +278,7 @@ function SlaForm(props) {
                         <div style={{ width: "55%" }}>
                           <Field
                             name="mediumPriorityMapper.startUnit"
-                            // label="To Start"
+                            // label={tNow("Te starten")}
                             isColumn
                             width={"100%"}
                             component={InputComponent}
@@ -328,7 +329,7 @@ function SlaForm(props) {
                           <div style={{ width: "55%" }}>
                             <Field
                               name="mediumPriorityMapper.endUnit"
-                              // label="To Start"
+                              // label={tNow("Te starten")}
                               isColumn
                               width={"100%"}
                               component={InputComponent}
@@ -379,7 +380,7 @@ function SlaForm(props) {
                         ></div>
                         &nbsp;&nbsp;
                         <StyledLabel style={{ marginTop: "0.375em" }}>
-                          Low
+                          {tNow("Laag")}
                         </StyledLabel>
                       </div>
                       <FlexContainer
@@ -389,7 +390,7 @@ function SlaForm(props) {
                         <div style={{ width: "55%" }}>
                           <Field
                             name="lowPriorityMapper.startUnit"
-                            // label="To Start"
+                            // label={tNow("Te starten")}
                             isColumn
                             width={"100%"}
                             component={InputComponent}
@@ -439,7 +440,7 @@ function SlaForm(props) {
                           <div style={{ width: "55%" }}>
                             <Field
                               name="lowPriorityMapper.endUnit"
-                              // label="To Start"
+                              // label={tNow("Te starten")}
                               isColumn
                               width={"100%"}
                               component={InputComponent}
@@ -474,7 +475,7 @@ function SlaForm(props) {
                     <Spacer />
                     <FlexContainer justifyContent="flex-end">
                       <Button type="primary" htmlType="submit">
-                        Update
+                        {tNow("Bijwerken")}
                       </Button>
                     </FlexContainer>
                   </div>

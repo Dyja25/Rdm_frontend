@@ -1,26 +1,25 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
-import { Button, Switch, Tooltip, Icon } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import {
-    Spacer,
-    StyledLabel,
-} from "../../../../../../../Components/UI/Elements";
+import { Button } from "antd";
+import { Formik, Form, Field } from "formik";
+import Spacer from "../../../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { InputComponent } from "../../../../../../../Components/Forms/Formik/InputComponent";
 import { TextareaComponent } from "../../../../../../../Components/Forms/Formik/TextareaComponent";
 import * as Yup from "yup";
 import { FlexContainer } from "../../../../../../../Components/UI/Layout";
-import DragableUpload from "../../../../../../../Components/Forms/Formik/DragableUpload";
-import { SelectComponent } from "../../../../../../../Components/Forms/Formik/SelectComponent";
+import "../../../../../../../Components/Forms/Formik/DragableUpload";
+import "../../../../../../../Components/Forms/Formik/SelectComponent";
 import { DatePicker } from "../../../../../../../Components/Forms/Formik/DatePicker";
-import ButtonGroup from "antd/lib/button/button-group";
+import "antd/lib/button/button-group";
 // import dayjs from "dayjs";
 
 import { updateContractDetails } from "../../../../../../Profile/ProfileAction";
 import dayjs from "dayjs";
 
+import { tNow } from "../../../../../../../Language/useT";
 function onChange(date) { }
 
 const documentSchema = Yup.object().shape({
@@ -87,7 +86,7 @@ class UpdateContractForm extends Component {
                                         <div style={{ width: "47%" }}>
                                             <Field
                                                 name="previous_start_date"
-                                                //label="Start Date"
+                                                //label={tNow("Startdatum")}
                                                 label={
                                                     <FormattedMessage
                                                         id="app.startDate"
@@ -111,7 +110,7 @@ class UpdateContractForm extends Component {
                                         <div style={{ width: "47%" }}>
                                             <Field
                                                 name="previous_end_date"
-                                                // label="End Date "
+                                                // label={tNow("Einddatum")}
                                                 label={
                                                     <FormattedMessage
                                                         id="app.endDate"
@@ -155,7 +154,7 @@ class UpdateContractForm extends Component {
                                                 type="text"
                                                 isColumn
                                                 width={"100%"}
-                                                //label="Course Name"
+                                                //label={tNow("Opleiding")}
                                                 label={
                                                     <FormattedMessage
                                                         id="app.contractType"
@@ -176,7 +175,7 @@ class UpdateContractForm extends Component {
                                     <Spacer />
                                     <Field
                                         name="notes"
-                                        // label="Notes"
+                                        // label={tNow("Notities")}
                                         label={
                                             <FormattedMessage id="app.notes" defaultMessage="Notes" />
                                         }

@@ -1,18 +1,16 @@
-import React, { lazy, Suspense } from "react";
+import React, { lazy } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
-import { Tooltip,Input, Button, message } from "antd";
+import { Tooltip, Input, Button } from "antd";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import CancelIcon from "@mui/icons-material/Cancel";
 import SearchIcon from "@mui/icons-material/Search";
 
 import dayjs from "dayjs";
 import { BundleLoader } from "../../../Components/Placeholder";
 import { StyledTable, StyledPopconfirm } from "../../../Components/UI/Antd";
-import { FlexContainer, MainWrapper } from "../../../Components/UI/Layout";
+import "../../../Components/UI/Layout";
 import {
   getTaskListRangeByUserId,
   deleteTask,
@@ -22,9 +20,19 @@ import {
   setEditTask,
 } from "../TaskAction";
 import Highlighter from "react-highlight-words";
+import { TaskApprovalTag, TaskPriorityTag, TaskStatusTag, priorityRank } from "./TaskTags.jsx";
+import { tNow } from "../../../Language/useT";
+import "../../RecruitmentWorkspace/stw-workspace.css";
+
+// Approval tasks come from the backend with technical type names.
+const TASK_TYPE_LABELS = { expense: "Declaratie", mileage: "Kilometers", leave: "Verlof", email: "E-mail", call: "Gesprek", event: "Afspraak" };
+const taskTypeLabel = (value) => {
+  if (!value) return "—";
+  const known = TASK_TYPE_LABELS[String(value).toLowerCase()];
+  return tNow(known || String(value).charAt(0).toUpperCase() + String(value).slice(1));
+};
 const UpdateTaskModal=lazy(()=>import("./UpdateTaskModal.jsx"));
 
-const ButtonGroup = Button.Group;
 class TaskTable extends React.Component {
   componentDidMount() {
     const {
@@ -36,6 +44,7 @@ class TaskTable extends React.Component {
   state = {
     searchText: "",
     searchedColumn: "",
+    taskFilter: "all",
   };
 
   getColumnSearchProps = (dataIndex) => ({
@@ -60,7 +69,7 @@ class TaskTable extends React.Component {
           }
           style={{ marginBottom: 8, display: "block" }}
         />
-        
+
           <Button
             type="primary"
             onClick={() => this.handleSearch(selectedKeys, confirm, dataIndex)}
@@ -98,7 +107,7 @@ class TaskTable extends React.Component {
           >
             Filter
           </Button>
-        
+
       </div>
     ),
     filterIcon: (filtered) => (
@@ -162,478 +171,69 @@ class TaskTable extends React.Component {
 
     const columns = [
       {
-        // title: "Priority",
+        title: <FormattedMessage id="app.priority" defaultMessage="Priority" />,
         dataIndex: "priority",
-        width:"4%",
-        render: (name, item, i) => {
-          //debugger;
-          return (
-            <div>
-              {item.priority === "High" && (
-                <div
-                  style={{
-                    borderRadius: "50%",
-                    height: "2.1875em",
-                    width: "2.1875em",
-                    backgroundColor: "red",
-                  }}
-                >
-                  {/* {item.taskType === "Email" && (
-                    <span>
-                      <Tooltip title={"Email"}>
-                        <Icon
-                          type="mail"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon>
-                      </Tooltip>
-                    </span>
-                  )} */}
-                  {/* {item.taskType === "Partner Login" && (
-                    <span>
-                      <Tooltip title={"Collaboration"}>
-                        <i
-                          className={`fas fa-user-shield`}
-                          style={{
-                            // fontSize: "1.25em",
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></i>
-                        {/* <Icon
-                          type="file-done"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon> */}
-                      {/* </Tooltip>
-                    </span>
-                  )} */} 
-                  {/* {item.taskType === "LinkedIn post" && (
-                    <span>
-                      <Tooltip title={"LinkedIn post"}>
-                        <Icon
-                          type="linkedin"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon>
-                      </Tooltip>
-                    </span>
-                  )} */}
-                  {/* {item.taskType === "Ticket" && (
-                    <span>
-                      <Tooltip title={"Ticket"}>
-                        <Icon
-                          type="idcard"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon>
-                      </Tooltip>
-                    </span>
-                  )} */}
-                  {/* {item.taskType === "Documentation" && (
-                    <span>
-                      <Tooltip title={"Documentation"}>
-                        <Icon
-                          type="file"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon>
-                      </Tooltip>
-                    </span>
-                  )} */}
-                  {/* {item.taskType === "Research" && (
-                    <span>
-                      <Tooltip title={"Research"}>
-                        <Icon
-                          type="file-search"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon>
-                      </Tooltip>
-                    </span>
-                  )} */}
-                  {/* {item.taskType === "Collaborate" && (
-                    <span>
-                      <Tooltip title={"Collaborate"}>
-                        <Icon
-                          type="wechat"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon>
-                      </Tooltip>
-                    </span>
-                  )} */}
-                  {/* {item.type === "Call" && (
-                    <span>
-                      <Tooltip title={"Call"}>
-                        <Icon
-                          type="phone"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon>
-                      </Tooltip>
-                    </span>*/}
-                  
-                </div>
-              )} 
-              {item.priority === "Medium" && (
-                <div
-                  style={{
-                    borderRadius: "50%",
-                    height: "2.1875em",
-                    width: "2.1875em",
-                    backgroundColor: "orange",
-                  }}
-                >
-                  {/* {item.taskType === "Partner Login" && (
-                    <span>
-                      <Tooltip title={"Collaboration"}>
-                        <i
-                          className={`fas fa-user-shield`}
-                          style={{
-                            // fontSize: "1.25em",
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></i> */}
-                        {/* <Icon
-                          type="file-done"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon> */}
-                      {/* </Tooltip>
-                    </span>
-                  )}
-                  {item.taskType === "Email" && (
-                    <span>
-                      <Tooltip title={"Email"}>
-                        <Icon
-                          type="mail"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon>
-                      </Tooltip>
-                    </span>
-                  )} */}
-                  {/* {item.taskType === "LinkedIn post" && (
-                    <span>
-                      <Tooltip title={"LinkedIn post"}>
-                        <Icon
-                          type="linkedin"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon>
-                      </Tooltip>
-                    </span>
-                  )}
-                  {item.taskType === "Ticket" && (
-                    <span>
-                      <Tooltip title={"Ticket"}>
-                        <Icon
-                          type="idcard"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon>
-                      </Tooltip>
-                    </span>
-                  )}
-                  {item.taskType === "Documentation" && (
-                    <span>
-                      <Tooltip title={"Documentation"}>
-                        <Icon
-                          type="file"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon>
-                      </Tooltip>
-                    </span>
-                  )}
-                  {item.taskType === "Research" && (
-                    <span>
-                      <Tooltip title={"Research"}>
-                        <Icon
-                          type="file-search"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon>
-                      </Tooltip>
-                    </span>
-                  )}
-                  {item.taskType === "Collaborate" && (
-                    <span>
-                      <Tooltip title={"Collaborate"}>
-                        <Icon
-                          type="wechat"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon>
-                      </Tooltip>
-                    </span>
-                  )}
-                  {item.type === "Call" && (
-                    <span>
-                      <Tooltip title={"Call"}>
-                        <Icon
-                          type="phone"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon>
-                      </Tooltip>
-                    </span>
-                  )} */}
-
-                  {/* <Icon type="mail" style={{ color: "whiteSmoke", margin: "0.625em" }} /> */}
-                </div>
-              )}
-              {item.priority === "Low" && (
-                <div
-                  style={{
-                    borderRadius: "50%",
-                    height: "2.1875em",
-                    width: "2.1875em",
-                    backgroundColor: "teal",
-                  }}
-                >
-                  {/* {item.taskType === "Partner Login" && (
-                    <span>
-                      <Tooltip title={"Collaboration"}>
-                        <i
-                          className={`fas fa-user-shield`}
-                          style={{
-                            // fontSize: "1.25em",
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></i>
-                        {/* <Icon
-                          type="file-done"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon> */}
-                      {/* </Tooltip>
-                    </span>
-                  )} */}
-                  {/* {item.taskType === "Email" && (
-                    <span>
-                      <Tooltip title={"Email"}>
-                        <Icon
-                          type="mail"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon>
-                      </Tooltip>
-                    </span>
-                  )}
-                  {item.taskType === "LinkedIn post" && (
-                    <span>
-                      <Tooltip title={"LinkedIn post"}>
-                        <Icon
-                          type="linkedin"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon>
-                      </Tooltip>
-                    </span>
-                  )}
-                  {item.taskType === "Ticket" && (
-                    <span>
-                      <Tooltip title={"Ticket"}>
-                        <Icon
-                          type="idcard"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon>
-                      </Tooltip>
-                    </span>
-                  )}
-                  {item.taskType === "Documentation" && (
-                    <span>
-                      <Tooltip title={"Documentation"}>
-                        <Icon
-                          type="file"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon>
-                      </Tooltip>
-                    </span>
-                  )} */}
-                  {/* {item.taskType === "Research" && (
-                    <span>
-                      <Tooltip title={"Research"}>
-                        <Icon
-                          type="file-search"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon>
-                      </Tooltip>
-                    </span>
-                  )}
-                  {item.taskType === "Collaborate" && (
-                    <span>
-                      <Tooltip title={"Collaborate"}>
-                        <Icon
-                          type="wechat"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon>
-                      </Tooltip>
-                    </span>
-                  )} */}
-                  {/* {item.type === "Call" && (
-                    <span>
-                      <Tooltip title={"Call"}>
-                        <Icon
-                          type="phone"
-                          style={{
-                            cursor: "pointer",
-                            color: "whiteSmoke",
-                            margin: "0.625em",
-                          }}
-                        ></Icon>
-                      </Tooltip>
-                    </span>*/}
-                  
-                </div>  
-              )}
-            </div>
-          );
-        },
-        sorter: (a, b) =>
-          a.priority &&
-            a.priority.toLowerCase() > b.pritority &&
-            b.priority.toLowerCase()
-            ? 1
-            : -1,
+        width: 110,
+        render: (name, item) => <TaskPriorityTag value={item.priority} />,
+        sorter: (a, b) => priorityRank(a.priority) - priorityRank(b.priority),
       },
       {
-        //title: "Expense Type",
+        //title: tNow("Declaratietype"),
         title: <FormattedMessage
           id="app.type"
           defaultMessage="Type"
         />,
-        dataIndex: "taskType", 
-        width:"8%",
+        dataIndex: "taskType",
+        width: 140,
         render: (name, item, i) => {
-          return <span>{` ${item.taskType || ""}`}</span>; 
+          return <span>{taskTypeLabel(item.taskType)}</span>;
         },
       },
       {
-        // title: "Name",
+        // title: tNow("Naam"),
         title: <FormattedMessage id="app.name" defaultMessage="Name" />,
         dataIndex: "taskName",
-        width:"12%",
+        width: 200,
         ...this.getColumnSearchProps('taskName'),
         // render: (name, item, i) => {
         //   return <span>{` ${item.taskName}`}</span>;
         // },
       },
       {
-        // title: "Submitted by",
+        // title: tNow("Ingediend door"),
         title: <FormattedMessage id="app.submittedby" defaultMessage="Submitted by" />,
         dataIndex: "submittedBy",
-        width:"12%",
+        width: 170,
         ...this.getColumnSearchProps('submittedBy'),
         // render: (name, item, i) => {
         //   return <span>{` ${item.submittedBy}`}</span>;
         // },
       },
       {
-        // title: "Assigned on",
+        // title: tNow("Toegewezen op"),
         title: <FormattedMessage id="app.assignedon" defaultMessage="Assigned on" />,
         dataIndex: "assignedOn",
-        width:"10%",
+        width: 130,
         render: (name, item, i) => {
-          return <span>{` ${dayjs(item.assignedOn).format("ll")}`}</span>;
+          return <span>{` ${(item.assignedOn && dayjs(item.assignedOn).isValid() ? dayjs(item.assignedOn).format("ll") : "—")}`}</span>;
         },
       },
       {
-        // title: "Contact",
+        // title: tNow("Contactpersoon"),
         title: <FormattedMessage id="app.talent" defaultMessage="Talent" />,
         dataIndex: "candidateName",
-        width:"10%",
+        width: 170,
         ...this.getColumnSearchProps('candidateName'),
         // defaultSortOrder: "descend",
       },
       {
-        // title: "Start",
+        // title: tNow("Start"),
         title: <FormattedMessage id="app.start" defaultMessage="Start" />,
         dataIndex: "startDate",
-        width:"12%",
+        width: 170,
         defaultSortOrder: "descend",
         render: (name, item, i) => {
-          return <span>{` ${dayjs(item.startDate).format("llll")}`}</span>;
+          return <span>{` ${(item.startDate && dayjs(item.startDate).isValid() ? dayjs(item.startDate).format("llll") : "—")}`}</span>;
         },
         // sorter: (a, b) => {
         //   var startDateA = a.startDate;
@@ -642,12 +242,12 @@ class TaskTable extends React.Component {
         // },
       },
       {
-        // title: "End",
+        // title: tNow("Einde"),
         title: <FormattedMessage id="app.end" defaultMessage="End" />,
         dataIndex: "endDate",
-        width:"12%",
+        width: 170,
         render: (name, item, i) => {
-          return <span>{` ${dayjs(item.endDate).format("llll")}`}</span>;
+          return <span>{` ${(item.endDate && dayjs(item.endDate).isValid() ? dayjs(item.endDate).format("llll") : "—")}`}</span>;
         },
         onFilter: (value, record) => record.endDate.indexOf(value) === 0,
         // sorter: (a, b) => {
@@ -657,117 +257,39 @@ class TaskTable extends React.Component {
         // },
       },
       {
-        // title: "Status",
         title: <FormattedMessage id="app.status" defaultMessage="Status" />,
         dataIndex: "taskStatus",
-        width:"4%",
-        render: (name, item, i) => {
-          return (
-            <ButtonGroup>
-              {item.taskStatus === "To Start" && (
-                <StatusIcon
-                  type="To Start"
-                  iconType="fa-hourglass-start"
-                  tooltip="To Start"
-                />
-              )}
-              {item.taskStatus === "In Progress" && (
-                <StatusIcon
-                  type="In Progress"
-                  iconType="fa-hourglass-half"
-                  tooltip="In Progress"
-                />
-              )}
-              {item.taskStatus === "Completed" && (
-                <StatusIcon
-                  type="Completed"
-                  iconType="fa-hourglass"
-                  tooltip="Completed"
-                />
-              )}
-            </ButtonGroup>
-          );
-          // return <span>{` ${item.taskStatus}`}</span>;
-        },
+        width: 120,
+        render: (name, item) => <TaskStatusTag value={item.taskStatus} />,
       },
       {
         title: "",
         dataIndex: "taskName",
-        width:"10%",
-        render: (name, item, i) => {
-          return (
-            <span>
-              {item.taskStatus === "Completed" && !item.approvedInd ? (
-                <>
-                  <FlexContainer>
-                    <Button
-                      onClick={() => approveTaskByTaskId(item.taskId)}
-                      style={{ backgroundColor: "teal", color: "white" }}
-                    >
-                      {/* Approve */}
-                      <FormattedMessage id="app.approve" defaultMessage="Approve" />
-                    </Button>
-                    <Button
-                      style={{
-                        backgroundColor: "rgb(233, 79, 79)",
-                        color: "white",
-                      }}
-                      onClick={() => rejectTaskByTaskId(item.taskId)}
-                    >
-                      {/* Reject */}
-                      <FormattedMessage id="app.reject" defaultMessage="Reject" />
-                    </Button>
-                  </FlexContainer>
-                </>
-              ) : (
-                  <>
-                    {item.approvedInd === "Approved" ? (
-                    //   <Icon
-                    //     type="check-circle"
-                    //     theme="twoTone"
-                    //     twoToneColor="#52c41a"
-                    //     size={140}
-                    //     style={{ fontSize: "1.5625em" }}
-                    //   />
-                    <CheckCircleIcon
-  sx={{
-    color: "#52c41a",
-    fontSize: "1.5625em",
-  }}
-/>
-
-                    ) : item.approvedInd === "Rejected" ? (
-                    //   <Icon
-                    //     type="close-circle"
-                    //     theme="twoTone"
-                    //     twoToneColor="red"
-                    //     size={140}
-                    //     style={{ fontSize: "1.5625em" }}
-                    //   />
-                    <CancelIcon
-  sx={{
-    color: "red",
-    fontSize: "1.5625em",
-  }}
-/>
-
-                    ) : (
-                          <></>
-                        )}
-                  </>
-                )}
-            </span>
-          );
+        width: 180,
+        render: (name, item) => {
+          if (item.taskStatus === "Completed" && !item.approvedInd) {
+            return (
+              <div className="rdm-task-approval">
+                <Button size="small" type="primary" onClick={() => approveTaskByTaskId(item.taskId)}>
+                  <FormattedMessage id="app.approve" defaultMessage="Approve" />
+                </Button>
+                <Button size="small" danger onClick={() => rejectTaskByTaskId(item.taskId)}>
+                  <FormattedMessage id="app.reject" defaultMessage="Reject" />
+                </Button>
+              </div>
+            );
+          }
+          return <TaskApprovalTag value={item.approvedInd} />;
         },
       },
       {
         title: "",
         dataIndex: "documentId",
-        width: "2%",
+        width: 56,
         render: (name, item, i) => {
           return (
-           
-                <Tooltip title="Edit">
+
+                <Tooltip title={tNow("Wijzigen")}>
                 {/* <Icon
                     type="edit"
                     style={{ cursor: "pointer", fontSize: "12px" }}
@@ -784,18 +306,18 @@ class TaskTable extends React.Component {
   }}
 />
                 </Tooltip>
-           
+
           );
         },
       },
       {
         title: "",
         dataIndex: "taskId",
-        width: "2%",
+        width: 56,
         render: (name, item, i) => {
           return (
             <StyledPopconfirm
-              // title="Do you want to delete?"
+              // title={tNow("Wil je dit verwijderen?")}
               title={<FormattedMessage id="app.doyouwanttodelete" defaultMessage="Do you want to delete?" />}
               onConfirm={() => deleteTask(item.taskId, employeeId)}
             >
@@ -815,14 +337,43 @@ class TaskTable extends React.Component {
     }
     const tab = document.querySelector(".ant-layout-sider-children");
     const tableHeight = tab && tab.offsetHeight * 0.75;
+    // Key figures and quick filters (design: kerncijfers + filterchips).
+    const tasks = Array.isArray(taskListRangeByUserId) ? taskListRangeByUserId : [];
+    const today = dayjs().startOf("day");
+    const isDone = (item) => /complete|done|afgerond/i.test(String(item.taskStatus || "")) || item.approvedInd === true;
+    const dueDay = (item) => (item.endDate ? dayjs(item.endDate).startOf("day") : null);
+    const filters = {
+      all: () => true,
+      open: (item) => !isDone(item),
+      today: (item) => !isDone(item) && dueDay(item)?.isSame(today),
+      late: (item) => !isDone(item) && dueDay(item)?.isBefore(today),
+      done: isDone,
+    };
+    const count = (key) => tasks.filter(filters[key]).length;
+    const visibleTasks = tasks.filter(filters[this.state.taskFilter] || filters.all);
+    const chips = [["all", "Alles"], ["open", "Open"], ["today", "Vandaag"], ["late", "Te laat"], ["done", "Afgerond"]];
     return (
       <>
+        <section className="rw-workbench-strip stw-task-kpis">
+          <div><span>{tNow("Open")}</span><strong>{count("open")}</strong><small>{tNow("nog te doen")}</small></div>
+          <div><span>{tNow("Vandaag")}</span><strong>{count("today")}</strong><small>{tNow("deadline vandaag")}</small></div>
+          <div><span>{tNow("Te laat")}</span><strong>{count("late")}</strong><small>{tNow("deadline verstreken")}</small></div>
+          <div><span>{tNow("Afgerond")}</span><strong>{count("done")}</strong><small>{tNow("klaar of goedgekeurd")}</small></div>
+        </section>
+        <p className="rdm-form-intro">{tNow("Deze lijst bevat ook goedkeuringsverzoeken voor verlof en declaraties. Goedkeuren of afwijzen wijzigt bij zulke taken ook de status van de gekoppelde aanvraag.")}</p>
+        <div className="stw-chips" role="group" aria-label={tNow("Snelfilters")} style={{ marginBottom: 12 }}>
+          {chips.map(([key, label]) => (
+            <button key={key} type="button" className={this.state.taskFilter === key ? "stw-chip active" : "stw-chip"} aria-pressed={this.state.taskFilter === key} onClick={() => this.setState({ taskFilter: key })}>
+              {tNow(label)} ({count(key)})
+            </button>
+          ))}
+        </div>
         <div>
           <StyledTable
             columns={columns}
-            dataSource={taskListRangeByUserId}
+            dataSource={visibleTasks}
             pagination={false}
-            scroll={{ y: tableHeight }}
+            scroll={{ x: 1520, y: tableHeight }}
             // pagination={{
             //   defaultPageSize: 5,
             //   // showSizeChanger: true,
@@ -834,14 +385,14 @@ class TaskTable extends React.Component {
                   <p>{record.taskDescription || ""}</p>
                 </>
               );
-            }} 
+            }}
           />
            <UpdateTaskModal
           updateTaskModal={updateTaskModal}
           handleUpdateTaskModal={handleUpdateTaskModal}
         />
           </div>
-         
+
       </>
     );
   }
@@ -866,40 +417,15 @@ const mapDispatchToProps = (dispatch) =>
     dispatch
   );
 
-export default 
+export default
   connect(mapStateToProps, mapDispatchToProps)(TaskTable)
 ;
 
-function StatusIcon({ type, iconType, tooltip, status, size, onClick, role }) {
-  const start = type;
-  console.log(start);
-  //////debugger;
-  if (status === type) {
-    size = "1.875em";
-  } else {
-    size = "1em";
-  }
-  return (
-    <Tooltip title={tooltip}>
-      <Button
-        ghost={status !== type}
-        style={{
-          padding: "0.375em",
-          borderColor: "transparent",
-          color: status === type ? "orange" : "grey",
-        }}
-        onClick={onClick}
-      >
-        <i className={`fas ${iconType}`} style={{ fontSize: "1.375em" }}></i>
-      </Button>
-    </Tooltip>
-  );
-}
 function overdue(pendingDays) {
   //debugger;
   if (pendingDays === -1) {
     //debugger;
-    return <span style={{ color: "red", fontStyle: "italic" }}>1 Day</span>;
+    return <span style={{ color: "red", fontStyle: "italic" }}>{tNow("1 dag")}</span>;
   }
   if (pendingDays < 0) {
     //debugger;

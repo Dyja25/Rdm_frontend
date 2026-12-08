@@ -1,21 +1,13 @@
-import React, { Component,lazy } from "react";
+import { Component, lazy } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
 // import { getEmailCredentials } from "../../../../../Settings/Email/EmailAction";
-import {
-  StyledTable,
-  StyledPopconfirm,
-} from "../../../../../../../Components/UI/Antd";
+import { StyledTable } from "../../../../../../../Components/UI/Antd";
 
 import { handleCandidateUpdateEmploymentModal } from "../../../../../CandidateAction";
 
-import {
-  getCandidateEmploymentDetails,
-  setCandidateEditEmployment,
-  deleteDocument,
-  deleteCandidateEmploymentTable,
-} from "../../../../../CandidateAction";
+import { getCandidateEmploymentDetails, setCandidateEditEmployment, deleteCandidateEmploymentTable } from "../../../../../CandidateAction";
 // import EditEmailForm from "../../../../../Settings/Email/Child/EditEmailForm"
 import dayjs from "dayjs";
 import { base_url } from "../../../../../../../Config/Auth";

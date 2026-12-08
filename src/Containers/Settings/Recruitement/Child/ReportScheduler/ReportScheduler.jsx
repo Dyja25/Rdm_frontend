@@ -1,4 +1,4 @@
-import React, { Component, lazy, useEffect } from "react";
+import "react";
 import { StyledTabs } from "../../../../../Components/UI/Antd";
 import { TabsWrapper } from "../../../../../Components/UI/Layout";
 import AllCustomerForm from "./AllCustomerForm";
@@ -8,6 +8,7 @@ import ReportSchedulerForm from "./ReportSchedulerForm";
 import ReportSchedulerTable from "./ReportSchedulerTable";
 import VendorForm from "./VendorForm";
 
+import { tNow } from "../../../../../Language/useT";
 const TabPane = StyledTabs.TabPane;
 
 function SchedulerTab(props) {
@@ -34,7 +35,7 @@ function SchedulerTab(props) {
                         </div>
                     </TabPane>
                 </StyledTabs>
-                {/* <h1>Approval</h1> */}
+                {/* <h1>{tNow("Goedkeuring")}</h1> */}
             </TabsWrapper>
         </>
     );

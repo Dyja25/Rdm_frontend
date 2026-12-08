@@ -1,4 +1,4 @@
-import React, { Component, lazy, Suspense } from "react";
+import { Component, lazy, Suspense } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import {  Tooltip } from "antd";
@@ -7,7 +7,7 @@ import { FormattedMessage } from "react-intl";
 import MicIcon from '@mui/icons-material/Mic';
 import { StyledTabs } from "../../../../../Components/UI/Antd";
 import { TabsWrapper } from "../../../../../Components/UI/Layout";
-import { ActionIcon } from "../../../../../Components/Utils";
+import "../../../../../Components/Utils";
 // import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 // import { solid, regular, brands } from '@fortawesome/fontawesome-svg-core/import.macro';
 
@@ -25,8 +25,8 @@ import {
   handleCustomerReactSpeechModal
 } from "../../../CustomerAction";
 import ReactCustomerSpeechModal from "../ReactCustomerSpeechModal"
-import CommercialsForm from "./Commercials/CommercialsForm";
-import RecruitmentFileTable from "./Recruitment/Child/RecruitmentFileTable";
+import "./Commercials/CommercialsForm";
+import "./Recruitment/Child/RecruitmentFileTable";
 const LinkedDocuments=lazy(()=> import("./Document/LinkedDocuments.jsx"));
 const AddDocumentModal=lazy(()=> import("./Document/AddDocumentModal.jsx"));
 const AddCustomerContactModal=lazy(()=> import("./ContactTab/AddCustomerContactModal.jsx"));
@@ -124,7 +124,7 @@ class ContactDetailTab extends Component {
                 <>
                   <span>
                     {/* <Icon type="user" /> */}
-                    <i class="far fa-lightbulb"></i>
+                    <i className="far fa-lightbulb"></i>
                     <span style={{ marginLeft: "0.25em" }}>
                       <FormattedMessage
                         id="app.opportunity"
@@ -142,15 +142,15 @@ class ContactDetailTab extends Component {
                         />}
                       >
                          {this.props.user.opportunityCreateInd ===true && (
-                     
-                       
+
+
                           <AddIcon
                             fontSize="small"
                             onClick={() => handleCustomerOpportunityModal(true)}
                             sx={{ ml: 1, cursor: "pointer", verticalAlign: "middle" }}
                           />
-                      
-                        )} 
+
+                        )}
                       </Tooltip>
                     </>
                   )}
@@ -168,14 +168,14 @@ class ContactDetailTab extends Component {
                 <>
                   <span>
                     {/* <Icon type="user" /> */}
-                    <i class="far fa-address-card"></i>
+                    <i className="far fa-address-card"></i>
                     <span style={{ marginLeft: "0.25em" }}>
                       {/* Contacts */}
                       <FormattedMessage
                       id="app.contact"
                       defaultMessage="Contacts"
                     />
-                      
+
                       </span>
                   </span>
                   {activeKey === "2" && (
@@ -183,7 +183,7 @@ class ContactDetailTab extends Component {
                       {/* {this.props.partnerLogin === "Yes" &&
                         this.props.department === "Partner" ? null : ( */}
                       {/* <Tooltip title="Tag Existing">
-                        
+
                         <ActionIcon
                           type="link"
                           tooltipTitle="Tag Existing"
@@ -196,7 +196,7 @@ class ContactDetailTab extends Component {
                         />
                         </Tooltip> */}
                       {/* )} */}
-                      
+
                       &nbsp;
                       <Tooltip //title="Create"
                         title={<FormattedMessage
@@ -204,7 +204,7 @@ class ContactDetailTab extends Component {
                           defaultMessage="Create"
                         />}
                       >
-                      
+
                          <AddIcon
                             fontSize="small"
                             onClick={() => handleCustomerContactModal(true)}
@@ -227,7 +227,7 @@ class ContactDetailTab extends Component {
                 <>
                   <span>
                     {/* <Icon type="user" /> */}
-                    <i class="fas fa-print"></i>
+                    <i className="fas fa-print"></i>
                     <span style={{ marginLeft: "0.25em" }}>
                       <FormattedMessage
                         id="app.recruitpro"
@@ -285,7 +285,7 @@ class ContactDetailTab extends Component {
                             }}
                             size="0.875em"
                           >
-                            {/* <PieChartIcon 
+                            {/* <PieChartIcon
                             // icon={solid("chart-pie")}
                              /> */}
                           </span>
@@ -318,23 +318,23 @@ class ContactDetailTab extends Component {
             </TabPane>
             {/* <TabPane
               tab={
-                <>    
-                <FontAwesomeIcon icon={solid('file-invoice-dollar')} />            
+                <>
+                <FontAwesomeIcon icon={solid('file-invoice-dollar')} />
                   <span style={{ marginLeft: "0.25em" }}>
                    Commercials
-                  </span>                 
+                  </span>
                 </>
               }
               key="9"
             >
               <CommercialsForm/>
-            
+
             </TabPane> */}
-          
+
             <TabPane
               tab={
                 <>
-                  <i class="far fa-file-alt"></i>
+                  <i className="far fa-file-alt"></i>
                     <span style={{ marginLeft: "0.25em" }}>
                     <FormattedMessage
                       id="app.documents"
@@ -344,7 +344,7 @@ class ContactDetailTab extends Component {
                   </span>
                   {activeKey === "5" && (
                     <>
-                  
+
                        <AddIcon
                             fontSize="small"
                             onClick={() => handleDocumentUploadModal(true)}
@@ -367,13 +367,13 @@ class ContactDetailTab extends Component {
                 <>
                 <i className="fa fa-sticky-note" aria-hidden="true"></i>
                   <span style={{ marginLeft: "0.25em" }}>
-                    
-                 
+
+
                     <FormattedMessage
                       id="app.notes"
                       defaultMessage="Notes"
                     />
-                   
+
                   </span>
                 </>
               }
@@ -397,20 +397,20 @@ class ContactDetailTab extends Component {
                     &nbsp;
                     {activeKey === "6" && (
                       <>
-                      
+
                         <Tooltip title="Voice to Text">
-                      <span                       
+                      <span
                     onClick={()=>handleCustomerReactSpeechModal(true)}
                    >
                     <MicIcon/>
-        
+
                   </span>
                   </Tooltip>
                   </>
                     )}
                   </span>
-                  
-                 
+
+
                 </>
               }
               key="6"
@@ -429,7 +429,7 @@ class ContactDetailTab extends Component {
                           id="app.invoice"
                           defaultMessage="Invoice"
                         />}
-                  
+
                   </span>
                   {activeKey === "7" && (
                     <>

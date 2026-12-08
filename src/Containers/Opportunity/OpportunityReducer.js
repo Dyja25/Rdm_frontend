@@ -106,7 +106,6 @@ const initialState = {
   contactListByOpportunityId: [],
 
   fetchingClosedRequirement:false,
-  fetchingClosedRequirement:false,
   closedRequiremnt:[],
 
   linkClosedRequirement:false,
@@ -128,7 +127,7 @@ const initialState = {
 
 
 
-  deleteOpportunityData: false, 
+  deleteOpportunityData: false,
   deleteOpportunityDataError: false,
 
   fetchingAllRecruitmentPositionFilledByOppId: false,
@@ -149,7 +148,7 @@ const initialState = {
   candidateDate:false,
   candidateDateError:false,
 
-  deleteRequirementData: false, 
+  deleteRequirementData: false,
   deleteRequirementDataError: false,
 
   //SHARE Opportunity Permission
@@ -167,7 +166,6 @@ const initialState = {
   fetchingAllRecruitmentDetailsByOppIdError: false,
   allRecruitmentDetailsByOppId: [],
 
-  addRemarksModal: false,
   addingRemark: false,
   addingRemarkError: false,
 
@@ -219,7 +217,7 @@ const initialState = {
   fetchingRecruiterError: false,
   recruiter: [],
 
-  
+
   fetchingRecruiterList: false,
   fetchingRecruiterListError: false,
   recruiterList: [],
@@ -227,7 +225,7 @@ const initialState = {
   fetchingPublishProcessForRecruit: false,
   fetchingPublishProcessForRecruitError: false,
   recruitPublishProcess:[],
- 
+
   fetchingSales:false,
   fetchingSalesError:false,
   sales:[],
@@ -239,7 +237,6 @@ const initialState = {
   addingNotesByOpportunityIdError:false,
 
   addSpeechModal:false,
-  addRequirementModal:false,
 
   reInstateToggleFordeletedOpportunity: false,
   reInstateToggleFordeletedOpportunityError: false,
@@ -249,7 +246,7 @@ const initialState = {
   fetchingRecruitToRecruiter: false,
   fetchingRecruitToRecruiterError: true,
   recruitByRecruiterId:[],
- 
+
   fetchingOpportunityRecord: false,
   fetchingOpportunityRecordError: false,
   opportunityRecord:[],
@@ -620,14 +617,14 @@ case types.GET_DELETED_OPPORTUNITY_FAILURE:
             ...state,
             addingRemark: true,
           };
-    
+
         case types.ADD_REMARK_SUCCESS:
           return {
             ...state,
             addingRemark: false,
             addRemarksModal: false,
           };
-    
+
         case types.ADD_REMARK_FAILURE:
           return {
             ...state,
@@ -646,14 +643,14 @@ case types.GET_DELETED_OPPORTUNITY_FAILURE:
               ...state,
               fetchingRemark: true,
             };
-      
+
           case types.GET_REMARK_SUCCESS:
             return {
               ...state,
               fetchingRemark: false,
               remark: action.payload,
             };
-      
+
           case types.GET_REMARK_FAILURE:
             return {
               ...state,
@@ -724,7 +721,7 @@ case types.GET_DELETED_OPPORTUNITY_FAILURE:
 
                     case types.HANDLE_CANDIDATE_DATE_MODAL:
                       return { ...state, addCandidateDateModal: action.payload };
-                
+
 
                     case types.LINK_RECRUIT_STAGE_TO_OPPORTUNITY_REQUEST:
                       return {
@@ -913,14 +910,14 @@ case types.GET_DELETED_OPPORTUNITY_FAILURE:
           ...state,
           fetchingAllRecruitmentByOppId: true,
         };
-  
+
       case types.GET_ALL_RECRUITMENT_BY_OPP_ID_SUCCESS:
         return {
           ...state,
           fetchingAllRecruitmentByOppId: false,
           allRecruitmentByOppId: action.payload,
         };
-  
+
       case types.GET_ALL_RECRUITMENT_BY_OPP_ID_FAILURE:
         return {
           ...state,
@@ -933,14 +930,14 @@ case types.GET_DELETED_OPPORTUNITY_FAILURE:
             ...state,
             fetchingAllRecruitmentPositionByOppId: true,
           };
-    
+
         case types.GET_RECRUITMENT_POSITION_BY_OPP_ID_SUCCESS:
           return {
             ...state,
             fetchingAllRecruitmentPositionByOppId: false,
             allRecruitmentPositionByOppId: action.payload,
           };
-    
+
         case types.GET_RECRUITMENT_POSITION_BY_OPP_ID_FAILURE:
           return {
             ...state,
@@ -953,20 +950,20 @@ case types.GET_DELETED_OPPORTUNITY_FAILURE:
               ...state,
               fetchingAllRecruitmentPositionFilledByOppId: true,
             };
-      
+
           case types.GET_RECRUITMENT_POSITION_FILLED_BY_OPP_ID_SUCCESS:
             return {
               ...state,
               fetchingAllRecruitmentPositionFilledByOppId: false,
               allRecruitmentPositionFilledByOppId: action.payload,
             };
-      
+
           case types.GET_RECRUITMENT_POSITION_FILLED_BY_OPP_ID_FAILURE:
             return {
               ...state,
               fetchingAllRecruitmentPositionFilledByOppIdError: true,
             };
-      
+
             case types.GET_ALL_OPPORTUNITIES_REQUEST:
               return { ...state, fetchingAllOpportunities: true };
             case types.GET_ALL_OPPORTUNITIES_SUCCESS:
@@ -987,14 +984,14 @@ case types.GET_DELETED_OPPORTUNITY_FAILURE:
                   ...state,
                   fetchingAllRecruitmentDetailsByOppId: true,
                 };
-          
+
               case types.GET_ALL_RECRUITMENT_DETAILS_BY_OPP_ID_SUCCESS:
                 return {
                   ...state,
                   fetchingAllRecruitmentDetailsByOppId: false,
                   allRecruitmentDetailsByOppId: action.payload,
                 };
-          
+
               case types.GET_ALL_RECRUITMENT_DETAILS_BY_OPP_ID_FAILURE:
                 return {
                   ...state,
@@ -1056,14 +1053,14 @@ case types.GET_DELETED_OPPORTUNITY_FAILURE:
         updatingRecruitment: false,
         updatingRecruitmentError: true,
       };
-          
+
       case types.HANDLE_REACT_SPEECH_MODAL:
         return { ...state, addSpeechModal: action.payload };
 
       case types.ADD_OPPORTUNITY_NOTES_REQUEST:
         return {
           ...state,
-          addingNotesByOpportunityId: true,          
+          addingNotesByOpportunityId: true,
         };
       case types.ADD_OPPORTUNITY_NOTES_SUCCESS:
         return {
@@ -1077,7 +1074,7 @@ case types.GET_DELETED_OPPORTUNITY_FAILURE:
           ...state,
           addingNotesByOpportunityId: false,
           addingNotesByOpportunityIdError: true,
-        };  
+        };
 
 
         case types.ADD_WEBSITE_REQUEST:
@@ -1086,7 +1083,7 @@ case types.GET_DELETED_OPPORTUNITY_FAILURE:
           return { ...state, addingWebsite: false,  };
         case types.ADD_WEBSITE_FAILURE:
           return { ...state, addingWebsite: false,  };
-        
+
  //reinstate
 
  case types.REINSTATE_TOGGLE_FOR_OPPORTUNITY_REQUEST:
@@ -1141,7 +1138,7 @@ case types.REINSTATE_TOGGLE_FOR_OPPORTUNITY_FAILURE:
       //   return {
       //     ...state,
       //     unpublishSummary: false,
-         
+
       //     // addTeamTransferModal: false,
       //   };
       // case types.UNPUBLISH_SUMMARY_FAILURE:
@@ -1150,7 +1147,7 @@ case types.REINSTATE_TOGGLE_FOR_OPPORTUNITY_FAILURE:
       //     unpublishSummary: false,
       //     unpublishSummaryError: true,
       //   };
-   
+
       case types.GET_RECRUIT_TO_REQUIREMENT_REQUEST:
         return {
           ...state,
@@ -1276,12 +1273,7 @@ case types.REINSTATE_TOGGLE_FOR_OPPORTUNITY_FAILURE:
                   }
                 }),
               };
-            case types.UPDATE_OPPORTUNITY_OWNERSHIP_SUCCESS:
-              return {
-                ...state,
-                updatingOpportunityOwenership: false,
-                updatingOpportunityOwenershipError: true,
-              };
+
 
               case types.GET_ALL_RECRUITMENT_AVG_TIME_BY_OPPID_REQUEST:
                 return { ...state, fetchingAllRecruitmentAvgTimeByOppId: true };
@@ -1297,8 +1289,8 @@ case types.REINSTATE_TOGGLE_FOR_OPPORTUNITY_FAILURE:
                   fetchingAllRecruitmentAvgTimeByOppId: false,
                   fetchingAllRecruitmentAvgTimeByOppIdError: true,
                 };
-               
-            
+
+
 
                   case types.LINK_CLOSE_REQUIREMENT_REQUEST:
                     return {
@@ -1356,7 +1348,7 @@ case types.REINSTATE_TOGGLE_FOR_OPPORTUNITY_FAILURE:
             ...state,
             addingSentiment: true,
           };
-    
+
         case types.ADD_SENTIMENT_SUCCESS:
           return {
             ...state,
@@ -1365,7 +1357,7 @@ case types.REINSTATE_TOGGLE_FOR_OPPORTUNITY_FAILURE:
             addSentimentModal: false,
             addRemarksModal:true,
           };
-    
+
         case types.ADD_SENTIMENT_FAILURE:
           return {
             ...state,
@@ -1400,7 +1392,7 @@ case types.REINSTATE_TOGGLE_FOR_OPPORTUNITY_FAILURE:
               linkOpenedRequirement: false,
               linkOpenedRequirementError: true,
             };
-                
+
             case types.GET_PUBLISH_PROCESS_FOR_RECRUIT_REQUEST:
               return {
                 ...state,
@@ -1433,7 +1425,7 @@ case types.REINSTATE_TOGGLE_FOR_OPPORTUNITY_FAILURE:
                         (item) => item.profileId !== action.payload
                       ),
                     };
-              
+
                   case types.DELETE_SUBTABLE_DATA_FAILURE:
                     return {
                       ...state,

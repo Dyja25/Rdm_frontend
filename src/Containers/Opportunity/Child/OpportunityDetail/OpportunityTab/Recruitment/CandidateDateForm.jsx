@@ -1,12 +1,12 @@
-import React, { Component, useMemo } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import { Button } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import * as Yup from "yup";
-import { base_url } from "../../../../../../Config/Auth";
-import { Spacer } from "../../../../../../Components/UI/Elements";
+import { Formik, Form, Field } from "formik";
+import "yup";
+import "../../../../../../Config/Auth";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
 ;
 import {
     addCandidateDate
@@ -35,7 +35,7 @@ class CandidateDateForm extends Component {
 
   render() {
 
- 
+
 
 
 
@@ -43,9 +43,9 @@ class CandidateDateForm extends Component {
       user: { userId },
       candidateDate,
       onboardDate
-     
+
     } = this.props;
-    console.log("profile",this.props.candidateId);
+    console.log("profile",this.props.profileId);
     return (
       <>
         <Formik
@@ -53,19 +53,19 @@ class CandidateDateForm extends Component {
          onboardDate: onboardDate || dayjs(),
             onboardInd:true,
             profileId:this.props.profileId,
-            candidateId:this.props.candidateId,
-           
-           
+
+
+
 
 
           }}
-          
+
           onSubmit={(values, { resetForm }) => {
             console.log(values);
             console.log(values);
-            
 
-           
+
+
 
             //let newStartDate = dayjs(values.date).format("YYYY-MM-DD");
 
@@ -74,8 +74,8 @@ class CandidateDateForm extends Component {
                 ...values,
      onboardDate: dayjs(values.onboardDate).toISOString(),
 
-                 
-                
+
+
                 // profileId:this.props.profileId,
                 // onboardInd:true
                 // startDate: dayjs(values.startDate).toISOString(),
@@ -122,13 +122,13 @@ class CandidateDateForm extends Component {
                     }}
                   />
 
-                
-                 
-                 
-                  
-                
+
+
+
+
+
                 </div>
-               
+
               </div>
               <Spacer />
               <FlexContainer justifyContent="flex-end">
@@ -155,14 +155,14 @@ const mapStateToProps = ({ auth, opportunity, contact, customer }) => ({
     candidateDate:opportunity.candidateDate,
     // candidateRequirement:opportunity.candidateRequirement,
     // profileId:opportunity.candidateRequirement.profileId
-    
-  
+
+
 });
 
 const mapDispatchToProps = (dispatch) =>
   bindActionCreators(
     {
-     
+
         addCandidateDate
 
     },

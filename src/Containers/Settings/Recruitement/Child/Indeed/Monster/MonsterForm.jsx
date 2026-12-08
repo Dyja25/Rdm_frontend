@@ -1,17 +1,18 @@
-import React, { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Switch, Checkbox, Button, Popconfirm, message } from "antd";
+import { Button } from "antd";
 import { Formik, Form, Field } from "formik";
-import { SelectComponent } from "../../../../../../Components/Forms/Formik/SelectComponent";
+import "../../../../../../Components/Forms/Formik/SelectComponent";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
-import { StyledLabel } from "../../../../../../Components/UI/Elements";
-import { Spacer } from "../../../../../../Components/UI/Elements";
+import "../../../../../../Components/UI/Elements/StyledLabel.jsx";
+import "../../../../../../Components/UI/Elements/Spacer.jsx";
 import { InputComponent } from "../../../../../../Components/Forms/Formik/InputComponent";
 import { Input } from "antd";
 import * as Yup from "yup";
 import {addMonster,getMonster} from "../../../../SettingsAction";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../../../../Language/useT";
 const { Search } = Input;
 
 const MonsterSchema = Yup.object().shape({
@@ -50,7 +51,7 @@ function MonsterForm(props) {
             },
             props.orgId
 
-            
+
           )
         }}
       >
@@ -64,31 +65,31 @@ function MonsterForm(props) {
                 }}
               >
             <Field
-                  // label="User Name"
+                  // label={tNow("Gebruikersnaam")}
                   label={<FormattedMessage id="app.username" defaultMessage="User Name" />}
                   name="userName"
                   type="email"
-                  //   placeholder="Email"
+                  //   placeholder={tNow("E-mail")}
                   // value={values.userName}
                   component={InputComponent}
                 />
 
                 <Field
-                  // label="Password"
+                  // label={tNow("Wachtwoord")}
                    label={<FormattedMessage id="app.password" defaultMessage="Password" />}
-                
+
                   name="password"
                   type="password"
-                  //   placeholder="Email"
+                  //   placeholder={tNow("E-mail")}
                   // value={values.userName}
                   component={InputComponent}
                 />
 
                    </div>
-            
+
             </div>
             <FlexContainer justifyContent="flex-end">
-            <Button 
+            <Button
                       type="primary"
                       htmlType="submit"
                       Loading={props.addingMonster}

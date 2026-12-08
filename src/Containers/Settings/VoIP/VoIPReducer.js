@@ -1,5 +1,5 @@
 import * as types from "./VoIPActionTypes";
-import dayjs from "dayjs";
+import "dayjs";
 
 const initialState = {
   addIntegrationModal: false,

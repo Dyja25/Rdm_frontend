@@ -1,7 +1,7 @@
-import React from "react";
+import "react";
 import { Modal, Button } from "antd";
-import error from "../../Assets/Images/i.png";
-import { Spacer } from "../../Components/UI/Elements";
+import "../../Assets/Images/i.png";
+import Spacer from "../../Components/UI/Elements/Spacer.jsx";
 import connectionLoss from "../../Assets/Images/connectionLost.png";
 import { FormattedMessage } from "react-intl";
 

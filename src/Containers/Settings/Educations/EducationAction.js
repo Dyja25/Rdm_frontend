@@ -1,8 +1,8 @@
 import * as types from "./EducationActionTypes";
 import axios from "axios";
-import dayjs from "dayjs";
+import "dayjs";
 import { base_url } from "../../../Config/Auth";
-import { message } from "antd";
+import "antd";
 
 export const getEducations = () => (dispatch) => {
   dispatch({

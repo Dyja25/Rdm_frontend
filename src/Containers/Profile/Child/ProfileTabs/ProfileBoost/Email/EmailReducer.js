@@ -13,7 +13,7 @@ const initialState = {
   updatingEmailDefault: false,
   updatingEmailDefaultError: false,
 
- 
+
 };
 export const emailReducer = (state = initialState, action) => {
   switch (action.type) {
@@ -68,14 +68,9 @@ export const emailReducer = (state = initialState, action) => {
         updatingEmailDefault: false,
         emailDefault: action.payload,
       };
-    case types.UPDATE_EMAIL_DEFAULT_FAILURE:
-      return {
-        ...state,
-        updatingEmailDefault: false,
-        updatingEmailDefaultError: true,
-      };
 
-     
+
+
 
     default:
       return state;

@@ -1,11 +1,11 @@
-import React, { Component, lazy, Suspense } from "react";
+import { Component, lazy, Suspense } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
 import { StyledTabs } from "../../../../../../Components/UI/Antd";
-import { TabsWrapper } from "../../../../../../Components/UI/Layout";
-import { ActionIcon } from "../../../../../../Components/Utils";
-import AddIcon from '@mui/icons-material/Add';
+import DossierTabs from "../../../../../../Components/UI/Patterns/DossierTabs";
+import "../../../../../../Components/Utils";
+import AddIcon from '../../../../../../Components/UI/Patterns/DossierAddAction';
 import {
   handlePersonalModal,
   handleEmploymentModal,
@@ -32,6 +32,7 @@ import CandidateTable from "../../../../../Candidate/Child/CandidateTable/Candid
 // import OpportunityTable from "../../../../../Opportunity/Child/OpportunityTable/OpportunityTable";
 import CustomerTable from "../../../../../Customer/Child/CustomerTable/CustomerTable.jsx";
 import { Tooltip } from "antd";
+import { tNow } from "../../../../../../Language/useT";
 //import PartnerTable from "../../../../../Partner/child/PartnerTable/PartnerTable"
 //import RecruitmentTable from "../../../../../Opportunity/Child/OpportunityDetail/OpportunityTab/Recruitment/RecruitmentTable";
 const BankTable = lazy(() => import("./Bank/BankTable.jsx"));
@@ -52,11 +53,11 @@ class EmployeeDetailTab extends Component {
     };
   }
 componentDidMount(){
-  
+
 }
   handleTabChange = (key) => this.setState({ activeKey: key });
 
- 
+
   render() {
     const { activeKey } = this.state;
     const {
@@ -84,14 +85,14 @@ componentDidMount(){
     console.log("sos", this.props.singleEmployee.suspendInd)
     return (
       <>
-        <TabsWrapper style={{height:"85vh"}}>
-          <StyledTabs defaultActiveKey="1" onChange={this.handleTabChange}>
+        <div className="rdm-dossier-section">
+          <DossierTabs label={tNow("Medewerkerdossier")} defaultActiveKey="1" onChange={this.handleTabChange}>
             <TabPane
               tab={
                 <>
-                <i class="fa fa-graduation-cap"></i>
+                <i className="fa fa-graduation-cap"></i>
                   <span style={{ marginLeft: "0.25em" }}>
-                    
+
                     {/*&nbsp;{" "}*/}
                     <FormattedMessage
                       id="app.education"
@@ -100,7 +101,7 @@ componentDidMount(){
                   </span>
                   {activeKey === "1" && (
                     <>
-                     <Tooltip 
+                     <Tooltip
                         title={<FormattedMessage
                           id="app.create"
                           defaultMessage="Create"
@@ -126,7 +127,7 @@ componentDidMount(){
             <TabPane
               tab={
                 <>
-                  
+
                   {/* <FontAwesomeIcon icon={solid('headphones')}/> */}
                   <span style={{ marginLeft: "0.25em" }}>
                     {/* Training */}
@@ -137,7 +138,7 @@ componentDidMount(){
                   </span>
                   {activeKey === "2" && (
                     <>
-                       <Tooltip 
+                       <Tooltip
                         title={<FormattedMessage
                           id="app.create"
                           defaultMessage="Create"
@@ -149,7 +150,7 @@ componentDidMount(){
                             sx={{ ml: 1, cursor: "pointer", verticalAlign: "middle" }}
                           />
                       </Tooltip>
-                       
+
                     </>
                   )}
                 </>
@@ -167,7 +168,7 @@ componentDidMount(){
                 <>
                   {/* <FontAwesomeIcon icon={solid('building-columns')}/> */}
                   <span style={{ marginLeft: "0.25em" }}>
-                    
+
                     <FormattedMessage
                       id="app.employment"
                       defaultMessage="Employment"
@@ -175,7 +176,7 @@ componentDidMount(){
                   </span>
                   {activeKey === "3" && (
                     <>
-                      <Tooltip 
+                      <Tooltip
                         title={<FormattedMessage
                           id="app.create"
                           defaultMessage="Create"
@@ -187,7 +188,7 @@ componentDidMount(){
                             sx={{ ml: 1, cursor: "pointer", verticalAlign: "middle" }}
                           />
                       </Tooltip>
-                     
+
                     </>
                   )}
                 </>
@@ -203,10 +204,10 @@ componentDidMount(){
             <TabPane
               tab={
                 <>
-                
+
                 {/* <FontAwesomeIcon icon={solid('phone')} /> */}
                   <span style={{ marginLeft: "0.25em" }}>
-                    
+
                     <FormattedMessage
                       id="app.emergency"
                       defaultMessage="Emergency"
@@ -214,8 +215,8 @@ componentDidMount(){
                   </span>
                   {activeKey === "4" && (
                     <>
-                     
-                       <Tooltip 
+
+                       <Tooltip
                         title={<FormattedMessage
                           id="app.create"
                           defaultMessage="Create"
@@ -243,19 +244,19 @@ componentDidMount(){
             <TabPane
               tab={
                 <>
-                <i class="fa fa-credit-card"></i>
+                <i className="fa fa-credit-card"></i>
                   <span style={{ marginLeft: "0.25em" }}>
                     {/* Bank Details */}
                     <FormattedMessage
                           id="app.bankDetails"
                           defaultMessage="Bank Details"
                         />
-                   {/*  &nbsp;*/} 
+                   {/*  &nbsp;*/}
                   </span>
                   {activeKey === "5" && (
                     <>
-                      
-                        <Tooltip 
+
+                        <Tooltip
                         title={<FormattedMessage
                           id="app.create"
                           defaultMessage="Create"
@@ -282,21 +283,21 @@ componentDidMount(){
             <TabPane
               tab={
                 <>
-                <i class="fa fa-id-card" aria-hidden="true"></i>
+                <i className="fa fa-id-card" aria-hidden="true"></i>
                   <span style={{ marginLeft: "0.25em" }}>
                     {/* Personal Details */}
                     <FormattedMessage
                           id="app.personaldetails"
                           defaultMessage="Personal Details"
                         />
-                   {/*  &nbsp; */} 
+                   {/*  &nbsp; */}
                     {/* <i className="fa fa-sticky-note" aria-hidden="true"></i>
                     &nbsp;Notes */}
                   </span>
                   {activeKey === "6" && (
                     <>
-                     
-                       <Tooltip 
+
+                       <Tooltip
                         title={<FormattedMessage
                           id="app.create"
                           defaultMessage="Create"
@@ -324,8 +325,8 @@ componentDidMount(){
                 <>
                 <i className="fa fa-sticky-note" aria-hidden="true"></i>
                   <span style={{ marginLeft: "0.25em" }}>
-                   {/* &nbsp; */} 
-                   
+                   {/* &nbsp; */}
+
                     <FormattedMessage id="app.notes" defaultMessage="Notes" />
                   </span>
                   {activeKey === "7" && (
@@ -347,25 +348,25 @@ componentDidMount(){
                 {" "}
                 <EmployeesNotes />
               </Suspense>
-            </TabPane> 
-       
-     
+            </TabPane>
+
+
             <TabPane
               tab={
                 <>
-                 <i class="fas fa-coins" aria-hidden="true"></i>
+                 <i className="fas fa-coins" aria-hidden="true"></i>
                   <span style={{ marginLeft: "0.25em" }}>
                     {/* Salary */}
                      <FormattedMessage
                           id="app.salary"
                           defaultMessage="Salary"
                         />
-                   {/*&nbsp;*/} 
+                   {/*&nbsp;*/}
                   </span>
                   {activeKey === "8" && (
                     <>
-                     
-                       <Tooltip 
+
+                       <Tooltip
                         title={<FormattedMessage
                           id="app.create"
                           defaultMessage="Create"
@@ -393,7 +394,7 @@ componentDidMount(){
                 <>
                 {/* <FontAwesomeIcon icon={solid('file')}/> */}
                   <span style={{ marginLeft: "0.25em" }}>
-                    
+
                     <FormattedMessage
                       id="app.documents"
                       defaultMessage="Documents"
@@ -401,8 +402,8 @@ componentDidMount(){
                   </span>
                   {activeKey === "9" && (
                     <>
-                   
-                      <Tooltip 
+
+                      <Tooltip
                         title={<FormattedMessage
                           id="app.create"
                           defaultMessage="Create"
@@ -429,10 +430,10 @@ componentDidMount(){
             <TabPane
               tab={
                 <>
-                <i class="fas fa-file-signature" aria-hidden="true"></i>
+                <i className="fas fa-file-signature" aria-hidden="true"></i>
                   <span style={{ marginLeft: "0.1em" }}>
-                    
-                   
+
+
                     <FormattedMessage
                       id="app.contract"
                       defaultMessage="Contract"
@@ -440,8 +441,8 @@ componentDidMount(){
                   </span>
                   {activeKey === "10" && (
                     <>
-                  
-                       <Tooltip 
+
+                       <Tooltip
                         title={<FormattedMessage
                           id="app.create"
                           defaultMessage="Create"
@@ -464,15 +465,15 @@ componentDidMount(){
                 <ContractTable />
               </Suspense>
             </TabPane>
-            
-            {this.props.singleEmployee.suspendInd? 
+
+            {this.props.singleEmployee.suspendInd?
             <TabPane
               tab={
                 <>
-               <i class="fas fa-portrait" aria-hidden="true"></i>
+               <i className="fas fa-portrait" aria-hidden="true"></i>
                   <span style={{ marginLeft: "0.25em" }}>
-                    
-                   
+
+
                     <FormattedMessage
                       id="app.talent"
                       defaultMessage="Talent"
@@ -498,13 +499,13 @@ componentDidMount(){
                 <CandidateTable />
               </Suspense>
             </TabPane>
-                :null} 
+                :null}
 
-              {this.props.singleEmployee.suspendInd?    
+              {this.props.singleEmployee.suspendInd?
             <TabPane
               tab={
                 <>
-                 <i class="far fa-lightbulb" aria-hidden="true"></i>
+                 <i className="far fa-lightbulb" aria-hidden="true"></i>
                   <span style={{ marginLeft: "0.25em" }}>
                   <FormattedMessage
                 id="app.opportunity"
@@ -531,11 +532,11 @@ componentDidMount(){
                 {/* <OpportunityTable /> */}
               </Suspense>
             </TabPane>:null}
-            {this.props.singleEmployee.suspendInd? 
+            {this.props.singleEmployee.suspendInd?
             <TabPane
               tab={
                 <>
-                 <i class="far fa-building" aria-hidden="true"></i>
+                 <i className="far fa-building" aria-hidden="true"></i>
                   <span style={{ marginLeft: "0.25em" }}>
                   <FormattedMessage
                 id="app.customer"
@@ -562,11 +563,11 @@ componentDidMount(){
                 <CustomerTable />
               </Suspense>
             </TabPane>:null}
-            {this.props.singleEmployee.suspendInd? 
+            {this.props.singleEmployee.suspendInd?
             <TabPane
               tab={
                 <>
-                 <i class="far fa-address-card" aria-hidden="true"></i>
+                 <i className="far fa-address-card" aria-hidden="true"></i>
                   <span style={{ marginLeft: "0.25em" }}>
                   <FormattedMessage
                   id="app.requirement"
@@ -593,11 +594,11 @@ componentDidMount(){
                 {/* <RecruitmentTable /> */}
               </Suspense>
             </TabPane>:null}
-            {this.props.singleEmployee.suspendInd? 
+            {this.props.singleEmployee.suspendInd?
             <TabPane
               tab={
                 <>
-                 <i class="far fa-handshake" aria-hidden="true"></i>
+                 <i className="far fa-handshake" aria-hidden="true"></i>
                   <span style={{ marginLeft: "0.25em" }}>
                   <FormattedMessage
                 id="app.vendor"
@@ -624,10 +625,10 @@ componentDidMount(){
                 {/* <PartnerTable /> */}
               </Suspense>
             </TabPane>:null}
-      
-        
-          </StyledTabs> 
-        </TabsWrapper>
+
+
+          </DossierTabs>
+        </div>
         <Suspense fallback={"Loading..."}>
           <AddEmploymentModal
             addEmploymentModal={addEmploymentModal}

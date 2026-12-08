@@ -1,4 +1,4 @@
-import React, { Component, lazy, Suspense } from "react";
+import { Component, lazy, Suspense } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 
@@ -33,7 +33,7 @@ export class DistributorActivityTab extends Component {
             <TabPane
               tab={
                 <span>
-                 <i class="fas fa-phone-square"></i>&nbsp;
+                 <i className="fas fa-phone-square"></i>&nbsp;
                   {/* Calls */}
                   <FormattedMessage id="app.calls" defaultMessage="Calls" />
                 </span>
@@ -47,7 +47,7 @@ export class DistributorActivityTab extends Component {
             <TabPane
               tab={
                 <span>
-                  <i class="fas fa-tasks"></i>&nbsp;
+                  <i className="fas fa-tasks"></i>&nbsp;
                   {/* Events */}
                    <FormattedMessage id="app.event" defaultMessage="Events" />
                 </span>
@@ -61,7 +61,7 @@ export class DistributorActivityTab extends Component {
             <TabPane
               tab={
                 <span>
-                  <i class="far fa-calendar-check"></i>&nbsp;
+                  <i className="far fa-calendar-check"></i>&nbsp;
                   {/* Tasks */}
                   <FormattedMessage id="app.task" defaultMessage="task" />
                 </span>
@@ -79,7 +79,7 @@ export class DistributorActivityTab extends Component {
   }
 }
 
-const mapStateToProps = ({}) => ({});
+const mapStateToProps = (_unused) => ({});
 
 const mapDispatchToProps = (dispatch) => bindActionCreators({}, dispatch);
 

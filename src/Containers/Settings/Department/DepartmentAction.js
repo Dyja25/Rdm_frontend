@@ -1,8 +1,8 @@
 import * as types from "./DepartmentActionTypes";
 import axios from "axios";
-import dayjs from "dayjs";
+import "dayjs";
 import { base_url } from "../../../Config/Auth";
-import { message } from "antd";
+import "antd";
 /**
  * get all the Department
  */
@@ -57,14 +57,14 @@ export const addDepartments = (departments,cb) => (dispatch) => {
             // leadDocumentId: res.data 
           },
         });
-        cb();
+        cb?.("success");
       })
       .catch((err) => {
         console.log(err);
         dispatch({
           type: types.ADD_DEPARTMENTS_FAILURE,
         });
-        cb();
+        cb?.("error");
       });
   };
 

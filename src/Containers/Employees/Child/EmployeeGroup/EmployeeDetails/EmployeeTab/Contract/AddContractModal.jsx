@@ -1,8 +1,9 @@
-import React, { lazy, Suspense, Component } from "react";
+import { lazy, Suspense, Component } from "react";
 import { FormattedMessage } from "react-intl";
 import { BundleLoader } from "../../../../../../../Components/Placeholder";
 import { StyledModal } from "../../../../../../../Components/UI/Antd";
 
+import { tNow } from "../../../../../../../Language/useT";
 const ContractDocumentForm = lazy(() =>
   import("./ContractDocumentForm")
 );
@@ -17,7 +18,7 @@ class AddContractModal extends Component {
     return (
       <>
         <StyledModal
-          // title="Contract"
+          // title={tNow("Contract")}
           title={<FormattedMessage
             id="app.contract"
             defaultMessage="Contract"

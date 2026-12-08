@@ -1,5 +1,5 @@
-import React, { Component,lazy } from "react";
-import { ViewEditCard } from "../../../../../../Components/UI/Elements";
+import { Component, lazy } from "react";
+import ViewEditCard from "../../../../../../Components/UI/Elements/ViewEditCard.jsx";
 const CandidateOverView = lazy(()=>import("./CandidateOverView.jsx"));
 
 class CandidateOverViewCard extends Component {

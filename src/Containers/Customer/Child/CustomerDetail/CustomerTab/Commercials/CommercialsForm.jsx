@@ -1,14 +1,14 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button, Switch} from "antd";
-import { MainWrapper } from "../../../../../../Components/UI/Elements";
+import MainWrapper from "../../../../../../Components/UI/Elements/MainWrapper.jsx";
 import { Formik, Form, Field } from "formik";
 import { InputComponent } from "../../../../../../Components/Forms/Formik/InputComponent";
-import { StyledLabel } from "../../../../../../Components/UI/Elements";
+import StyledLabel from "../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import SearchSelect from "../../../../../../Components/Forms/Formik/SearchSelect";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
-import { Spacer } from "../../../../../../Components/UI/Elements";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
 import { FormattedMessage } from "react-intl";
 import {getCommercialsByCustomerId} from "../../../../CustomerAction";
 import dayjs from "dayjs";
@@ -42,7 +42,7 @@ function CommercialsForm(props) {
         //   props.addCommercialsForm(
         //     {
         //       ...values,
-              
+
 
         //       // startDate: `${newStartDate}T${newStartTime}`,
         //     },
@@ -62,7 +62,7 @@ function CommercialsForm(props) {
         }) => (
           <Form className="form-background">
             <MainWrapper>
-            
+
             <div style={{ display: "flex", justifyContent: "space-between" }}>
               <div
                 style={{
@@ -70,11 +70,11 @@ function CommercialsForm(props) {
                   width: "50%",
                 }}
               >
-                     
+
                 <div >
                 <FlexContainer justifyContent="space-between">
-                  <StyledLabel>Permanent</StyledLabel>        
-                 
+                  <StyledLabel>Permanent</StyledLabel>
+
                   {/* <Field
                     name="requirementType"
                     // label=""
@@ -91,7 +91,7 @@ function CommercialsForm(props) {
                 <div style={{ width: "47%" }}>
                       <FlexContainer justifyContent="space-between">
                       <StyledLabel>Type</StyledLabel>
-                      <Switch                                           
+                      <Switch
                         //checked={this.state.billing}
                         //onChange={this.handlebilling}
                         checkedChildren="Percentage"
@@ -102,7 +102,7 @@ function CommercialsForm(props) {
                       <Spacer/>
                 <div >
                 <FlexContainer justifyContent="space-between">
-                  <StyledLabel>Currency</StyledLabel>   
+                  <StyledLabel>Currency</StyledLabel>
                       <Field
                         name="currency"
                         isColumnWithoutNoCreate
@@ -117,7 +117,7 @@ function CommercialsForm(props) {
                       />
                       </FlexContainer>
                     </div>
-                
+
                       <Spacer/>
                 <div >
                 <FlexContainer justifyContent="space-between">
@@ -137,7 +137,7 @@ function CommercialsForm(props) {
                 <div >
                 <FlexContainer justifyContent="space-between">
                   <StyledLabel>Last Updated On</StyledLabel>
-                  
+
                   {/* <Field
                     name="lastUpdatedOn"
                     //label=""
@@ -150,7 +150,7 @@ function CommercialsForm(props) {
                   </FlexContainer>
                 </div>
 
-                
+
                 <Spacer style={{ marginTop: "1.25em" }} />
                 <FlexContainer justifyContent="flex-end">
                 <Button
@@ -160,15 +160,15 @@ function CommercialsForm(props) {
                   //Loading={addingCandidate}
                 >
                   <FormattedMessage id="app.update" defaultMessage="Update" />
-                  {/*                     
+                  {/*
                     Create */}
                 </Button>
               </FlexContainer>
-                
-               
-               
+
+
+
                 {/* <div
-                  style={{                   
+                  style={{
                     width: "8%",
                   }}
                 >
@@ -179,14 +179,14 @@ function CommercialsForm(props) {
                   >Add
                 </Button>*/}
                 </div>
-                
+
               </div>
             </MainWrapper>
           </Form>
         )}
       </Formik>
       {/* <CommercialsTable/> */}
-    </>   
+    </>
   );
 }
 

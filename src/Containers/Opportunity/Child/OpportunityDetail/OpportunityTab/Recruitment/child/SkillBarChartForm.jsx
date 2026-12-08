@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import ReactDOM from 'react-dom';
+import 'react';
+import 'react-dom';
 import { Column } from '@ant-design/plots';
 
 import { bindActionCreators } from 'redux';

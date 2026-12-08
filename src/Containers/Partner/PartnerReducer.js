@@ -62,11 +62,8 @@ const initialState = {
   fetchingTopicsByPartnerIdError: false,
   topicsByPartnerId: [],
 
-  fetchingNotesListByPartnerId: false,
-  fetchingNotesListByPartnerIdError: false,
-  notesListByPartnerId: [],
 
-  deletePartnerData: false, 
+  deletePartnerData: false,
   deletePartnerDataError: false,
 
   updatePartnerModal: false,
@@ -103,7 +100,7 @@ const initialState = {
 
   reInstateToggleForlost: false,
   reInstateToggleForlostError: false,
-  
+
   //SHARE partner Permission
   addSharingPartner: false,
   addSharingPartnerError: false,
@@ -111,7 +108,7 @@ const initialState = {
   linkingPartnerStatus: false,
   linkingPartnerStatusError: false,
 
-  
+
   addPartnerSpeechModal:false,
 
   fetchingRecordsByUserId: false,
@@ -130,7 +127,7 @@ const initialState = {
   updatingPartnerOwenership:false,
   updatingPartnerOwenershipError:false
 
-  
+
 };
 
 export const partnerReducer = (state = initialState, action) => {
@@ -177,7 +174,7 @@ export const partnerReducer = (state = initialState, action) => {
         fetchingPartnersError: true,
       };
 
-      
+
 
     // contact of Partner
     case types.GET_PARTNER_CONTACT_REQUEST:
@@ -409,20 +406,9 @@ export const partnerReducer = (state = initialState, action) => {
     * Partner Notes
     */
 
-    case types.GET_NOTES_LIST_BY_PARTNER_ID_REQUEST:
-      return { ...state, fetchingNotesListByPartnerId: true };
-    case types.GET_NOTES_LIST_BY_PARTNER_ID_SUCCESS:
-      return {
-        ...state,
-        fetchingNotesListByPartnerId: false,
-        notesListByPartnerId: action.payload,
-      };
-    case types.GET_NOTES_LIST_BY_PARTNER_ID_FAILURE:
-      return {
-        ...state,
-        fetchingNotesListByPartnerId: false,
-        fetchingNotesListByPartnerIdError: true,
-      };
+
+
+
 
     case types.HANDLE_UPDATE_PARTNER_MODAL:
       return { ...state, updatePartnerModal: action.payload };
@@ -495,11 +481,7 @@ export const partnerReducer = (state = initialState, action) => {
 
     case types.UPDATE_PARTNER_BANK_DETAILS_BY_ID_REQUEST:
       return { ...state, updatePartnerBankDetailsById: true };
-    case types.UPDATE_PARTNER_BY_ID_SUCCESS:
-      return {
-        ...state,
-        updatePartnerBankDetailsById: false,
-      };
+
     case types.UPDATE_PARTNER_BANK_DETAILS_BY_ID_FAILURE:
       return {
         ...state,
@@ -553,7 +535,7 @@ export const partnerReducer = (state = initialState, action) => {
       return { ...state, addSharingPartner: true };
 
     case types.ADD_SHARE_PARTNER_PERMISSION_SUCCESS:
-      return { ...state, 
+      return { ...state,
         addSharingPartner: false,
          partnerByUserId: action.payload,
          };
@@ -628,7 +610,7 @@ export const partnerReducer = (state = initialState, action) => {
               else{
                 return item
               }
-    
+
             })
           };
         case types.PUT_PARTNER_CONTACT_TOGGLE_FAILURE:
@@ -637,11 +619,11 @@ export const partnerReducer = (state = initialState, action) => {
             puttingPartnerContcToggle: false,
             puttingPartnerContcToggleError: true,
           };
-        
+
   case types.SET_PARTNER_VIEW_TYPE:
             return { ...state, viewType: action.payload };
-   
-  
+
+
 
 // GET Partner Commercials DETAILS
 case types.GET_COMMERCIALS_BY_PARTNER_ID_REQUEST:
@@ -665,7 +647,7 @@ case types.GET_COMMERCIALS_BY_PARTNER_ID_FAILURE:
 case types.ADD_COMMERCIALS_BY_PARTNER_ID_SUCCESS:
   return {
     ...state,
-    addingCommercials: false,   
+    addingCommercials: false,
   };
 case types.ADD_COMMERCIALS_BY_PARTNER_ID_FAILURE:
   return {
@@ -692,7 +674,7 @@ case types.ADD_COMMERCIALS_BY_PARTNER_ID_FAILURE:
         (employment)=>{
           console.log("abc",employment,action.payload);
 
-        return !action.payload.includes(employment.partnerId)  
+        return !action.payload.includes(employment.partnerId)
         }
       )
     };
@@ -721,7 +703,7 @@ case types.ADD_COMMERCIALS_BY_PARTNER_ID_FAILURE:
       case types.ADD_PARTNER_NOTES_REQUEST:
         return {
           ...state,
-          addingNotesByPartnerId: true,          
+          addingNotesByPartnerId: true,
         };
       case types.ADD_PARTNER_NOTES_SUCCESS:
         return {

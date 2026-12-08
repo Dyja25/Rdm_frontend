@@ -1,4 +1,4 @@
-import React, { Component, lazy, Suspense } from "react";
+import "react";
 import { StyledTabs } from "../../../../Components/UI/Antd";
 import { TabsWrapper } from "../../../../Components/UI/Layout";
 import Rules3Form from "./Rules3Form.jsx";

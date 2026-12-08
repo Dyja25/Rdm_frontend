@@ -1,6 +1,6 @@
 
 
-import React, { Component, lazy, PureComponent, Suspense, useEffect, useState } from "react";
+import { PureComponent, Suspense } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { StyledTabs } from "../../../../../Components/UI/Antd";
@@ -26,7 +26,7 @@ class Access extends PureComponent {
 
     handleOnClick = (data) => {
         console.log(data);
-        debugger;
+
         this.setState({
             departmentData: data,
         });

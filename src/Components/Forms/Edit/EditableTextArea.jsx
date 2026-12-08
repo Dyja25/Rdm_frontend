@@ -1,7 +1,8 @@
-import React, { Component } from "react";
-import { TextInput, ValidationError } from "../../UI/Elements";
-import { StyledTextarea } from "../../UI/Elements";
-import { get } from "lodash";
+import "react";
+import "../../UI/Elements/TextInput.jsx";
+import "../../UI/Elements/ValidationError";
+import StyledTextarea from "../../UI/Elements/StyledTextarea.jsx";
+import "lodash";
 
 // class EditableInput extends Component {
 const EditableInput = props => {

@@ -1,4 +1,4 @@
-import React from "react";
+import "react";
 import { StyledSelect } from "../../../../../../Components/UI/Antd";
 const Option = StyledSelect.Option;
 function RecruitmentFilter(props) {
@@ -17,7 +17,7 @@ function RecruitmentFilter(props) {
         onChange={(e) => handleChange(e)}
       >
         {props.category.map((item) => {
-          return <Option value={item}>{item} </Option>;
+          return <Option key={item} value={item}>{item} </Option>;
         })}
       </StyledSelect>
     </>

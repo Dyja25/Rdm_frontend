@@ -1,14 +1,12 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { FormattedMessage } from "react-intl";
-import { Divider, Tooltip, Button, Menu, Dropdown } from "antd";
+import { Tooltip, Menu } from "antd";
 // import { EditOutlined, InfoCircleOutlined } from '@ant-design/icons';
-import dayjs from "dayjs";
-import {
-  Title,
-  SubTitle,
-  MultiAvatar,
-  StyledLabel,
-} from "../../../../../Components/UI/Elements";
+import "dayjs";
+import "../../../../../Components/UI/Elements/Title.jsx";
+import SubTitle from "../../../../../Components/UI/Elements/SubTitle.jsx";
+import "../../../../../Components/UI/Elements/MultiAvatar.jsx";
+import "../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
 import { EditOutlined } from "@ant-design/icons";
 
@@ -156,7 +154,7 @@ class ProfileAboutView extends Component {
             id="app.proposalvalue"
             defaultMessage="Proposal Value"
           />}
-          // value={proposalAmount} 
+          // value={proposalAmount}
           value={`${proposalAmount || ""} ${currency || ""}`}
         // value={`${
         //   proposalAmount === 0
@@ -170,10 +168,10 @@ class ProfileAboutView extends Component {
             label="Currency"
             ex
             value={currency}
-         
+
           />
 
-         
+
         </div> */}
 
         {/* <ProfileItemRow
@@ -296,7 +294,7 @@ const ProfileItemRow = ({ label, value, ex,onEdit  }) => {
     >
       {value}
     </SubTitle>
-      
+
     </FlexContainer>
   );
 };

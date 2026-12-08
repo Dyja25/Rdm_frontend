@@ -1,8 +1,19 @@
-# React + Vite
+# RDM Frontend v2
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Zelfstandige frontend voor de bestaande RDM-backend. De huidige RDM-applicatie is als functionele basis overgenomen, inclusief Recruitment 2.0. Hierdoor blijven bestaande modules, routes, Redux-flows en API-contracten beschikbaar terwijl de interface stapsgewijs wordt omgebouwd naar één consistente Recruitment 2.0-werkomgeving.
 
-Currently, two official plugins are available:
+## Lokaal starten
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. Neem uitsluitend de niet-geheime configuratiewaarden uit de bestaande lokale omgeving over naar een eigen `.env`.
+2. Start de bestaande RDM-backend op `http://localhost:3000`.
+3. Installeer zo nodig met `npm install --legacy-peer-deps`.
+4. Start met `npm run dev`.
+
+Geheimen en de oorspronkelijke `.env` zijn bewust niet naar dit project gekopieerd.
+
+## Migratiestrategie
+
+- Functionele continuïteit eerst: bestaande backendacties en payloads blijven behouden.
+- Recruitment 2.0 is de referentie voor navigatie, paginaopbouw, tabellen, formulieren en gecombineerde acties.
+- Een module is pas gereed na vergelijking met de oude RDM-flow en een live backendtest voor lezen én muteren.
+- Bekende beperkingen worden bijgehouden in `RDM_V2_MIGRATION_ROADMAP.md`.

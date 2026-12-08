@@ -1,11 +1,13 @@
-import React, { useEffect, useState, lazy, Suspense } from "react";
+import { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import {  Switch, Button, Popconfirm } from "antd";
+import { Switch, Popconfirm } from "antd";
 import { FlexContainer, MainWrapper } from "../../../../../Components/UI/Layout";
-import { StyledLabel,Spacer } from "../../../../../Components/UI/Elements";
+import "../../../../../Components/UI/Elements/StyledLabel.jsx";
+import Spacer from "../../../../../Components/UI/Elements/Spacer.jsx";
 import { addingComplianceGdpr,getComplianceGdpr } from "../../../SettingsAction";
 
+import { tNow } from "../../../../../Language/useT";
 function ComplianceForm(props) {
   useEffect(() => {
     props.getComplianceGdpr(props.orgId);
@@ -20,7 +22,7 @@ function ComplianceForm(props) {
        props.addingComplianceGdpr({
         orgId: props.orgId,
         gdprApplicableInd:gdprApplicableInd ? false : true,
-    
+
     },);
     setToggle(gdprApplicableInd ? false : true);
    } else {
@@ -30,7 +32,7 @@ function ComplianceForm(props) {
         gdprApplicableInd:gdprApplicableInd? false : true,
        }, props.orgId);
       setToggle(gdprApplicableInd ? false : true);
-     
+
     }
 
   }
@@ -44,24 +46,24 @@ function ComplianceForm(props) {
 
   return (
     <MainWrapper style={{ height: "90vh", width:"", overflow: "auto" }}>
-      
+
        <div>
-      {/* <StyledLabel> 
-           Click To Share                   
+      {/* <StyledLabel>
+           {tNow("Klik om te delen")}
       </StyledLabel> */}
       {/* <PermissionForm /> */}
       </div>
-      
+
       <Spacer />
        <FlexContainer style={{ width: "52%", justifyContent: "space-between" }}>
-        <p>GDPR Applicable</p>
+        <p>{tNow("AVG van toepassing")}</p>
         <div>
           <Popconfirm
-            title="Do you wish to change Status ? "
+            title={tNow("Wil je de status wijzigen?")}
              onConfirm={handleCandidateClick}
             onCancel={handleCancel}
-            okText="Ok"
-            cancelText="Cancel"
+            okText={tNow("OK")}
+            cancelText={tNow("Annuleren")}
           >
             <Switch
               style={{ width: "5em" }}

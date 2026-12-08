@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import 'react';
 import { Link } from "react-router-dom";
 import PropTypes from "prop-types";
 import styled from "styled-components";
@@ -28,7 +28,7 @@ function Link_({ toUrl, title, isAnchorLink, target }) {
     return (
         <>
             {isAnchorLink
-                ? <StyledAnchorLink href={'toUrl' || '#'} target={target}>{title || ''}</StyledAnchorLink>
+                ? <StyledAnchorLink href={toUrl || '#'} target={target}>{title || ''}</StyledAnchorLink>
                 : <StyledLink to={toUrl || '/'}>{title || ''}</StyledLink>
             }
         </>

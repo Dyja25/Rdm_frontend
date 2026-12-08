@@ -1,12 +1,10 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Switch, Tooltip } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import {
-  Spacer,
-  StyledLabel,
-} from "../../../../../../../Components/UI/Elements";
+import { Button, Tooltip } from "antd";
+import { Formik, Form, Field, FastField } from "formik";
+import Spacer from "../../../../../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { InputComponent } from "../../../../../../../Components/Forms/Formik/InputComponent";
 import { TextareaComponent } from "../../../../../../../Components/Forms/Formik/TextareaComponent";
 import * as Yup from "yup";
@@ -25,7 +23,6 @@ function onChange(date) {}
 const documentSchema = Yup.object().shape({
   // documentId: Yup.string().required("Input needed !"),
   courseName: Yup.string().required("Input needed !"),
-  specialization: Yup.string().required("Input needed !"),
   specialization: Yup.string().required("Input needed !"),
   educationTypeId: Yup.string().required("Input needed !"),
 });
@@ -125,10 +122,10 @@ class CandidateEducationForm extends Component {
                     isRequired
                     className="field"
                     isColumn
-                   
+
                   />
                   </div>
-                  <div style={{width:"47%"}}>                  
+                  <div style={{width:"47%"}}>
                     <Field
                       isRequired
                       name="courseName"
@@ -144,24 +141,24 @@ class CandidateEducationForm extends Component {
                       }
                       component={InputComponent}
                       inlineLabel
-                     
+
                     />
                     </div>
                   </FlexContainer>
-                  
-                 
+
+
                   <Spacer />
 
                 <FlexContainer justifyContent="space-between">
                 <div style={{width:"47%"}}>
                     <StyledLabel>
                       {/* Course Type */}
-                       
+
                         <FormattedMessage
                           id="app.coursetype"
                           defaultMessage="Course Type"
                         />
-                    
+
                     </StyledLabel>
                     <Spacer />
                     <ButtonGroup>
@@ -255,7 +252,7 @@ class CandidateEducationForm extends Component {
                         />
                     </div>
                     &nbsp;&nbsp;
-                   
+
                     <div style={{ width: "47%" }}>
                       <Field
                         // isRequired
@@ -301,7 +298,7 @@ class CandidateEducationForm extends Component {
                     width: "45%",
                     }}
                 >
-                  
+
                   <Field
                     name="documentId"
                     label={

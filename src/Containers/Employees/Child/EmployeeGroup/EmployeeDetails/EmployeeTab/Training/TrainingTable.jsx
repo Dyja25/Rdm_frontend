@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
@@ -6,22 +6,18 @@ import {
   StyledTable,
   StyledPopconfirm,
 } from "../../../../../../../Components/UI/Antd";
-import { BundleLoader } from "../../../../../../../Components/Placeholder";
+import "../../../../../../../Components/Placeholder";
 import FileDownloadIcon from '@mui/icons-material/FileDownload';
 import BorderColorIcon from '@mui/icons-material/BorderColor';
 import DeleteIcon from '@mui/icons-material/Delete';
-import {
-  getTrainingDetails,
-  setEditTraining,
-  handleUpdateTrainingModal,
-  deleteDocument,
-} from "../../../../../../Profile/ProfileAction";
+import { getTrainingDetails, setEditTraining, handleUpdateTrainingModal } from "../../../../../../Profile/ProfileAction";
 import { deleteTrainingTable } from "../../../../../../Profile/ProfileAction";
 import UpdateTrainingModal from "./UpdateTrainingModal";
 import dayjs from "dayjs";
 import { base_url } from "../../../../../../../Config/Auth";
 import APIFailed from "../../../../../../../Helpers/ErrorBoundary/APIFailed";
 
+import { tNow } from "../../../../../../../Language/useT";
 class TrainingTable extends Component {
   componentDidMount() {
     const { getTrainingDetails, employeeId } = this.props;
@@ -50,7 +46,7 @@ class TrainingTable extends Component {
         // width: "35%"
       },
       {
-        //title: "Start Date",
+        //title: tNow("Startdatum"),
         title: <FormattedMessage
           id="app.startdate"
           defaultMessage="Start Date"
@@ -61,7 +57,7 @@ class TrainingTable extends Component {
         },
       },
       {
-        //title: "End Date",
+        //title: tNow("Einddatum"),
         title: <FormattedMessage
           id="app.enddate"
           defaultMessage="End Date"
@@ -72,7 +68,7 @@ class TrainingTable extends Component {
         },
       },
       {
-        // title: "Organization/Institution",
+        // title: tNow("Organisatie of instelling"),
         title: <FormattedMessage
           id="app.organization"
           defaultMessage="Organization/Institution"
@@ -80,7 +76,7 @@ class TrainingTable extends Component {
         dataIndex: "organization",
       },
       {
-        //title: "Grade",
+        //title: tNow("Cijfer"),
         title: <FormattedMessage
           id="app.grade"
           defaultMessage="Grade"
@@ -135,7 +131,7 @@ class TrainingTable extends Component {
         render: (name, item, i) => {
           return (
             <StyledPopconfirm
-              title="Do you want to delete?"
+              title={tNow("Wil je dit verwijderen?")}
               onConfirm={() => deleteTrainingTable(item.id)}
             >
               <DeleteIcon  style={{ cursor: "pointer", color: "red" }} />

@@ -1,6 +1,6 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
-import { SubTitle } from "../../../../../Components/UI/Elements";
+import SubTitle from "../../../../../Components/UI/Elements/SubTitle.jsx";
 import { FormattedMessage } from "react-intl";
 
 class OpportunityRecruiterDetailsDetails extends Component {
@@ -8,7 +8,7 @@ class OpportunityRecruiterDetailsDetails extends Component {
     console.log(this.props.opportunity);
     const {
       opportunity: { recruiterDetails,assignedTo },
-      
+
     } = this.props;
     console.log(recruiterDetails)
     const recruiterName=recruiterDetails&&recruiterDetails.length&&recruiterDetails[0].fullName || "";
@@ -28,7 +28,7 @@ class OpportunityRecruiterDetailsDetails extends Component {
                         id="app.assignedto"
                         defaultMessage="Assigned To"
                       />}
-        value={assignedTo} 
+        value={assignedTo}
         />
           {/* <MultiAvatar
                 // primaryTitle={

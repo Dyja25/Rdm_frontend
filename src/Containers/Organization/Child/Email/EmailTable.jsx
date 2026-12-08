@@ -1,8 +1,8 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 // import { getEmailCredentials } from "../../../../../Settings/Email/EmailAction";
-import { StyledTable, StyledModal } from "../../../../Components/UI/Antd";
+import { StyledTable } from "../../../../Components/UI/Antd";
 import { BundleLoader } from "../../../../Components/Placeholder";
 import { Switch } from "antd";
 import { getEmailCredentials } from "./EmailAction";
@@ -65,8 +65,7 @@ class EmailTable extends Component {
       },
 
       {
-        title: "Make Default",
-         title:<FormattedMessage
+           title:<FormattedMessage
                         id="app.makeDefault"
                         defaultMessage="Make Default"
                       />,
@@ -127,6 +126,7 @@ class EmailTable extends Component {
         {emailCredential && (
           <>
             <StyledTable
+              className="rdm-people-table"
               columns={columns}
               dataSource={
     Array.isArray(emailCredential)
@@ -136,7 +136,7 @@ class EmailTable extends Component {
       : []
   }
               onChange={console.log("task onChangeHere...")}
-              scroll={{ y: 280 }}
+              scroll={{ x: "max-content" }}
           pagination={false}
             />
             <UpdateEmailModal

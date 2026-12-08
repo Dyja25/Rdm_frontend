@@ -1,7 +1,8 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import axios from "axios";
 import { get } from "lodash";
-import { ValidationError,  StyledAsync } from "../../UI/Elements";
+import ValidationError from "../../UI/Elements/ValidationError";
+import StyledAsync from "../../UI/Elements/StyledAsync.jsx";
 import { message } from "antd";
 const CustomOption = (data) => (
   <div>
@@ -36,7 +37,7 @@ class Clearbit extends Component {
     let partnerExists = false;
     let leadExists = false;
     const { accounts, partners, leadsAccounts } = this.props;
-    debugger;
+
     if (accounts) {
       if (!accounts) return;
 
@@ -57,7 +58,7 @@ class Clearbit extends Component {
       });
     }
     if (leadsAccounts) {
-      debugger;
+
       if (!leadsAccounts) return;
 
       leadsAccounts.forEach((lead) => {
@@ -98,7 +99,7 @@ class Clearbit extends Component {
       }
     }
     if (leadsAccounts) {
-      debugger;
+
       if (leadExists) {
         // alert('acount already exist')
         message.error("Customer already exists");
@@ -107,7 +108,7 @@ class Clearbit extends Component {
         this.props.form.setFieldValue("imageURL", "");
         this.props.setClearbitData(null);
       } else {
-        debugger;
+
         this.props.form.setFieldValue("accountName", option.value);
         this.props.form.setFieldValue("website", option.website);
         this.props.form.setFieldValue("imageURL", option.logo);
@@ -135,7 +136,7 @@ class Clearbit extends Component {
     if (isColumn) {
       return (
         <>
-          <div class=" text-xs font-bold font-poppins" style={{ flexBasis: "20%" }}>{label}</div>
+          <div className=" text-xs font-bold font-poppins" style={{ flexBasis: "20%" }}>{label}</div>
           <StyledAsync
             isRequired={isRequired}
             classNamePrefix="sales"
@@ -159,9 +160,9 @@ class Clearbit extends Component {
     }
     return (
       <>
-      <div class=" flex flex-row flex-wrap items-start self-start justify-start grow shrink h-auto mr-auto ">
-      <div class=" flex flex-row flex-wrap items-center self-start justify-start grow shrink h-auto mr-auto ">
-            <div class=" text-xs font-bold font-poppins" style={{ flexBasis: "20%" }}>{label}</div>
+      <div className=" flex flex-row flex-wrap items-start self-start justify-start grow shrink h-auto mr-auto ">
+      <div className=" flex flex-row flex-wrap items-center self-start justify-start grow shrink h-auto mr-auto ">
+            <div className=" text-xs font-bold font-poppins" style={{ flexBasis: "20%" }}>{label}</div>
             <StyledAsync
               isRequired={isRequired}
               classNamePrefix="sales"

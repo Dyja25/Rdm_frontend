@@ -1,4 +1,5 @@
-import { Table, Empty } from "antd";
+import { Table, Empty, Alert } from "antd";
+import PropTypes from 'prop-types';
 import styled from "styled-components";
 
 const MyTable = () => (
@@ -9,72 +10,82 @@ const MyTable = () => (
   />
 );
 
-const StyledTable = styled(Table)`
-  color: ${(props) => props.theme.color};
-  background-color: ${(props) => props.theme.backgroundColor};
-  margin: ${(props) => props.theme.margin || "0.2rem"};
-  margin-top: 13px;
+function TableWithLoadError({ loadError, ...props }) {
+  return <>
+    {loadError && <Alert type="error" showIcon message="Gegevens konden niet worden geladen" description="Vernieuw de pagina om het opnieuw te proberen. Je kunt dit onderdeel nu niet betrouwbaar controleren." style={{ marginBottom: 16 }} />}
+    <Table {...props} />
+  </>;
+}
+TableWithLoadError.propTypes = { loadError: PropTypes.bool };
 
+// Shared table for inherited modules, aligned with the dashboard tables:
+// readable type size, roomy cells, light header and a card surface.
+const StyledTable = styled(TableWithLoadError)`
+  margin: 0;
 
   .ant-table {
-    color: ${(props) => props.theme.color};
+    color: #101828;
+    background: #fff;
+    border: 1px solid #e4e7ec;
+    border-radius: 16px;
+    overflow: hidden;
   }
 
   .ant-table-thead > tr > th {
-    color: ${(props) => props.theme.color};
-    background-color: ${(props) => props.theme.backgroundColor};
-    font-weight: bold;
+    padding: 12px 14px;
+    background: #f8fafc;
+    color: #475467;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    word-break: keep-all;
+    overflow-wrap: normal;
+    border-bottom: 1px solid #e4e7ec;
   }
-  .ant-table-thead > tr > th {
-    padding: 0.3125em 0.125em;
-    font-size: 0.82rem;
+
+  .ant-table-thead > tr > th::before {
+    display: none;
   }
-  
+
   .ant-table-tbody > tr > td {
-    padding: 0.3125em 0.125em;
-    font-size: 0.75rem;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    vertical-align: middle;
+    border-bottom: 1px solid #eef2f7;
+    overflow-wrap: anywhere;
   }
 
-  .ant-table-thead > tr,
-  .ant-table-tbody > tr {
-    background-color: ${(props) => props.backgroundColor || ""};
+  .ant-table-tbody > tr.ant-table-measure-row > td {
+    padding: 0 !important;
+    border: 0 !important;
+    height: 0;
   }
-  .ant-table-tbody > tr:hover {
-    background-color: ${(props) => props.theme.tableHoverColor};
+
+  .ant-table-tbody > tr:last-child > td {
+    border-bottom: 0;
   }
-  .ant-table-tbody > tr:active {
-    background-color: ${(props) => props.theme.tableHoverColor};
-  }
-  .ant-table-tbody > tr:focus {
-    background-color: ${(props) => props.theme.tableHoverColor};
-  }
-  .dwXsDd .ant-table-thead > tr > th,
-  .dwXsDd .ant-table-tbody > tr > td {
-    padding: 1.3125em 0.5em;
-  }
+
   .ant-table-tbody > tr:hover:not(.ant-table-expanded-row) > td {
-    background-color: ${(props) => props.theme.tableHoverColor};
-    color: ${(props) => props.theme.tableHoverFontColor};
+    background-color: #f8fafc;
   }
+
   .ant-table-filter-trigger {
-    position: relative;
-    display: flex;
-    align-items: center;
-    margin: -4px -8px -4px 4px;
-    padding: 0 12px;
-    color: tomato;
-    font-size: 12px;
-    border-radius: 2px;
-    cursor: pointer;
-    transition: all 0.3s;
-}
-.ant-table-filter-trigger:hover {
-  color: tomato;
-  background: rgba(0, 0, 0, 0.04);
-}
-.ant-table-filter-trigger.active {
-  color: #1890ff;
-}
+    margin: -4px -6px -4px 4px;
+    padding: 0 6px;
+    color: #98a2b3;
+    border-radius: 6px;
+  }
+
+  .ant-table-filter-trigger:hover,
+  .ant-table-filter-trigger.active {
+    color: #3C56A6;
+    background: #eff6ff;
+  }
+
+  .ant-pagination {
+    margin: 14px 0 0;
+  }
 `;
 export default StyledTable;
 

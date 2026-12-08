@@ -1,20 +1,22 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Switch, Tooltip, } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import { Spacer, StyledLabel } from "../../../../../../Components/UI/Elements";
+import { Button } from "antd";
+import { Formik, Form, FastField } from "formik";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { InputComponent } from "../../../../../../Components/Forms/Formik/InputComponent";
-import { TextareaComponent } from "../../../../../../Components/Forms/Formik/TextareaComponent";
+import "../../../../../../Components/Forms/Formik/TextareaComponent";
 import * as Yup from "yup";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
-import DragableUpload from "../../../../../../Components/Forms/Formik/DragableUpload";
+import "../../../../../../Components/Forms/Formik/DragableUpload";
 import Upload from "../../../../../../Components/Forms/Formik/Upload";
-import { SelectComponent } from "../../../../../../Components/Forms/Formik/SelectComponent";
-import SearchSelect from "../../../../../../Components/Forms/Formik/SearchSelect";
+import "../../../../../../Components/Forms/Formik/SelectComponent";
+import "../../../../../../Components/Forms/Formik/SearchSelect";
 import { addBankDetails } from "../../../../ProfileAction";
 import { FormattedMessage } from "react-intl";
 
+import { tNow } from "../../../../../../Language/useT";
 const documentSchema = Yup.object().shape({
   documentId: Yup.string().required("Input needed !"),
 });
@@ -61,7 +63,7 @@ class BankDocumentForm extends Component {
                 <div style={{ width: "100%" }}>
                   <FastField
                     name="accountName"
-                    //label="Account Number"
+                    //label={tNow("Rekeningnummer")}
                     label={
                       <FormattedMessage
                         id="app.accountHolder"
@@ -79,7 +81,7 @@ class BankDocumentForm extends Component {
                 <div style={{ width: "100%" }}>
                   <FastField
                     name="accountNo"
-                    //label="Account Number"
+                    //label={tNow("Rekeningnummer")}
                     label={
                       <FormattedMessage
                         id="app.accountNo"
@@ -99,7 +101,7 @@ class BankDocumentForm extends Component {
                   <div style={{ width: "47%" }}>
                     <FastField
                       name="ifscCode"
-                      //label="IFSC CODE"
+                      //label={tNow("SWIFT-/IFSC-code")}
                       label={
                         <FormattedMessage
                           id="app.ifsccode"
@@ -117,7 +119,7 @@ class BankDocumentForm extends Component {
                   <div style={{ width: "50%" }}>
                     <FastField
                       name="branchName"
-                      // label="Branch Name"
+                      // label={tNow("Vestiging")}
                       label={
                         <FormattedMessage
                           id="app.branchname"
@@ -137,7 +139,7 @@ class BankDocumentForm extends Component {
                   <FastField
                     isRequired
                     name="bankName"
-                    //label="Bank Name"
+                    //label={tNow("Banknaam")}
                     label={
                       <FormattedMessage
                         id="app.bankname"

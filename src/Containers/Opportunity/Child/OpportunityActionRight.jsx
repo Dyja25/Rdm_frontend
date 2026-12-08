@@ -4,7 +4,8 @@ import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 
 import { base_url } from "../../../Config/Auth";
-import { Button, Tooltip } from "antd";
+import { Button, Tooltip, message } from "antd";
+import { authenticatedDownload } from "../../../Components/Utils/authenticatedDownload";
 
 import { FlexContainer } from "../../../Components/UI/Layout";
 
@@ -15,6 +16,12 @@ import OpportunityShareForm from "./OpportunityShareForm.jsx";
 const Option = StyledSelect.Option;
 
 class OpportunityActionRight extends React.Component {
+  exportOpportunities = async () => {
+    try {
+      await authenticatedDownload(`${base_url}/excel/export/user/opportunity/${this.props.userId}`, "opportunities.xlsx");
+      message.success("Opportunity-export is gedownload.");
+    } catch (error) { message.error(error.message || "Export mislukt."); }
+  };
   // componentDidMount() {
   //   this.props.getUsers();
   // }
@@ -39,7 +46,7 @@ class OpportunityActionRight extends React.Component {
         <Button
           type="primary"
           default
-        href={`${base_url}/excel/export/user/opportunity/${userId}`}
+        onClick={this.exportOpportunities}
         >
           {/* Export */}
           <FormattedMessage
@@ -81,7 +88,6 @@ const mapStateToProps = ({ auth, team, account }) => ({
   // users: team.users,
   // filterByUserOption: team.filterByUserOption,
   // department: auth.userDetails && auth.userDetails.department,
-  user: auth.userDetails,
 });
 const mapDispatchToProps = (dispatch) =>
   bindActionCreators(

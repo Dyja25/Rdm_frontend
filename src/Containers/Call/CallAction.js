@@ -1,3 +1,4 @@
+import { message } from "antd";
 import * as types from "./CallActionTypes";
 import axios from "axios";
 import { base_url } from "../../Config/Auth";
@@ -30,14 +31,13 @@ export const handleTimeZoneModal = (modalProps) => (dispatch) => {
  */
 export const addCall = (call, cb) => (dispatch, getState) => {
   ////debugger;
-  console.log("inside addCall");
   const { userId } = getState("auth").auth.userDetails;
   // const { startDate, endDate } = getState("dashboard").dashboard;
   dispatch({
     type: types.ADD_CALL_REQUEST,
   });
 
-  axios
+  return axios
     .post(`${base_url}/call`, call, {
       headers: {
         Authorization: "Bearer " + sessionStorage.getItem("token") || "",
@@ -45,22 +45,23 @@ export const addCall = (call, cb) => (dispatch, getState) => {
     })
     .then((res) => {
       ////debugger;
-      console.log(res);
       dispatch(getCallsListByUserId(userId));
       dispatch(getCallListRangeByUserId(userId));
       dispatch({
         type: types.ADD_CALL_SUCCESS,
         payload: res.data,
       });
-      cb();
+      cb?.();
+      return res.data;
     })
     .catch((err) => {
-      console.log(err);
       dispatch({
         type: types.ADD_CALL_FAILURE,
         payload: err,
       });
-      cb();
+
+      message.error("Opslaan mislukt. Je invoer is behouden. Probeer opnieuw.");
+      return false;
     });
 };
 
@@ -69,9 +70,8 @@ export const addCall = (call, cb) => (dispatch, getState) => {
  */
 export const updateCall = (employeeId, data, cb) => (dispatch, getState) => {
   const { userId } = getState("auth").auth.userDetails;
-  console.log(data);
   dispatch({ type: types.UPDATE_CALL_BY_ID_REQUEST });
-  axios
+  return axios
     .put(
       `${base_url}/call/employee/${employeeId}`,
       { ...data },
@@ -83,19 +83,20 @@ export const updateCall = (employeeId, data, cb) => (dispatch, getState) => {
     )
     .then((res) => {
       dispatch(getCallsListByUserId(userId));
-      console.log(res);
       dispatch({
         type: types.UPDATE_CALL_BY_ID_SUCCESS,
         payload: res.data,
       });
-      cb();
+      cb?.();
+      return res.data;
     })
     .catch((err) => {
-      console.log(err);
       dispatch({
         type: types.UPDATE_CALL_BY_ID_FAILURE,
         payload: err,
       });
+      message.error("Opslaan mislukt. Je invoer is behouden. Probeer opnieuw.");
+      return false;
     });
 };
 /**

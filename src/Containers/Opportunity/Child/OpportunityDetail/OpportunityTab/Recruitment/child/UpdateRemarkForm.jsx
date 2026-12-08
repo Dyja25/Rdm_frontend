@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useState } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 
@@ -7,7 +7,7 @@ import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognitio
 import { Button ,Tooltip} from "antd";
 import { Formik, Form, Field } from "formik";
 import { FormattedMessage } from "react-intl";
-import { Spacer } from "../../../../../../../Components/UI/Elements";
+import Spacer from "../../../../../../../Components/UI/Elements/Spacer.jsx";
 import { FlexContainer } from "../../../../../../../Components/UI/Layout";
 import { SelectComponent } from "../../../../../../../Components/Forms/Formik/SelectComponent";
 
@@ -48,9 +48,9 @@ function UpdateRemarkForm(props) {
       resetTranscript,
       browserSupportsSpeechRecognition
     } = useSpeechRecognition();
-  
+
     if (!browserSupportsSpeechRecognition) {
-      return <span>Browser doesn't support speech recognition.</span>;
+      return <span>Deze browser ondersteunt geen spraakherkenning.</span>;
     }
   return (
     <>
@@ -68,7 +68,7 @@ function UpdateRemarkForm(props) {
           props.updateRemark({
             ...values,
            note:transcript?transcript:text
-        }, 
+        },
         props.recruitment_stage_note_id
         );
         }}
@@ -143,18 +143,18 @@ function UpdateRemarkForm(props) {
                       // marginLeft: "2.5em",
                       marginTop: "0.25em",
                     }}
-                    
+
                   /> */}
 
-               
-                  
+
+
                     <div>
-      <p>Microphone:  {listening ? 'on' : 'off'} 
+      <p>Microphone:  {listening ? 'on' : 'off'}
         </p>
       <div>
       <span
       onClick={SpeechRecognition.startListening}
-      > 
+      >
       <Tooltip title="Start">
          <span style={{ fontSize: "1.5em",
     color: "red" }}>
@@ -163,22 +163,22 @@ function UpdateRemarkForm(props) {
         </span>
         </Tooltip>
       </span>
-     
+
       <span
-     
+
       onClick={SpeechRecognition.stopListening}
       >
          <Tooltip title="Stop">
          <span style={{ fontSize: "1.5em",color:"green",marginLeft:"3px" }}>
-         
+
         {/* <FontAwesomeIcon icon={solid("stop")} /> */}
         <StopOutlined/>
-       
+
         </span>
         </Tooltip>
       </span>
-    
-     
+
+
       <span
        onClick={resetTranscript}
       >
@@ -199,17 +199,17 @@ function UpdateRemarkForm(props) {
          value={transcript?transcript:text}
          onChange={handletext}
         >
-        
+
         </textarea>
-    
-      
+
+
       </div>
-      
-      
-     
+
+
+
     </div>
-  
-    
+
+
                 </div>
                 <div
                   style={{
@@ -230,15 +230,15 @@ function UpdateRemarkForm(props) {
                   />
                   {/* Remark */}
                 </Button>
-               
+
               </FlexContainer>
-           
+
             </Form>
-            
+
           )}
-         
+
       </Formik>
-     
+
 
     </>
   );

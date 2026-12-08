@@ -1,7 +1,7 @@
 import * as types from "./SettingsActionTypes";
 import { base_url } from "../../Config/Auth";
 import axios from "axios";
-import { ActionIcon } from "../../Components/Utils";
+import "../../Components/Utils";
 import { UPDATE_RECRUITMENT_ADVANCE_SUCCESS } from "../Auth/AuthTypes";
 import { message } from "antd";
 
@@ -444,7 +444,7 @@ export const getDepartments = () => (dispatch) => {
  * get levels
  */
 export const getLevels = () => (dispatch) => {
-  debugger;
+
   dispatch({
     type: types.GET_LEVELS_REQUEST,
   });
@@ -642,7 +642,7 @@ export const addProcessForRecruiter = (data, organizationId, cb) => (
 };
 
 export const getProcessForRecruit = (organizationId) => (dispatch) => {
-  debugger;
+
   dispatch({
     type: types.GET_PROCESS_FOR_RECRUIT_REQUEST,
   });
@@ -723,7 +723,7 @@ export const addProcessStageForRecruit = (stage, cb) => (dispatch) => {
 };
 
 export const updateProcessNameForRecruit = (process, cb) => (dispatch) => {
-  debugger;
+
   dispatch({ type: types.UPDATE_PROCESS_NAME_FOR_RECRUIT_REQUEST });
 
   axios
@@ -2023,7 +2023,7 @@ export const getPartner = (orgId) => (dispatch) => {
     });
 };
 export const addSequence = (sequence) => (dispatch) => {
-  
+
 
   console.log("inside addSequence");
   dispatch({

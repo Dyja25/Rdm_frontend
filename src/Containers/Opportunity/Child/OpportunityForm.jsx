@@ -1,15 +1,16 @@
-import React, { Component,useState, useMemo ,useEffect} from "react";
+import { useState, useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import  SpeechRecognition,{ useSpeechRecognition } from 'react-speech-recognition';
 import { Button,Tooltip } from "antd";
 
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
+import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
-import { base_url } from "../../../Config/Auth";
+import "../../../Config/Auth";
 import SearchSelect from "../../../Components/Forms/Formik/SearchSelect";
-import { Spacer, StyledLabel } from "../../../Components/UI/Elements";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../Components/UI/Elements/StyledLabel.jsx";
 
 
 
@@ -50,10 +51,10 @@ function OpportunityForm (props) {
   useEffect(() => {
     props.getRecruiterName();
     props.getAllSalesList();
-    
+
   }, []);
 
-  
+
 
     const recruiterNameOption = props.recruiterName.map((item) => {
       return {
@@ -79,10 +80,10 @@ function OpportunityForm (props) {
       browserSupportsSpeechRecognition
     } = useSpeechRecognition();
    // const startListening = () => SpeechRecognition.startListening({ continuous: true });
-  
+
     if (!browserSupportsSpeechRecognition) {
       //SpeechRecognition.startListening({ continuous: true })
-      return <span>Browser doesn't support speech recognition.</span>;
+      return <span>Deze browser ondersteunt geen spraakherkenning.</span>;
     }
 
 
@@ -110,8 +111,7 @@ function OpportunityForm (props) {
             // startDate: dayjs();
             // endDate: "",
             startDate: startDate || dayjs(),
-            endDate: endDate || null,
-            endDate: dayjs(),
+            endDate: endDate || dayjs(),
             userId: props.userId,
             description: "",
             proposalAmount: "",
@@ -119,7 +119,6 @@ function OpportunityForm (props) {
             orgId: props.organizationId,
             customerId: customerId ? customerId.value : "",
             contact: contactId ? contactId.value : "",
-            userId: props.userId,
             // recruiterId:[],
             //  salesUserIds: [],
             salesUserIds: props.user.employeeId||""
@@ -287,7 +286,7 @@ function OpportunityForm (props) {
                         component={DatePicker}
                         value={values.startDate}
                         isColumn
-                        inlineLabel                       
+                        inlineLabel
                       />
                     </div>
                     <div style={{ width: "47%" }}>
@@ -304,7 +303,7 @@ function OpportunityForm (props) {
                         isColumn
                         component={DatePicker}
                         value={values.endDate || values.startDate}
-                        inlineLabel                       
+                        inlineLabel
                         disabledDate={(currentDate) => {
                           if (values.startDate) {
                             if (
@@ -337,7 +336,7 @@ function OpportunityForm (props) {
                         isColumn
                         width={"100%"}
                         component={InputComponent}
-                       
+
                       />
                     </div>
                     <div style={{ width: "47%" }}>
@@ -386,13 +385,13 @@ function OpportunityForm (props) {
                           />
                   </StyledLabel>
                     <div>
-      {/* <p>Microphone:  {listening ? 'on' : 'off'} 
+      {/* <p>Microphone:  {listening ? 'on' : 'off'}
         </p> */}
       <div>
       <span
       onClick={SpeechRecognition.startListening}
-      
-      > 
+
+      >
       <Tooltip title="Start">
          <span style={{ fontSize: "1.5em",
     color: "red" }}>
@@ -401,22 +400,22 @@ function OpportunityForm (props) {
         </span>
         </Tooltip>
       </span>
-     
+
       <span
-     
+
       onClick={SpeechRecognition.stopListening}
       >
          <Tooltip title="Stop">
          <span style={{ fontSize: "1.5em",color:"green",marginLeft:"3px" }}>
-         
+
         {/* <FontAwesomeIcon icon={solid("stop")} /> */}
         <StopOutlined/>
-       
+
         </span>
         </Tooltip>
       </span>
-    
-     
+
+
       <span
        onClick={resetTranscript}
       >
@@ -436,14 +435,14 @@ function OpportunityForm (props) {
          value={transcript?transcript:text}
          onChange={handletext}
         >
-        
+
         </textarea>
-    
-      
+
+
       </div>
-      
-      
-     
+
+
+
     </div>
                 </div>
                 <div
@@ -531,15 +530,15 @@ function OpportunityForm (props) {
                     }
                   mode
                     placeholder="Select"
-                    style={{ 
+                    style={{
                     flexBasis: "80%",
                     height:"2em",
                     width:"100%",
-                    // marginTop:"0.5em" 
+                    // marginTop:"0.5em"
                   }}
                    component={SelectComponent}
                     options={Array.isArray(recruiterNameOption) ? recruiterNameOption : []}
-                     
+
                   /> */}
                 </div>
               </div>

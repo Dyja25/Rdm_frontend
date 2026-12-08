@@ -1,10 +1,10 @@
-import React, { Component, lazy, Suspense, useEffect } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
   //import PublishActivity from "../RecruitmentTab/PublishActivity"
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import '@fortawesome/react-fontawesome';
 import { FormattedMessage } from "react-intl";
-import { Formik, Form, Field, FastField } from "formik";
-import { SwitchComponent } from "../../../../../Components/Forms/Formik/SwitchComponent";
+import "formik";
+import "../../../../../Components/Forms/Formik/SwitchComponent";
 import { bindActionCreators } from "redux";
 
 import {
@@ -17,21 +17,20 @@ import {
   handleProcessModal,
   updateProcessNameForRecruit,
 } from "../../../SettingsAction";
-import { Button, Tag, message, Tooltip,Switch } from "antd";
+import { Button, message } from "antd";
 import styled from "styled-components";
-import {
-  MainWrapper,
-  Spacer,
-  TextInput,
-} from "../../../../../Components/UI/Elements";
+import MainWrapper from "../../../../../Components/UI/Elements/MainWrapper.jsx";
+import Spacer from "../../../../../Components/UI/Elements/Spacer.jsx";
+import TextInput from "../../../../../Components/UI/Elements/TextInput.jsx";
 import SingleRecruitStages from "./SingleRecruitStages";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
 import { StyledTabs } from "../../../../../Components/UI/Antd";
 import { elipsize } from "../../../../../Helpers/Function/Functions";
 import { ActionIcon } from "../../../../../Components/Utils";
 import AddProcessModalForRecruit from "../../AddProcessModalForRecruit";
-import { EditOutlined } from "@ant-design/icons";
+import "@ant-design/icons";
 import AddApprovalModal from "./AddApprovalModal";
+import { tNow } from "../../../../../Language/useT";
 // import PublishActivity from "./PublishActivity";
 
 const TabPane = StyledTabs.TabPane;
@@ -89,7 +88,7 @@ class RecruitmentTab extends Component {
   handlePublishClick = ()=>{
     const {currentProcess,publish}=this.state;
   console.log(currentProcess);
-    
+
     const Id = currentProcess.recruitmentProcessId;
     let data = {
       recruitmentProcessId:Id,
@@ -97,10 +96,10 @@ class RecruitmentTab extends Component {
     }
 
     this.props.LinkProcessPublish(data,this.handleCallBack1);
-    
+
   }
 
- 
+
 
   handleApproveIconClick =(item)=>{
     this.setState({
@@ -108,7 +107,7 @@ class RecruitmentTab extends Component {
     })
   }
 
-  
+
 
   toggleInput = () =>
     this.setState((prevState) => ({
@@ -188,7 +187,7 @@ class RecruitmentTab extends Component {
       probability,
       addingStage,
       isTextInputOpen,
-     
+
       currentProcess,
       days,
       currentStage,
@@ -213,12 +212,12 @@ class RecruitmentTab extends Component {
       processId:this.props.processId
     };
     if (exist) {
-      debugger;
+
       message.error(
         "Can not create as another stage exists with same name !"
       );
     } else {
-      // message.success("probability add");
+      // message.success(tNow("Kans toevoegen"));
       this.props.addProcessStageForRecruit(stage, this.handleCallBack,this.props.organizationId,this.props.processId);
       // this.props.getProcessStagesForRecruit(this.props.recruitmentProcessId);
     }
@@ -303,7 +302,7 @@ class RecruitmentTab extends Component {
                   <FlexContainer alignItems="center" justifyContent={"center"}>
                     <br />
                     <TextInput
-                      placeholder="Process Name"
+                      placeholder={tNow("Naam workflow")}
                       name="recruitmentProcessName"
                       defaultValue={
                         this.state.currentProcess.recruitmentProcessName
@@ -361,7 +360,7 @@ class RecruitmentTab extends Component {
                       `${"Select Workflow"}`}{" "}
                     &nbsp;&nbsp;
                     {this.state.currentProcess.recruitmentProcessName && (
-                      // <Tooltip title="Edit">
+                      // <Tooltip title={tNow("Wijzigen")}>
                         <ActionIcon
                           tooltipTitle="Edit"
                           iconType="edit"
@@ -369,10 +368,10 @@ class RecruitmentTab extends Component {
                           size="0.875em"
                         />
 
-                       
-                       
 
-                        
+
+
+
                       // </Tooltip>
                     )}
                     {/* <Button
@@ -381,14 +380,14 @@ class RecruitmentTab extends Component {
                               htmlType="button"
                             // onClick={this.toggleInput}
                             >
-                            Publish
+                            {tNow("Publiceren")}
                             </Button> */}
-                            
+
                           {/* <span
-                            
+
                                        onClick={() => {
-                                       
-                                       
+
+
                                         this.props.LinkProcessPublish({
                                                 opportunityId: this.props.opportunityId,
                                               //  stageId: item.stageId,
@@ -400,31 +399,31 @@ class RecruitmentTab extends Component {
                                        }}
                           > */}
                                {this.state.currentProcess.recruitmentProcessName &&
-                             <Button 
+                             <Button
                              style={{marginLeft:"12px"}}
                              onClick={this.handlePublishClick}
                              >
                               {/* {this.state.change?"Publish":"Unpublish"}  */}
-                           {this.state.currentProcess.publishInd? "Unpublish": "Publish"} 
+                           {this.state.currentProcess.publishInd? "Unpublish": "Publish"}
                              </Button>
-                              } 
-                             
-                            
-                            
+                              }
+
+
+
                             {/* </span> */}
-                           
-                           
-                            
-                           
+
+
+
+
                     &nbsp;&nbsp;&nbsp;
                   </h1>
-                 
+
                 </>
               )}
-            
-                
+
+
             </FlexContainer>
-            
+
 
             {this.props.recruitProcessStages.map((recruitProcessStages, i) => (
               <SingleRecruitStages
@@ -437,8 +436,8 @@ class RecruitmentTab extends Component {
                 recruitProcessStages={recruitProcessStages}
                 organization={this.props.organization}
                 handleApproveIconClick={this.handleApproveIconClick}
-                handleUpdateStage={this.handleUpdateStage} 
-                handleStagePublishClick={this.handleStagePublishClick}              
+                handleUpdateStage={this.handleUpdateStage}
+                handleStagePublishClick={this.handleStagePublishClick}
                 stageId={recruitProcessStages.stageId}
                 className="scrollbar"
                 id="style-3"
@@ -454,7 +453,7 @@ class RecruitmentTab extends Component {
                 }}
               >
                 <TextInput
-                  placeholder="Stage name"
+                  placeholder={tNow("Fasenaam")}
                   name="stageName"
                   value={this.state.stageName}
                   onChange={this.handleChange}
@@ -463,7 +462,7 @@ class RecruitmentTab extends Component {
                 &nbsp; &nbsp;
                 <TextInput
                   type="number"
-                  placeholder="Weightage"
+                  placeholder={tNow("Weging")}
                   name="probability"
                   value={this.state.probability}
                   onChange={this.handleChange}
@@ -472,7 +471,7 @@ class RecruitmentTab extends Component {
                 &nbsp; &nbsp;
                 <TextInput
                   type="days"
-                  placeholder="Days"
+                  placeholder={tNow("Dagen")}
                   name="days"
                   value={this.state.days}
                   onChange={this.handleChange}
@@ -498,15 +497,15 @@ class RecruitmentTab extends Component {
                     defaultMessage="Cancel"
                   />
                 </Button>
-               
-               
+
+
               </div>
-              
+
             ) : (
               <>
-               
+
                 <FlexContainer justifyContent="flex-end">
-              
+
                   <Button
                     type="primary"
                     ghost
@@ -525,7 +524,7 @@ class RecruitmentTab extends Component {
             )}
           </MainWrapper>
         </StageWrapper>
-        
+
         <AddProcessModalForRecruit />
         <AddApprovalModal
         recruitmentProcessId={this.state.currentProcess.recruitmentProcessId}

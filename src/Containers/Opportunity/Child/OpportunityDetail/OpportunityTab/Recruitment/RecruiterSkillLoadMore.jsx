@@ -1,5 +1,5 @@
 
-import React,{useState} from "react";
+import { useState } from "react";
 
 function RecruiterSkillLoadMore(props) {
     const [isViewAll, setIsViewAll] = useState(false);
@@ -124,7 +124,7 @@ function generateRandomColor() {
       )} 
      {props.matchSkill.length ?
       <p className="load1"
-        styles={{ cursor: "pointer" }}
+        style={{ cursor: "pointer" }}
         onClick={() => (!isViewAll ? setIsViewAll(true) : setIsViewAll(false))}
       >
         {!isViewAll ? " Load More" : " View Less"}

@@ -1,6 +1,6 @@
 import * as types from "./ExpenseActionType";
 import axios from "axios";
-import dayjs from "dayjs";
+import "dayjs";
 import { base_url } from "../../Config/Auth";
 
 export const handleExpenseModal = (modalProps) => (dispatch) => {
@@ -148,20 +148,22 @@ export const handleUpdateExpenseModal = (modalProps) => (dispatch) => {
   });
 };
 
-export const updateExpense = (data, expenseId) => (dispatch) => {
+export const updateExpense = (data, cb) => (dispatch) => {
   dispatch({ type: types.UPDATE_EXPENSE_REQUEST });
-  axios
-    .put(`${base_url}/expense`,{data}, {
+  return axios
+    .put(`${base_url}/expense`, data, {
       headers: {
         Authorization: "Bearer " + sessionStorage.getItem("token") || "",
       },
     })
     .then((res) => {
+      if (!data.expenseId || String(res.data?.expenseId) !== String(data.expenseId)) throw new Error('De server bevestigt de declaratieregel niet.');
       console.log(res);
       dispatch({
         type: types.UPDATE_EXPENSE_SUCCESS,
         payload: res.data,
       });
+      if (typeof cb === 'function') cb('Success');
     })
     .catch((err) => {
       console.log(err);
@@ -169,6 +171,7 @@ export const updateExpense = (data, expenseId) => (dispatch) => {
         type: types.UPDATE_EXPENSE_FAILURE,
         payload: err,
       });
+      if (typeof cb === 'function') cb('error');
     });
 };
 

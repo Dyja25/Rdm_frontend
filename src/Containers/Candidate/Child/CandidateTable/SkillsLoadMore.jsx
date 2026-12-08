@@ -1,5 +1,5 @@
 
-import React,{useState} from "react";
+import { useState } from "react";
 // import { StyledSelect } from "../../../../../../Components/UI/Antd";
 
 function SkillsLoadMore(props) {
@@ -125,7 +125,7 @@ function generateRandomColor() {
       )} 
      {props.skillList.length ?
       <p className="load1"
-        styles={{ cursor: "pointer" }}
+        style={{ cursor: "pointer" }}
         onClick={() => (!isViewAll ? setIsViewAll(true) : setIsViewAll(false))}
       >
         {!isViewAll ? " Load More" : " View Less"}

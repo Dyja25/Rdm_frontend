@@ -1,12 +1,12 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button, Switch } from "antd";
 import { FormattedMessage } from "react-intl";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
+import { Formik, Form, Field, FastField } from "formik";
 import * as Yup from "yup";
 
-import { Spacer } from "../../../../Components/UI/Elements";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
 
 import SearchSelect from "../../../../Components/Forms/Formik/SearchSelect";
 
@@ -15,7 +15,7 @@ import { FlexContainer } from "../../../../Components/UI/Layout";
 import { TextareaComponent } from "../../../../Components/Forms/Formik/TextareaComponent";
 import { InputComponent } from "../../../../Components/Forms/Formik/InputComponent";
 
-import { StyledLabel } from "../../../../Components/UI/Elements";
+import StyledLabel from "../../../../Components/UI/Elements/StyledLabel.jsx";
 
 /**
  * yup validation scheme for creating a account
@@ -152,7 +152,7 @@ class UpdatePartnerForm extends Component {
                     name="email"
                     type="text"
                     label="Email"
-                  
+
                     //isRequired
                     isColumn
                     width={"100%"}
@@ -201,7 +201,7 @@ class UpdatePartnerForm extends Component {
                       // onChange={() => {
                       //   this.handleFieldClik();
                       // }}
-                      
+
                       component={SearchSelect}
                       isColumn
                       value={"values.sector"}
@@ -231,7 +231,7 @@ class UpdatePartnerForm extends Component {
                       <FastField
                         //isRequired
                         type="text"
-                      
+
                         name="phoneNo"
                         // required
                         //placeholder="Phone #"
@@ -346,7 +346,7 @@ class UpdatePartnerForm extends Component {
                 <StyledLabel>Status</StyledLabel>
                 &nbsp;&nbsp;
                 <Switch
-                  
+
                   checked={this.state.documentStatus}
                   onChange={this.handleDocumentStatus}
                   checkedChildren={
@@ -371,8 +371,8 @@ class UpdatePartnerForm extends Component {
                     width="100%"
                   />
                   <Spacer />
-                  <FlexContainer justifyContent="space-between"> 
-                  <div style={{ width: "47%" }}>    
+                  <FlexContainer justifyContent="space-between">
+                  <div style={{ width: "47%" }}>
                   <Field
                     name="address[0].houseNo"
                     //label="Street"
@@ -480,7 +480,7 @@ class UpdatePartnerForm extends Component {
                        />
                     </div>
                   </FlexContainer>
-               
+
 
 
 
@@ -494,7 +494,7 @@ class UpdatePartnerForm extends Component {
                   checkedChildren="Yes"
                   unCheckedChildren="No"
                 /> */}
-                 </div> 
+                 </div>
               </div>
               <Spacer style={{marginTop:"1.25em"}}/>
               <FlexContainer justifyContent="flex-end">
@@ -504,7 +504,7 @@ class UpdatePartnerForm extends Component {
                   loading={updatePartnerById}
                 >
                   <FormattedMessage id="app.update" defaultMessage="Update" />
-                  {/*                     
+                  {/*
                     Create */}
                 </Button>
               </FlexContainer>

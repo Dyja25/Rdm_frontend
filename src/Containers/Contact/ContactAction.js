@@ -2,7 +2,7 @@ import * as types from "./ContactActionTypes";
 import axios from "axios";
 import dayjs from "dayjs";
 import { base_url } from "../../Config/Auth";
-import { message } from "antd";
+import "antd";
 import { getContactListByOpportunityId } from "../Opportunity/OpportunityAction";
 /**
  * contact modal action

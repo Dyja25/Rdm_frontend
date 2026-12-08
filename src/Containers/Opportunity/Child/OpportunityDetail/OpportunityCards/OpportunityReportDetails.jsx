@@ -1,6 +1,6 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
-import { SubTitle } from "../../../../../Components/UI/Elements";
+import SubTitle from "../../../../../Components/UI/Elements/SubTitle.jsx";
 import { FormattedMessage } from "react-intl";
 
 class OpportunityReportDetails extends Component {
@@ -8,23 +8,23 @@ class OpportunityReportDetails extends Component {
     console.log(this.props.opportunity);
     const {
       opportunity: { customer },
-      
+
     } = this.props;
     // console.log(recruiterDetails)
     // const recruiterName=recruiterDetails&&recruiterDetails.length&&recruiterDetails[0].fullName || "";
     return (
       <>
         <FlexContainer justifyContent="flex-end">
-          
+
         </FlexContainer>
         <OpportunityItemRow //label="Customer"
           label={ <FormattedMessage
                         id="app.customer"
                         defaultMessage="Customer"
                       />}
-         value={customer} 
+         value={customer}
         />
-      
+
       </>
     );
   }

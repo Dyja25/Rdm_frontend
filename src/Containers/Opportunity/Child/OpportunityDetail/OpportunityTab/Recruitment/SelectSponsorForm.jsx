@@ -1,12 +1,13 @@
-import React, { useState, useEffect, useMemo } from "react";
+import "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, message, Input, Switch } from "antd";
+import { Button, message } from "antd";
 import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
 import { FormattedMessage } from "react-intl";
-import dayjs from "dayjs";
-import { Spacer, StyledLabel } from "../../../../../../Components/UI/Elements";
+import "dayjs";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { SelectComponent } from "../../../../../../Components/Forms/Formik/SelectComponent";
 
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
@@ -34,7 +35,7 @@ function SelectSponsorForm(props) {
     }
   }
   function handleSponsor(data, id) {
-    debugger;
+
     if (data === "success") {
       props.sponsorSwitch(
         props.profileId,

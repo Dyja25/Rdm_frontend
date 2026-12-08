@@ -36,9 +36,9 @@ const initialState = {
             starter: false,
             isSelected: true,
             startDate: dayjs()
-                // .subtract(1, "days")
+                .startOf("day")
                 .toISOString(),
-            endDate: dayjs().toISOString(),
+            endDate: dayjs().endOf("day").toISOString(),
         },
         {
             id: 2,
@@ -48,9 +48,9 @@ const initialState = {
             isSelected: false,
             startDate: dayjs()
                 .subtract(1, "days")
-
+                .startOf("day")
                 .toISOString(),
-            endDate: dayjs().toISOString(),
+            endDate: dayjs().subtract(1, "day").endOf("day").toISOString(),
         },
         {
             id: 3,
@@ -59,10 +59,10 @@ const initialState = {
             starter: false,
             isSelected: false,
             startDate: dayjs()
-                .subtract(7, "days")
+                .subtract(6, "days").startOf("day")
 
                 .toISOString(),
-            endDate: dayjs().toISOString(),
+            endDate: dayjs().endOf("day").toISOString(),
         },
 
         {
@@ -72,10 +72,10 @@ const initialState = {
             starter: false,
             isSelected: false,
             startDate: dayjs()
-                .subtract(30, "days")
+                .subtract(29, "days").startOf("day")
 
                 .toISOString(),
-            endDate: dayjs().toISOString(),
+            endDate: dayjs().endOf("day").toISOString(),
         },
         {
             id: 5,
@@ -83,8 +83,8 @@ const initialState = {
             value: "This month",
             starter: false,
             isSelected: false,
-            startDate: dayjs().startOf("week").toISOString(),
-            endDate: dayjs().toISOString(),
+            startDate: dayjs().startOf("month").toISOString(),
+            endDate: dayjs().endOf("day").toISOString(),
         },
         {
             id: 6,
@@ -92,8 +92,8 @@ const initialState = {
             value: "Last month",
             starter: false,
             isSelected: false,
-            startDate: dayjs().startOf("month").toISOString(),
-            endDate: dayjs().toISOString(),
+            startDate: dayjs().subtract(1, "month").startOf("month").toISOString(),
+            endDate: dayjs().subtract(1, "month").endOf("month").toISOString(),
         },
     ],
     isCustomSelected: false,
@@ -150,38 +150,22 @@ export const reportReducer = (state = initialState, action) => {
                 endDate: action.payload.fiscalMapper.fiscalEndDate,
             };
 
-        //get report by organisation
         case types.GET_ORGANISATION_REPORT_REQUEST:
-            return { ...state, fetchingOrganisationReport: true };
+            return { ...state, fetchingOrganisationReport: true, fetchingOrganisationReportError: false, organisationReport: [], organisationRequest: action.meta?.requestId };
         case types.GET_ORGANISATION_REPORT_SUCCESS:
-            return {
-                ...state,
-                fetchingOrganisationReport: false,
-                organisationReport: action.payload,
-            };
+            if (action.meta?.requestId !== state.organisationRequest) return state;
+            return { ...state, fetchingOrganisationReport: false, fetchingOrganisationReportError: false, organisationReport: action.payload };
         case types.GET_ORGANISATION_REPORT_FAILURE:
-            return {
-                ...state,
-                fetchingOrganisationReport: false,
-                fetchingOrganisationReportError: true,
-            };
-
-        //get report by myView
+            if (action.meta?.requestId !== state.organisationRequest) return state;
+            return { ...state, fetchingOrganisationReport: false, fetchingOrganisationReportError: true, organisationReport: [] };
         case types.GET_MY_VIEW_REPORT_REQUEST:
-            return { ...state, fetchingMyViewReport: true };
+            return { ...state, fetchingMyViewReport: true, fetchingMyViewReportError: false, myViewReportData: [], personalRequest: action.meta?.requestId };
         case types.GET_MY_VIEW_REPORT_SUCCESS:
-            return {
-                ...state,
-                fetchingMyViewReport: false,
-                myViewReportData: action.payload,
-            };
+            if (action.meta?.requestId !== state.personalRequest) return state;
+            return { ...state, fetchingMyViewReport: false, fetchingMyViewReportError: false, myViewReportData: action.payload };
         case types.GET_MY_VIEW_REPORT_FAILURE:
-            return {
-                ...state,
-                fetchingMyViewReport: false,
-                fetchingMyViewReportError: true,
-                selectedReportType: "Select Report",
-            };
+            if (action.meta?.requestId !== state.personalRequest) return state;
+            return { ...state, fetchingMyViewReport: false, fetchingMyViewReportError: true, myViewReportData: [] };
 
         case types.SET_SELECTED_REPORT_TYPE:
             return {
@@ -195,20 +179,14 @@ export const reportReducer = (state = initialState, action) => {
                 selectedSubReportType: action.payload,
             };
 
-            case types.GET_SALES_REPORTS_REQUEST:
-                    return { ...state, fetchingSalesReports: true };
-                  case types.GET_SALES_REPORTS_SUCCESS:
-                    return {
-                      ...state,
-                      fetchingSalesReports: false,
-                      reportsSales: action.payload,
-                    };
-                    case types.GET_SALES_REPORTS_FAILURE:
-                      return {
-                        ...state,
-                        fetchingSalesReports: false,
-                        fetchingSalesReportsError: true,
-                      };
+        case types.GET_SALES_REPORTS_REQUEST:
+            return { ...state, fetchingSalesReports: true, fetchingSalesReportsError: false, reportsSales: [], salesRequest: action.meta?.requestId };
+        case types.GET_SALES_REPORTS_SUCCESS:
+            if (action.meta?.requestId !== state.salesRequest) return state;
+            return { ...state, fetchingSalesReports: false, fetchingSalesReportsError: false, reportsSales: action.payload };
+        case types.GET_SALES_REPORTS_FAILURE:
+            if (action.meta?.requestId !== state.salesRequest) return state;
+            return { ...state, fetchingSalesReports: false, fetchingSalesReportsError: true, reportsSales: [] };
         default:
          return state;
     }

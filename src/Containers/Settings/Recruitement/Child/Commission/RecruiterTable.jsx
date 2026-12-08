@@ -1,18 +1,13 @@
 
-import React, { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import {
-  DeleteOutlined,
-  EditOutlined,
-  SearchOutlined,
-  ShoppingOutlined,
-} from "@ant-design/icons";
-import { InputNumber, Popconfirm, Form, Input, Typography, Button, Space, DatePicker } from 'antd';
-import { FormattedMessage } from "react-intl";
-import { StyledModal, StyledTable } from "../../../../../Components/UI/Antd";
+import "@ant-design/icons";
+import 'antd';
+import "react-intl";
+import { StyledTable } from "../../../../../Components/UI/Antd";
 import { getRecruiterTable} from "../../../SettingsAction";
-import dayjs from "dayjs";
+import "dayjs";
 
 function RecruiterTable (props) {
     
@@ -68,8 +63,7 @@ function RecruiterTable (props) {
 
         return (
             <>
-                {true && (
-                    <StyledTable
+                {<StyledTable
                         // rowKey=""
                         columns={columns}
                          dataSource={props.tableRecruiter}
@@ -79,8 +73,7 @@ function RecruiterTable (props) {
                     // defaultPageSize: 30,
                     // showSizeChanger: true,
                     // pageSizeOptions: ["30", "40", "50"],
-                    />
-                )}
+                    />}
              
             </>
         );

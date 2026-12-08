@@ -1,7 +1,7 @@
-import React, { lazy, Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { FormattedMessage } from "react-intl";
 import { BundleLoader } from "../../../Components/Placeholder";
-import { StyledDrawer, StyledModal } from "../../../Components/UI/Antd";
+import { StyledDrawer } from "../../../Components/UI/Antd";
 const EmailSendForm = lazy(() => import("./EmailSendForm.jsx"));
 
 const CandidateRowEmailModal = (props) => {

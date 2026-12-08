@@ -1,12 +1,12 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button } from "antd";
 import { FormattedMessage } from "react-intl";
 import { SelectComponent } from "../../../../Components/Forms/Formik/SelectComponent";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
+import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
-import { Spacer } from "../../../../Components/UI/Elements";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
 import SearchSelect from "../../../../Components/Forms/Formik/SearchSelect";
 import { updateOpportunity,getAllSalesList } from "../../OpportunityAction";
 import { FlexContainer } from "../../../../Components/UI/Layout";
@@ -32,7 +32,7 @@ const UpdateOpportunitySchema = Yup.object().shape({
 });
 class UpdateOpportunityForm extends Component {
   componentDidMount() {
-   
+
     this.props.getAllSalesList();
   }
   render() {
@@ -303,9 +303,8 @@ class UpdateOpportunityForm extends Component {
                     //   value: item.employeeId,
                     // }}
                     inlineLabel
-                    style={{ flexBasis: "80%" }}
                     className="w-full"
-    style={{ width: "100%" }}
+                    style={{ flexBasis: "80%", width: "100%" }}
                   />
                   <Spacer style={{ marginTop: "1.5625em" }} />
                   <Field

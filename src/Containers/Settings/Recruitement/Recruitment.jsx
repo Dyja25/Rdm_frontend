@@ -1,6 +1,7 @@
-import React, { lazy, Suspense, useState, useEffect, useMemo } from "react";
-import { MainWrapper } from "../../../Components/UI/Elements";
-import { BundleLoader } from "../../../Components/Placeholder";
+import PageHeader from "../../../Components/UI/Patterns/PageHeader";
+import { lazy, Suspense, useState } from "react";
+import "../../../Components/UI/Elements/MainWrapper.jsx";
+import "../../../Components/Placeholder";
 import { FlexContainer } from "../../../Components/UI/Layout";
 import RecruitmentActionRight from "./RecruitmentActionRight";
 
@@ -13,11 +14,11 @@ import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 // import Template from "../../Template/Template"
  import RecruitmentTab from "./Child/RecruitmentTab/RecruitmentTab";
-import { handleProcessModal } from "../SettingsAction";
+import "../SettingsAction";
 // import RecruitTab from "../../Rules/Child/RulesTab/RecruitPro/RecruitTab";
 import SeachTab from "./Child/RecruitmentTab/SearchTab";
 import IndeedForm from "./Child/Indeed/IndeedTab";
-import Library from "../Library/Library";
+import "../Library/Library";
 import Commission from "./Child/Commission/Commission";
 // import ReportScheduler from "./Child/ReportScheduler/ReportScheduler";
 // import ThirdPartyAccess from "./Child/ThirdPartyAccess/ThirdPartyAccess";
@@ -25,6 +26,7 @@ import Access from "./Child/Access/Access";
 import ComplianceForm from "./Child/Compliance/ComplianceForm";
 import SkillsTab from "../Library/SkillsTab";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../Language/useT";
 const RecruitmentActionLeft = lazy(() => import("./RecruitmentActionLeft"));
 
 function Recruitment(props) {
@@ -87,7 +89,7 @@ function Recruitment(props) {
     //   ruleId: "9",
     //   component: <ThirdPartyAccess />,
     // },
-   
+
     {
       // rulesName: "Access",
        rulesName: <FormattedMessage
@@ -135,11 +137,12 @@ function Recruitment(props) {
   //gfgfghvfghvf
 
   return (
-    <div>
-      <FlexContainer>
+    <section className="rdm-admin-page">
+      <PageHeader title={tNow("Recruitmentconfiguratie")} subtitle={tNow("Beheer workflows, sourcing, skills, toegang en compliance.")} />
+      <FlexContainer className="rdm-split-settings">
         <Suspense fallback={"Loading..."}>
-          <FlexContainer flexWrap="no-wrap" style={{ width: "100%" }}>
-            <div style={{ width: "20%" }}>
+          <FlexContainer className="rdm-split-settings-grid" flexWrap="no-wrap" style={{ width: "100%" }}>
+            <div className="rdm-split-settings-nav">
               <RecruitmentActionLeft
                 handleRuleClick={handleRuleClick}
                 rules={rules}
@@ -148,14 +151,14 @@ function Recruitment(props) {
                 // handleRecruitProAdvance={handleRecruitProAdvance}
               />
             </div>
-            <div style={{ width: "80%" }}>
+            <div className="rdm-split-settings-content">
               <RecruitmentActionRight current={currentRulesOpen} />
             </div>
           </FlexContainer>
         </Suspense>
       </FlexContainer>
       {/* )} */}
-    </div>
+    </section>
   );
 }
 const mapStateToProps = ({ settings, auth }) => ({

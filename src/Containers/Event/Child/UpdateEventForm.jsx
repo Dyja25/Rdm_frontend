@@ -1,8 +1,8 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
-import { base_url } from "../../../Config/Auth";
-import LazySelect from "../../../Components/Forms/Formik/LazySelect";
+import "../../../Config/Auth";
+import "../../../Components/Forms/Formik/LazySelect";
 import { bindActionCreators } from "redux";
 import { Button, Switch } from "antd";
 import { Formik, Form, Field, FieldArray } from "formik";
@@ -10,7 +10,9 @@ import * as Yup from "yup";
 import dayjs from "dayjs";
 import CandidateClearbit from "../../../Components/Forms/Autocomplete/CandidateClearbit";
 import { setClearbitCandidateData } from "../../Candidate/CandidateAction";
-import { Spacer, StyledLabel } from "../../../Components/UI/Elements";
+import { combineEventDateAndTime } from "../eventDateTime";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../Components/UI/Elements/StyledLabel.jsx";
 
 import SearchSelect from "../../../Components/Forms/Formik/SearchSelect";
 import { InputComponent } from "../../../Components/Forms/Formik/InputComponent";
@@ -27,9 +29,10 @@ import {
 import { handleChooserModal } from "../../Planner/PlannerAction";
 import { FlexContainer } from "../../../Components/UI/Layout";
 import { TextareaComponent } from "../../../Components/Forms/Formik/TextareaComponent";
-import { StyledPopconfirm } from "../../../Components/UI/Antd";
+import "../../../Components/UI/Antd";
 // import { getEmployeelist } from "../../Employees/EmployeeAction";
 import { getEvents } from "../../Settings/Event/EventAction";
+import { tNow } from "../../../Language/useT";
 /**
  * yup validation scheme for creating a opportunity
  */
@@ -130,7 +133,7 @@ class UpdateEventForm extends Component {
         <Formik
           enableReinitialize
           initialValues={
-            // isEditing  ? prefillEvent : 
+            // isEditing  ? prefillEvent :
             {
               eventType: this.props.setEditingEvents.eventType || "",
               eventTypeId: this.props.setEditingEvents.eventTypeId || "",
@@ -174,65 +177,13 @@ class UpdateEventForm extends Component {
           validationSchema={EventSchema}
           onSubmit={(values, { resetForm }) => {
             console.log(values);
-            let timeZoneFirst = values.timeZone;
-            console.log(timeZone);
-
-            let mytimeZone = timeZoneFirst.substring(4, 10);
-            console.log(mytimeZone);
-            var a = mytimeZone.split(":");
-            console.log(a);
-            var timeZoneminutes = +a[0] * 60 + +a[1];
-            console.log(timeZoneminutes);
             if (!values.endDate) {
               values.endDate = values.startDate;
             }
-            let newStartDate = dayjs(values.startDate).format("YYYY-MM-DD");
-            console.log(newStartDate);
-            //Time calculation
-            let firstStartTime = dayjs(values.startTime).format(
-              "HH:mm:ss.SSS[Z]"
-            ); // getting start time from form input
-            console.log(firstStartTime);
-            let firstStartHours = firstStartTime.substring(0, 5); // getting only hours and minutes
-            console.log(firstStartHours);
+            const eventStartDate = combineEventDateAndTime(values.startDate, values.startTime);
+            const eventEndDate = combineEventDateAndTime(values.endDate, values.endTime);
 
-            let timeEndPart = firstStartTime.substring(5, 13); // getting seconds and rest
-            console.log(timeEndPart);
-
-            var firstStartTimeSplit = firstStartHours.split(":"); // removing the colon
-            console.log(firstStartTimeSplit);
-            var minutes =
-              +firstStartTimeSplit[0] * 60 + +firstStartTimeSplit[1]; // converting hours into minutes
-            console.log(minutes);
-
-            var firstStartTimeminutes = minutes - timeZoneminutes; // start time + time zone
-            console.log(firstStartTimeminutes);
-
-            let h = Math.floor(firstStartTimeminutes / 60); // converting to hours
-            let m = firstStartTimeminutes % 60;
-            h = h < 10 ? "0" + h : h;
-            m = m < 10 ? "0" + m : m;
-            let finalStartTime = `${h}:${m}`;
-
-            let newStartTime = `${finalStartTime}${timeEndPart}`;
-
-            let newEndDate = dayjs(values.endDate).format("YYYY-MM-DD");
-            let firstEndTime = dayjs(values.endTime).format("HH:mm:ss.SSS[Z]"); // getting start time from form input
-            let firstEndHours = firstEndTime.substring(0, 5); // getting only hours and minutes
-            var firstEndTimeSplit = firstEndHours.split(":"); // removing the colon
-            var endMinutes = +firstEndTimeSplit[0] * 60 + +firstEndTimeSplit[1]; // converting hours into minutes
-            console.log(endMinutes);
-            var firstEndTimeminutes = Math.abs(endMinutes - timeZoneminutes); // start time + time zone
-            console.log(firstEndTimeminutes);
-            let hr = Math.floor(firstEndTimeminutes / 60); // converting to hours
-            let mi = firstEndTimeminutes % 60;
-            hr = hr < 10 ? "0" + hr : hr;
-            mi = mi < 10 ? "0" + mi : mi;
-            let finalEndTime = `${hr}:${mi}`;
-
-            let newEndTime = `${finalEndTime}${timeEndPart}`;
-
-            // isEditing ? 
+            // isEditing ?
             this.props.updateEvent(
               //   prefillEvent.eventId,
               this.props.setEditingEvents.eventId,
@@ -261,8 +212,8 @@ class UpdateEventForm extends Component {
                 //     : [values.association.ownerIds],
                 // },
                 assignedTo: userId === userId ? userId : "",
-                startDate: `${newStartDate}T${newStartTime}`,
-                endDate: `${newEndDate}T${newEndTime}`,
+                startDate: eventStartDate,
+                endDate: eventEndDate,
                 startTime: 0,
                 endTime: 0,
                 remindInd: this.state.reminder ? true : false,
@@ -304,7 +255,7 @@ class UpdateEventForm extends Component {
                   <Field
                     isRequired
                     name="eventTypeId"
-                    //label="Type"
+                    //label={tNow("Type")}
                     label={
                       <FormattedMessage
                         id="app.type"
@@ -318,7 +269,7 @@ class UpdateEventForm extends Component {
                     inlineLabel
                     style={{
                       flexBasis: "80%",
-                      // marginTop: "0.25em" 
+                      // marginTop: "0.25em"
                     }}
                   // defaultValue='low'
                   />
@@ -326,7 +277,7 @@ class UpdateEventForm extends Component {
                   <Field
                     isRequired
                     name="eventSubject"
-                    //label="Topic"
+                    //label={tNow("Onderwerp")}
                     label={
                       <FormattedMessage
                         id="app.subject"
@@ -349,7 +300,7 @@ class UpdateEventForm extends Component {
                       <Field
                         isRequired
                         name="startDate"
-                        //label="Start "
+                        //label={tNow("Start")}
                         label={
                           <FormattedMessage
                             id="app.startdate"
@@ -372,7 +323,7 @@ class UpdateEventForm extends Component {
                       <Field
                         isRequired
                         name="startTime"
-                        // label="Start Time"
+                        // label={tNow("Starttijd")}
                         label={
                           <FormattedMessage
                             id="app.starttime"
@@ -398,7 +349,7 @@ class UpdateEventForm extends Component {
                       <Field
                         isRequired
                         name="endDate"
-                        // label="End "
+                        // label={tNow("Einde")}
                         label={
                           <FormattedMessage
                             id="app.enddate"
@@ -435,7 +386,7 @@ class UpdateEventForm extends Component {
                       <Field
                         isRequired
                         name="endTime"
-                        //label="End Time"
+                        //label={tNow("Eindtijd")}
                         label={
                           <FormattedMessage
                             id="app.endtime"
@@ -462,7 +413,7 @@ class UpdateEventForm extends Component {
                     defaultValue={{ label: timeZone, value: userId }}
                     isColumnWithoutNoCreate
                     name="timeZone"
-                    //label="TimeZone "
+                    //label={tNow("Tijdzone")}
                     label={
                       <FormattedMessage
                         id="app.timezone"
@@ -480,7 +431,7 @@ class UpdateEventForm extends Component {
                   <Spacer style={{ marginTop: "1.25em" }} />
                   <Field
                     name="eventDescription"
-                    //label="Notes"yy
+                    //label={tNow("Notities")}yy
                     label={
                       <FormattedMessage
                         id="app.notes"
@@ -540,7 +491,7 @@ class UpdateEventForm extends Component {
                       type="text"
                       name="assignedTo"
                       isColumnWithoutNoCreate
-                      // label="Assigned to"
+                      // label={tNow("Toegewezen aan")}
 
                       label={
                         <FormattedMessage
@@ -566,7 +517,7 @@ class UpdateEventForm extends Component {
                       isColumnWithoutNoCreate
 
                       selectType="employee"
-                      // label="Assigned to"
+                      // label={tNow("Toegewezen aan")}
                       label={
                         <FormattedMessage
                           id="app.assignedto"
@@ -593,8 +544,8 @@ class UpdateEventForm extends Component {
                     isRequired
                     name="candidateId"
                    // type="text"
-                    label="Talent"
-                    placeholder="Start typing to search..."
+                    label={tNow("Talent")}
+                    placeholder={tNow("Begin met typen om te zoeken…")}
                     isColumnWithoutNoCreate
                     setClearbitCandidateData={this.props.setClearbitCandidateData}
                     component={CandidateClearbit}
@@ -648,7 +599,7 @@ class UpdateEventForm extends Component {
                         <Field
                           isRequired
                           name="remindTime"
-                          // label="Reminder"
+                          // label={tNow("Herinnering")}
                             label={<FormattedMessage
                                                   id="app.reminder"
                                                   defaultMessage="Reminder"

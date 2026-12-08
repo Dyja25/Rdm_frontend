@@ -1,13 +1,11 @@
-import React, { Component, lazy, Suspense } from "react";
+import { Component, Suspense } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 // import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import BarChartIcon from '@mui/icons-material/BarChart';
 // import { solid, } from '@fortawesome/fontawesome-svg-core/import.macro';
 import { StyledTabs } from "../../Components/UI/Antd";
-import {
-  TabsWrapper,
-} from "../../Components/UI/Layout";
+import "../../Components/UI/Layout";
 import DashboardTable2 from "../Dashboard/Child/DashboardTable2.jsx";
 import { FormattedMessage } from "react-intl";
 

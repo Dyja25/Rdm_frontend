@@ -1,15 +1,16 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button } from "antd";
 import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
-import { Spacer } from "../../../../Components/UI/Elements";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
 import { InputComponent } from "../../../../Components/Forms/Formik/InputComponent";
 import { addEmailProfileCredentials } from "../../ProfileAction";
 // import { addEmailCredentialsForAdmin } from "../EmailAction";
 import { FlexContainer } from "../../../../Components/UI/Layout";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../../Language/useT";
 /**
  * yup validation scheme for creating a Team
  */
@@ -67,7 +68,7 @@ class EmailForm extends Component {
                   >
                     <Field
                       name="email"
-                      // label="Email Id"
+                      // label={tNow("E-mailadres")}
                       label={<FormattedMessage id="app.email" defaultMessage="Email Id" />}
                       inlineLabel
                       isRequired
@@ -80,7 +81,7 @@ class EmailForm extends Component {
                       type="password"
                       isRequired
                       name="password"
-                      // label="Password"
+                      // label={tNow("Wachtwoord")}
                       label={<FormattedMessage id="app.password" defaultMessage="Password" />}
                       inlineLabel
                       width={"100%"}
@@ -90,7 +91,7 @@ class EmailForm extends Component {
                     <Spacer />
                     {/* <Field
                   name="serverType"
-                  label="Server Type"
+                  label={tNow("Servertype")}
                   component={InputComponent}
                   inlineLabel
                   style={{ flexBasis: "80%" }}
@@ -100,8 +101,7 @@ class EmailForm extends Component {
                       isMulti
                       isRequired
                       name="host"
-                      label="Host Name"
-                       label={<FormattedMessage id="app.hostName" defaultMessage="Host Name" />}
+                         label={<FormattedMessage id="app.hostName" defaultMessage="Host Name" />}
                       component={InputComponent}
                       inlineLabel
                       width={"100%"}
@@ -129,7 +129,7 @@ class EmailForm extends Component {
                     <Spacer />
                     <Field
                       name="port"
-                      // label="Port"
+                      // label={tNow("Poort")}
                    label={<FormattedMessage id="app.port" defaultMessage="Port" />}
                       inlineLabel
                       isRequired

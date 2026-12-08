@@ -1,24 +1,26 @@
-import { Checkbox } from 'antd';
-import React ,{useEffect,useState}from 'react';
-import { Formik, Form, Field } from "formik";
-import {  Switch, Button, Popconfirm } from "antd";
+import 'antd';
+import { useEffect, useState } from 'react';
+import { Formik, Form } from "formik";
+import { Switch, Popconfirm } from "antd";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
-import { SwitchComponent } from "../../../../../Components/Forms/Formik/SwitchComponent";
+import "../../../../../Components/Forms/Formik/SwitchComponent";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
-import {StyledLabel,Spacer} from "../../../../../Components/UI/Elements";
+import StyledLabel from "../../../../../Components/UI/Elements/StyledLabel.jsx";
+import Spacer from "../../../../../Components/UI/Elements/Spacer.jsx";
 import {addingPermissionAccess,getPermissionAccess} from "../../../SettingsAction";
 import { FormattedMessage } from 'react-intl';
+import { tNow } from "../../../../../Language/useT";
 function SearchForm(props) {
   useEffect(() => {
     props.getPermissionAccess(props.orgId);
-   
+
   }, []);
 
   const { candidateIntenalVisibleInd } = props.permissionAccess;
   console.log(candidateIntenalVisibleInd);
   const [toggle, setToggle] = useState(candidateIntenalVisibleInd)
-  
+
   function handleCandidateClick(checked) {
     console.log(candidateIntenalVisibleInd);
     if (candidateIntenalVisibleInd) {
@@ -40,18 +42,12 @@ function SearchForm(props) {
        }
 
   }
-  function handleCancel() {
-    if (candidateIntenalVisibleInd) {
-      setToggle(true);
-    } else {
-      setToggle(false);
-    }
-  }
+
 
   const { adminCandidateShareInd } = props.permissionAccess;
   console.log(adminCandidateShareInd);
  const [shareInd, setShareInd] = useState(adminCandidateShareInd)
- 
+
  function handleShareClick(checked) {
     console.log(adminCandidateShareInd);
    if (adminCandidateShareInd) {
@@ -73,18 +69,12 @@ function SearchForm(props) {
    }
 
  }
- function handleCancel() {
-   if (adminCandidateShareInd) {
-    setShareInd(true);
-   } else {
-    setShareInd(false);
-   }
- }
+
 
   const { candidateExternalVisibleInd } = props.permissionAccess;
   console.log(candidateExternalVisibleInd);
  const [externalInd, setExternalInd] = useState(candidateExternalVisibleInd)
- 
+
  function handleExternalClick(checked) {
     console.log(candidateExternalVisibleInd);
    if (candidateExternalVisibleInd) {
@@ -106,19 +96,13 @@ function SearchForm(props) {
    }
 
  }
- function handleCancel() {
-   if (candidateExternalVisibleInd) {
-    setExternalInd(true);
-   } else {
-    setExternalInd(false);
-   }
- }
 
- 
+
+
   const { adminCandidateSearchInd } = props.permissionAccess;
   console.log(adminCandidateSearchInd);
  const [searchInd, setSearchInd] = useState(adminCandidateSearchInd)
- 
+
  function handleSearchClick(checked) {
     console.log(adminCandidateSearchInd);
    if (adminCandidateSearchInd) {
@@ -157,7 +141,7 @@ function SearchForm(props) {
         }}
         onSubmit={(values) => {}}
       >
-        {({ values }) => ( 
+        {({ values }) => (
             <Form className="form-background">
             <div style={{ display: "flex", justifyContent: "space-between" }}>
               <div
@@ -175,14 +159,14 @@ function SearchForm(props) {
                                         defaultMessage="Talent visible to internal user"
                                       />
                 </StyledLabel></div>
-               
+
               <div>
               <Popconfirm
-            title="Do you wish to change Status ? "
+            title={tNow("Wil je de status wijzigen?")}
              onConfirm={handleCandidateClick}
             onCancel={handleCancel}
-            okText="Ok"
-            cancelText="Cancel"
+            okText={tNow("OK")}
+            cancelText={tNow("Annuleren")}
           >
             <Switch
               style={{ width: "5em" }}
@@ -202,14 +186,14 @@ function SearchForm(props) {
                                         defaultMessage="Internal user can share talent"
                                       />
                 </StyledLabel></div>
-                
+
               <div>
               <Popconfirm
-            title="Do you wish to change Status ? "
+            title={tNow("Wil je de status wijzigen?")}
              onConfirm={handleShareClick}
             onCancel={handleCancel}
-            okText="Ok"
-            cancelText="Cancel"
+            okText={tNow("OK")}
+            cancelText={tNow("Annuleren")}
           >
             <Switch
               style={{ width: "5em" }}
@@ -220,7 +204,7 @@ function SearchForm(props) {
           </Popconfirm>
                     </div>
                  </FlexContainer>
-                 <Spacer style={{ marginTop: "1.25em" }} /> 
+                 <Spacer style={{ marginTop: "1.25em" }} />
             <FlexContainer justifyContent="space-between">
             <div><StyledLabel>
               {/* Talent visible to external user */}
@@ -231,11 +215,11 @@ function SearchForm(props) {
               </StyledLabel></div>
                    <div>
                    <Popconfirm
-            title="Do you wish to change Status ? "
+            title={tNow("Wil je de status wijzigen?")}
               onConfirm={handleExternalClick}
              onCancel={handleCancel}
-            okText="Ok"
-            cancelText="Cancel"
+            okText={tNow("OK")}
+            cancelText={tNow("Annuleren")}
           >
             <Switch
               style={{ width: "5em" }}
@@ -255,15 +239,15 @@ function SearchForm(props) {
                                         defaultMessage="Talent visible to external user on search"
                                       />
                 </StyledLabel></div>
-                
+
               <div>
 
               <Popconfirm
-            title="Do you wish to change Status ? "
+            title={tNow("Wil je de status wijzigen?")}
              onConfirm={handleSearchClick}
              onCancel={handleCancel}
-            okText="Ok"
-            cancelText="Cancel"
+            okText={tNow("OK")}
+            cancelText={tNow("Annuleren")}
           >
             <Switch
               style={{ width: "5em" }}
@@ -277,10 +261,10 @@ function SearchForm(props) {
                         component={SwitchComponent}
                        data={values.visibleExUserSearch}
                         checkedChildren={"Yes"}
-                        unCheckedChildren={"No"}                       
+                        unCheckedChildren={"No"}
                       /> */}
                     </div>
-                </FlexContainer>              
+                </FlexContainer>
                 </div></div></Form>
         )}
       </Formik>

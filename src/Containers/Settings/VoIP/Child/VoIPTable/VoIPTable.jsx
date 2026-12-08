@@ -1,9 +1,10 @@
-import React,{Component} from './react'
+import { Component } from './react';
+import { tNow } from "../../../../../Language/useT";
 class VoIPTable extends Component{
     render(){
         return(
             <div>
-                <h1>This is my Table</h1>
+                <h1>{tNow("Overzicht")}</h1>
             </div>
         )
     }

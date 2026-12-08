@@ -1,7 +1,8 @@
-import React, { lazy, Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { FormattedMessage } from "react-intl";
 import { StyledModal } from "../../../Components/UI/Antd";
 import { BundleLoader } from "../../../Components/Placeholder";
+import { tNow } from "../../../Language/useT";
 const UpdateMileageForm=lazy(()=>import("./UpdateMileageForm"));
 
 const UpdateMileageModal = (props) => {
@@ -9,12 +10,12 @@ const UpdateMileageModal = (props) => {
   return (
     <>
       <StyledModal
-        // title="Mileage"
+        // title={tNow("Kilometers")}
         title={<FormattedMessage
           id="app.mileage"
           defaultMessage="Mileage"
         />}
-        width="70%"
+        width="min(1050px, calc(100vw - 24px))"
         visible={updateMileageModal}
         maskClosable={false}
         destroyOnClose

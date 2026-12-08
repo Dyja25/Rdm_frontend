@@ -1,7 +1,7 @@
 import { FlexContainer } from "../../../Components/UI/Layout";
 import { StyledSelect } from "../../../Components/UI/Antd";
 
-import { FormattedMessage } from "react-intl";
+import "react-intl";
 import {
     
     setReportViewType,
@@ -11,7 +11,7 @@ import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 // import { inputOpportunityDataSearch,getRecords } from "../OpportunityAction";
 // import { getAccountTopicList } from "../AccountAction";
-import { Input,Tag } from "antd";
+import { Input } from "antd";
 
 const Option = StyledSelect.Option;
 const { Search } = Input;

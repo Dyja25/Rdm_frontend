@@ -1,4 +1,4 @@
-import React, { Component, lazy, Suspense } from "react";
+import { lazy } from "react";
 import { StyledTabs } from "../../../../Components/UI/Antd";
 import { TabsWrapper } from "../../../../Components/UI/Layout";
 const Rules2Form = lazy(() => import("./Rules2Form.jsx"));

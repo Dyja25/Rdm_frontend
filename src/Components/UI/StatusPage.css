@@ -1,0 +1,20 @@
+.stw-status {
+  max-width: 640px;
+  margin: 48px auto;
+  padding: 56px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #E3E8EF;
+  border-radius: 14px;
+  font-family: Barlow, system-ui, sans-serif;
+}
+.stw-status-code { font-family: "Barlow Semi Condensed", Barlow, sans-serif; font-size: 72px; font-weight: 600; line-height: 1; }
+.stw-status-code.tone-blue { color: #3C56A6; }
+.stw-status-code.tone-red { color: #E8513A; }
+.stw-status-code.tone-orange { color: #E67A25; }
+.stw-status h1 { margin: 0; font-family: "Barlow Semi Condensed", Barlow, sans-serif; font-size: 26px; font-weight: 600; color: #0F2A4A; }
+.stw-status p { margin: 0 0 8px; max-width: 460px; color: #5B6B80; font-size: 15px; }

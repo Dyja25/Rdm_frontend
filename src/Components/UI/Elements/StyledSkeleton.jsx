@@ -1,4 +1,4 @@
-import React from "react";
+import "react";
 import { Facebook } from "react-content-loader";
 import styled from "styled-components";
 

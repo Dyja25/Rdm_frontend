@@ -1,11 +1,13 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Divider, message } from "antd";
+import { Button, message } from "antd";
 import { MainWrapper, FlexContainer } from "../../../Components/UI/Layout";
-import { Spacer, TextInput, Title } from "../../../Components/UI/Elements";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import { SelectComponent } from "../../../Components/Forms/Formik/SelectComponent";
+import "../../../Components/UI/Elements/Spacer.jsx";
+import TextInput from "../../../Components/UI/Elements/TextInput.jsx";
+import "../../../Components/UI/Elements/Title.jsx";
+import "formik";
+import "../../../Components/Forms/Formik/SelectComponent";
 import SingleDepartment from "./SingleDepartment";
 import {
   getDepartments,
@@ -15,13 +17,14 @@ import {
 } from "./DepartmentAction";
 import {
   getSectors,
- 
+
 } from "../Sectors/SectorsAction";
-import axios from "axios";
-import { base_url } from "../../../Config/Auth";
-import { Select } from "../../../Components/UI/Elements";
+import "axios";
+import "../../../Config/Auth";
+import Select from "../../../Components/UI/Elements/SelectInput.jsx";
 import { FormattedMessage } from "react-intl";
 
+import { tNow } from "../../../Language/useT";
 const { Option } = Select;
 
 class Department extends Component {
@@ -38,41 +41,29 @@ class Department extends Component {
 
     };
   }
-  
+
   toggleInput = () =>
     this.setState((prevState) => ({
       isTextInputOpen: !prevState.isTextInputOpen,
     }));
   handleChange = ({ target: { name, value } }) =>
     this.setState({ [name]: value });
-  
+
   handleSectorId = (value) =>
     this.setState({ sectorId: value });
 
   handleAddDepartment = () => {
-    const { addDepartments, departments } = this.props;
-    const { departmentName, addingDepartments, isTextInputOpen,sectorId,editInd } = this.state;
-    let department = { departmentName,sectorId,editInd};
-
-    let exist =
-    departments &&
-    departments.some((element) => element.departmentName == departmentName);
-
-    if (exist) {
-      message.error(
-        "Can't create as another departmentName exists with same name!"
-      );
-    } else {
-      addDepartments(department, () => console.log("add department callback"));
+    const { addDepartments, departments, addingDepartments } = this.props;
+    const { sectorId, editInd } = this.state;
+    const departmentName = this.state.departmentName.trim();
+    if (addingDepartments || !departmentName) return;
+    if (departments.some(item => item.departmentName?.trim().toLowerCase() === departmentName.toLowerCase())) {
+      message.error(tNow("Deze afdeling bestaat al."));
+      return;
     }
-
-    this.setState({
-        departmentName: "",
-      singleDepartment: "",
-      sectorId:"",
-      sectorName:"",
-      isTextInputOpen: false,
-      editInd:true,
+    addDepartments({ departmentName, sectorId, editInd }, status => {
+      if (status === "success") this.setState({ departmentName: "", sectorId: "", isTextInputOpen: false });
+      else message.error(tNow("De afdeling kon niet worden opgeslagen. Je invoer is behouden."));
     });
   };
   // handleDeleteDepartment = (id) => {
@@ -113,7 +104,7 @@ class Department extends Component {
       addingDepartments,
       updatingDepartments,
       values,
-      
+
     } = this.props;
     const {
       isTextInputOpen,
@@ -122,8 +113,8 @@ class Department extends Component {
       linkedDepartments,
       sectorId
     } = this.state;
-    if (fetchingDepartments) return <p>Loading ...</p>;
-    if (fetchingDepartmentsError) return <p>Error ...</p>;
+    if (fetchingDepartments) return <p>{tNow("Laden…")}</p>;
+    if (fetchingDepartmentsError) return <p>{tNow("Fout…")}</p>;
 
     return (
       <>
@@ -137,9 +128,9 @@ class Department extends Component {
             }}
           >
             <FlexContainer flexDirection="column">
-              {/* <Title style={{ padding: 8 }}>Designation</Title> */}
-              <MainWrapper style={{ height: "38em", marginTop: "0.625em" }}>
-                {departments.length &&
+              {/* <Title style={{ padding: 8 }}>{tNow("Functietitel")}</Title> */}
+              <MainWrapper style={{ minHeight: "5em", marginTop: "0.625em" }}>
+                {departments.length > 0 ?
                   departments.map((department, i) => (
                     <SingleDepartment
                       key={i}
@@ -154,37 +145,37 @@ class Department extends Component {
                       sectors={this.props.sectors}
                       // handleDeleteDepartment={this.handleDeleteDepartment}
                     />
-                  ))}
+                  )) : <p role="status">{tNow("Nog geen afdelingen ingesteld.")}</p>}
               </MainWrapper>
             </FlexContainer>
             {isTextInputOpen ? (
-              <FlexContainer justifyContent="space-between">
-              <div style={{width:"35%"}}>
+              <FlexContainer className="rdm-department-editor">
+              <div><label htmlFor="rdm-department-name">{tNow("Naam afdeling")}</label>
               <TextInput
-                  placeholder="Add Type"
+                  id="rdm-department-name" placeholder={tNow("Bijv. Recruiter")}
                   name="departmentName"
                   value={departmentName}
                   onChange={this.handleChange}
-                  width={"100%"}   
-                />   
-              </div> 
-              <div style={{width:"35%"}}>
-              <Select    
-                 style={{ width:"100%"}}          
-               placeholder="Select Sectors"
+                  width={"100%"}
+                />
+              </div>
+              <div><label htmlFor="rdm-department-sector">{tNow("Sector")}</label>
+              <Select
+                 style={{ width:"100%"}}
+               id="rdm-department-sector" value={this.state.sectorId || undefined} placeholder={tNow("Kies een sector")} allowClear
                onChange={this.handleSectorId}
                >
                             {this.props.sectors.map((item) => {
-                                return <Option value={item.sectorId}>{item.sectorName} </Option>;
+                                return <Option key={item.sectorId} value={item.sectorId}>{item.sectorName} </Option>;
                             })}
-               </Select>   
-              </div> 
-              <div style={{width:"20%"}}>
+               </Select>
+              </div>
+              <div className="rdm-department-actions">
               <Button
                   type="primary"
                   htmlType="submit"
-                  disabled={!departmentName}
-                  Loading={addingDepartments}
+                  disabled={!departmentName.trim() || addingDepartments}
+                  loading={addingDepartments}
                   onClick={this.handleAddDepartment}
                   // style={{ marginRight: "0.125em" }}
                 >
@@ -200,23 +191,23 @@ class Department extends Component {
                                         id="app.cancel"
                                         defaultMessage="Cancel"
                                       />
-                </Button>              
-              </div> 
+                </Button>
+              </div>
               </FlexContainer>
             ) : (
-              <>                
+              <>
                 <FlexContainer justifyContent="flex-end">
                   <Button
                     type="primary"
                     ghost
                     htmlType="button"
-                    Loading={addingDepartments}
+                    loading={addingDepartments}
                     onClick={this.toggleInput}
                   >
                     {/* Add More */}
                     <FormattedMessage
                       id="app.addtype"
-                      defaultMessage="Add Type"
+                      defaultMessage="Afdeling toevoegen"
                     />
                   </Button>
                 </FlexContainer>
@@ -224,29 +215,12 @@ class Department extends Component {
             )}
           </MainWrapper>
           {/* <MainWrapper>
-            <FlexContainer
-              style={{
-                border: "0.0625em solid #eee",
-                width: "100%",
-                padding: "1.6rem",
-                marginRight: 70,
-              }}
-            >
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                Here is a list of sample sources, it will help attribute
-                opportunities to their sources thereby identifying the effective
-                channels and further allocating resources accordingly.
+            <div className="rdm-help-card">
+              <p className="rdm-help-note">
+                Beheer hier de waarden van deze lijst. Ze verschijnen als keuzes in formulieren
+                binnen de organisatie. Een waarde die al in gebruik is, kan mogelijk niet worden verwijderd.
               </p>
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                Korero allows you to change the sources as per your
-                organization's requirements.
-              </p>
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                The only exception is if an opportunity is associated with a
-                source then it cannot be deleted from the list till no
-                opportunity exists in that source.
-              </p>
-            </FlexContainer>
+            </div>
           </MainWrapper> */}
         </FlexContainer>
       </>

@@ -1,8 +1,9 @@
-import React, { lazy, Suspense, Component } from "react";
+import { lazy, Suspense, Component } from "react";
 import { BundleLoader } from "../../../../Components/Placeholder";
 import { StyledModal } from "../../../../Components/UI/Antd";
 import { FormattedMessage } from "react-intl";
 
+import { tNow } from "../../../../Language/useT";
 const EmailForm = lazy(() => import("./EmailForm.jsx"));
 
 class AddEmailModal extends Component {
@@ -11,7 +12,7 @@ class AddEmailModal extends Component {
     return (
       <>
         <StyledModal
-          // title="Configure"
+          // title={tNow("Instellen")}
           title= {<FormattedMessage id="app.configure" defaultMessage="Configure" />}
           width="35%"
           visible={addEmailProfileModal}

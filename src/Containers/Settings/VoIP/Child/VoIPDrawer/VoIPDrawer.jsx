@@ -1,14 +1,15 @@
-import React, { Component } from 'react'
+import { Component } from 'react';
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import VoIPJumpStart from './VoIPJumpStart';
 import { StyledDrawer } from "../../../../Components/UI/Antd";
-import { HeaderText } from "../../../../Components/UI/Elements";
+import HeaderText from "../../../../Components/UI/Elements/HeaderText.jsx";
 import { handleVoIPDrawer } from "../../VoIPAction";
 
 class VoIPDrawer extends Component {
     render() {
-        const { } = this.props;
+        const { VoIPDrawerVisible } = this.props;
+        const { firstName, middleName, lastName } = this.props.VoIPDrawerProps || {};
         return (
             <div>
                 <StyledDrawer
@@ -17,7 +18,7 @@ class VoIPDrawer extends Component {
                     placement="right"
                     closable
                     width={400}
-                    onClose={() => handleVoIPDrawer(this.props.VoIPDrawerProps, false)}
+                    onClose={() => this.props.handleVoIPDrawer(this.props.VoIPDrawerProps, false)}
                     visible={VoIPDrawerVisible}
                 >
                     <VoIPJumpStart VoIP={this.props.VoIPDrawerProps} />

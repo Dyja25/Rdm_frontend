@@ -1,4 +1,4 @@
-import React from 'react';
+import 'react';
 
 const CustomizeInputComponent = ({ field, form: { touched, errors }, ...props }) => {
     const handleChange = (e) => {

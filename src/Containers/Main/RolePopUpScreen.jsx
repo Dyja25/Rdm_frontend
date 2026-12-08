@@ -21,7 +21,7 @@ import { BundleLoader } from "../../Components/Placeholder";
 import * as Yup from "yup";
 import { MainWrapper } from "../../Components/UI/Layout";
 import { getDepartments } from "../Settings/Department/DepartmentAction";
-import { Select } from "../../Components/UI/Elements";
+import Select from "../../Components/UI/Elements/SelectInput.jsx";
 import NodataFoundPage from "../../Helpers/ErrorBoundary/NodataFoundPage";
 
 const { Option } = Select;
@@ -84,7 +84,7 @@ const RolePopUpScreen = (props) => {
       return; // Prevent saving if role name is empty
     }
 
-    
+
 
     // If both fields are valid, proceed with the save
     setError(""); // Clear previous errors
@@ -196,7 +196,7 @@ const RolePopUpScreen = (props) => {
               className="flex items-center gap-2 bg-red-500 text-white px-4 py-1.5 rounded-md shadow-md hover:bg-red-600 transition duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-red-500"
               onClick={handleAddRole}
             >
-              <DataSaverOnIcon className="!text-icon" /> Add  
+              <DataSaverOnIcon className="!text-icon" /> Add
             </button>
           )}
         </div>

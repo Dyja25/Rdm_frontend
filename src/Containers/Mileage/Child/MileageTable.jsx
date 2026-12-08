@@ -1,15 +1,16 @@
-import { identity } from "lodash";
+import "lodash";
 import dayjs from "dayjs";
-import React, { Component,lazy } from "react";
+import React, { lazy } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { BundleLoader } from "../../../Components/Placeholder";
+import "../../../Components/Placeholder";
 import { StyledTable } from "../../../Components/UI/Antd";
 import { getMileageByUserId } from "../MileageAction";
-import { mileageReducer } from "../MileageReducer";
+import "../MileageReducer";
 import { CurrencySymbol } from "../../../Components/Common";
 import APIFailed from "../../../Helpers/ErrorBoundary/APIFailed";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../Language/useT";
 const MileageTable2=lazy(()=>import("./MileageTable2"));
 
 class MileageTable extends React.Component {
@@ -18,11 +19,10 @@ class MileageTable extends React.Component {
     voucherId: "",
   };
   handleExpand = (vid) => {
-    console.log("function called");
-    this.setState({
-      expand: !this.state.expand,
+    this.setState((previous) => ({
+      expand: !previous.expand || previous.voucherId !== vid,
       voucherId: vid,
-    });
+    }));
   };
   componentDidMount() {
     this.props.getMileageByUserId(this.props.userId);
@@ -39,7 +39,7 @@ class MileageTable extends React.Component {
         width: "2%",
       },
       {
-        title: "Status",
+        title: tNow("Status"),
         render: (name, item, i) => {
           return (
             <span>
@@ -54,7 +54,7 @@ class MileageTable extends React.Component {
                 ></div>
               )}
               {/* {item.status === "Rejected" && (
-                <Tooltip placement="right" title="Rejected">
+                <Tooltip placement="right" title={tNow("Afgewezen")}>
                   <Icon
                     type="close-circle"
                     theme="twoTone"
@@ -89,23 +89,17 @@ class MileageTable extends React.Component {
         },
       },
       {
-        // title: "Voucher ID",
+        // title: tNow("Declaratienummer"),
         title:<FormattedMessage id="app.voucherId" defaultMessage="Voucher ID" />,        
         dataIndex: "voucherId",
         render: (name, item, i) => {
           return (
-            <div
+            <button type="button" className="rdm-voucher-trigger"
+              aria-expanded={this.state.expand && this.state.voucherId === item.voucherId}
               onClick={() => this.handleExpand(item.voucherId)}
-              style={{
-                cursor: "pointer",
-                color:
-                  this.state.voucherId === item.voucherId
-                    ? "orange"
-                    : "#1890ff",
-              }}
             >
               {item.voucherId}
-            </div>
+            </button>
           );
         },
         // render: (name, item, i) => {
@@ -117,14 +111,14 @@ class MileageTable extends React.Component {
         // },
       },
       {
-        // title: "Voucher Date",
+        // title: tNow("Declaratiedatum"),
         title:<FormattedMessage id="app.voucherDate" defaultMessage="Voucher Date" />,        
         render: (name, item, i) => {
           return <span>{dayjs(item.voucherDate).format("MMM Do YY")}</span>;
         },
       },
       {
-        // title: "Amount",
+        // title: tNow("Bedrag"),
         title:<FormattedMessage id="app.amount" defaultMessage="Amount" />,
         dataIndex: "amount",
         render: (name, item, i) => {
@@ -150,6 +144,7 @@ class MileageTable extends React.Component {
     return (
       <>
         <StyledTable
+          className="rdm-claims-table"
           columns={columns}
           // expandedRowRender={record => <p style={{ margin: 0 }}></p>}
           dataSource={MileageDat}

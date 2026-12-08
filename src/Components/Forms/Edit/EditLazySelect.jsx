@@ -1,7 +1,7 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import PropTypes from "prop-types";
 import axios from "axios";
-import { StyledAsync } from "../../UI/Elements";
+import StyledAsync from "../../UI/Elements/StyledAsync.jsx";
 
 class EditLazySelect extends Component {
   constructor(props) {
@@ -49,13 +49,13 @@ class EditLazySelect extends Component {
     ////debugger;
     return (
       <>
-       
+
         <StyledAsync
           isRequired={isRequired}
           classNamePrefix="sales"
           placeholder={placeholder}
           cacheOptions
-          loadOptions={this.loadOptions}      
+          loadOptions={this.loadOptions}
           defaultValue={defaultValue}
           // defaultOptions
           // onInputChange={this.handleInputChange}
@@ -64,7 +64,7 @@ class EditLazySelect extends Component {
 
           // components={this.renderOptions}
         />
-     
+
       </>
     );
   }

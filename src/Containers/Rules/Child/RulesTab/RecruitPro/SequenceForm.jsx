@@ -1,16 +1,18 @@
 import React from "react";
-import { Formik, Form, Field, FastField } from "formik";
+import { Formik, Form, Field } from "formik";
 import { Button, Icon, Tooltip } from "antd";
 import { FormattedMessage } from "react-intl";
-import { StyledLabel, Spacer } from "../../../../../Components/UI/Elements";
+import StyledLabel from "../../../../../Components/UI/Elements/StyledLabel.jsx";
+import Spacer from "../../../../../Components/UI/Elements/Spacer.jsx";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
-import { addSequenceLeads } from "../../../RulesAction";
+import "../../../RulesAction";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { solid, regular, brands } from '@fortawesome/fontawesome-svg-core/import.macro';
+import { solid, brands } from '@fortawesome/fontawesome-svg-core/import.macro';
 import { addSequence } from "../../../../Settings/SettingsAction";
 import { InputComponent } from "../../../../../Components/Forms/Formik/InputComponent";
+import { tNow } from "../../../../../Language/useT";
 class SequenceForm extends React.Component {
   constructor(props) {
     super(props);
@@ -80,7 +82,7 @@ class SequenceForm extends React.Component {
                   <Field
                     isRequired
                     name="name"
-                    label="Name"
+                    label={tNow("Naam")}
                     component={InputComponent}
                     isColumn
                     width={"100%"}
@@ -114,7 +116,7 @@ class SequenceForm extends React.Component {
 
                         <FlexContainer>
                           <Tooltip
-                            //title="High"
+                            //title={tNow("Hoog")}
                             title={
                               <FormattedMessage
                                 id="app.high"
@@ -139,7 +141,7 @@ class SequenceForm extends React.Component {
                           </Tooltip>
                           &nbsp;
                           <Tooltip
-                            //title="Medium"
+                            //title={tNow("Middel")}
                             title={
                               <FormattedMessage
                                 id="app.medium"
@@ -163,7 +165,7 @@ class SequenceForm extends React.Component {
                             />
                           </Tooltip>
                           &nbsp;
-                          <Tooltip //title="Low"
+                          <Tooltip //title={tNow("Laag")}
                             title={
                               <FormattedMessage
                                 id="app.low"
@@ -198,13 +200,13 @@ class SequenceForm extends React.Component {
                       <div
                        style={{ width: "65%" }}
                        >
-                        <StyledLabel>Type</StyledLabel>
+                        <StyledLabel>{tNow("Type")}</StyledLabel>
 
                         <FlexContainer
                           justifyContent="space-between"
                           style={{ width: "100%", marginTop: "3px" }}
                         >
-                          <Tooltip title="Mail">
+                          <Tooltip title={tNow("Mail")}>
                             <div
                               onClick={() => this.handleTypeChange("Mail")}
                               style={{
@@ -220,7 +222,7 @@ class SequenceForm extends React.Component {
                             </div>
                           </Tooltip>
 
-                          <Tooltip title="Call">
+                          <Tooltip title={tNow("Gesprek")}>
                             <div
                               onClick={() => this.handleTypeChange("Call")}
                               style={{
@@ -236,8 +238,8 @@ class SequenceForm extends React.Component {
                             </div>
                           </Tooltip>
 
-                          <Tooltip title="Whatsapp">
-                            
+                          <Tooltip title={tNow("WhatsApp")}>
+
                              <span
                               onClick={() => this.handleTypeChange("Whatsapp")}
                               style={{
@@ -252,8 +254,8 @@ class SequenceForm extends React.Component {
                               {/* <FontAwesomeIcon icon={brands('whatsapp')} /> */}
                               <FontAwesomeIcon icon={brands("whatsapp")} />
                               </span>
-                            
-                            
+
+
                           </Tooltip>
                         </FlexContainer>
                       </div>
@@ -264,7 +266,7 @@ class SequenceForm extends React.Component {
                     <Field
                       isRequired
                       name="taskDays"
-                      label="No of Days"
+                      label={tNow("Aantal dagen")}
                       component={InputComponent}
                       isColumn
                       width={"100%"}
@@ -285,7 +287,7 @@ class SequenceForm extends React.Component {
                   htmlType="submit"
                   loading={this.props.addingSequence}
                 >
-                  Submit
+                  {tNow("Opslaan")}
                 </Button>
               </FlexContainer>
             </Form>

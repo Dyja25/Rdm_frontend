@@ -1,21 +1,14 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import {
-  Button,
-  Switch,
-  Tooltip,
-  Popconfirm,
-  Checkbox,
-  message,
-} from "antd";
-import { Formik, Form, Field, FastField } from "formik";
-import { FlexContainer } from "../../../Components/UI/Layout";
-import { Spacer } from "../../../Components/UI/Elements";
+import "antd";
+import "formik";
+import "../../../Components/UI/Layout";
+import "../../../Components/UI/Elements/Spacer.jsx";
 import { shareCustomerPermission, getPermissionsListCustomer } from "../CustomerAction";
-import { SelectComponent } from "../../../Components/Forms/Formik/SelectComponent";
-import { DatePicker } from "../../../Components/Forms/Formik/DatePicker";
-import { FormattedMessage } from "react-intl";
+import "../../../Components/Forms/Formik/SelectComponent";
+import "../../../Components/Forms/Formik/DatePicker";
+import "react-intl";
 import { StyledSelect } from "../../../Components/UI/Antd";
 const Option =StyledSelect;
 
@@ -54,7 +47,7 @@ function CustomerShareForm(props) {
           user: [value],
         },
         value,
-      
+
       );
     }
   }
@@ -79,7 +72,7 @@ console.log("findLoginData",findLoginData&& findLoginData.userName);
       >
          <Option value={"all"}>{"All"} </Option>
         {props.permissionsDataListCustomer.map((item) => {
-          return <Option value={item.userId}>{item.userName} </Option>;
+          return <Option key={item.userId} value={item.userId}>{item.userName} </Option>;
         })}
       </StyledSelect>
     </>

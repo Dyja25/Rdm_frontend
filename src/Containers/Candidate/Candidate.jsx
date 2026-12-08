@@ -1,4 +1,5 @@
-import React, { Component, Suspense, lazy } from "react";
+import PageHeader from "../../Components/UI/Patterns/PageHeader";
+import { Component, Suspense, lazy } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import CandidateBlackListTable from "../Candidate/CandidateBlackListTable.jsx"
@@ -107,7 +108,9 @@ class Candidate extends Component {
     } = this.props;
     console.log("crest",this.props.value);
     return (
-      <React.Fragment>
+      <section className="rdm-legacy-module-page rdm-candidate-page">
+        <PageHeader title={'Talent'} subtitle={'Zoek, beheer en volg kandidaten vanuit één overzicht.'} />
+        <div className="rdm-module-toolbar">
         <CandidateHeader
           viewType={viewType}
    handleDropChange={this.handleDropChange}
@@ -126,6 +129,7 @@ class Candidate extends Component {
           currentSkillData={this.state.currentSkillData}
           setCurrentSkillData={this.setCurrentSkillData}
         />
+        </div>
 
         <AddCandidateModal
           addCandidateModal={addCandidateModal}
@@ -182,7 +186,7 @@ class Candidate extends Component {
             null}
         </Suspense>
 
-      </React.Fragment>
+      </section>
     );
   }
 }

@@ -1,13 +1,11 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
-import { Button, Switch, Tooltip } from "antd";
+import { Button } from "antd";
 import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import {
-  Spacer,
-  StyledLabel,
-} from "../../../../../../../Components/UI/Elements";
+import Spacer from "../../../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { InputComponent } from "../../../../../../../Components/Forms/Formik/InputComponent";
 // import { TextareaComponent } from "../../../../../../Components/Forms/Formik/TextareaComponent";
 import * as Yup from "yup";
@@ -16,9 +14,10 @@ import { SelectComponent } from "../../../../../../../Components/Forms/Formik/Se
 import SearchSelect from "../../../../../../../Components/Forms/Formik/SearchSelect";
 // import Upload from "../../../../../../Components/Forms/Formik/Upload";
 import AddressFieldArray from "../../../../../../../Components/Forms/Formik/AddressFieldArray.jsx";
-import { DatePicker } from "antd";
+import "antd";
 import { addPersonalDetails } from "../../../../../../Profile/ProfileAction";
 
+import { tNow } from "../../../../../../../Language/useT";
 function onChange(date, dateString) {}
 
 const phoneRegExp = /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/;
@@ -112,7 +111,7 @@ class PersonalDocumentForm extends Component {
                       <FastField
                         name="contactSalutation"
                         type="text"
-                        //label="Salutation"
+                        //label={tNow("Aanhef")}
                         label={
                           <FormattedMessage
                             id="app.salutation"
@@ -122,7 +121,6 @@ class PersonalDocumentForm extends Component {
                         options={["Mr.", "Ms.", "None"]}
                         component={SelectComponent}
                         inlineLabel
-                        className="field"
                         isColumn
                          style={{
           width: "95%",
@@ -131,14 +129,14 @@ class PersonalDocumentForm extends Component {
           outline: "none",
           boxShadow: "none",
         }}
-        className="w-full"
+                        className="w-full"
                          />
                     </div>
                      <div style={{ width: "60%" }}>
                       <FastField
                         isRequired
                         name="contactFirstName"
-                        //label="First Name"
+                        //label={tNow("Voornaam")}
                         label={
                           <FormattedMessage
                             id="app.firstname"
@@ -165,7 +163,7 @@ class PersonalDocumentForm extends Component {
                    <div style={{ width: "40%" }}>
                     <FastField
                         name="contactMiddleName"
-                        //label="Middle "
+                        //label={tNow("Tussenvoegsel")}
                         label={
                           <FormattedMessage
                             id="app.middleName"
@@ -185,12 +183,12 @@ class PersonalDocumentForm extends Component {
                         component={InputComponent}
                         inlineLabel
                        />
-                      
+
                     </div>
                     <div style={{ width: "60%" }}>
                       <FastField
                         name="contactLastName"
-                        //label="Last Name"
+                        //label={tNow("Achternaam")}
                         label={
                           <FormattedMessage
                             id="app.lastname"
@@ -213,7 +211,7 @@ class PersonalDocumentForm extends Component {
                     <div style={{ width: "47%" }}>
                       <Field
                         name="countryDialCode"
-                        //label="Mobile #"
+                        //label={tNow("Mobiel")}
                         label={
                           <FormattedMessage
                             id="app.mobile#"
@@ -237,7 +235,7 @@ class PersonalDocumentForm extends Component {
                             defaultMessage="Mobile No"
                           />
                         }
-                        placeholder="Mobile #"
+                        placeholder={tNow("Mobiel")}
                         component={InputComponent}
                         inlineLabel
                         width={"100%"}
@@ -251,7 +249,7 @@ class PersonalDocumentForm extends Component {
                     <div style={{ width: "47%" }}>
                       <Field
                         name="countryDialCode1"
-                        // label="Phone #"
+                        // label={tNow("Telefoon")}
                         label={
                           <FormattedMessage
                             id="app.phone#"
@@ -275,7 +273,7 @@ class PersonalDocumentForm extends Component {
                             defaultMessage="Phone No"
                           />
                         }
-                        placeholder="Phone #"
+                        placeholder={tNow("Telefoon")}
                         component={InputComponent}
                         inlineLabel
                         width={"100%"}

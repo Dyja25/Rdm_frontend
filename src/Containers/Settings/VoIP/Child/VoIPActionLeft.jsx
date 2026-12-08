@@ -1,5 +1,5 @@
-import React from 'react'
-import { ActionIcon } from "../../../../Components/Utils";
+import 'react';
+import "../../../../Components/Utils";
 import { FlexContainer } from '../../../../Components/UI/Layout'
 
 const VoIPActionLeft = (props) => {

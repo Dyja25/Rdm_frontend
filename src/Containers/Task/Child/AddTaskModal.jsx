@@ -1,7 +1,8 @@
-import React, { lazy, Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { FormattedMessage } from "react-intl";
 import { StyledModal } from "../../../Components/UI/Antd";
 import { BundleLoader } from "../../../Components/Placeholder";
+import { tNow } from "../../../Language/useT";
 const TaskForm=lazy(()=>import("./TaskForm"));
 
 const AddTaskModal = (props) => {
@@ -11,12 +12,13 @@ const AddTaskModal = (props) => {
   return (
     <>
       <StyledModal
-        //title="Schedule Task"
+        className="rdm-workflow-modal"
+        //title={tNow("Taak plannen")}
         title={<FormattedMessage
           id="app.scheduletask"
           defaultMessage="Schedule Task"
         />}
-        width="55vw"
+        width={760}
         visible={addTaskModal}
         maskClosable={false}
         destroyOnClose

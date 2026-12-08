@@ -1,23 +1,16 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import {
-  Button,
-  Switch,
-  Icon,
-  Tooltip,
-  Popconfirm,
-  Checkbox,
-  message,
-} from "antd";
-import { Formik, Form, Field, FastField } from "formik";
-import { FlexContainer } from "../../../Components/UI/Layout";
-import { Spacer } from "../../../Components/UI/Elements";
+import { Button } from "antd";
+import { Formik, Form, Field } from "formik";
+import "../../../Components/UI/Layout";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
 // import { shareEmployeePermission, getEmployeePermissionsList } from "../EmployeeAction";
-import { SelectComponent } from "../../../Components/Forms/Formik/SelectComponent";
-import { DatePicker } from "../../../Components/Forms/Formik/DatePicker";
-import { FormattedMessage } from "react-intl";
+import "../../../Components/Forms/Formik/SelectComponent";
+import "../../../Components/Forms/Formik/DatePicker";
+import "react-intl";
 
+import { tNow } from "../../../Language/useT";
 function EmployeeShareForm(props) {
   useEffect(() => {
     // props.getEmployeePermissionsList();
@@ -29,7 +22,7 @@ function EmployeeShareForm(props) {
 //       value: item.userId,
 //     };
 //   });
-  
+
   function handleReset(resetForm) {
     resetForm();
   }
@@ -54,7 +47,7 @@ function EmployeeShareForm(props) {
              values.userId,
             () => handleReset(resetForm)
           );
-          
+
         }}
       >
         {({ values }) => (
@@ -69,12 +62,12 @@ function EmployeeShareForm(props) {
               <div style={{ width: "12em", marginTop: "0.6em" }}>
                 <Field
                   name="userId"
-                  //  label="Sponsor"
+                  //  label={tNow("Sponsor")}
                   // label={<FormattedMessage
                   //   id="app.sponserId"
                   //   defaultMessage="Sponsor"
                   // />}
-                  placeholder="Select"
+                  placeholder={tNow("Selecteer")}
                   isColumn
                   style={{
                     flexBasis: "80%",
@@ -87,13 +80,13 @@ function EmployeeShareForm(props) {
               </div>
 
               {/* <Popconfirm
-                title="Do you wish to share?"
+                title={tNow("Wil je delen?")}
                 onConfirm={() => {
                   props.shareContactEmployeePermission(values);
                 }}
                 // onCancel={props.getOrganizationLeadsUser}
-                okText="Ok"
-                cancelText="Cancel"
+                okText={tNow("OK")}
+                cancelText={tNow("Annuleren")}
               > */}
               <Button
                 type="primary"
@@ -105,7 +98,7 @@ function EmployeeShareForm(props) {
                   marginLeft: "0.5em",
                 }}
               >
-                View
+                {tNow("Bekijken")}
               </Button>
               {/* </Popconfirm> */}
             </div>

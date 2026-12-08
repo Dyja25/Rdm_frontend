@@ -55,7 +55,7 @@
 //                             <MainWrapper style={{ height: "446px", width:"", overflow: "auto" }}>
       
 //       <FlexContainer justifyContent="space-between">
-//                   <StyledLabel>Allow Access to Customer Portal</StyledLabel> &nbsp;
+//                   <StyledLabel>{tNow("Toegang tot klantportaal")}</StyledLabel> &nbsp;
 //                   <Field
 //                     // name="subscriptionInd"
 //                     component={SwitchComponent}
@@ -66,7 +66,7 @@
 //                   </FlexContainer>
 //       <Spacer />
 //       <FlexContainer justifyContent="space-between">
-//                   <StyledLabel>Monetize</StyledLabel> &nbsp;
+//                   <StyledLabel>{tNow("Facturerbaar")}</StyledLabel> &nbsp;
 //                   <Field
 //                     // name="subscriptionInd"
 //                     component={SwitchComponent}
@@ -77,7 +77,7 @@
 //                   </FlexContainer>
 //       <Spacer />
 //       <FlexContainer justifyContent="space-between">
-//                   <StyledLabel>Enable AI Assist</StyledLabel> &nbsp;
+//                   <StyledLabel>{tNow("AI-assistentie aan")}</StyledLabel> &nbsp;
 //                   <Field
 //                     // name="subscriptionInd"
 //                     component={SwitchComponent}
@@ -180,7 +180,7 @@
 //                             <MainWrapper style={{ height: "446px", width:"", overflow: "auto" }}>
       
 //       <FlexContainer justifyContent="space-between">
-//                   <StyledLabel>Allow Access to Customer Portal</StyledLabel> &nbsp;
+//                   <StyledLabel>{tNow("Toegang tot klantportaal")}</StyledLabel> &nbsp;
 //                   <Field
 //                     // name="subscriptionInd"
 //                     component={SwitchComponent}
@@ -191,7 +191,7 @@
 //                   </FlexContainer>
 //       <Spacer />
 //       <FlexContainer justifyContent="space-between">
-//                   <StyledLabel>Monetize</StyledLabel> &nbsp;
+//                   <StyledLabel>{tNow("Facturerbaar")}</StyledLabel> &nbsp;
 //                   <Field
 //                     // name="subscriptionInd"
 //                     component={SwitchComponent}
@@ -202,7 +202,7 @@
 //                   </FlexContainer>
 //       <Spacer />
 //       <FlexContainer justifyContent="space-between">
-//                   <StyledLabel>Enable AI Assist</StyledLabel> &nbsp;
+//                   <StyledLabel>{tNow("AI-assistentie aan")}</StyledLabel> &nbsp;
 //                   <Field
 //                     // name="subscriptionInd"
 //                     component={SwitchComponent}
@@ -250,14 +250,15 @@
 //   mapDispatchToProps
 // )(ThirdPartyForm);
 
-import React, { useEffect, useState, lazy, Suspense } from "react";
+import { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import {Switch, Button, Popconfirm } from "antd";
+import { Switch, Popconfirm } from "antd";
 import { FlexContainer, MainWrapper } from "../../../../../Components/UI/Layout";
-import { StyledLabel,Spacer } from "../../../../../Components/UI/Elements";
+import { Spacer } from "../../../../../Components/UI/Elements";
 import { addingThirdPartyAccess,getThirdPartyAccess, } from "../../../SettingsAction";
 
+import { tNow } from "../../../../../Language/useT";
 function ThirdPartyForm(props) {
     useEffect(() => {
     props.getThirdPartyAccess(props.orgId);
@@ -368,14 +369,14 @@ function ThirdPartyForm(props) {
       
       <Spacer />
        <FlexContainer style={{ width: "52%", justifyContent: "space-between" }}>
-        <p>Allow Access to Customer Portal</p>
+        <p>{tNow("Toegang tot klantportaal")}</p>
         <div>
           <Popconfirm
-            title="Do you wish to change Status ? "
+            title={tNow("Wil je de status wijzigen?")}
              onConfirm={handleCandidateClick}
             onCancel={handleCancel}
-            okText="Ok"
-            cancelText="Cancel"
+            okText={tNow("OK")}
+            cancelText={tNow("Annuleren")}
           >
             <Switch
               style={{ width: "5em" }}
@@ -388,14 +389,14 @@ function ThirdPartyForm(props) {
       </FlexContainer>
       <Spacer />
       <FlexContainer style={{ width: "52%", justifyContent: "space-between" }}>
-        <p>Monetize</p>
+        <p>{tNow("Facturerbaar")}</p>
         <div>
           <Popconfirm
-            title="Do you wish to change Status ? "
+            title={tNow("Wil je de status wijzigen?")}
               onConfirm={handleMonetizeClick}
               onCancel={handleMonitizeCancel}
-            okText="Ok"
-            cancelText="Cancel"
+            okText={tNow("OK")}
+            cancelText={tNow("Annuleren")}
           >
             <Switch
               style={{ width: "5em" }}
@@ -408,14 +409,14 @@ function ThirdPartyForm(props) {
       </FlexContainer>
       <Spacer />
       <FlexContainer style={{ width: "52%", justifyContent: "space-between" }}>
-        <p>Enable AI Assist</p>
+        <p>{tNow("AI-assistentie aan")}</p>
         <div>
           <Popconfirm
-            title="Do you wish to change Status ? "
+            title={tNow("Wil je de status wijzigen?")}
              onConfirm={handleCustomerAiClick}
             onCancel={handleCustomerCancel}
-            okText="Ok"
-            cancelText="Cancel"
+            okText={tNow("OK")}
+            cancelText={tNow("Annuleren")}
           >
             <Switch
               style={{ width: "5em" }}

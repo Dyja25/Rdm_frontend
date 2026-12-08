@@ -1,9 +1,7 @@
-import React, { Component } from "react";
-import {
-  Title,
-  SubTitle,
-  MultiAvatar,
-} from "../../../../../../../../Components/UI/Elements";
+import { Component } from "react";
+import Title from "../../../../../../../../Components/UI/Elements/Title.jsx";
+import "../../../../../../../../Components/UI/Elements/SubTitle.jsx";
+import "../../../../../../../../Components/UI/Elements/MultiAvatar.jsx";
 
 import ContactCatagory from "./ContactCatagory";
 class ContactCatagoryView extends Component {

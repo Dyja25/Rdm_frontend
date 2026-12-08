@@ -1,11 +1,13 @@
 import React from "react";
-import { TextInput, ViewEditCard } from "../../../../../Components/UI/Elements";
+import TextInput from "../../../../../Components/UI/Elements/TextInput.jsx";
+import ViewEditCard from "../../../../../Components/UI/Elements/ViewEditCard.jsx";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
 import { FormattedMessage } from "react-intl";
 import styled from "styled-components";
 import { ActionIcon } from "../../../../../Components/Utils";
 import { Button } from "antd";
 
+import { tNow } from "../../../../../Language/useT";
 class SingleProfileView extends React.Component {
   constructor(props) {
     super(props);
@@ -16,7 +18,7 @@ class SingleProfileView extends React.Component {
   }
 
   handleChange = ({ target: { name, value } }) => {
-    debugger;
+
     this.setState({
       fields: {
         ...this.state.fields,
@@ -61,7 +63,7 @@ class SingleProfileView extends React.Component {
                   <FlexContainer alignItems="center">
                     <br />
                     <TextInput
-                      placeholder="Process Name"
+                      placeholder={tNow("Naam workflow")}
                       name="recruitmentProcessName"
                       defaultValue={this.props.workflow.recruitmentProcessName}
                       onChange={this.handleChange}

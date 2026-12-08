@@ -1,22 +1,20 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Switch, Tooltip } from "antd";
+import { Button, Tooltip } from "antd";
 import { Formik, Form, Field } from "formik";
-import * as Yup from "yup";
+import "yup";
 import dayjs from "dayjs";
-import {
-  Spacer,
-  StyledLabel,
-} from "../../../../../../../../Components/UI/Elements";
+import Spacer from "../../../../../../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../../../../../../Components/UI/Elements/StyledLabel.jsx";
 
 import { InputComponent } from "../../../../../../../../Components/Forms/Formik/InputComponent";
-import { SelectComponent } from "../../../../../../../../Components/Forms/Formik/SelectComponent";
+import "../../../../../../../../Components/Forms/Formik/SelectComponent";
 import { DatePicker } from "../../../../../../../../Components/Forms/Formik/DatePicker";
 import { TimePicker } from "../../../../../../../../Components/Forms/Formik/TimePicker";
 import {
   addCall,
- 
+
    getActivityListByCandidateId
 } from "../../../../../../CandidateAction";
 
@@ -78,13 +76,13 @@ class CandidateCallForm extends Component {
     };
   }
   handleCategoryChange = (data) => {
-    debugger;
+
     this.setState({ category: data });
     this.setState({ selected: data });
   };
 
   handleTypeChange = (data) => {
-    debugger;
+
     this.setState({ Type: data });
     this.setState({ selectedType: data });
   };
@@ -136,7 +134,7 @@ class CandidateCallForm extends Component {
             callPurpose:"",
             callDate: callDate || dayjs(),
             startTime: callDate || null,
-            
+
             endTime: endDate || null,
             callDescription: "",
              callCandidateId:this.props.candidateId,
@@ -219,8 +217,8 @@ class CandidateCallForm extends Component {
               },
               this.props.userId,
             this.props.candidateId,
-           
-      
+
+
               () => this.handleCallback(resetForm)
             );
             // !isEditing && resetForm();
@@ -471,7 +469,7 @@ class CandidateCallForm extends Component {
                   {/* {isEditing ? "Update" : "Create"} */}
                 </Button>
                 </FlexContainer>
-              
+
             </Form>
           )}
         </Formik>

@@ -1,13 +1,11 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
-import { Button, Switch, Tooltip } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import {
-  Spacer,
-  StyledLabel,
-} from "../../../../../../../Components/UI/Elements";
+import { Button } from "antd";
+import { Formik, Form, Field, FastField } from "formik";
+import Spacer from "../../../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { InputComponent } from "../../../../../../../Components/Forms/Formik/InputComponent";
 // import { TextareaComponent } from "../../../../../../Components/Forms/Formik/TextareaComponent";
 import * as Yup from "yup";
@@ -20,6 +18,7 @@ import SearchSelect from "../../../../../../../Components/Forms/Formik/SearchSel
 // import { addPersonalDetails } from "../../../../ProfileAction";
 import { updatePersonalDetails } from "../../../../../../Profile/ProfileAction";
 
+import { tNow } from "../../../../../../../Language/useT";
 function onChange(date, dateString) {}
 
 const phoneRegExp = /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/;
@@ -115,7 +114,7 @@ class UpdatePersonalForm extends Component {
                                                 <FastField
                                                     type="text"
                                                     name="bloodGroup"
-                                                    label="Blood Group"
+                                                    label={tNow("Bloedgroep")}
                                                     isColumn
                                                     width={"100%"}
                                                     component={SelectComponent}
@@ -139,7 +138,7 @@ class UpdatePersonalForm extends Component {
                                             </div>
                                             <Spacer />
                                             <div style={{ width: "47%" }}>
-                                                <StyledLabel>Date of Birth</StyledLabel>
+                                                <StyledLabel>{tNow("Geboortedatum")}</StyledLabel>
                                                 <DatePicker onChange={onChange} />
                                             </div>
                                         </FlexContainer> */}
@@ -159,7 +158,7 @@ class UpdatePersonalForm extends Component {
                       <FastField
                         name="contactSalutation"
                         type="text"
-                        // label="Salutation"
+                        // label={tNow("Aanhef")}
                         label={
                           <FormattedMessage
                             id="app.salutation"
@@ -184,7 +183,7 @@ class UpdatePersonalForm extends Component {
                       <FastField
                         isRequired
                         name="contactFirstName"
-                        //label="First Name"
+                        //label={tNow("Voornaam")}
                         label={
                           <FormattedMessage
                             id="app.firstname"
@@ -212,7 +211,7 @@ class UpdatePersonalForm extends Component {
                    <div style={{ width: "40%" }}>
                       <FastField
                         name="contactMiddleName"
-                        // label="Middle "
+                        // label={tNow("Tussenvoegsel")}
                         label={
                           <FormattedMessage
                             id="app.middleName"
@@ -235,7 +234,7 @@ class UpdatePersonalForm extends Component {
                    <div style={{ width: "60%" }}>
                      <FastField
                         name="contactLastName"
-                        // label="Last Name"
+                        // label={tNow("Achternaam")}
                         label={
                           <FormattedMessage
                             id="app.lastname"
@@ -248,11 +247,11 @@ class UpdatePersonalForm extends Component {
                         isColumn
                         component={InputComponent}
                         inlineLabel
-                      
+
                        />
 
-                       
-                     
+
+
                     </div>
                                          </FlexContainer>
                                        </div>
@@ -269,7 +268,7 @@ class UpdatePersonalForm extends Component {
                     <div style={{ width: "40%", paddingRight: "12px",marginTop:"15px" }}>
                       <Field
                         name="countryDialCode"
-                        // label="Mobile #"
+                        // label={tNow("Mobiel")}
                         label={
                           <FormattedMessage
                             id="app.mobile#"
@@ -297,7 +296,7 @@ class UpdatePersonalForm extends Component {
                             defaultMessage="Mobile No"
                           />
                         }
-                        placeholder="Mobile #"
+                        placeholder={tNow("Mobiel")}
                         component={InputComponent}
                         inlineLabel
                        className="w-full"
@@ -319,7 +318,7 @@ class UpdatePersonalForm extends Component {
                     <div style={{ width: "40%", paddingRight: "12px",marginTop:"15px" }}>
                       <Field
                         name="countryDialCode1"
-                        //  label="Phone #"
+                        //  label={tNow("Telefoon")}
                         label={
                           <FormattedMessage
                             id="app.phone#"
@@ -347,7 +346,7 @@ class UpdatePersonalForm extends Component {
                             defaultMessage="Phone No"
                           />
                         }
-                        placeholder="Phone #"
+                        placeholder={tNow("Telefoon")}
                         component={InputComponent}
                         inlineLabel
                         className="w-full"

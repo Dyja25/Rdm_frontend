@@ -1,15 +1,17 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
-import { Button, Switch, Tooltip } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import { Spacer, StyledLabel } from "../../../Components/UI/Elements";
+import { Button } from "antd";
+import { Formik, Form, Field, FastField } from "formik";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
+import "../../../Components/UI/Elements/StyledLabel.jsx";
 import { InputComponent } from "../../../Components/Forms/Formik/InputComponent";
 // import { TextareaComponent } from "../../../../../../Components/Forms/Formik/TextareaComponent";
 import * as Yup from "yup";
 import { FlexContainer } from "../../../Components/UI/Layout";
 import { DatePicker } from "../../../Components/Forms/Formik/DatePicker";
+import { tNow } from "../../../Language/useT";
 // import { addBankDetails } from "../../../../ProfileAction";
 
 const documentSchema = Yup.object().shape({
@@ -74,7 +76,7 @@ class HolidayForm extends Component {
                 <div style={{ width: "100%" }}>
                   <FastField
                     name="accountNo"
-                    // label="Holiday Name"
+                    // label={tNow("Naam feestdag")}
                     label={
                       <FormattedMessage
                         id="app.accountNo"
@@ -94,7 +96,7 @@ class HolidayForm extends Component {
                   <div style={{ width: "47%" }}>
                     <Field
                       name="startDate"
-                      // label="Start Date"
+                      // label={tNow("Startdatum")}
                       label={
                         <FormattedMessage
                           id="app.startDate"

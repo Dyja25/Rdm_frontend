@@ -1,10 +1,8 @@
-import React, { Suspense, Component } from 'react'
+import { Component } from 'react';
 
-import { MultiAvatar } from '../../Components/UI/Elements'
-
-import {
+import MultiAvatar from "../../Components/UI/Elements/MultiAvatar.jsx";import {
     getOpportunityListByUserId,
-    
+
   } from "../Opportunity/OpportunityAction";
 
 import { connect } from 'react-redux'
@@ -33,29 +31,29 @@ class OpportunityCardView extends Component {
 
 componentDidMount() {
     this.props.getOpportunityListByUserId(this.props.userId);
- 
+
   }
-  
+
   render() {
 
     return (
-      
+
             <>
               <CardWrapper>
               {this.props.opportunityByUserId.map((item) => {
                  return (
-             
-                 
-                    <CardElement>
+
+
+                    <CardElement key={item.opportunityId}>
                       <CardImage>
-                       
+
                           <MultiAvatar
                             // imageId={item.imageId ? item.imageId : ''}
                             imgHeight={200}
                             imgWidth={200}
                             imgRadius={20}
                           />
-                       
+
                       </CardImage>
 
 
@@ -70,17 +68,17 @@ componentDidMount() {
 
 
 
-                      
+
                       </CardDescription>
 
                     </CardElement>
-                 )  
+                 )
             })}
               </CardWrapper>
 
             </>
-      
-    
+
+
     )
               }
 }
@@ -114,14 +112,14 @@ const CardWrapper = styled.div`
   display: flex;
   flex-wrap: wrap;
   width: 100%;
-  
+
   @media only screen and (max-width: 600px) {
     justify-content: center;
     flex-direction: column;
   }
 `
 const CardElement = styled.div`
- 
+
 //   width: 20%;
 border-radius: 0.2rem;
   border:2px solid #EEEEEE;
@@ -136,11 +134,11 @@ border-radius: 0.2rem;
   /* margin:0px 20px; */
   @media only screen and (max-width: 600px) {
     width: 100%;
-    
+
   }
 `
 const CardDescription = styled.div`
-  
+
   @media only screen and (max-width: 600px) {
     width: 100%;
     display:flex;
@@ -149,7 +147,7 @@ const CardDescription = styled.div`
   }
 `
 const CardImage = styled.div`
-  
+
   width:200;
   height:200
   @media only screen and (max-width: 600px) {
@@ -160,7 +158,7 @@ const CardImage = styled.div`
   }
 `
 const WithOutImage = styled.div`
-  
+
   width:200px;
   height:200px;
   display:flex;
@@ -181,7 +179,7 @@ const Header = styled.div`
   overflow: hidden;
   height: 2em;
   font-size: 1.3em;
-  font-family: Poppins;
+  font-family: Barlow;
   font-weight: 700;
   @media only screen and (max-width: 600px) {
     text-overflow: ellipsis;
@@ -190,7 +188,7 @@ white-space: nowrap;
 overflow: hidden;
 height: 2em;
 font-size: 1.3em;
-font-family: Poppins;
+font-family: Barlow;
 font-weight: 700;
 width:100%
 text-align:center
@@ -202,6 +200,6 @@ const Desc = styled.p`
 const Price = styled.div`
   height: 1.5em;
   font-weight: 700;
-  font-family: Poppins;
+  font-family: Barlow;
   font-size: 1em;
 `

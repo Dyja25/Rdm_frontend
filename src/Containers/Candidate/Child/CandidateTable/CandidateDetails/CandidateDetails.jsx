@@ -1,4 +1,4 @@
-import React, { Component, lazy,useEffect, Suspense } from "react";
+import { lazy, useEffect, Suspense } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { useParams } from "react-router-dom";

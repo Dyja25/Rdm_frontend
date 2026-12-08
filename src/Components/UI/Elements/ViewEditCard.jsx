@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 
 class ViewEditCard extends Component {
   constructor(props) {
@@ -18,7 +18,10 @@ class ViewEditCard extends Component {
   };
   render() {
     return (
-      <div class="rounded border-[#0000001f]  border-2  shadow-[#a3abb980] border-solid text-black  p-1 w-full font-poppins overflow-auto" Height={this.props.Height}>
+      <div
+        className="rdm-view-edit-card rounded border-[#0000001f] border-2 shadow-[#a3abb980] border-solid text-black p-1 w-full font-poppins overflow-auto"
+        style={this.props.Height ? { height: this.props.Height } : undefined}
+      >
         {/* {this.props.children(this.state, this.toggleViewType)} */}
         {typeof this.props.children === "function"
     ? this.props.children(this.state, this.toggleViewType)

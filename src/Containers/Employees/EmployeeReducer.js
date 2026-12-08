@@ -89,7 +89,7 @@ export const EmployeeReducer = (state = initialState, action) => {
         },
       };
     case types.ADD_EMPLOYEE_REQUEST:
-      return { ...state, addingEmployee: true };
+      return { ...state, addingEmployee: true, addingEmployeeError: false };
     case types.ADD_EMPLOYEE_SUCCESS:
       return { ...state, addingEmployee: false, addEmployeeModal: false };
     case types.ADD_EMPLOYEE_FAILURE:

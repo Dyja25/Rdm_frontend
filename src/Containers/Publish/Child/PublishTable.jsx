@@ -10,22 +10,23 @@
  import SearchIcon from "@mui/icons-material/Search";
  import Highlighter from 'react-highlight-words';
  import { StyledTable} from "../../../Components/UI/Antd";
- import { MultiAvatar} from "../../../Components/UI/Elements";
+ import MultiAvatar from "../../../Components/UI/Elements/MultiAvatar.jsx";
  import {
    getPublishTable,
-  
+
  } from "../PublishAction";
 import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/OpportunityDetailView";
- 
+
+import { tNow } from "../../../Language/useT";
  function onChange(pagination, filters, sorter) {
    console.log("params", pagination, filters, sorter);
  }
- 
- 
- 
+
+
+
  function PublishTable(props) {
     useEffect(() => {
-       props.getPublishTable()      
+       props.getPublishTable()
       }, []);
    // useEffect(() => {
    //   if((props.role==="ADMIN"||props.role==="USER")&& user.department==="Sales"){
@@ -33,33 +34,33 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
    //   }else
    //   if(props.role==="USER"&&user.department==="Recruiter"){
    //     props.getRecruiterList(props.recruiterId);
- 
+
    //   }
-     
+
    // }, []);
  //   useEffect(() => {
  //     if(props.role==="USER"&&user.department==="Recruiter"){
- //       props.getRecruiterList(props.recruiterId);     
+ //       props.getRecruiterList(props.recruiterId);
  //     }else{
  //       props.getOpportunityListByUserId(props.userId);
- //     }      
+ //     }
  //   }, []);
- 
-  
- 
-   
+
+
+
+
    const [currentOpportunityId, setCurrentOpportunityId] = useState("");
- 
- 
+
+
    function handleSetCurrentOpportunityId(opportunityId) {
      setCurrentOpportunityId(opportunityId);
      console.log(opportunityId);
    }
-  
- 
+
+
    const [searchText, setSearchText] = useState("");
    const [searchedColumn, setSearchedColumn] = useState("");
- 
+
    function getColumnSearchProps(dataIndex) {
      return {
        filterDropdown: ({
@@ -81,7 +82,7 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
              onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
              style={{ width: 240, marginBottom: 8, display: "block" }}
            />
-           
+
              <Button
                 type="primary"
   icon={<SearchIcon fontSize="small" />}
@@ -122,7 +123,7 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
                                                                                      defaultMessage="Filter"
                                                                                    />
              </Button>
-           
+
          </div>
        ),
        filterIcon: (filtered) => (
@@ -155,13 +156,13 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
          ),
      };
    }
- 
+
    function handleSearch(selectedKeys, confirm, dataIndex) {
      confirm();
      setSearchText(selectedKeys[0]);
      setSearchedColumn(dataIndex);
    }
- 
+
    function handleReset(clearFilters) {
      clearFilters();
      setSearchText("");
@@ -187,16 +188,16 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
        title: "",
        width: "2%",
      },
- 
+
      {
-       //title: "Name",
+       //title: tNow("Naam"),
        title: <FormattedMessage
          id="app.requirement"
          defaultMessage="Requirement"
-      
+
        />,
        width:"14%",
- 
+
        dataIndex: "requirementName",
      //   ...getColumnSearchProps('opportunityName'),
      //   defaultSortOrder: "ascend",
@@ -204,7 +205,7 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
      //   render: (name, item, i) => {
      //     const fullName = ` ${item.salutation || ""} ${item.firstName ||
      //       ""} ${item.middleName || ""} ${item.lastName || ""}`;
- 
+
      //     const currentdate = dayjs().format("DD/MM/YYYY");
      //     const date = dayjs(item.creationDate).format("DD/MM/YYYY");
      //     console.log(date, currentdate, currentdate === date);
@@ -230,18 +231,18 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
      //   },
      },
      {
-       //title: "Currency",
+       //title: tNow("Valuta"),
        title: <FormattedMessage
          id="app.jobId"
          defaultMessage="Job ID"
        />,
- 
+
        dataIndex: "jobOrder",
      //   ...getColumnSearchProps('customer'),
         width: "13%",
      },
      {
-      //title: "Currency",
+      //title: tNow("Valuta"),
       title: <FormattedMessage
         id="app.opportunityName"
         defaultMessage="Opportunity Name"
@@ -249,41 +250,40 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
 
       // dataIndex: "opprtunityName",
     //   ...getColumnSearchProps('customer'),
-       width: "13%",
             ...getColumnSearchProps('opportunityName'),
        defaultSortOrder: "ascend",
        width: "20%",
        render: (name, item, i) => {
-         
+
          return (
            <>
            <OpportunityDetailView
              opportunityId={item.opportunityId}
              opportunityName={item.opportunityName}
            />
-           
+
            </>
          );
        },
     },
      {
-        //title: "Currency",
+        //title: tNow("Valuta"),
         title: <FormattedMessage
           id="app.sponsor"
           defaultMessage="Sponsor"
         />,
-  
+
         dataIndex: "sponserName",
       //   ...getColumnSearchProps('customer'),
          width: "10%",
       },
      {
-       //title: "Start Date",
+       //title: tNow("Startdatum"),
        title: <FormattedMessage
          id="app.positions"
-         defaultMessage= " # Positions" 
+         defaultMessage= " # Positions"
        />,
- 
+
        dataIndex: "number",
        width:"12%",
        //defaultSortOrder: "descend",
@@ -296,7 +296,7 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
      //     if (nameA > nameB) {
      //       return 1;
      //     }
-   
+
      //     return 0;
      //   },
      //   render: (text, item) => {
@@ -305,7 +305,7 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
      //   },
      },
      {
-        //title: "Proposal Amount",
+        //title: tNow("Voorstelbedrag"),
         title: <FormattedMessage
           id="app.submitted"
           defaultMessage="Submitted"
@@ -313,10 +313,10 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
         dataIndex: "offered",
         width: "12%",
         onFilter: (value, record) => record.proposalAmount.indexOf(value) === 0,
-      //   render: (name, item, i) => {        
+      //   render: (name, item, i) => {
       //     return (
       //       <>
-      //         {item.proposalAmount} {item.currency} 
+      //         {item.proposalAmount} {item.currency}
       //         {/* <span>
       //         <CurrencySymbol currencyType={item.currency} />
       //         {item.proposalAmount}
@@ -326,7 +326,7 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
       //   },
       },
       {
-        //title: "Proposal Amount",
+        //title: tNow("Voorstelbedrag"),
         title: <FormattedMessage
           id="app.selected"
           defaultMessage="Selected"
@@ -334,10 +334,10 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
         dataIndex: "closedPosition",
         width: "12%",
         onFilter: (value, record) => record.proposalAmount.indexOf(value) === 0,
-      //   render: (name, item, i) => {        
+      //   render: (name, item, i) => {
       //     return (
       //       <>
-      //         {item.proposalAmount} {item.currency} 
+      //         {item.proposalAmount} {item.currency}
       //         {/* <span>
       //         <CurrencySymbol currencyType={item.currency} />
       //         {item.proposalAmount}
@@ -347,7 +347,7 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
       //   },
       },
       {
-       //title: "End Date",
+       //title: tNow("Einddatum"),
        title: <FormattedMessage
          id="app.onBoarded"
          defaultMessage="On Boarded"
@@ -364,7 +364,7 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
      //     if (nameA > nameB) {
      //       return 1;
      //     }
-   
+
      //     return 0;
      //   },
      //   render: (text, item) => {
@@ -388,8 +388,8 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
                   console.log(item)
                   // console.log(item.fullName)
                   return (
-                    
-                    <Tooltip
+
+                    <Tooltip key={item.employeeId || item.userId || item.candidateId || i}
                     title={item.fullName}
                 >
                     <div style={{ margin: "2px", borderRadius: "50%",cursor:"pointer" }}>
@@ -402,11 +402,11 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
                         />
                       </div>
                       </Tooltip>
-                       
-  
-                  );  
-                                
-                })}              
+
+
+                  );
+
+                })}
                </FlexContainer>
             </>
           );
@@ -424,11 +424,11 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
      //           imgHeight={"2.1em"}
      //         />
      //         </span>
-     //        </Tooltip>      
-        
+     //        </Tooltip>
+
      //    </>
      //   },
-        
+
      },
 
      {
@@ -441,19 +441,19 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
       render: (name, item, i) => {
         //console.log(item.thirdPartyAccessInd)
         return (
-         
+
           <span>
-      
+
       <PublishStatusToggle
       recruitmentId={item.recruitmentId}
       pingInd={item.pingInd}
-      
+
       // defaultInd={item.defaultInd}
       // id={item.id}
       />
-                  
+
           </span>
-      
+
         );
       },
      },
@@ -464,7 +464,7 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
       render: (name, item, i) => {
         return (
           <Tooltip>
-     
+
           <span
            onClick={() => {
             this.props.LinkOpenedRequirement(
@@ -491,7 +491,7 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
             </span>
 
       </Tooltip>
-           
+
         );
       },
     },
@@ -511,10 +511,10 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
     //   },
 
     // },
-    
-    
+
+
      //  {
-    //    //title: "Email",
+    //    //title: tNow("E-mail"),
     //    title: <FormattedMessage id="app.sponsor" defaultMessage="Sponsor" />,
     //    dataIndex: "ownerName",
     //  //   ...getColumnSearchProps('ownerName'),
@@ -532,28 +532,28 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
     //  //         />
     //  //         </span>
     //  //        </Tooltip>
-           
+
     //  //        </>
     //  //     );
     //  //   },
     //     width: "10%",
     //  },
-    
- 
+
+
      // {
-     //   //title: "Email",
+     //   //title: tNow("E-mail"),
      //   title: <FormattedMessage id="app.recruiter" defaultMessage="Recruiter" />,
      //   dataIndex: "fullName",
      //   // ...getColumnSearchProps('recruiterDetails'),
      //   render: (name, item, i) => {
-         
-          
+
+
      //     //     return {
      //     //     children: `${item.recruiterDetails.fullName || ""} `,
      //     //     };
-           
+
      //     // },
-         
+
      //     return (
      //       <>
      //        <Tooltip title={item.recruiterDetails&&item.recruiterDetails.length&&item.recruiterDetails[0].fullName||""}>
@@ -567,14 +567,14 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
      //         />
      //         </span>
      //        </Tooltip>
-           
+
      //        </>
      //     );
      //   },
      //    width: "12%",
      // },
- 
- 
+
+
      // {
      //   title: "",
      //   dataIndex: "documentId",
@@ -586,9 +586,9 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
      //     //     {documentId}
      //     //   </a>
      //     // ));
-       
+
      //     return (
-     //       // <Tooltip title="Edit">
+     //       // <Tooltip title={tNow("Wijzigen")}>
      //       <Tooltip
      //       title={
      //         <FormattedMessage
@@ -597,7 +597,7 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
      //         />
      //       }
      //     >
-     //        {user.userType !== "USER" && user.department !== "Recruiter" && ( 
+     //        {user.userType !== "USER" && user.department !== "Recruiter" && (
      //         <Icon
      //           type="edit"
      //           style={{ cursor: "pointer", color: "blue" }}
@@ -613,7 +613,7 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
      //   },
      //   // className: "documentId",
      // },
- 
+
      // {
      //   title: "",
      //   dataIndex: "id",
@@ -621,33 +621,33 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
      //   render: (name, item, i) => {
      //     return (
      //       <StyledPopconfirm
-     //         title="Do you want to delete?"
+     //         title={tNow("Wil je dit verwijderen?")}
      //         onConfirm={() => deleteOpportunityData(item.opportunityId)}
      //       >
-     //          {user.userType !== "USER" && user.department !== "Recruiter" && ( 
+     //          {user.userType !== "USER" && user.department !== "Recruiter" && (
      //         <Icon type="delete" style={{ cursor: "pointer", color: "red" }} />
      //          )}
      //       </StyledPopconfirm>
      //     );
      //   },
      // },
- 
-     
+
+
    ];
  //   if (fetchingOpportunityError) {
  //     return <APIFailed />;
  //   }
- 
+
    const tab = document.querySelector(".ant-layout-sider-children");
    const tableHeight = tab && tab.offsetHeight * 0.4;
- 
-   
- 
+
+
+
    return (
      <>
        <StyledTable
          // rowSelection={rowSelection}
-         
+
          // bordered
         //  rowKey="opportunityId"
          columns={columns}
@@ -658,19 +658,19 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
          //   defaultPageSize: 10,
          // }}
          // scroll={{ y: 460 }}
-         
+
          // pagination={false
          //   // defaultPageSize: 15,
          //   // showSizeChanger: true,
          //   // pageSizeOptions: ["15", "25", "40", "50"],
          // }
- 
+
          scroll={{ y: tableHeight }}
-        
+
          pagination={false}
        />
-       
- 
+
+
        {/* <UpdateOpportunityModal
          opportunityId={currentOpportunityId}
          updateOpportunityModal={updateOpportunityModal}
@@ -680,7 +680,7 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
      </>
    );
  }
- 
+
  // }
  const mapStateToProps = ({ auth, account, publish,opportunity }) => ({
   tablePublish:publish.tablePublish
@@ -709,4 +709,3 @@ import OpportunityDetailView from "../../Opportunity/Child/OpportunityTable/Oppo
      dispatch
    );
  export default connect(mapStateToProps, mapDispatchToProps)(PublishTable);
- 

@@ -1,17 +1,19 @@
-import React, { lazy, Suspense, useState, useEffect, useMemo } from "react";
+import PageHeader from "../../../Components/UI/Patterns/PageHeader";
+import { Suspense, useState } from "react";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import { StyledTabs } from "../../../Components/UI/Antd";
-import { TabsWrapper } from "../../../Components/UI/Layout";
-import { MainWrapper, FlexContainer } from "../../../Components/UI/Layout";
+import "../../../Components/UI/Layout";
+import { FlexContainer } from "../../../Components/UI/Layout";
 import { connect } from "react-redux";
-import { Menu, Popover } from "antd";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import "antd";
+import '@fortawesome/react-fontawesome';
 import CategoryActivity from "./CategoryActivity";
 import Category from "./Category";
 import CategoryActionLeft from "./CategoryActionLeft";
 import CategoryActionRight from "./CategoryActionRight";
 import OthersTab from "./OthersTab";
+import { tNow } from "../../../Language/useT";
 const TabPane = StyledTabs.TabPane;
 
 function CategoryTab (props) {
@@ -53,24 +55,25 @@ function CategoryTab (props) {
             setCurrentRulesOpen(item);  
           };
         return (
-          <div>
-          <FlexContainer>
+          <section className="rdm-admin-page rdm-category-refresh">
+          <PageHeader title={tNow("Categorieën en stamgegevens")} subtitle={tNow("Beheer de keuzelijsten voor medewerkers, vacatures en talent, zoals afdelingen, functies en sectoren.")} />
+          <FlexContainer className="rdm-split-settings">
             <Suspense fallback={"Loading..."}>
-              <FlexContainer flexWrap="no-wrap" style={{ width: "100%" }}>
-                <div style={{ width: "20%" }}>
+              <FlexContainer className="rdm-split-settings-grid" flexWrap="no-wrap" style={{ width: "100%" }}>
+                <div className="rdm-split-settings-nav">
                   <CategoryActionLeft
                     handleRuleClick={handleRuleClick}
                     rules={rules}
                     currentRulesOpen={currentRulesOpen}
                   />
                 </div>
-                <div style={{ width: "80%" }}>
+                <div className="rdm-split-settings-content">
                   <CategoryActionRight current={currentRulesOpen} />
                 </div>
               </FlexContainer>
             </Suspense>
           </FlexContainer>
-        </div>
+        </section>
       );
     }
     const mapStateToProps = ({ settings, auth }) => ({
@@ -89,4 +92,3 @@ function CategoryTab (props) {
         dispatch
       );
 export default connect(mapStateToProps, mapDispatchToProps)(CategoryTab);
-   

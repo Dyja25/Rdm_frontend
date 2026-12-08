@@ -1,6 +1,6 @@
 import * as types from "./MileageActionTypes";
 import axios from "axios";
-import dayjs from "dayjs";
+import "dayjs";
 import { base_url } from "../../Config/Auth";
 
 export const handleMileageModal = (modalProps) => (dispatch) => {
@@ -108,20 +108,22 @@ export const setEditMileage = (name) => (dispatch) => {
   });
 };
 
-export const updateMileage = (data, expenseId) => (dispatch) => {
+export const updateMileage = (data, cb) => (dispatch) => {
   dispatch({ type: types.UPDATE_MILEAGE_REQUEST });
-  axios
-    .put(`${base_url}/mileage`,{data}, {
+  return axios
+    .put(`${base_url}/mileage`, data, {
       headers: {
         Authorization: "Bearer " + sessionStorage.getItem("token") || "",
       },
     })
     .then((res) => {
+      if (!data.mileageId || String(res.data?.mileageId) !== String(data.mileageId)) throw new Error('De server bevestigt de kilometerregel niet.');
       console.log(res);
       dispatch({
         type: types.UPDATE_MILEAGE_SUCCESS,
         payload: res.data,
       });
+      if (typeof cb === 'function') cb('Success');
     })
     .catch((err) => {
       console.log(err);
@@ -129,5 +131,6 @@ export const updateMileage = (data, expenseId) => (dispatch) => {
         type: types.UPDATE_MILEAGE_FAILURE,
         payload: err,
       });
+      if (typeof cb === 'function') cb('error');
     });
 };

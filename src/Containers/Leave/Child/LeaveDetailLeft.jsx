@@ -1,8 +1,8 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FlexContainer } from "../../../Components/UI/Layout";
-import OverviewCard from "./OverviewCard";
+import "./OverviewCard";
 // import ProfileAboutCard from "../../Profile/Child/ProfileCards/ProfileAboutCard";
 import StatusCard from "./StatusCard";
 // import PersonalCard from "./ProfileCards/PersonalCard";

@@ -117,7 +117,7 @@ export const addWebsite = (publish,opportunityId) => (dispatch,getState) => {
   // const userId = getState().auth.userDetails.userId;
 
    const opportunityId = getState().opportunity.opportunity.opportunityId;
- 
+
   dispatch({
     type: types.ADD_WEBSITE_REQUEST,
   });
@@ -135,7 +135,7 @@ export const addWebsite = (publish,opportunityId) => (dispatch,getState) => {
         type: types.ADD_WEBSITE_SUCCESS,
         payload: res.data,
       });
-     
+
     })
     .catch((err) => {
       console.log(err);
@@ -226,7 +226,7 @@ export const getSkillsCount = (recruitmentId,orgId) => (dispatch) => {
 export const clearReducerState = () => (dispatch) => {
   dispatch({
     type: types.CLEAR_REDUCER_STATE,
-   
+
   });
 };
 
@@ -1151,7 +1151,7 @@ export const getskillsetList = () => (dispatch) => {
       },
     })
     .then((res) => {
-     
+
 
       dispatch({
         type: types.SKILL_SET_LIST_SUCCESS,
@@ -1426,7 +1426,7 @@ export const deleteRequirementData = (recruitmentId) => (dispatch, getState) => 
         type: types.DELETE_REQUIREMENT_DATA_SUCCESS,
         payload: recruitmentId,
       });
-     
+
     })
     .catch((err) => {
       console.log(err);
@@ -1434,7 +1434,7 @@ export const deleteRequirementData = (recruitmentId) => (dispatch, getState) => 
         type: types.DELETE_REQUIREMENT_DATA_FAILURE,
         payload: err,
       });
-    
+
     });
 };
 
@@ -1457,7 +1457,7 @@ export const reinstateToggleForOppo = (data, opportunityId) => (dispatch) => {
         Authorization: "Bearer " + sessionStorage.getItem("token") || "",
       },
     })
-  
+
     .then((res) => {
       console.log(res);
       dispatch(getDeletedOpportunity());
@@ -1649,7 +1649,7 @@ export const getOpportunityRecord = () => (dispatch) => {
 };
 
 export const getCandidateRequirement = (recruitmentId) => (dispatch) => {
- 
+
   dispatch({
     type: types.GET_CANDIDATE_REQUIREMENT_REQUEST,
   });
@@ -1705,7 +1705,7 @@ export const updateOwneroppById= (userId,data) => (dispatch,getState) => {
     });
 };
 export const getAllRecruitmentAvgTimeByOppId = (oppId) => (dispatch) => {
- 
+
   dispatch({
     type: types.GET_ALL_RECRUITMENT_AVG_TIME_BY_OPPID_REQUEST,
   });
@@ -1792,16 +1792,22 @@ export const getClosedRequirement = (opportunityId) => (dispatch) => {
 export const addSentiment = (data, profileId) => (dispatch) => {
   dispatch({ type: types.ADD_SENTIMENT_REQUEST });
 
+  if (!anyalytic_url) {
+    console.error("Sentimentanalyse is niet geconfigureerd: VITE_RDM_ANALYTICS_URL ontbreekt.");
+    dispatch({ type: types.ADD_SENTIMENT_FAILURE });
+    return;
+  }
+
   axios
   .post(`${anyalytic_url}/sentiment/score`, data, {
     // headers: {
     //   "Content-Type": "Application/json",
-     
+
     // }
   })
 
     .then((res) => {
-      
+
       console.log(res);
       dispatch({
         type: types.ADD_SENTIMENT_SUCCESS,
@@ -1848,7 +1854,7 @@ export const LinkOpenedRequirement = (recruitmentId,recruitment,) => (dispatch,g
 
 
 export const getPublishProcessForRecruit = (orgId) => (dispatch) => {
-  debugger;
+
   dispatch({
     type: types.GET_PUBLISH_PROCESS_FOR_RECRUIT_REQUEST,
   });

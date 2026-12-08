@@ -1,6 +1,6 @@
-import React from "react";
+import { useId } from "react";
 import { get } from "lodash";
-import { StyledTextarea } from "../../UI/Elements";
+import StyledTextarea from "../../UI/Elements/StyledTextarea.jsx";
 export const TextareaComponent = ({
   field,
   form,
@@ -11,16 +11,19 @@ export const TextareaComponent = ({
   form: { touched, errors, validateOnChange },
   ...props
 }) => {
+  const generatedId = useId();
+  const inputId = props.id || `field-${generatedId}`;
+  const invalid = Boolean(get(touched, field.name) && get(errors, field.name));
   return (
     <div>
       {!noLabel && (
-        <div class=" text-xs font-bold font-poppins" style={{ flexBasis: labelWidth || "20%" }}>
+        <label htmlFor={inputId} className="rdm-field-label" style={{ flexBasis: labelWidth || "20%" }}>
           {label}
-        </div>
+        </label>
       )}
-      <StyledTextarea {...field} {...props} validateOnChange={false} />
+      <StyledTextarea {...field} {...props} id={inputId} aria-invalid={invalid} aria-describedby={invalid ? `${inputId}-error` : undefined} validateOnChange={false} />
       {get(touched, field.name) && get(errors, field.name) && (
-        <div className=" flex text-[tomato] font-bold !text-lm px-1">{get(errors, field.name)}</div>
+        <div id={`${inputId}-error`} className=" flex text-[tomato] font-bold !text-lm px-1">{get(errors, field.name)}</div>
       )}
     </div>
   );

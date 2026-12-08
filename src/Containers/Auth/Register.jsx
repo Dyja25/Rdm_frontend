@@ -16,6 +16,7 @@ import { register, getTimeZone, getCurrency } from "./AuthAction";
 // import { DaysCompressorWithMonth } from "./DaysCompressorWithMonth";
 import { Datepicker } from "../../Components/UI/Layout";
 
+import { tNow } from "../../Language/useT";
 const MONTHS = [
   "Jan",
   "Feb",
@@ -95,21 +96,18 @@ class Register extends Component {
     this.setState({
       checked: !this.state.checked,
     });
-    console.log(this.state.checked);
+
   };
   handleChecked = () => {
     this.setState({
       rememberMe: !this.state.rememberMe,
       // fileShareInd: !this.state.fileShareInd,
     });
-    console.log(this.state.rememberMe);
+
     // console.log(this.state.fileShareInd);
   };
- 
-  componentDidMount() {
-    console.log(this.state.rememberMe);
-    // console.log(this.state.fileShareInd);
-  }
+
+
   next() {
     this.carousel.prev();
   }
@@ -125,7 +123,7 @@ class Register extends Component {
     ...props
   }) => {
     return (
-      <div class=" flex flex-col flex-wrap items-start self-start justify-start grow shrink h-auto mr-auto ">
+      <div className=" flex flex-col flex-wrap items-start self-start justify-start grow shrink h-auto mr-auto ">
         <Datepicker
           allowClear={false}
           {...field}
@@ -171,8 +169,8 @@ class Register extends Component {
         value: item.zone_name,
       };
     });
-    console.log(currentTimeZone);
-    console.log(currencies);
+
+
     const currency = currencies.map((item) => {
       return {
         label: item.currencyName || "",
@@ -191,24 +189,24 @@ class Register extends Component {
     //     ),
     //   };
     // });
-    console.log(currency);
+
     return (
       <>
-      <div class=" flex flex-row flex-wrap items-start self-start justify-start grow shrink h-auto mr-auto ">
-      <div class="  w-1/2  min-h- [100vh] overflow-auto flex flex-col justify-center items-center bg-[#F5F5F5]">
-         
-            
+      <div className=" flex flex-row flex-wrap items-start self-start justify-start grow shrink h-auto mr-auto ">
+      <div className="  w-1/2  min-h- [100vh] overflow-auto flex flex-col justify-center items-center bg-[#F5F5F5]">
+
+
             <br />
-            <div class=" p-4 w-wk shadow-[ 0em 0.25em 0.625em -0.125em #444] border-solid h-auto bg-white">
+            <div className=" p-4 w-wk shadow-[ 0em 0.25em 0.625em -0.125em #444] border-solid h-auto bg-white">
               {registeringSuccess ? (
-               <div class=" flex flex-row flex-wrap  items-center self-start justify-center grow shrink h-auto mr-auto ">
-                  <div class=" flex flex-col justify-center items-center" >
-                    <div class=" text-2xl w-auto" >
-                      Registration successful !
+               <div className=" flex flex-row flex-wrap  items-center self-start justify-center grow shrink h-auto mr-auto ">
+                  <div className=" flex flex-col justify-center items-center" >
+                    <div className=" text-2xl w-auto" >
+                      {tNow("Registratie gelukt.")}
                     </div>
-                    <div class="mt-3" />
-                    <div className="text-xs w-auto font-poppins"> 
-  
+                    <div className="mt-3" />
+                    <div className="text-xs w-auto font-poppins">
+
                       {" "}
                       We have sent an activation link to your registered email
                       id.
@@ -253,7 +251,7 @@ class Register extends Component {
                     }) => {
                       return (
                         <Form className="form-background">
-                       <div class=" flex flex-col flex-wrap items-start self-start justify-start grow shrink h-auto mr-auto ">
+                       <div className=" flex flex-col flex-wrap items-start self-start justify-start grow shrink h-auto mr-auto ">
                             <div style={{ width: 400 }}>
                               <div style={{ width: 400 }}>
                                 <Carousel
@@ -261,8 +259,8 @@ class Register extends Component {
                                   {...props}
                                 >
                                   <div style={{ width: 300 }}>
-                                    <div class="text-[#1890ff]">
-                                      Your Company
+                                    <div className="text-[#1890ff]">
+                                      {tNow("Je organisatie")}
                                   </div>
                                     <div className="register">
                                       <Field
@@ -270,7 +268,7 @@ class Register extends Component {
                                         type="text"
                                         noLabel
                                         isShadow
-                                        placeholder="Name"
+                                        placeholder={tNow("Naam")}
                                         width={"99%"}
                                         component={InputComponent}
                                         style={{
@@ -279,22 +277,22 @@ class Register extends Component {
                                           boxShadow: "0em 0em 0em 0em",
                                         }}
                                       />
-                                      <div class="mt-3" />
+                                      <div className="mt-3" />
                                     </div>
-                                    <div class="mt-3" />
+                                    <div className="mt-3" />
 
-                                    <div class=" flex flex-row flex-wrap items-start self-start justify-start grow shrink h-auto mr-auto w-[100%] ">
-                                    <div class=" flex flex-row flex-wrap items-start self-start justify-start grow shrink h-auto mr-auto w-[100%] ">
+                                    <div className=" flex flex-row flex-wrap items-start self-start justify-start grow shrink h-auto mr-auto w-[100%] ">
+                                    <div className=" flex flex-row flex-wrap items-start self-start justify-start grow shrink h-auto mr-auto w-[100%] ">
                                         <div style={{ width: "49%" }}>
                                           <Field
                                             name="organization.baseCountry"
                                             noLabel
                                             isShadow
                                             component={SelectComponent}
-                                            placeholder="Country"
+                                            placeholder={tNow("Land")}
                                             options={
-                                              Array.isArray(country)
-                                                ? country
+                                              Array.isArray(this.props.country)
+                                                ? this.props.country
                                                 : []
                                             }
                                             style={{
@@ -308,7 +306,7 @@ class Register extends Component {
                                       <div style={{ width: "49%" }}>
                                           <Field
                                             name="organization.currency"
-                                            placeholder="Currency"
+                                            placeholder={tNow("Valuta")}
                                             noLabel
                                             isShadow
                                             component={SelectComponent}
@@ -325,15 +323,15 @@ class Register extends Component {
                                         </div>
                                       </div>
                                     </div>
-                                    <div class="mt-3" />
-                                    <div class=" flex flex-row flex-wrap items-start self-start justify-start grow shrink h-auto mr-auto  w-[100%]">
+                                    <div className="mt-3" />
+                                    <div className=" flex flex-row flex-wrap items-start self-start justify-start grow shrink h-auto mr-auto  w-[100%]">
                                       <div style={{ width: "49%" }}>
                                         <Field
                                           name="organization.fiscalStartMonth"
-                                          placeholder="Fiscal Month"
+                                          placeholder={tNow("Start boekjaar (maand)")}
                                           Label
                                           isShadow
-                                          component={SelectComponent} 
+                                          component={SelectComponent}
                                           options={MONTHS}
                                           style={{
                                             borderRadius: 5,
@@ -345,7 +343,7 @@ class Register extends Component {
                                     {/* <div style={{ width: "49%" }}>
                                         <Field
                                           name="organization.fiscalStartDate"
-                                          placeholder="Fiscal Start date"
+                                          placeholder={tNow("Start boekjaar (dag)")}
                                           noLabel
                                           isShadow
                                           component={SelectComponent}
@@ -359,7 +357,7 @@ class Register extends Component {
                                         />
                                       </div> */}
                                     </div>
-                                    <div class="mt-3" />
+                                    <div className="mt-3" />
                                     <Button
                                       type="primary"
                                       style={{
@@ -373,16 +371,16 @@ class Register extends Component {
                                   </div>
 
                                   <div style={{ width: 300 }}>
-                                    <div class=" text-[#1890ff]">
-                                      About You
+                                    <div className=" text-[#1890ff]">
+                                      {tNow("Over jou")}
                                   </div>
                                     <div className="register">
-                                    <div class=" flex flex-row flex-wrap items-start self-start justify-between grow shrink h-auto mr-auto  w-[100%] ">
-                                        <div class=" w-1/2 h-[2.0625rem]"  >
+                                    <div className=" flex flex-row flex-wrap items-start self-start justify-between grow shrink h-auto mr-auto  w-[100%] ">
+                                        <div className=" w-1/2 h-[2.0625rem]"  >
                                           <Field
                                             type="text"
                                             name="employee.firstName"
-                                            placeholder="First name"
+                                            placeholder={tNow("Voornaam")}
                                             noLabel
                                             isRequired
                                             width="100%"
@@ -393,11 +391,11 @@ class Register extends Component {
                                             }}
                                           />
                                         </div>
-                                        <div class=" w-1/2 h-[2.0625rem]"  >
+                                        <div className=" w-1/2 h-[2.0625rem]"  >
                                           <Field
                                             type="text"
                                             name="employee.lastName"
-                                            placeholder="Last name"
+                                            placeholder={tNow("Achternaam")}
                                             width="100%"
                                             noLabel
                                             isShadow
@@ -408,22 +406,22 @@ class Register extends Component {
                                           />
                                         </div>
                                       </div>
-                                      <div class="mt-3" />
+                                      <div className="mt-3" />
                                       <Field
                                         isShadow
                                         type="email"
                                         name="employee.emailId"
                                         width="99%"
-                                        placeholder="Email"
+                                        placeholder={tNow("E-mail")}
                                         noLabel
                                         isRequired
                                         component={InputComponent}
                                         style={{ width: "99%", height: "2.0625em" }}
                                       />
 
-                                      <div class="mt-3" />
+                                      <div className="mt-3" />
 
-                                      <div class=" w-[55%]"
+                                      <div className=" w-[55%]"
                                         style={{
                                           width: "55%",
                                         }}
@@ -433,16 +431,16 @@ class Register extends Component {
                                           noLabel
                                           isRequired
                                           selectType="country"
-                                          placeholder="Country"
+                                          placeholder={tNow("Land")}
                                           isShadow
                                           component={SearchSelect}
                                         />
                                       </div>
-                                      <div class="mt-3" />
+                                      <div className="mt-3" />
                                       <div>
                                         <Field
                                           name="employee.Currency"
-                                          placeholder="Currency"
+                                          placeholder={tNow("Valuta")}
                                           noLabel
                                           isShadow
                                           component={SelectComponent}
@@ -458,14 +456,14 @@ class Register extends Component {
                                         />
                                       </div>
                                       <div>
-                                      <div class=" flex flex-row flex-wrap items-start mt-20 self-start justify-between grow shrink h-auto mr-auto w-[100%] ">                                           
-                                        &nbsp;                                   
-                                        </div>                                   
+                                      <div className=" flex flex-row flex-wrap items-start mt-20 self-start justify-between grow shrink h-auto mr-auto w-[100%] ">
+                                        &nbsp;
+                                        </div>
                                       </div>
                                     </div>
 
                                     <div className="register">
-                                    <div class=" flex flex-row flex-wrap mt-20 items-start self-start justify-between grow shrink h-auto mr-auto ">
+                                    <div className=" flex flex-row flex-wrap mt-20 items-start self-start justify-between grow shrink h-auto mr-auto ">
                                         <Button
                                           type="default"
                                           style={{
@@ -485,10 +483,10 @@ class Register extends Component {
                                             height: "2.375em",
                                           }}
                                         >
-                                          Sign Up
+                                          {tNow("Account aanvragen")}
                                       </Button>
 
-                                        {/* <Checkbox >Agree Terms of Services</Checkbox> */}
+                                        {/* <Checkbox >{tNow("Ik ga akkoord met de voorwaarden")}</Checkbox> */}
                                       </div>
                                     </div>
                                   </div>
@@ -504,7 +502,7 @@ class Register extends Component {
             </div>
             <div
               className="text-xs text-center font-poppins mt-auto text-black "
-          
+
             >
               <span style={{ marginTop: "0.625em" }}>
                 {" "}
@@ -514,18 +512,18 @@ class Register extends Component {
             </div>
           </div>
           <div className=" flex flex-col mt-8">
-            <div class=" text-2xl text-white"> Simplify Your Workflow: Let Automation Drive Your Success 🚀</div>
-            <div class="flex mt-2  text-white justify-center text-base">Transform Your Lead Management with CRM Automation</div>
-            <div class=" flex mt-2  text-white justify-center text-base">Say goodbye to missed opportunities and manual task tracking</div>
+            <div className=" text-2xl text-white"> {tNow("Selectie met oog voor talent")}</div>
+            <div className="flex mt-2  text-white justify-center text-base">{tNow("Vacatures, talent en klanten op één plek.")}</div>
+            <div className=" flex mt-2  text-white justify-center text-base">{tNow("Werk samen aan duurzame matches.")}</div>
         </div>
 
-        
+
             <div className="carousel-container">
       <div className="carousel-track ">
 
         {Object.keys(cardDetails).map((detailKey) => {
           return (
-            <CarouselItem
+            <CarouselItem key={detailKey}
               imgUrl={cardDetails[detailKey].imgUrl}
               imgTitle={cardDetails[detailKey].title}
             ></CarouselItem>

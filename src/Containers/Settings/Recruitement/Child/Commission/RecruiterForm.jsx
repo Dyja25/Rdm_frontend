@@ -1,22 +1,23 @@
-import React, {useEffect } from "react";
+import { useEffect } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button } from "antd";
 import { Formik, Form, Field } from "formik";
-import { MainWrapper } from "../../../../../Components/UI/Elements";
+import MainWrapper from "../../../../../Components/UI/Elements/MainWrapper.jsx";
 import { addRecruiter } from "../../../SettingsAction";
 import { FormattedMessage } from "react-intl";
 import { InputComponent } from "../../../../../Components/Forms/Formik/InputComponent";
 import SearchSelect from "../../../../../Components/Forms/Formik/SearchSelect";
-import { TextareaComponent } from "../../../../../Components/Forms/Formik/TextareaComponent";
+import "../../../../../Components/Forms/Formik/TextareaComponent";
 import { SelectComponent } from "../../../../../Components/Forms/Formik/SelectComponent";
 import RecruiterTable from "./RecruiterTable";
 import {getRecruiter} from "../../../SettingsAction";
+import { tNow } from "../../../../../Language/useT";
 //import { getAllRcruiterList } from "../../../../Opportunity/OpportunityAction";
 /**
  * yup validation scheme for creating a Customer
  */
-// 
+//
 
 function RecruiterForm(props) {
     useEffect(()=> {
@@ -42,7 +43,7 @@ function RecruiterForm(props) {
                     type:"recruiter",
                     userId:props.userId,
                     orgId:props.organizationId
-              
+
                 }}
                 onSubmit={(values, { resetForm }) => {
                     props.addRecruiter(
@@ -73,7 +74,7 @@ function RecruiterForm(props) {
                             name="comPersion"
                      // selectType="employee"
                           isColumnWithoutNoCreate
-                    // label="Assigned to"
+                    // label={tNow("Toegewezen aan")}
                     label={
                       <FormattedMessage
                         id="app.name"
@@ -92,7 +93,7 @@ function RecruiterForm(props) {
                     <div style={{width: "40%"}}>
                                     <Field
                                         name="commissionPrice"
-                                        label="Amount"
+                                        label={tNow("Bedrag")}
                                         type="text"
                                         isColumn
                                         width={"100%"}
@@ -130,7 +131,7 @@ function RecruiterForm(props) {
                                 <div style={{width: "40%"}}>
                             <Field
                                        name="calculatedOn"
-                                        label="Calculated"
+                                        label={tNow("Berekend")}
                                         type="text"
                                         isColumn
                                         width={"100%"}
@@ -145,7 +146,7 @@ function RecruiterForm(props) {
                                 <div
                                     style={{
                                         // margin: "7.5% 0%",
-                                        width: "10%",  
+                                        width: "10%",
                                         marginTop:"3%"
                                     }}
                                 >
@@ -154,7 +155,7 @@ function RecruiterForm(props) {
                                         htmlType="submit"
                                         loading={props.addingRecruiter}
                                     >
-                                        Add
+                                        {tNow("Toevoegen")}
                                     </Button>
                                 </div>
                             </div>

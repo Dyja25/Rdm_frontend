@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
@@ -6,10 +6,10 @@ import {
   StyledTable,
   StyledPopconfirm,
 } from "../../../../../../../Components/UI/Antd";
-import { BundleLoader } from "../../../../../../../Components/Placeholder";
+import "../../../../../../../Components/Placeholder";
 
 import { ActionIcon } from "../../../../../../../Components/Utils";
-import dayjs from "dayjs";
+import "dayjs";
 import UpdatePersonalDetailsModal from "./UpdatePersonalDetailsModal";
 import {
   handleUpdatePersonalDetailsModal,
@@ -20,6 +20,7 @@ import {
 import { base_url } from "../../../../../../../Config/Auth";
 import APIFailed from "../../../../../../../Helpers/ErrorBoundary/APIFailed";
 
+import { tNow } from "../../../../../../../Language/useT";
 class EducationTable extends Component {
   componentDidMount() {
     const { getDocumentDetails, employeeId } = this.props;
@@ -49,7 +50,7 @@ class EducationTable extends Component {
         // width: "35%"
       },
       {
-        //title: "Document ID number",
+        //title: tNow("Documentnummer"),
         title: <FormattedMessage
           id="app.documentidnumber"
           defaultMessage="Document ID number"
@@ -105,7 +106,7 @@ class EducationTable extends Component {
         render: (name, item, i) => {
           return (
             <StyledPopconfirm
-              title="Do you want to delete?"
+              title={tNow("Wil je dit verwijderen?")}
               onConfirm={() => deletePersonalTable(item.id)}
             >
               {/* <Icon type="delete" style={{ cursor: "pointer", color: "red" }} /> */}

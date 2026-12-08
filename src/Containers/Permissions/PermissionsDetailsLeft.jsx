@@ -1,11 +1,13 @@
-import React, { useEffect, useState, lazy, Suspense } from "react";
+import { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Switch, Button, Popconfirm } from "antd";
-import { FlexContainer, MainWrapper } from "../../Components/UI/Layout";
+import { Switch, Popconfirm } from "antd";
+import "../../Components/UI/Layout";
 import { getPermissions, addingPermissions } from "./PermissionsAction";
-import { StyledLabel,Spacer } from "../../Components/UI/Elements";
+import "../../Components/UI/Elements/StyledLabel.jsx";
+import "../../Components/UI/Elements/Spacer.jsx";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../Language/useT";
 // import PermissionForm from "./PermissionForm";
 
 function PermissionsDetailsLeft(props) {
@@ -79,7 +81,7 @@ function PermissionsDetailsLeft(props) {
     }
   }
 
-  
+
   const { contactInd } = props.permissionsData;
   console.log(contactInd);
   const [contactToggleInd, setContactToggleInd] = useState(contactInd);
@@ -215,7 +217,7 @@ function PermissionsDetailsLeft(props) {
     }
   }
 
-  
+
 
   const { opportunityInd } = props.permissionsData;
   console.log(opportunityInd);
@@ -249,7 +251,7 @@ function PermissionsDetailsLeft(props) {
       setOpportunityToggleInd(false);
     }
   }
-  
+
 
   const { callInd } = props.permissionsData;
   console.log(callInd);
@@ -284,7 +286,7 @@ function PermissionsDetailsLeft(props) {
     }
    }
 
-   
+
   const { eventInd } = props.permissionsData;
   console.log(eventInd);
   const [eventToggleInd, setEventToggleInd] = useState(eventInd);
@@ -351,36 +353,33 @@ function PermissionsDetailsLeft(props) {
     }
    }
   return (
-    <MainWrapper style={{ height: "446px", width:"", overflow: "auto" }}>
+    <div className="rdm-panel">
 
-      {/* <StyledLabel> 
-           Click To Share                   
+      {/* <StyledLabel>
+           {tNow("Klik om te delen")}
       </StyledLabel> */}
       {/* <PermissionForm /> */}
-     
-      
-      <Spacer />
-      <div>
-       <h1 style={{textAlign:"center"}}><FormattedMessage
-                         id="app.permission"
-                         defaultMessage="Permission"
-                        /></h1>
-       </div>
-       <FlexContainer style={{ width: "62%", justifyContent: "space-between" }}>
-        <p> <FormattedMessage
+      <div className="rdm-panel-header">
+        <div>
+          <h2><FormattedMessage id="app.permission" defaultMessage="Permission" /></h2>
+          <p>{tNow("Bepaal per onderdeel of gegevens binnen de organisatie gedeeld worden. Elke wijziging wordt direct opgeslagen na bevestiging.")}</p>
+        </div>
+      </div>
+       <div className="rdm-setting-row">
+        <span className="rdm-setting-row-label"><FormattedMessage
                          id="app.talent"
                          defaultMessage="Talent"
-                        /></p>
+                        /></span>
         <div>
           <Popconfirm
-            title="Do you wish to change Status ? "
+            title={tNow("Weet je zeker dat je dit wilt wijzigen?")}
             onConfirm={handleCandidateClick}
             onCancel={handleCancel}
-            okText="Ok"
-            cancelText="Cancel"
+            okText={tNow("Ja, wijzigen")}
+            cancelText={tNow("Annuleren")}
           >
             <Switch
-              style={{ width: "8em",marginBottom:"1em" }}
+              
               checked={candidateInd || candidateShareInd}
               checkedChildren={<FormattedMessage
                          id="app.share"
@@ -393,26 +392,26 @@ function PermissionsDetailsLeft(props) {
             />
           </Popconfirm>
         </div>
-      </FlexContainer> 
+      </div>
 
-      <FlexContainer style={{ width: "62%", justifyContent: "space-between" }}>
-        <p><FormattedMessage
+      <div className="rdm-setting-row">
+        <span className="rdm-setting-row-label"><FormattedMessage
                          id="app.planner"
                          defaultMessage="Planner"
-                        /></p>
+                        /></span>
         <Popconfirm
-          title="Do you wish to change Status ? "
+          title={tNow("Weet je zeker dat je dit wilt wijzigen?")}
 
           // onConfirm={this.props.contactId ? this.onChange : this.handleError}
           onConfirm={() => {
             handlePlannerClick();
           }}
           onCancel={handlePlannerCancel}
-          okText="Ok"
-          cancelText="Cancel"
+          okText={tNow("Ja, wijzigen")}
+          cancelText={tNow("Annuleren")}
         >
           <Switch
-            style={{ width: "8em",marginBottom:"1em" }}
+            
             checked={plannerInd || plannerShareInd}
             checkedChildren={<FormattedMessage
                          id="app.share"
@@ -424,23 +423,23 @@ function PermissionsDetailsLeft(props) {
                         />}
           />
         </Popconfirm>
-      </FlexContainer>
-      <FlexContainer style={{ width: "62%", justifyContent: "space-between" }}>
-        <p><FormattedMessage
+      </div>
+      <div className="rdm-setting-row">
+        <span className="rdm-setting-row-label"><FormattedMessage
                          id="app.contact"
                          defaultMessage="Contact"
-                        /></p>
+                        /></span>
         <Popconfirm
-          title="Do you wish to change Status ? "
+          title={tNow("Weet je zeker dat je dit wilt wijzigen?")}
           onConfirm={() => {
             handleContactClick();
           }}
           onCancel={handleContactCancel}
-          okText="Ok"
-          cancelText="Cancel"
+          okText={tNow("Ja, wijzigen")}
+          cancelText={tNow("Annuleren")}
         >
           <Switch
-            style={{ width: "8em",marginBottom:"1em", }}
+           
             checked={contactToggleInd || contactInd}
             checkedChildren={<FormattedMessage
                          id="app.share"
@@ -452,25 +451,25 @@ function PermissionsDetailsLeft(props) {
                         />}
           />
         </Popconfirm>
-      </FlexContainer>
-      <FlexContainer style={{ width: "62%", justifyContent: "space-between" }}>
-        <p><FormattedMessage
+      </div>
+      <div className="rdm-setting-row">
+        <span className="rdm-setting-row-label"><FormattedMessage
                          id="app.partner"
                          defaultMessage="Partner"
-                        /></p>
+                        /></span>
         <Popconfirm
-          title="Do you wish to change Status ? "
+          title={tNow("Weet je zeker dat je dit wilt wijzigen?")}
 
           // onConfirm={this.props.contactId ? this.onChange : this.handleError}
           onConfirm={() => {
             handlePartnerClick();
           }}
           onCancel={handlePartnerCancel}
-          okText="Ok"
-          cancelText="Cancel"
+          okText={tNow("Ja, wijzigen")}
+          cancelText={tNow("Annuleren")}
         >
           <Switch
-            style={{ width: "8em",marginBottom:"1em" }}
+            
             checked={partnerInd || partnerToggleInd}
             checkedChildren={<FormattedMessage
                          id="app.share"
@@ -482,25 +481,25 @@ function PermissionsDetailsLeft(props) {
                         />}
           />
         </Popconfirm>
-      </FlexContainer>
-      <FlexContainer style={{ width: "62%", justifyContent: "space-between" }}>
-        <p><FormattedMessage
+      </div>
+      <div className="rdm-setting-row">
+        <span className="rdm-setting-row-label"><FormattedMessage
                          id="app.partnercontact"
                          defaultMessage="partnercontact"
-                        /></p>
+                        /></span>
         <Popconfirm
-          title="Do you wish to change Status ? "
+          title={tNow("Weet je zeker dat je dit wilt wijzigen?")}
 
           // onConfirm={this.props.contactId ? this.onChange : this.handleError}
           onConfirm={() => {
             handlePartnerContactClick();
           }}
           onCancel={handlePartnerContactCancel}
-          okText="Ok"
-          cancelText="Cancel"
+          okText={tNow("Ja, wijzigen")}
+          cancelText={tNow("Annuleren")}
         >
           <Switch
-            style={{ width: "8em",marginBottom:"1em" }}
+            
             checked={partnerContactInd || partnerContactToggleInd}
             checkedChildren={<FormattedMessage
                          id="app.share"
@@ -512,25 +511,25 @@ function PermissionsDetailsLeft(props) {
                         />}
           />
         </Popconfirm>
-      </FlexContainer>
-      <FlexContainer style={{ width: "62%", justifyContent: "space-between" }}>
+      </div>
+      <div className="rdm-setting-row">
 
-        <p><FormattedMessage
+        <span className="rdm-setting-row-label"><FormattedMessage
                          id="app.customer"
                          defaultMessage="Customer"
-                        /></p>
+                        /></span>
         <Popconfirm
-          title="Do you wish to change Status ? "
+          title={tNow("Weet je zeker dat je dit wilt wijzigen?")}
 
           onConfirm={() => {
             handleCustomerClick();
           }}
           onCancel={handleCustomerCancel}
-          okText="Ok"
-          cancelText="Cancel"
+          okText={tNow("Ja, wijzigen")}
+          cancelText={tNow("Annuleren")}
         >
           <Switch
-            style={{ width: "8em",marginBottom:"1em" }}
+            
             checked={customerInd || customerToggleInd}
             checkedChildren={<FormattedMessage
                          id="app.share"
@@ -542,25 +541,25 @@ function PermissionsDetailsLeft(props) {
                         />}
           />
         </Popconfirm>
-      </FlexContainer>
-      <FlexContainer style={{ width: "62%", justifyContent: "space-between" }}>
-        <p><FormattedMessage
+      </div>
+      <div className="rdm-setting-row">
+        <span className="rdm-setting-row-label"><FormattedMessage
                          id="app.opportunity"
                          defaultMessage="Opportunity"
-                        /></p>
+                        /></span>
         <Popconfirm
-          title="Do you wish to change Status ? "
+          title={tNow("Weet je zeker dat je dit wilt wijzigen?")}
 
           onConfirm={() => {
             handleOpportunityClick();
           }}
           onCancel={handleOpportunityCancel}
-          okText="Ok"
-          cancelText="Cancel"
+          okText={tNow("Ja, wijzigen")}
+          cancelText={tNow("Annuleren")}
         >
 
           <Switch
-            style={{ width: "8em",marginBottom:"1em" }}
+            
             checked={opportunityInd || opportunityToggleInd}
             checkedChildren={<FormattedMessage
                          id="app.share"
@@ -572,25 +571,25 @@ function PermissionsDetailsLeft(props) {
                         />}
           />
         </Popconfirm>
-      </FlexContainer>
-      <FlexContainer style={{ width: "62%", justifyContent: "space-between" }}>
-        <p><FormattedMessage
+      </div>
+      <div className="rdm-setting-row">
+        <span className="rdm-setting-row-label"><FormattedMessage
                          id="app.call"
                          defaultMessage="Call"
-                        /></p>
+                        /></span>
         <Popconfirm
-          title="Do you wish to change Status ? "
+          title={tNow("Weet je zeker dat je dit wilt wijzigen?")}
 
           onConfirm={() => {
             handleCallClick();
           }}
           onCancel={handleCallCancel}
-          okText="Ok"
-          cancelText="Cancel"
+          okText={tNow("Ja, wijzigen")}
+          cancelText={tNow("Annuleren")}
         >
 
           <Switch
-            style={{ width: "8em",marginBottom:"1em" }}
+            
             checked={callInd || callToggleInd}
             checkedChildren={<FormattedMessage
                          id="app.share"
@@ -602,25 +601,25 @@ function PermissionsDetailsLeft(props) {
                         />}
           />
         </Popconfirm>
-      </FlexContainer>
-      <FlexContainer style={{ width: "62%", justifyContent: "space-between" }}>
-        <p><FormattedMessage
+      </div>
+      <div className="rdm-setting-row">
+        <span className="rdm-setting-row-label"><FormattedMessage
                          id="app.event"
                          defaultMessage="event"
-                        /></p>
+                        /></span>
         <Popconfirm
-          title="Do you wish to change Status ? "
+          title={tNow("Weet je zeker dat je dit wilt wijzigen?")}
 
           onConfirm={() => {
             handleEventClick();
           }}
           onCancel={handleEventCancel}
-          okText="Ok"
-          cancelText="Cancel"
+          okText={tNow("Ja, wijzigen")}
+          cancelText={tNow("Annuleren")}
         >
 
           <Switch
-            style={{ width: "8em",marginBottom:"1em" }}
+            
             checked={eventInd || eventToggleInd}
             checkedChildren={<FormattedMessage
                          id="app.share"
@@ -632,25 +631,25 @@ function PermissionsDetailsLeft(props) {
                         />}
           />
         </Popconfirm>
-      </FlexContainer>
-      <FlexContainer style={{ width: "62%", justifyContent: "space-between" }}>
-        <p><FormattedMessage
+      </div>
+      <div className="rdm-setting-row">
+        <span className="rdm-setting-row-label"><FormattedMessage
                          id="app.task"
                          defaultMessage="Task"
-                        /></p>
+                        /></span>
         <Popconfirm
-          title="Do you wish to change Status ? "
+          title={tNow("Weet je zeker dat je dit wilt wijzigen?")}
 
           onConfirm={() => {
             handleTaskClick();
           }}
            onCancel={handleTaskCancel}
-          okText="Ok"
-          cancelText="Cancel"
+          okText={tNow("Ja, wijzigen")}
+          cancelText={tNow("Annuleren")}
         >
 
           <Switch
-            style={{ width: "8em",marginBottom:"1em" }}
+            
             checked={taskInd || taskToggleInd}
             checkedChildren={<FormattedMessage
                          id="app.share"
@@ -662,10 +661,10 @@ function PermissionsDetailsLeft(props) {
                         />}
           />
         </Popconfirm>
-      </FlexContainer>
+      </div>
 
 
-    </MainWrapper>
+    </div>
   );
 }
 

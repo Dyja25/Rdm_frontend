@@ -1,20 +1,23 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import styled from "styled-components";
 import { FormattedMessage } from "react-intl";
 // import PublishActivity from "./PublishActivity";
-import { SelectComponent } from "../../../../../Components/Forms/Formik/SelectComponent";
-import { Button, Tooltip,Switch, Divider } from "antd";
+import "../../../../../Components/Forms/Formik/SelectComponent";
+import { Button, Tooltip } from "antd";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
-import { Formik, Form, Field,FastField } from "formik";
-import { TextInput, Spacer, Select } from "../../../../../Components/UI/Elements";
+import "formik";
+import TextInput from "../../../../../Components/UI/Elements/TextInput.jsx";
+import "../../../../../Components/UI/Elements/Spacer.jsx";
+import Select from "../../../../../Components/UI/Elements/SelectInput.jsx";
 import { ActionIcon } from "../../../../../Components/Utils";
 import { elipsize } from "../../../../../Helpers/Function/Functions";
-import { ViewEditCard } from "../../../../../Components/UI/Elements";
-import { EditOutlined } from "@ant-design/icons";
-import AddApprovalModal from "./AddApprovalModal";
+import ViewEditCard from "../../../../../Components/UI/Elements/ViewEditCard.jsx";
+import "@ant-design/icons";
+import "./AddApprovalModal";
 import {handleApprovalModal,} from "../../../SettingsAction";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
+import { tNow } from "../../../../../Language/useT";
 const { Option } = Select;
 
 class SingleRecruitStages extends Component {
@@ -30,18 +33,18 @@ class SingleRecruitStages extends Component {
   }
 
   handleChange = ({ target: { name, value } }) => {
-    debugger;
+
     this.setState({
       fields: {
         ...this.state.fields,
         [name]: value,
       },
     });
-  }; 
+  };
 
-  
- 
-  
+
+
+
 
   render() {
     console.log(this.state.fields);
@@ -95,7 +98,7 @@ class SingleRecruitStages extends Component {
                     stageId === currentStage && "rgb(161, 185, 185)",
                 }}
               >
-                
+
                 <StageName style={{ flexBasis: "25%", textAlign: "left" }}>
                   {elipsize(stageName, 23)}
                 </StageName>
@@ -111,11 +114,11 @@ class SingleRecruitStages extends Component {
                 </StageValue>
                 <StageValue style={{ flexBasis: "14%", textAlign: "center" }}>
                   {`${days}D`}
-                </StageValue>            
+                </StageValue>
 
                 <div style={{ flexBasis:"no-wrap",justifyContent:"space-between" }}>
-                    <>                 
-                   <Tooltip title="Edit">
+                    <>
+                   <Tooltip title={tNow("Wijzigen")}>
                         <ActionIcon
                           tooltipTitle="Edit"
                           iconType="edit"
@@ -125,52 +128,52 @@ class SingleRecruitStages extends Component {
                       </Tooltip>
                     </>
                      &nbsp;
-                   <Tooltip title="Approval" >
+                   <Tooltip title={tNow("Goedkeuring")} >
                     <span
-                    onClick={(item) => 
+                    onClick={(item) =>
                      {
-                       this.props.handleApprovalModal(true);  
-                       this.props.handleApproveIconClick(stageId)                                         
-                    }                     
+                       this.props.handleApprovalModal(true);
+                       this.props.handleApproveIconClick(stageId)
                     }
-                     style={{ 
+                    }
+                     style={{
                      marginLeft: "35px",
-                      }} 
+                      }}
                      >
-                   <i class="far fa-thumbs-up"></i>
+                   <i className="far fa-thumbs-up"></i>
                    </span>
                    </Tooltip>
-                   &nbsp; 
+                   &nbsp;
                    <span>
-                       
+
                      {recruitProcessStages.probability === 0 || recruitProcessStages.probability === 100 ? null :
-                
+
                 <Button
                      onClick={() =>
                       handleStagePublishClick(
                         this.props.stageId,
                         publishInd
-                       
+
                       )
                     }
                     >
-                         {publishInd? "Unpublish" :"Publish"} 
-                             
-                             </Button> 
+                         {publishInd? "Unpublish" :"Publish"}
+
+                             </Button>
                              }
                    </span>
 
-                  
+
 
                   </div>
-                     
-                   
 
-                 
+
+
+
            </FlexContainer>
-            
+
             ) : (
-              
+
               <FlexContainer justifyContent="center">
                 <TextInput
                   name={newStageName}
@@ -187,7 +190,7 @@ class SingleRecruitStages extends Component {
                   disabled={disabled}
                   style={{ cursor: disabled ? "not-allowed" : "pointer" }}
                   onChange={this.handleChange}
-                  // placeholder="Weightage"
+                  // placeholder={tNow("Weging")}
                   // disabled={true}
                   width={"12%"}
                 />
@@ -198,7 +201,7 @@ class SingleRecruitStages extends Component {
                   disabled={disabled}
                   style={{ cursor: disabled ? "not-allowed" : "pointer" }}
                   onChange={this.handleChange}
-                  placeholder="Days"
+                  placeholder={tNow("Dagen")}
                   width={"8%"}
                 />
                 &nbsp;&nbsp;
@@ -206,7 +209,7 @@ class SingleRecruitStages extends Component {
                   type="primary"
                   htmlType="submit"
                   // disabled={disabled}
-                  loading={updatingStages}                  
+                  loading={updatingStages}
                   onClick={() =>
                     handleUpdateStage(
                       this.props.stageId,
@@ -239,22 +242,22 @@ class SingleRecruitStages extends Component {
         handleApprovalModal={this.props.handleApprovalModal}
         addRecruitmentApprovalModal={this.props.addRecruitmentApprovalModal}
         /> */}
-        </ViewEditCard>  
+        </ViewEditCard>
 
-         
+
 
       </StageWrapper>
-     
-   
-     
+
+
+
     );
-   
+
   }
 
 }
 const mapStateToProps = ({ settings, auth }) => ({
   addRecruitmentApprovalModal:settings.addRecruitmentApprovalModal,
- 
+
 
 
 });
@@ -263,8 +266,8 @@ const mapDispatchToProps = (dispatch) =>
   bindActionCreators(
     {
       handleApprovalModal,
-      
-     
+
+
     },
     dispatch
   );

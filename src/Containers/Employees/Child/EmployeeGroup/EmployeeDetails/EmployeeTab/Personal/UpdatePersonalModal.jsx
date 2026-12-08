@@ -1,9 +1,10 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Suspense, Component } from "react";
 import { BundleLoader } from "../../../../../../../Components/Placeholder";
 import { FormattedMessage } from "react-intl";
 import { StyledModal } from "../../../../../../../Components/UI/Antd";
 import UpdatePersonalForm from "./UpdatePersonalForm";
 
+import { tNow } from "../../../../../../../Language/useT";
 class UpdatePersonalModal extends Component {
   render() {
     const {
@@ -14,7 +15,7 @@ class UpdatePersonalModal extends Component {
     return (
       <>
         <StyledModal
-          //title="Emergency Contact "
+          //title={tNow("Contact bij nood")}
           title={<FormattedMessage
             id="app.emergencycontact"
             defaultMessage="Emergency Contact"

@@ -1,19 +1,20 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Switch, Tooltip } from "antd";
+import { Button, Switch } from "antd";
 import { Formik, Form, Field, FastField } from "formik";
 import { InputComponent } from "../../../../Components/Forms/Formik/InputComponent";
 import { SelectComponent } from "../../../../Components/Forms/Formik/SelectComponent";
 import { FlexContainer } from "../../../../Components/UI/Layout";
-import { StyledLabel } from "../../../../Components/UI/Elements";
-import { Spacer } from "../../../../Components/UI/Elements";
+import StyledLabel from "../../../../Components/UI/Elements/StyledLabel.jsx";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
 
+import { tNow } from "../../../../Language/useT";
 function Rules3Form() {
   const [visible, setVisible] = useState(false);
 
   const handleChange = (checked) => {
-    debugger;
+
     setVisible(checked);
   };
 
@@ -36,7 +37,7 @@ function Rules3Form() {
               >
                 <FlexContainer justifyContent="space-between">
                   <div style={{ width: "50%", marginTop: "0.625em" }}>
-                    <StyledLabel>Auto Approval</StyledLabel>
+                    <StyledLabel>{tNow("Automatisch goedkeuren")}</StyledLabel>
                     <Switch
                       style={{ width: "5em", marginLeft: "0.625em" }}
                       onChange={handleChange}
@@ -65,7 +66,7 @@ function Rules3Form() {
                     <div style={{ width: "65%" }}>
                       <Field
                         name="unit"
-                        label="Time"
+                        label={tNow("Tijd")}
                         isColumn
                         width={"100%"}
                         component={InputComponent}
@@ -96,7 +97,7 @@ function Rules3Form() {
                     <Spacer />
                     <FlexContainer justifyContent="flex-end">
                       <Button type="primary" htmlType="submit">
-                        Add Rule
+                        {tNow("Regel toevoegen")}
                       </Button>
                     </FlexContainer>
                   </FlexContainer>

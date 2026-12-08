@@ -1,4 +1,4 @@
-import React, { lazy, Suspense } from "react";
+import { Suspense } from "react";
 import { handleApprovalModal } from "../../../SettingsAction";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
@@ -6,6 +6,7 @@ import ApprovalForm from "./ApprovalForm";
 
 import { BundleLoader } from "../../../../../Components/Placeholder";
 import { StyledModal } from "../../../../../Components/UI/Antd";
+import { tNow } from "../../../../../Language/useT";
 // import SchedulerTab from "../CustomerScheduler/SchedulerTab.";
 // import CustomerOrderTable from "./CustomerOrderTable";
 
@@ -15,7 +16,7 @@ const AddApprovalModal = (props) => {
   return (
     <>
       <StyledModal
-        title="Approval"
+        title={tNow("Goedkeuring")}
         width="40vw"
         visible={props.addRecruitmentApprovalModal}
         maskClosable={false}

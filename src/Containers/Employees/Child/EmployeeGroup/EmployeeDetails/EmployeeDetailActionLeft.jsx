@@ -3,8 +3,8 @@ import { FlexContainer } from "../../../../../Components/UI/Layout";
 import { FormattedMessage } from "react-intl";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import { Tooltip } from "antd";
+import '@mui/icons-material/ArrowBack';
+import "antd";
 import { ActionIcon } from "../../../../../Components/Utils";
 
 function EmployeeDetailActionLeft () {
@@ -27,7 +27,7 @@ function EmployeeDetailActionLeft () {
     );
   }
 
-const mapStateToProps = ({}) => ({});
+const mapStateToProps = (_unused) => ({});
 
 const mapDispatchToProps = (dispatch) => bindActionCreators({}, dispatch);
 

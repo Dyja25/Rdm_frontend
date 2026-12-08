@@ -1,12 +1,12 @@
-import React, { Component, lazy, Suspense } from "react";
+import { Component, lazy, Suspense } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, message, Tooltip, Popover } from "antd";
+import { Tooltip } from "antd";
 import { FormattedMessage } from "react-intl";
 
 import {  StyledTabs } from "../../../../../Components/UI/Antd";
 import {
-  
+
   TabsWrapper,
 } from "../../../../../Components/UI/Layout";
 
@@ -26,7 +26,7 @@ import {
   handleRecruitModal,
   handleTagProfileModal,
   getRecruitByOpportunityId,
-  
+
 } from "../../../OpportunityAction";
 
 
@@ -75,7 +75,7 @@ class OpportunityDetailTab extends Component {
   }
 
   handleRecriutmentdashboard = () => {
-    this.setState({ 
+    this.setState({
       recriutmentdashboard: true,
       breadCumb:false,
       closedPopover:false
@@ -90,7 +90,7 @@ class OpportunityDetailTab extends Component {
   // };
 
   handleRecruitClick = () => {
-    this.setState({ 
+    this.setState({
       closedPopover:false,
       breadCumb:true,
       recriutmentdashboard: false,
@@ -113,7 +113,7 @@ class OpportunityDetailTab extends Component {
   handlepartnerPopoverVisibleChange = () =>
     this.setState({ partnerPopover: !this.state.partnerPopover });
     handleClosedPopoverVisibleChange = () =>
-    this.setState({ 
+    this.setState({
       closedPopover: true,
       recriutmentdashboard:false,
       breadCumb:false
@@ -201,9 +201,9 @@ return  <BundleLoader />
                     <>
 
                       <>
-                     
+
                         <Tooltip title="Add Requirement">
-                        {user.userType !== "USER" && user.department !== "Recruiter" && ( 
+                        {user.userType !== "USER" && user.department !== "Recruiter" && (
                           <PlusOutlined
                             type="plus"
                             tooltipTitle="Add Requirement"
@@ -218,7 +218,7 @@ return  <BundleLoader />
                           />
                         )}
                           </Tooltip>
-                        
+
                         {/* <Tooltip //title="Tag Position"
                           title={<FormattedMessage
                             id="app.tagposition"
@@ -226,7 +226,7 @@ return  <BundleLoader />
                           />}
 
                         >
-                           {user.userType !== "USER" && user.department !== "Recruiter" && ( 
+                           {user.userType !== "USER" && user.department !== "Recruiter" && (
                           <Icon
                             type="link"
                             onClick={() => {
@@ -250,9 +250,9 @@ return  <BundleLoader />
                           onClick={() => {
                             this.handleRecriutmentdashboard();
                           }}
-                          size="0.875em"                         
+                          size="0.875em"
                           >
-                       
+
                           {/* <FontAwesomeIcon icon={solid("chart-pie")} /> */}
                           <PieChartOutlined/>
                           </span>
@@ -260,63 +260,63 @@ return  <BundleLoader />
 
                         <Tooltip title="Close">
                          <span
-                     
+
                       style={{marginLeft:"4px"}}
                           type="area-chart"
                           // tooltipTitle="Summary"
                           onClick={() => {
                             this.handleClosedPopoverVisibleChange();
                           }}
-                          size="0.8em"                         
+                          size="0.8em"
                           >
                              {/* <FontAwesomeIcon icon={solid("lock")} /> */}
                              <LockOutlined/>
-                    
-                          
+
+
                           </span>
-                      
+
                         </Tooltip>
-                      
-                       
+
+
                       </>
-                  
+
                     </>
                   )}
                 </>
               }
               key="1"
             >
-               
+
               {this.state.recriutmentdashboard ? (
                 <Suspense fallback={"Loading ..."}>
                   {" "}
                   <RecruitProJumpstart />
                   <SummaryTable />
-                 
+
                 </Suspense>
-              ) :this.state.closedPopover ? 
+              ) :this.state.closedPopover ?
               (
                 <Suspense fallback={"Loading ..."}>
                 <RecruitmentClosedTable  opportunityId={opportunityId}/>
-               
+
                 </Suspense>
               ):(
                   <Suspense fallback={"Loading ..."}>
                     {" "}
                     <RecruitmentTable  opportunityId={opportunityId}/>
-              
-                    
+
+
                   </Suspense>
-                  
+
                 )}
-                  
+
             </TabPane>
              <TabPane
               tab={
                 <>
                   <span>
                     {/* <Icon type="user" /> */}
-                    <i class="far fa-address-card"></i>
+                    <i className="far fa-address-card"></i>
                     <span style={{ marginLeft: '0.25em' }}>
                       <FormattedMessage
                         id="app.contact"
@@ -325,7 +325,7 @@ return  <BundleLoader />
                       {/* Contacts */}
                     </span>
                   </span>
-                
+
                   {activeKey === "2" && (
                     <>
                       {/* {this.props.partnerLogin === "Yes" &&
@@ -350,7 +350,7 @@ return  <BundleLoader />
                           defaultMessage="Create"
                         />}
                       >
-                         {user.userType !== "USER" && user.department !== "Recruiter" && ( 
+                         {user.userType !== "USER" && user.department !== "Recruiter" && (
                         <PlusOutlined
                           type="plus"
                           tooltipTitle="Create"
@@ -362,7 +362,7 @@ return  <BundleLoader />
                           style={{ verticalAlign: "center", marginLeft: "0.125em" }}
                         />
                          )}
-                         
+
                       </Tooltip>
                       <Tooltip //title="Tag Position"
                           title={<FormattedMessage
@@ -393,13 +393,13 @@ return  <BundleLoader />
               <Suspense fallback={"Loading ..."}>
                 {" "}
                 <LinkedContact />
-             
+
               </Suspense>
             </TabPane>
             <TabPane
               tab={
                 <>
-                  <i class="far fa-file-alt"></i>
+                  <i className="far fa-file-alt"></i>
                     <span style={{ marginLeft: "0.25em" }}>
                       <FormattedMessage
                         id="app.documents"
@@ -407,7 +407,7 @@ return  <BundleLoader />
                       />
                       {/* Documents */}
 
-                    
+
 
                   </span>
                   {activeKey === "3" && (
@@ -443,7 +443,7 @@ return  <BundleLoader />
               <Suspense fallback={"Loading ..."}>
                 {" "}
                 <LinkedDocuments opportunity={opportunity} />
-              
+
               </Suspense>
             </TabPane>
 
@@ -460,7 +460,7 @@ return  <BundleLoader />
                     &nbsp;
                     {activeKey === "4" && (
                       <>
-                      
+
                         {/* <ActionIcon
                           type="phone"
                           tooltipTitle="Speech"
@@ -470,23 +470,23 @@ return  <BundleLoader />
                           // />}
                           onClick={() =>
                             handleReactSpeechModal(true)
-                          }                          
+                          }
                         /> */}
                         <Tooltip title="Voice to Text">
-                      <span                       
+                      <span
                    onClick={()=>handleReactSpeechModal(true)}>
                   {/* <FontAwesomeIcon
                    icon={solid("microphone")}/> */}
                    <AudioOutlined />
-                  
+
                   </span>
                   </Tooltip>
                   </>
                     )}
                   </span>
-                  
+
                   {/* <Tooltip title="Add">
-                        {user.userType !== "USER" && user.department !== "Notes" && ( 
+                        {user.userType !== "USER" && user.department !== "Notes" && (
                           <Icon
                             type="plus"
                             tooltipTitle="Add"
@@ -509,13 +509,13 @@ return  <BundleLoader />
               <Suspense fallback={"Loading ..."}>
                 {" "}
                 <LinkedNotes />
-            
+
               </Suspense>
             </TabPane>
 
-           
 
-            
+
+
             {/* )} */}
           </StyledTabs>
         </TabsWrapper>
@@ -555,8 +555,8 @@ return  <BundleLoader />
           opportunityId={opportunityId}
           handleReactSpeechModal={handleReactSpeechModal}
           addSpeechModal={addSpeechModal}
-          /> 
-      
+          />
+
         </Suspense>
       </>
     );
@@ -574,7 +574,7 @@ const mapStateToProps = ({
   customeField,
 }) => ({
   fetchingOpportunityDetailsById:opportunity.fetchingOpportunityDetailsById,
- 
+
   user: auth.userDetails,
   userId: auth.userDetails.userId,
   // refreshedData: opportunity.refreshedData,
@@ -584,10 +584,10 @@ const mapStateToProps = ({
 
   addContactModal: contact.addContactModal,
   linkContactModal:contact.linkContactModal,
-  addSpeechModal:opportunity.addSpeechModal, 
+  addSpeechModal:opportunity.addSpeechModal,
   addRecruitModal: opportunity.addRecruitModal,
   addTagProfileModal: opportunity.addTagProfileModal,
- 
+
   documentUploadModal: opportunity.documentUploadModal,
 });
 const mapDispatchToProps = (dispatch) =>
@@ -600,12 +600,12 @@ const mapDispatchToProps = (dispatch) =>
       handleDocumentUploadModal,
 
       getContactListByOpportunityId,
-    
+
        linkContactsCheckToOpportunity,
       handleRecruitModal,
       handleTagProfileModal,
       getRecruitByOpportunityId,
-      
+
     },
     dispatch
   );

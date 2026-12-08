@@ -7,7 +7,7 @@ import axios from "axios";
 import { BundleLoader } from "../../../../../Components/Placeholder";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
 import { TweetFeed } from "../../../../../Components/Common";
-import { CarouselIcon } from "../../../../../Components/UI/Elements";
+import CarouselIcon from "../../../../../Components/UI/Elements/CarouselIcon.jsx";
 
 class OrganizationBoost extends Component {
   constructor(props) {

@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import dayjs from "dayjs";
@@ -6,8 +6,9 @@ import {
   getPresentNotifications,
   updateNotifcation
 } from "../NotificationAction";
-import { List, Button, Spin } from "antd";
+import { Alert, List, Button, Spin } from "antd";
 
+import { tNow } from "../../../Language/useT";
 class PresentNotification extends Component {
   constructor(props) {
     super(props);
@@ -25,47 +26,27 @@ class PresentNotification extends Component {
       })
       : this.setState({ itemsToShow: 6, expanded: false });
   };
-  componentDidMount = () => {
+  loadNotifications = () => {
     const { user, getPresentNotifications } = this.props;
-    console.log("]______++++++++++", user);
-    if (user && user.userId) {
-      console.log("]______++++++++++");
-      getPresentNotifications(user.userId);
-      setTimeout(getPresentNotifications(user.userId), 30000);
-    }
+    if (user?.userId && !document.hidden) getPresentNotifications(user.userId);
   };
-  componentWillReceiveProps(nextProps) {
-    const { user, getPresentNotifications } = nextProps;
-    console.log("getPresentNotifications]______++++++++++");
-    if (user.userId !== this.props.user.userId) {
-      console.log("]______++++++++++");
-      getPresentNotifications(user.userId);
-      setTimeout(getPresentNotifications(user.userId), 30000);
-    }
+  componentDidMount() {
+    this.loadNotifications();
+    this.pollTimer = setInterval(this.loadNotifications, 30000);
   }
-  handleCallback(status, data) {
-    if (status === "success") {
-      ////debugger;
-      const { presentNotifications, getPastNotifications } = this.props;
-      console.log("getPastNotifications]______++++++++++");
-      for (let i = 0; i <= presentNotifications.length; i++) {
-        ////debugger;
-        if (presentNotifications[i].notificationId === data.notificationId) {
-          ////debugger;
-          presentNotifications[i] = data;
-        }
-      }
-    }
+  componentDidUpdate(previousProps) {
+    if (previousProps.user?.userId !== this.props.user?.userId) this.loadNotifications();
   }
+  componentWillUnmount() { clearInterval(this.pollTimer); }
   handleClick = item => {
-    const Id = item.notificationId;
-    // alert("item.notificationId");
-    this.props.updateNotifcation(Id, item,this.handleCallback);
+    if (item.notificationId) this.props.updateNotifcation(item.notificationId, item);
   };
 
   render() {
     return (
       <div>
+        {this.props.fetchingPresentNotificationsError && <Alert type="error" showIcon message={tNow("Meldingen konden niet worden geladen.")} action={<Button onClick={this.loadNotifications}>{tNow("Opnieuw proberen")}</Button>} />}
+        {this.props.updatingNotificationError && <Alert type="error" showIcon message={tNow("De melding kon niet worden bijgewerkt.")} />}
         {this.props.fetchingPresentNotifications ? (
           <div style={{ textAlign: "center" }}>
             <Spin />
@@ -81,7 +62,7 @@ class PresentNotification extends Component {
               bordered
               renderItem={item => (
                 <List.Item
-                  key={item.id}
+                  key={item.notificationId}
                   style={{
                     backgroundColor:
                       item.notificationReadInd === true ? "White" : "#40A9FF",
@@ -117,7 +98,7 @@ class PresentNotification extends Component {
                         : null
                     }
                   />
-                  {/* <div>Content</div> */}
+                  {/* <div>{tNow("Inhoud")}</div> */}
                 </List.Item>
               )}
             ></List>
@@ -126,9 +107,9 @@ class PresentNotification extends Component {
           this.props.presentNotifications.length > this.state.itemsToShow && (
             <Button style={{ marginTop: "1.25em" }} onClick={this.showMore}>
               {this.state.expanded ? (
-                <span>Show less</span>
+                <span>{tNow("Minder tonen")}</span>
               ) : (
-                  <span>Show more</span>
+                  <span>{tNow("Meer tonen")}</span>
                 )}
             </Button>
           )}
@@ -139,6 +120,8 @@ class PresentNotification extends Component {
 const mapStateToProps = ({ auth, notification }) => ({
   user: auth.userDetails,
   fetchingPresentNotifications: notification.fetchingPresentNotifications,
+  fetchingPresentNotificationsError: notification.fetchingPresentNotificationsError,
+  updatingNotificationError: notification.updatingNotificationError,
   presentNotifications: notification.presentNotifications
 });
 const mapDispatchToProps = dispatch =>

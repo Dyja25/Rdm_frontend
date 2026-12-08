@@ -1,10 +1,11 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
-import { Button, Divider, message } from "antd";
+import { Button, message } from "antd";
 import { MainWrapper, FlexContainer } from "../../../Components/UI/Layout";
-import { TextInput, Title } from "../../../Components/UI/Elements";
+import TextInput from "../../../Components/UI/Elements/TextInput.jsx";
+import "../../../Components/UI/Elements/Title.jsx";
 import SingleDocuments from "./Child/SingleDocuments";
 import {
   getDocuments,
@@ -12,9 +13,10 @@ import {
   removeDocuments,
   updateDocuments,
 } from "./DocumentsAction";
-import axios from "axios";
-import { base_url } from "../../../Config/Auth";
+import "axios";
+import "../../../Config/Auth";
 
+import { tNow } from "../../../Language/useT";
 class Documents extends Component {
   constructor(props) {
     super(props);
@@ -100,8 +102,8 @@ class Documents extends Component {
       singleDocument,
       linkedDocuments,
     } = this.state;
-    if (fetchingDocuments) return <p>Loading ...</p>;
-    if (fetchingDocumentsError) return <p>Error ...</p>;
+    if (fetchingDocuments) return <p>{tNow("Laden…")}</p>;
+    if (fetchingDocumentsError) return <p>{tNow("Fout…")}</p>;
     return (
       <>
         <FlexContainer flexWrap="nowrap">
@@ -114,7 +116,7 @@ class Documents extends Component {
             }}
           >
             <FlexContainer flexDirection="column">
-              {/* <Title style={{ padding: 8 }}>Types Of Documents</Title> */}
+              {/* <Title style={{ padding: 8 }}>{tNow("Documenttypes")}</Title> */}
               <MainWrapper style={{ height: "38em", marginTop: "0.62em" }}>
                 {documents.length &&
                   documents.map((document, i) => (
@@ -140,7 +142,7 @@ class Documents extends Component {
                 <br />
                 <br />
                 <TextInput
-                  placeholder="Add Type"
+                  placeholder={tNow("Type toevoegen")}
                   name="documentTypeName"
                   value={documentTypeName}
                   onChange={this.handleChange}
@@ -161,7 +163,7 @@ class Documents extends Component {
                     id="app.save"
                     defaultMessage="Save"
                   />
-                  
+
                 </Button>
                 &nbsp;
                 <Button type="primary" ghost onClick={this.toggleInput}>
@@ -193,29 +195,12 @@ class Documents extends Component {
             )}
           </MainWrapper>
           {/* <MainWrapper>
-            <FlexContainer
-              style={{
-                border: "0.0625em solid #eee",
-                width: "100%",
-                padding: "1.6rem",
-                marginRight: 70,
-              }}
-            >
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                Here is a list of sample sources, it will help attribute
-                opportunities to their sources thereby identifying the effective
-                channels and further allocating resources accordingly.
+            <div className="rdm-help-card">
+              <p className="rdm-help-note">
+                Beheer hier de waarden van deze lijst. Ze verschijnen als keuzes in formulieren
+                binnen de organisatie. Een waarde die al in gebruik is, kan mogelijk niet worden verwijderd.
               </p>
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                Korero allows you to change the sources as per your
-                organization's requirements.
-              </p>
-              <p style={{ color: "#035b9b", fontSize: "1rem" }}>
-                The only exception is if an opportunity is associated with a
-                source then it cannot be deleted from the list till no
-                opportunity exists in that source.
-              </p>
-            </FlexContainer>
+            </div>
           </MainWrapper> */}
         </FlexContainer>
       </>

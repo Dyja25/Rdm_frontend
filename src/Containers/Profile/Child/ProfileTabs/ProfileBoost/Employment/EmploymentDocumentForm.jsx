@@ -1,9 +1,10 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Switch, Tooltip } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import { Spacer, StyledLabel } from "../../../../../../Components/UI/Elements";
+import { Button } from "antd";
+import { Formik, Form, Field, FastField } from "formik";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { InputComponent } from "../../../../../../Components/Forms/Formik/InputComponent";
 import { TextareaComponent } from "../../../../../../Components/Forms/Formik/TextareaComponent";
 import * as Yup from "yup";
@@ -14,10 +15,11 @@ import SearchSelect from "../../../../../../Components/Forms/Formik/SearchSelect
 import { DatePicker } from "../../../../../../Components/Forms/Formik/DatePicker";
 import { addEmploymentDetails } from "../../../../ProfileAction";
 import dayjs from "dayjs";
-import { getCurrency } from "../../../../../Auth/AuthAction";
+import "../../../../../Auth/AuthAction";
 import { FormattedMessage } from "react-intl";
 import { getDesignations } from "../../../../../Settings/Designation/DesignationAction";
 
+import { tNow } from "../../../../../../Language/useT";
 const documentSchema = Yup.object().shape({
   documentId: Yup.string().required("Input needed !"),
 });
@@ -90,7 +92,7 @@ class EmploymentDocumentForm extends Component {
                       type="text"
                       isColumn
                       width={"100%"}
-                      // label="Organization Name"
+                      // label={tNow("Organisatie")}
                       label={
                         <FormattedMessage
                           id="app.organizationname"
@@ -110,7 +112,7 @@ class EmploymentDocumentForm extends Component {
                   <div>
                     <FastField
                       name="designationTypeId"
-                      //label="Designation"
+                      //label={tNow("Functietitel")}
                       label={
                         <FormattedMessage
                           id="app.designation"
@@ -145,7 +147,7 @@ class EmploymentDocumentForm extends Component {
                     <div style={{ width: "47%" }}>
                       <Field
                         name="startDate"
-                        //label="Start Date"
+                        //label={tNow("Startdatum")}
                         label={
                           <FormattedMessage
                             id="app.startdate"
@@ -169,7 +171,7 @@ class EmploymentDocumentForm extends Component {
                     <div style={{ width: "47%" }}>
                       <Field
                         name="endDate"
-                        // label="End Date "
+                        // label={tNow("Einddatum")}
                         label={
                           <FormattedMessage
                             id="app.enddate"
@@ -213,7 +215,7 @@ class EmploymentDocumentForm extends Component {
                         type="text"
                         isColumn
                         width="47%"
-                        //label="Salary"
+                        //label={tNow("Salaris")}
                         label={
                           <FormattedMessage
                             id="app.salary"
@@ -238,7 +240,7 @@ class EmploymentDocumentForm extends Component {
                         type="text"
                         isColumn
                         width="47%"
-                        //label="Salary Type"
+                        //label={tNow("Salarisperiode")}
                         label={
                           <FormattedMessage
                             id="app.salarytype"
@@ -261,8 +263,8 @@ class EmploymentDocumentForm extends Component {
                       <Field
                         name="currency"
                         isColumnWithoutNoCreate
-                        placeholder="Curr"
-                        // label="Curr"
+                        placeholder={tNow("Valuta")}
+                        // label={tNow("Valuta")}
                         label={
                           <FormattedMessage
                             id="app.currency"
@@ -288,7 +290,7 @@ class EmploymentDocumentForm extends Component {
                   <div>
                     <Field
                       name="description"
-                      //label="Describe your role"
+                      //label={tNow("Beschrijf je rol")}
                       label={
                         <FormattedMessage
                           id="app.description"
@@ -319,7 +321,7 @@ class EmploymentDocumentForm extends Component {
 
                   <Field
                     name="documentTitle"
-                    // label="Name of Document"
+                    // label={tNow("Naam document")}
                     label={
                       <FormattedMessage
                         id="app.nameofdocument"
@@ -336,7 +338,7 @@ class EmploymentDocumentForm extends Component {
                     name="documentTypeId"
                     selectType="documentTypeName"
                     isColumnWithoutNoCreate
-                    // label="Type"
+                    // label={tNow("Type")}
                     label={
                       <FormattedMessage
                         id="app.documentId"
@@ -355,7 +357,7 @@ class EmploymentDocumentForm extends Component {
                   <Spacer />
                   <Field
                     name="documentDescription"
-                    //label="Description of Document"
+                    //label={tNow("Omschrijving document")}
                     label={
                       <FormattedMessage
                         id="app.descriptionofdocument"

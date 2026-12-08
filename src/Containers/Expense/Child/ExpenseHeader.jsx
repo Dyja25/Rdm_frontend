@@ -1,15 +1,11 @@
-import React, { Component,lazy} from "react";
+import { Component, lazy } from "react";
 import { ActionHeader } from "../../../Components/Utils";
 // import ExpenseActionLeft from "./ExpenseActionLeft";
 const ExpenseActionRight=lazy(()=> import("./ExpenseActionRight"));
 
 class ExpenseHeader extends Component {
   render() {
-    const {
-      //   handleOpportunityModal,
-      //   viewType,
-      //   setOpportunityViewType,
-    } = this.props;
+    
     return (
       <div>
         <ActionHeader

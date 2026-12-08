@@ -1,10 +1,11 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { List, Avatar, Spin, Button } from "antd";
+import { Alert, List, Spin, Button } from "antd";
 import dayjs from "dayjs";
 import { getPastNotifications, updateNotifcation } from "../NotificationAction";
 
+import { tNow } from "../../../Language/useT";
 class PastNotification extends Component {
   constructor(props) {
     super(props);
@@ -22,48 +23,29 @@ class PastNotification extends Component {
       })
       : this.setState({ itemsToShow: 6, expanded: false });
   };
-  componentDidMount() {
+  loadNotifications = () => {
     const { user, getPastNotifications } = this.props;
-    console.log("]______++++++++++", user);
-    if (user && user.userId) {
-      console.log("]______++++++++++");
-      getPastNotifications(user.userId);
-      setTimeout(getPastNotifications(user.userId), 30000);
-    }
-  }
-  componentWillReceiveProps(nextProps) {
-    const { user, getPastNotifications } = nextProps;
-    console.log("getPastNotifications]______++++++++++");
-    if (user.userId !== this.props.user.userId) {
-      console.log("]______++++++++++");
-      getPastNotifications(user.userId);
-      setTimeout(getPastNotifications(user.userId), 30000);
-    }
-  }
-  handleCallback(status, data) {
-    if (status === "success") {
-      //////debugger;
-      const { pastNotifications, getPastNotifications } = this.props;
-      console.log("getPastNotifications]______++++++++++");
-      for (let i = 0; i <= pastNotifications.length; i++) {
-        //////debugger;
-        if (pastNotifications[i].notificationId === data.notificationId) {
-          ////debugger;
-          pastNotifications[i] = data;
-        }
-      }
-    }
-  }
-  handleClick = item => {
-    const Id = item.notificationId;
-    // alert("item.notificationId");
-    this.props.updateNotifcation(Id, item, this.handleCallback);
+    if (user?.userId && !document.hidden) getPastNotifications(user.userId);
   };
+  componentDidMount() {
+    this.loadNotifications();
+    this.pollTimer = setInterval(this.loadNotifications, 30000);
+  }
+  componentDidUpdate(previousProps) {
+    if (previousProps.user?.userId !== this.props.user?.userId) this.loadNotifications();
+  }
+  componentWillUnmount() { clearInterval(this.pollTimer); }
+  handleClick = item => {
+    if (item.notificationId) this.props.updateNotifcation(item.notificationId, item);
+  };
+
   render() {
     console.log(this.props.pastNotifications);
 
     return (
       <div>
+        {this.props.fetchingPastNotificationsError && <Alert type="error" showIcon message={tNow("Meldingen konden niet worden geladen.")} action={<Button onClick={this.loadNotifications}>{tNow("Opnieuw proberen")}</Button>} />}
+        {this.props.updatingNotificationError && <Alert type="error" showIcon message={tNow("De melding kon niet worden bijgewerkt.")} />}
         {this.props.fetchingPastNotifications ? (
           <div style={{ textAlign: "center" }}>
             <Spin />
@@ -128,9 +110,9 @@ class PastNotification extends Component {
           this.props.pastNotifications.length > this.state.itemsToShow && (
             <Button style={{ marginTop: "1.25em" }} onClick={this.showMore}>
               {this.state.expanded ? (
-                <span>Show less</span>
+                <span>{tNow("Minder tonen")}</span>
               ) : (
-                  <span>Show more</span>
+                  <span>{tNow("Meer tonen")}</span>
                 )}
             </Button>
           )}
@@ -141,6 +123,8 @@ class PastNotification extends Component {
 const mapStateToProps = ({ auth, notification }) => ({
   user: auth.userDetails,
   fetchingPastNotifications: notification.fetchingPastNotifications,
+  fetchingPastNotificationsError: notification.fetchingPastNotificationsError,
+  updatingNotificationError: notification.updatingNotificationError,
   pastNotifications: notification.pastNotifications
 });
 const mapDispatchToProps = dispatch =>

@@ -1,7 +1,8 @@
-import React, { lazy, Suspense } from "react";
+import { Suspense } from "react";
 import { FormattedMessage } from "react-intl";
 import { StyledModal } from "../../../../Components/UI/Antd";
 import { BundleLoader } from "../../../../Components/Placeholder";
+import { tNow } from "../../../../Language/useT";
 // import TaskForm from "./TaskForm";
 const AddLeavesModal = (props) => {
     const { addLeavesModal, handleLeavesModal, ...formProps } = props;
@@ -10,7 +11,7 @@ const AddLeavesModal = (props) => {
     return (
         <>
             <StyledModal
-                //title="Schedule Task"
+                //title={tNow("Taak plannen")}
                 label={<FormattedMessage
                     id="app.scheduletask"
                     defaultMessage="Schedule Task"

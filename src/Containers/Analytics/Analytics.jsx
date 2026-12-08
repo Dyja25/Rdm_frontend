@@ -1,4 +1,4 @@
-import React from "react";
+import "react";
 import { Row, Col, Card } from "antd";
 import {
   LineChart, Line,

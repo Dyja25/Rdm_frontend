@@ -1,5 +1,5 @@
-import React from "react";
-import { ViewEditCard } from "../../../../../Components/UI/Elements";
+import "react";
+import ViewEditCard from "../../../../../Components/UI/Elements/ViewEditCard.jsx";
 import RecruitmentProfileView from "./RecruitmentProfileView";
 
 function RecruitmentProfileCard(props) {

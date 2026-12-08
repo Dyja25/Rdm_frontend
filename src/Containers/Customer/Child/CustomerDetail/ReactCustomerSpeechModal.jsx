@@ -1,4 +1,4 @@
-import React from "react";
+import "react";
 import { StyledModal } from "../../../../Components/UI/Antd";
 import ReactCustomerSpeeech from "./ReactCustomerSpeeech"
 

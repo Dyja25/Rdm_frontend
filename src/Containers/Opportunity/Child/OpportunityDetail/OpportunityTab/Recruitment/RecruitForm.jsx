@@ -1,17 +1,15 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, message, Input, Switch } from "antd";
+import { Button, Switch } from "antd";
 import { FormattedMessage } from "react-intl";
 import { Formik, Form, Field,FieldArray } from "formik";
 import AddressFieldArray from "../../../../../../Components/Forms/Formik/AddressFieldArray.jsx";
 import * as Yup from "yup";
 import dayjs from "dayjs";
-import {
-  Spacer,
-  StyledLabel,
-  TextInput,
-} from "../../../../../../Components/UI/Elements";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../../../../Components/UI/Elements/StyledLabel.jsx";
+import "../../../../../../Components/UI/Elements/TextInput.jsx";
 import {
   getPublishProcessForRecruit,
 } from "../../../../OpportunityAction";
@@ -30,7 +28,7 @@ import {
   getContactListByOpportunityId,
   getRecruiterName,
   getRecruitByOpportunityId
-  
+
 } from "../../../../OpportunityAction";
 import {getAllPartnerListByUserId} from "../../../../../Partner/PartnerAction"
 import { DatePicker } from "../../../../../../Components/Forms/Formik/DatePicker";
@@ -62,7 +60,7 @@ function RecruitForm(props) {
   }=props;
   console.log(props.opportunityId);
   const processOption = useMemo(() => {
-    debugger;
+
     if (!props.recruitPublishProcess) return [];
     return (
       props.recruitPublishProcess.length &&
@@ -82,8 +80,8 @@ function RecruitForm(props) {
   //   };
   // });
 
- 
-  
+
+
   const Sponsor = props.contactListByOpportunityId.map((item) => {
     return {
       label: `${item.firstName || ""}  ${item.middleName ||
@@ -143,7 +141,7 @@ function RecruitForm(props) {
   // }
 
   return (
-  
+
     <>
       <Formik
         // enableReinitialize
@@ -156,12 +154,11 @@ function RecruitForm(props) {
           jobOrder:"",
           // location:"",
           experience:"",
-          endDate:"",
           partnerId:[],
           sponserId: undefined,
            userId: props.userId,
            recruitersId:[],
-         
+
           description: "",
           closeByDate:props.closeByDate || dayjs(),
            avilableDate: props.avilableDate || dayjs(),
@@ -270,8 +267,8 @@ function RecruitForm(props) {
 
           let newEndTime = `${finalEndTime}${timeEndPart}`;
           props.addRecruit(
-           
-            
+
+
             {
               ...values,
               avilableDate: `${newavilableDate}T00:00:00Z`,
@@ -283,7 +280,7 @@ function RecruitForm(props) {
               category:typeData1?"White":"Blue",
             },
             props.opportunityId,
-            
+
             () => handleReset(resetForm)
           );
         }}
@@ -316,7 +313,7 @@ function RecruitForm(props) {
                         />}
                         isColumn
                         width={"100%"}
-                        inlineLabel                       
+                        inlineLabel
                       component={InputComponent}
                       // options={Array.isArray(Sponsor) ? Sponsor : []}
                       />
@@ -334,12 +331,12 @@ function RecruitForm(props) {
                         isColumn
                         inlineLabel
                         component={InputComponent}
-                        
-                      />                 
-                    
+
+                      />
+
                     </div>
                   </FlexContainer>
-                                  
+
                   <FlexContainer justifyContent="space-between">
                     <div style={{ width: "47%" }}>
                     <Field
@@ -351,7 +348,7 @@ function RecruitForm(props) {
                         />}
                         isColumn
                         width={"100%"}
-                        inlineLabel                       
+                        inlineLabel
                       component={InputComponent}
                       // options={Array.isArray(Sponsor) ? Sponsor : []}
                       />
@@ -369,10 +366,10 @@ function RecruitForm(props) {
                         isColumn
                         inlineLabel
                         component={InputComponent}
-                       
+
                       />
-                  
-                    
+
+
                     </div> */}
                   </FlexContainer>
                   <FlexContainer justifyContent="space-between">
@@ -444,7 +441,7 @@ function RecruitForm(props) {
                         width={"100%"}
                         value={values.closeByDate}
                         inlineLabel
-                       
+
                         // disabledDate={(currentDate) => {
                         //   if (values.avilableDate) {
                         //     if (
@@ -461,7 +458,7 @@ function RecruitForm(props) {
                       />
                     </div>
                   </FlexContainer>
-                  <Spacer/>                  
+                  <Spacer/>
                   <FlexContainer justifyContent="space-between">
                   <div style={{ width: "47%" ,}}>
                     <Field
@@ -474,7 +471,7 @@ function RecruitForm(props) {
                         isColumn
                         width={"100%"}
                         inlineLabel
-                        
+
                       component={SelectComponent}
                       options={Array.isArray(Sponsor) ? Sponsor : []}
     style={{ width: "100%" }}
@@ -517,9 +514,9 @@ function RecruitForm(props) {
                         }
                         isColumn
                         // margintop={"0em"}
-                       
+
                         component={SearchSelect}
-                      
+
                         inlineLabel
                       />
                     </div>
@@ -551,7 +548,7 @@ function RecruitForm(props) {
                         inlineLabel
                       />
                     </div>
-                  </FlexContainer>  
+                  </FlexContainer>
                   <Spacer />
                       <FlexContainer justifyContent="space-between">
                  <div style={{ width: "47%" }}>
@@ -572,11 +569,11 @@ function RecruitForm(props) {
     style={{ width: "100%" }}
                    component={SelectComponent}
                     options={Array.isArray(recruiterNameOption) ? recruiterNameOption : []}
-                     
+
                   />
                   </div>
-                   
-                   
+
+
                       </FlexContainer>
                       <Spacer />
 
@@ -594,7 +591,7 @@ function RecruitForm(props) {
                         isRequired
                         isColumn
                         component={InputComponent}
-                       
+
                       />
                     </div>
                     <div style={{ width: "47%" }}>
@@ -610,8 +607,8 @@ function RecruitForm(props) {
                         // }}
                       />
                     </div>
-                  </FlexContainer>                
-               
+                  </FlexContainer>
+
                   <Spacer />
                   <FlexContainer justifyContent="space-between">
                   <div style={{ width: "47%" }}>
@@ -656,14 +653,14 @@ function RecruitForm(props) {
                         isRequired
                         isColumn
                         component={InputComponent}
-                       
+
                       />
                     </div>
                     <div style={{ width: "52%"}}>
                     <Field
                         name="currency"
                         isColumnWithoutNoCreate
-                    
+
                         label={
                           <FormattedMessage
                             id="app.currency"
@@ -680,12 +677,12 @@ function RecruitForm(props) {
                         // options={Array.isArray(currency) ? currency : []}
                       />
                     </div>
-                    
+
                     </FlexContainer>
                     </div>
                     </FlexContainer>
-                  
-                 
+
+
                     <Spacer />
                   <FlexContainer justifyContent="space-between">
                     <div style={{ width: "47%" }}>
@@ -703,7 +700,7 @@ function RecruitForm(props) {
                         width={"100%"}
                         value={values.avilableDate}
                         inlineLabel
-                       
+
                         // disabledDate={(currentDate) => {
                         //   if (values.avilableDate) {
                         //     if (
@@ -734,11 +731,11 @@ function RecruitForm(props) {
                         width={"100%"}
                         value={values.endDate || values.startDate}
                         inlineLabel
-                        
+
                         // disabledDate={(currentDate) => {
                         //   if (values.endDate) {
                         //     if (
-                              
+
                         //       dayjs(currentDate).isAfter(
                         //         dayjs(values.endDate)
                         //       )
@@ -751,11 +748,11 @@ function RecruitForm(props) {
                         // }}
                       />
                     </div>
-                  
+
                   </FlexContainer>
                   <Spacer style={{marginTop:"1.25em"}}/>
                 <FlexContainer style={{}}>
-                 
+
                  <StyledLabel style={{marginLeft:"0px"}}>
                   {/* Category */}
                   {<FormattedMessage
@@ -816,7 +813,7 @@ function RecruitForm(props) {
                   />
                 </div>
                 </FlexContainer>
-               
+
               </div>
               </div>
               <Spacer />

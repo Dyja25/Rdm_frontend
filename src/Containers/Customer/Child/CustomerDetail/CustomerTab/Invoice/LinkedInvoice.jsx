@@ -1,25 +1,21 @@
-import React, { Component } from "react";
+import { DeleteOutlined } from '@ant-design/icons';
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
-import dayjs from "dayjs";
+import "dayjs";
 import { base_url } from "../../../../../../Config/Auth";
-import { BundleLoader } from "../../../../../../Components/Placeholder";
+import "../../../../../../Components/Placeholder";
 import {
   StyledTable,
   StyledPopconfirm,
 } from "../../../../../../Components/UI/Antd";
-import {
-  MultiAvatar,
-  SubTitle,
-} from "../../../../../../Components/UI/Elements";
-import { Link } from "../../../../../../Components/Common";
-import {
-  getCustomerDocument,
-  deleteDocument,
-} from "../../../../CustomerAction";
-import { elipsize } from "../../../../../../Helpers/Function/Functions";
-import APIFailed from "../../../../../../Helpers/ErrorBoundary/APIFailed";
+import "../../../../../../Components/UI/Elements/MultiAvatar.jsx";
+import "../../../../../../Components/UI/Elements/SubTitle.jsx";
+import "../../../../../../Components/Common";
+import "../../../../CustomerAction";
+import "../../../../../../Helpers/Function/Functions";
+import "../../../../../../Helpers/ErrorBoundary/APIFailed";
 import { FormattedMessage } from "react-intl";
 
 class LinkedInvoice extends Component {
@@ -43,7 +39,7 @@ class LinkedInvoice extends Component {
         dataIndex: "creationDate",
       },
       {
-   
+
         title: <FormattedMessage id="app.name" defaultMessage="Name" />,
         dataIndex: "documentTitle",
       },
@@ -52,7 +48,7 @@ class LinkedInvoice extends Component {
           <FormattedMessage id="app.description" defaultMessage="Description" />
         ),
         dataIndex: "documentDescription",
-        width: "20%", 
+        width: "20%",
       },
       {
         title: (
@@ -60,7 +56,7 @@ class LinkedInvoice extends Component {
         ),
         dataIndex: "uploadedBy",
       },
-    
+
       {
         title: "",
         width: "5%",
@@ -92,7 +88,7 @@ class LinkedInvoice extends Component {
               />}
             // onConfirm={() => deleteDocument(item.documentId)}
             >
-              <Icon type="delete" style={{ cursor: "pointer", color: "red" }} />
+              <DeleteOutlined style={{ cursor: "pointer", color: "red" }} />
             </StyledPopconfirm>
           );
         },
@@ -106,8 +102,7 @@ class LinkedInvoice extends Component {
     const tableHeight = tab && tab.offsetHeight * 0.75;
     return (
       <>
-        {true && (
-          <StyledTable
+        {<StyledTable
             // rowSelection={rowSelection}
             pagination={false}
             scroll={{ y: tableHeight }}
@@ -119,8 +114,7 @@ class LinkedInvoice extends Component {
             //   fetchingDocumentsByCustomerIdError
             // }
             // onChange={console.log("task onChangeHere...")}
-          />
-        )}
+          />}
       </>
     );
   }

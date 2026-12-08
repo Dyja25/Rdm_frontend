@@ -1,12 +1,14 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import { updateEmployeeById } from "../../../../EmployeeAction";
 import { Button } from "antd";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
-import { TextInput, Spacer } from "../../../../../../Components/UI/Elements";
+import TextInput from "../../../../../../Components/UI/Elements/TextInput.jsx";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
 import EditUpload from "../../../../../../Components/Forms/Edit/EditUpload";
+import { tNow } from "../../../../../../Language/useT";
 class EmployeeOverviewEdit extends Component {
   constructor(props) {
     super(props);
@@ -68,7 +70,7 @@ class EmployeeOverviewEdit extends Component {
                 defaultMessage="First name"
               />
             }
-            placeholder="First name"
+            placeholder={tNow("Voornaam")}
             value={this.state.fields.firstName}
             width="100%"
           />
@@ -85,7 +87,7 @@ class EmployeeOverviewEdit extends Component {
             label={
               <FormattedMessage id="app.lastName" defaultMessage="Last name" />
             }
-            placeholder="Last name"
+            placeholder={tNow("Achternaam")}
             value={this.state.fields.lastName}
             width="100%"
           />

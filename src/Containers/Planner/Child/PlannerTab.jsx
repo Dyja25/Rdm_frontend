@@ -1,4 +1,4 @@
-import React, { Component, lazy, Suspense } from "react";
+import { Component, Suspense } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { StyledTabs } from "../../../Components/UI/Antd";
@@ -7,7 +7,7 @@ import CallForm from "../../Call/Child/CallForm.jsx";
 import EventForm from "../../Event/Child/EventForm";
 import TaskForm from "../../Task/Child/TaskForm.jsx";
 import LeaveForm from "../../Leave/Child/Tab/LeaveForm.jsx";
-import ProjectForm from "../../Project/ProjectForm";
+import { Alert } from "antd";
 import PhoneIcon from '@mui/icons-material/Phone';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import WorkIcon from '@mui/icons-material/Work';
@@ -26,10 +26,10 @@ export class PlannerTab extends Component {
     } = this.props;
     return (
       <>
-        <TabsWrapper>
+        <TabsWrapper className="rdm-planner-tabs">
           <StyledTabs
             defaultActiveKey="2"
-            style={{ overflow: "visible", width: "53vw", padding: "0.9375em" }}
+            style={{ overflow: "visible", width: "100%", padding: "0" }}
             animated={false}
           >
             <TabPane
@@ -70,8 +70,8 @@ export class PlannerTab extends Component {
             >
               <Suspense fallback={"Loading ..."}>
                 <EventForm
-                  // startDate={plannerStartDate}
-                  // endDate={plannerEndDate}
+                  startDate={plannerStartDate}
+                  endDate={plannerEndDate}
                   startTime={plannerStartTime}
                   endTime={plannerEndTime}
                 />
@@ -81,7 +81,7 @@ export class PlannerTab extends Component {
               tab={
                 <span>
                   {/* <Icon type="edit" /> */}
-                  <i class="fas fa-tasks"></i> &nbsp;
+                  <i className="fas fa-tasks"></i> &nbsp;
                   {/* Tasks */}
                     <FormattedMessage
                               id="app.task"
@@ -93,15 +93,15 @@ export class PlannerTab extends Component {
             >
               <Suspense fallback={"Loading ..."}>
                 <TaskForm
-                // startDate={plannerStartDate}
-                // endDate={plannerEndDate}
+                startDate={plannerStartDate}
+                endDate={plannerEndDate}
                 />
               </Suspense>
             </TabPane>
             <TabPane
               tab={
                 <span>
-                  <i class="fas fa-luggage-cart"></i>&nbsp;
+                  <i className="fas fa-luggage-cart"></i>&nbsp;
                   {/* Leaves */}
                   <FormattedMessage
                               id="app.leaves"
@@ -113,8 +113,8 @@ export class PlannerTab extends Component {
             >
               <Suspense fallback={"Loading ..."}>
                 <LeaveForm
-                  // startDate={plannerStartDate}
-                  // endDate={plannerEndDate}
+                  startDate={plannerStartDate}
+                  endDate={plannerEndDate}
                   startTime={plannerStartTime}
                   endTime={plannerEndTime}
                 />
@@ -154,12 +154,7 @@ export class PlannerTab extends Component {
               key="6"
             >
               <Suspense fallback={"Loading ..."}>
-                <ProjectForm
-                  startDate={plannerStartDate}
-                  endDate={plannerEndDate}
-                  startTime={plannerStartTime}
-                  endTime={plannerEndTime}
-                />
+                <Alert type="info" showIcon message="Projectplanning is nog niet beschikbaar" description="Gebruik voorlopig een afspraak of taak om werk in te plannen. De projectmodule is nog niet aangesloten op deze omgeving." />
               </Suspense>
             </TabPane>
           </StyledTabs>

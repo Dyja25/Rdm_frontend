@@ -1,7 +1,8 @@
-import React, { lazy, Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { FormattedMessage } from "react-intl";
 import { StyledModal } from "../../../Components/UI/Antd";
 import { BundleLoader } from "../../../Components/Placeholder";
+import { tNow } from "../../../Language/useT";
 const ExpenseForm=lazy(()=> import("./ExpenseForm"));
 
 const AddExpenseModal = (props) => {
@@ -9,12 +10,12 @@ const AddExpenseModal = (props) => {
   return (
     <>
       <StyledModal
-        //title="Expense"
+        //title={tNow("Declaratie")}
         title={<FormattedMessage
           id="app.expense"
           defaultMessage="Expense"
         />}
-        width="60vw"
+        width="min(1050px, calc(100vw - 24px))"
         visible={addExpenseModal}
         maskClosable={false}
         destroyOnClose

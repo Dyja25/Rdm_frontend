@@ -1,8 +1,8 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
-import { SubTitle } from "../../../../../../Components/UI/Elements";
+import SubTitle from "../../../../../../Components/UI/Elements/SubTitle.jsx";
 import { FormattedMessage } from "react-intl";
-import dayjs from "dayjs";
+import "dayjs";
 
 class CandidateAddressView extends Component {
   render() {
@@ -19,8 +19,8 @@ class CandidateAddressView extends Component {
     const addressdata6=address&&address.length&&address[0].houseNo;
     return (
       <>
-       <CandidateItemRow 
-      //  label="House No" 
+       <CandidateItemRow
+      //  label="House No"
        label={<FormattedMessage
             id="app.houseNo"
             defaultMessage="House No"
@@ -30,15 +30,15 @@ class CandidateAddressView extends Component {
         label={<FormattedMessage
             id="app.street"
             defaultMessage="Street"
-          />} 
+          />}
         value={addressdata1||""} />
-        <CandidateItemRow //label="City" 
+        <CandidateItemRow //label="City"
            label={<FormattedMessage
             id="app.city"
             defaultMessage="City"
           />}
         value={addressdata2||""} />
-        <CandidateItemRow //label="State" 
+        <CandidateItemRow //label="State"
         label={<FormattedMessage
             id="app.state"
             defaultMessage="State"
@@ -56,8 +56,8 @@ class CandidateAddressView extends Component {
             defaultMessage="Country"
           />}
          value={addressdata5||""} />
-       
-       
+
+
       </>
     );
   }

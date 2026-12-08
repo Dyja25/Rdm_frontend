@@ -1,7 +1,8 @@
-import React, { Component } from "react";
-import { Switch, Checkbox, Popconfirm, message, Select } from "antd";
+import React from "react";
+import { Switch, Popconfirm } from "antd";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
+import { tNow } from "../../../Language/useT";
 //import { linkDepartmentDocumentToggle } from "../Department/DepartmentAction";
 
 function DepartmentStatusToggle(props) {
@@ -39,11 +40,11 @@ console.log("abc",props.mandetoryInd);
     <>
       
         <Popconfirm
-          title="Confirm status change?"
+          title={tNow("Statuswijziging bevestigen?")}
          // onConfirm={() => handleToggleCollection()}
           onCancel={handleCancel}
-          okText="Yes"
-          cancelText="No"
+          okText={tNow("Ja")}
+          cancelText={tNow("Nee")}
         >
           <Switch
             className="toggle-clr"

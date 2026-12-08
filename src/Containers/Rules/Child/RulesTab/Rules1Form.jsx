@@ -1,24 +1,25 @@
 
-import React, { Component } from "react";
+import { Component } from "react";
 import { FormattedMessage } from "react-intl";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import * as Yup from "yup";
-import { Button, Switch, Icon, Tooltip } from "antd";
+import "yup";
+import { Button, Switch } from "antd";
 import { Formik, Form, Field, FastField } from "formik";
-import dayjs from "dayjs";
-import { Spacer } from "../../../Components/UI/Elements";
+import "dayjs";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
 import { InputComponent } from "../../../Components/Forms/Formik/InputComponent";
-import SearchSelect from "../../../Components/Forms/Formik/SearchSelect";
-import { FormattedMessage } from "react-intl";
-import { InputComponent1 } from "../../../Components/Forms/Formik/InputComponent1";
-import { SelectComponent1 } from "../../../Components/Forms/Formik/SelectComponent1";
-import { SelectComponent } from "../../../Components/Forms/Formik/SelectComponent";
-import { DatePicker1 } from "../../../Components/Forms/Formik/DatePicker1";
-import { FlexContainer } from "../../../Components/UI/Layout";
-import { TextareaComponent } from "../../../Components/Forms/Formik/TextareaComponent";
-import { StyledLabel } from "../../../Components/UI/Elements";
+import "../../../Components/Forms/Formik/SearchSelect";
 
+import "../../../Components/Forms/Formik/InputComponent1";
+import "../../../Components/Forms/Formik/SelectComponent1";
+import { SelectComponent } from "../../../Components/Forms/Formik/SelectComponent";
+import "../../../Components/Forms/Formik/DatePicker1";
+import { FlexContainer } from "../../../Components/UI/Layout";
+import "../../../Components/Forms/Formik/TextareaComponent";
+import StyledLabel from "../../../Components/UI/Elements/StyledLabel.jsx";
+
+import { tNow } from "../../../../Language/useT";
 class Rules1Form extends Component {
     constructor(props) {
         super(props);
@@ -59,7 +60,7 @@ class Rules1Form extends Component {
                                 >
                                     <FlexContainer justifyContent="space-between" >
                                         <div style={{ width: "50%", marginTop: "0.625em" }}>
-                                            <StyledLabel>Stage Progress</StyledLabel>
+                                            <StyledLabel>{tNow("Fasevoortgang")}</StyledLabel>
                                             <Switch
                                                 style={{ width: "5em", marginLeft: "0.625em" }}
                                                 onChange={this.handleChange}
@@ -98,7 +99,7 @@ class Rules1Form extends Component {
                                                 <div style={{ width: "65%" }}>
                                                     <Field
                                                         name="unit"
-                                                        //label="Time"
+                                                        //label={tNow("Tijd")}
                                                         label={<FormattedMessage
                                                             id="app.unit"
                                                             defaultMessage="Time"
@@ -151,7 +152,7 @@ class Rules1Form extends Component {
                                     htmlType="submit"
 
                                 >
-                                    Add Rule
+                                    {tNow("Regel toevoegen")}
                 </Button>
                             </FlexContainer>
                         </Form>

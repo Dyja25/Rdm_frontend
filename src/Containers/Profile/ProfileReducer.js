@@ -108,7 +108,6 @@ const initialState = {
 
   updateContractModal: false,
 
-  updatingEmploymentDetails: false,
   updatingEmploymentDetailsError: false,
 
   addingEmailProfile:false,

@@ -1,4 +1,4 @@
-import React, { Component, Suspense, lazy } from "react";
+import React, { Component, lazy } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import EmployeesHeader from "./Child/EmployeesHeader.jsx";
@@ -17,7 +17,7 @@ class Employees extends Component {
     this.props.getEmployeelist();
   };
   setCurrentData = (e) => {
-       const value = e.target.value.trim();
+       const value = String(typeof e === "string" ? e : e?.target?.value || "").trim();
   this.setState({ currentData: value });
   };
   render() {

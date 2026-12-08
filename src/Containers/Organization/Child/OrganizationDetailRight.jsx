@@ -1,4 +1,4 @@
-import React, { Component, lazy } from 'react';
+import { Component, lazy } from 'react';
 import { connect } from "react-redux";
 import { bindActionCreators } from 'redux';
 import { FlexContainer } from "../../../Components/UI/Layout";

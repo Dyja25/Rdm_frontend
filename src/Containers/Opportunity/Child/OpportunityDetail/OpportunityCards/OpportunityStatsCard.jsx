@@ -1,10 +1,10 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import styled from "styled-components";
-import { message, Tooltip, Popover, Switch } from "antd";
+import { message, Tooltip, Popover } from "antd";
 // import { ReadOutlined} from '@ant-design/icons';
-import dayjs from "dayjs";
+import "dayjs";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
 
 
@@ -20,7 +20,7 @@ class OpportunityStatsCard extends Component {
     };
   }
   handleSetCurrentStage = (id) => {
-    debugger;
+
     this.setState({ currentStageId: id });
   };
 
@@ -160,7 +160,7 @@ function StageStatus({
                 return;
               } else {
                 return (
-                  <div
+                  <div key={stage.stageId || i}
                   // style={{ cursor: "pointer" }}
                   // onClick={() => alert(stage.stageId)}
                   >
@@ -198,7 +198,7 @@ function StageStatus({
                             >
                               <rect
                                 fill="url(#gridpattern)"
-                                stroke-width="0"
+                                strokeWidth="0"
                                 y="2"
                                 x="2"
                                 height="1200"
@@ -210,7 +210,7 @@ function StageStatus({
                             <path
                               id="svg_1"
                               d="m274.63499,250.75498l68.99998,0l23.00003,13.99998l-23.00003,14.00004l-68.99998,0l23.00003,-14.00004l-23.00003,-13.99998z"
-                              stroke-width="0.5"
+                              strokeWidth="0.5"
                               stroke="#000"
                               fill="#db584c"
                             />
@@ -218,7 +218,7 @@ function StageStatus({
                               stroke="#000"
                               id="svg_2"
                               d="m0.99844,2.99688l59.99998,0l20.00003,15.49997l-20.00003,15.50003l-59.99998,0l20.00002,-15.50003l-20.00002,-15.49997z"
-                              stroke-width="0.5"
+                              strokeWidth="0.5"
                               fill="#db584c"
                             />
                           </g>
@@ -344,7 +344,7 @@ function StageStatus({
                             >
                               <rect
                                 fill="url(#gridpattern)"
-                                stroke-width="0"
+                                strokeWidth="0"
                                 y="2"
                                 x="2"
                                 height="1200"
@@ -356,7 +356,7 @@ function StageStatus({
                             <path
                               id="svg_1"
                               d="m274.63499,250.75498l68.99998,0l23.00003,13.99998l-23.00003,14.00004l-68.99998,0l23.00003,-14.00004l-23.00003,-13.99998z"
-                              stroke-width="0.5"
+                              strokeWidth="0.5"
                               stroke="#000"
                               fill={backgroundColor}
                             />
@@ -364,7 +364,7 @@ function StageStatus({
                               stroke="#000"
                               id="svg_2"
                               d="m0.99844,2.99688l59.99998,0l20.00003,15.49997l-20.00003,15.50003l-59.99998,0l20.00002,-15.50003l-20.00002,-15.49997z"
-                              stroke-width="0.5"
+                              strokeWidth="0.5"
                               fill={backgroundColor}
                             />
                           </g>

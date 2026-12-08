@@ -1,14 +1,15 @@
-import React from "react";
+import "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import Button from "antd/lib/button";
 // import Icon from "antd/lib/icon";
 import { Tooltip } from "antd";
 import { FlexContainer } from "../../../Components/UI/Layout";
-import { TextInput } from "../../../Components/UI/Elements";
+import "../../../Components/UI/Elements/TextInput.jsx";
 import { handleTaskModal, getTaskListRangeByUserId } from "../TaskAction";
 import { FormattedMessage } from "react-intl";
 
+import { tNow } from "../../../Language/useT";
 const TaskActionRight = (props) => {
   function handleTaskRefresh() {
     const {
@@ -23,7 +24,7 @@ const TaskActionRight = (props) => {
         Refresh
       </Button> */}
       &nbsp;&nbsp;
-      <Tooltip placement="left" title="Create">
+      <Tooltip placement="left" title={tNow("Aanmaken")}>
         <Button
           type="primary"
           ghost

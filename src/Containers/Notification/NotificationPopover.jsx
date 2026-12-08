@@ -1,6 +1,6 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
-import { Badge, Tooltip, Popover } from "antd";
+import { Badge, Tooltip, Popover, Button } from "antd";
 // import { StyledPopover } from "../../Components/UI/Antd";
 import NotificationTab from "./NotificationTab";
 import NotificationsIcon from '@mui/icons-material/Notifications';
@@ -27,6 +27,8 @@ class NotificationPopover extends Component {
                         defaultMessage="Notifications"
                       />}>
         <Popover
+          overlayClassName="rdm-notification-popover"
+          title="Meldingen"
           content={
             <div>
               <NotificationTab />
@@ -34,15 +36,17 @@ class NotificationPopover extends Component {
           }
           trigger="click"
           placement="bottomRight"
-          visible={this.state.visible}
-          onVisibleChange={this.handleVisibleChange}
+          open={this.state.visible}
+          onOpenChange={this.handleVisibleChange}
         >
+          <Button type="text" className="rdm-notification-button" aria-label="Meldingen" aria-expanded={this.state.visible}>
           <Badge
             count={this.props.notificationCount}
             style={{ fontSize: 8, boxSizing: 8 }}
           >
          <NotificationsIcon/>
           </Badge>
+          </Button>
         </Popover>
       </Tooltip>
     );
@@ -51,7 +55,7 @@ class NotificationPopover extends Component {
 const mapStateToProps = ({ notification }) => ({
   notificationCount:
     notification.presentNotifications &&
-    notification.presentNotifications.length
+    notification.presentNotifications.filter(item => !item.notificationReadInd).length
 });
 
 export default connect(mapStateToProps)(NotificationPopover);

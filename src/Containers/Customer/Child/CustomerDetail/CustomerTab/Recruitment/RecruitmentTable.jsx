@@ -1,26 +1,18 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
 import {
   StyledTable,
 } from "../../../../../../Components/UI/Antd";
-import {
-  Popconfirm,
-  Tooltip,
-  Dropdown,
-  Menu,
-  Progress,
-  Table, Input, Button,
-  message,
-  Badge,
-} from "antd";
+import { Tooltip, Input, Button, message, Badge } from "antd";
 import { Link } from "../../../../../../Components/Common";
 import Highlighter from 'react-highlight-words';
 import dayjs from "dayjs";
 import { getCustomerRecruit } from "../../../../CustomerAction";
 import { SearchOutlined } from "@ant-design/icons";
-import { MultiAvatar,SubTitle } from "../../../../../../Components/UI/Elements";
+import MultiAvatar from "../../../../../../Components/UI/Elements/MultiAvatar.jsx";
+import SubTitle from "../../../../../../Components/UI/Elements/SubTitle.jsx";
 class RecruitmentTable extends Component {
   constructor(props) {
     super(props);
@@ -137,11 +129,11 @@ class RecruitmentTable extends Component {
     this.setState({ editModal: data });
   };
   handleError = (recruitmentId, profileId) => {
-    debugger;
+
     this.setState({ recruitmentId: recruitmentId, profileId: profileId });
   };
   handleIconClick = (profileId, contactId,userId, stageList) => {
-    debugger;
+
     this.setState({ show: true, profileId, contactId,userId, stageList });
     this.props.getContactById(contactId);
     this.props.getCatagoryByContactId(contactId);
@@ -156,9 +148,9 @@ class RecruitmentTable extends Component {
       customer: { customerId },
       getCustomerRecruit,
     } = this.props;
-    
+
     getCustomerRecruit(customerId);
-    
+
   }
   handleCallBack = (status, customerId,opportunityId, profileId) => {
     if (status === "success") {
@@ -190,7 +182,7 @@ class RecruitmentTable extends Component {
            children: (
              <>
                <Badge count={item.number} style={{ right: "1px" }}>
-                 <span             
+                 <span
                  >
                    {`${item.jobOrder} `} &nbsp;
                  </span>
@@ -198,9 +190,9 @@ class RecruitmentTable extends Component {
              </>
            ),
          };
-        
+
        },
-    
+
       },
       {
         title: <FormattedMessage
@@ -304,7 +296,7 @@ class RecruitmentTable extends Component {
           if (experienceA > experienceB) {
             return 1;
           }
-  
+
           return 0;
         },
       },
@@ -388,7 +380,7 @@ class RecruitmentTable extends Component {
           );
         },
       },
-     
+
     ];
     const tab = document.querySelector(".ant-layout-sider-children");
     const tableHeight = tab && tab.offsetHeight * 0.75;

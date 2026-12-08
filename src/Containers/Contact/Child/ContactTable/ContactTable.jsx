@@ -1,13 +1,14 @@
-import React, { Component, useEffect, useState,useMemo, lazy } from "react";
+import { useEffect, useState, useMemo, lazy } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import dayjs from "dayjs";
 
 import { StyledTable, StyledPopconfirm } from "../../../../Components/UI/Antd";
-import { Button, Empty, Tooltip,Input,Select,Space } from "antd";
+import { Button, Tooltip, Input, Select } from "antd";
 import Highlighter from 'react-highlight-words';
-import { MultiAvatar,SubTitle } from "../../../../Components/UI/Elements";
+import MultiAvatar from "../../../../Components/UI/Elements/MultiAvatar.jsx";
+import SubTitle from "../../../../Components/UI/Elements/SubTitle.jsx";
 import {
   getContactListByUserId,
   handleUpdateContactModal,
@@ -22,7 +23,7 @@ import {getDesignations} from "../../../Settings/Designation/DesignationAction";
 import ContactDetailView from "./ContactDetailView.jsx";
 
 import ReactContactSpeechModal from "../ContactDetail/ReactContactSpeechModal.jsx";
-import { DeleteOutlined, EditOutlined, FilterOutlined, PhoneOutlined } from "@ant-design/icons";
+import { DeleteOutlined } from "@ant-design/icons";
 import MicIcon from '@mui/icons-material/Mic';
 import BorderColorIcon from '@mui/icons-material/BorderColor';
 import SearchIcon from '@mui/icons-material/Search';
@@ -36,7 +37,7 @@ function ContactTable(props) {
   useEffect(() => {
     props.getContactListByUserId(props.userId);
     props.getAllSalesList();
-    props.getRecruiterName(); 
+    props.getRecruiterName();
   }, []);
 
   const salelist=props.sales.map((item)=> {
@@ -52,7 +53,7 @@ function ContactTable(props) {
 
   const mergedlist=salelist.concat(recruiterlist)
 
- 
+
 
   const [selectedRowKeys, setSelectedRowKeys] = useState([]);
   const [currentOpportunityId, setCurrentOpportunityId] = useState("");
@@ -136,7 +137,7 @@ function handleSend (){
             <Button
               type="primary"
               onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
-             
+
               size="small"
               style={{ width: 90 }}
             >
@@ -177,7 +178,7 @@ function handleSend (){
       ),
       filterIcon: (filtered) => (
         // <FilterOutlined
-        // type="search" 
+        // type="search"
         // style={{ color: filtered ? "#1890ff" : undefined }} />
         <SearchIcon style={{fontSize:"20px"}}/>
       ),
@@ -187,10 +188,6 @@ function handleSend (){
             .toString()
             .toLowerCase()
             .includes(value.toLowerCase()) : "",
-      onFilterDropdownVisibleChange: (visible) => {
-        if (visible) {
-        }
-      },
       render: (text) =>
         searchedColumn === dataIndex ? (
           <Highlighter
@@ -199,7 +196,7 @@ function handleSend (){
             autoEscape
             textToHighlight={text ? text.toString() : ""}
           />
-          
+
         ) : (
           text
         ),
@@ -269,7 +266,7 @@ function handleSend (){
     {
       title: "",
       dataIndex: "imageId",
-      width: "5%",
+      width: 56,
       render: (name, item, i) => {
         return (
           <SubTitle>
@@ -289,7 +286,7 @@ function handleSend (){
       title: <FormattedMessage id="app.name" defaultMessage="Name" />,
       dataIndex: "fullName",
       ...getColumnSearchProps('fullName'),
-      width: "15%",
+      width: 200,
       defaultSortOrder: "descend",
       render: (name, item, i) => {
         const fullName = `${item.salutation || ""} ${item.firstName ||
@@ -325,14 +322,14 @@ function handleSend (){
     //   //title: "Type",
     //   title: <FormattedMessage id="app.contactType" defaultMessage="Type" />,
     //   dataIndex: "contactType",
-    //   // width: "15%",
+    //   // width: 110,
     // },
     // specify the condition of filtering result
     // here is that finding the name started with `value`
     {
       title: <FormattedMessage id="app.company" defaultMessage="Company" />,
       dataIndex: "tagWithCompany",
-      // width: "15%",
+      // width: 170,
       ...getColumnSearchProps('tagWithCompany'),
     },
     {
@@ -341,11 +338,11 @@ function handleSend (){
         <FormattedMessage id="app.designation" defaultMessage="Designation" />
       ),
       dataIndex: "designation",
-      // width: "15%",
+      // width: 140,
       defaultSortOrder: "descend",
       sorter: (a, b) => a.designation - b.designation,
       filters:designationTypeOption,
-      
+
       onFilter: (value, record) => {
         return record.designation === value;
       },
@@ -355,7 +352,7 @@ function handleSend (){
       title: (
         <FormattedMessage id="app.department" defaultMessage="Department" />
       ),
-      // width: "15%",
+      // width: 130,
       dataIndex: "department",
       filters:departmentNameOption,
       onFilter: (value, record) => {
@@ -368,7 +365,7 @@ function handleSend (){
         <FormattedMessage id="app.mobile" defaultMessage="Mobile #" />
       ),
       dataIndex: "mobileNumber",
-      // width: "15%",
+      // width: 150,
       render: (name, item, i) => {
         return (
           <span>
@@ -380,7 +377,7 @@ function handleSend (){
     {
       //title: "Email #",
       title: <FormattedMessage id="app.email" defaultMessage="Email #" />,
-      width: "17%",
+      width: 220,
       dataIndex: "emailId",
     },
 
@@ -389,10 +386,10 @@ function handleSend (){
       title: <FormattedMessage id="app.owner" defaultMessage="Owner" />,
       dataIndex: "ownerName",
       // ...getColumnSearchProps('ownerName'),
-      width: "8%",
+      width: 90,
 
       filters:ownerlistType,
-      
+
       onFilter: (value, record) => {
         return record.fullName === value;
       },
@@ -415,7 +412,7 @@ function handleSend (){
     {
       title: "",
       dataIndex: "documentId",
-      width: "2%",
+      width: 48,
       render: (name, item, i) => {
         return (
           // <Tooltip title="Edit">
@@ -443,20 +440,20 @@ function handleSend (){
     {
       title: "",
       dataIndex: "notes",
-      width: "5%",
+      width: 56,
       render: (name, item, i) => {
-        
+
         return (
           // <Tooltip title="Edit">
           <Tooltip
           title="Voice to Text">
 
-        <span                       
+        <span
                   onClick={()=>handleContactReactSpeechModal(true)}
                >
                 <MicIcon
                 style={{ cursor: "pointer",fontSize:"17px" }} />
-                  
+
                   </span>
           </Tooltip>
         );
@@ -467,7 +464,7 @@ function handleSend (){
        {
               title: "",
               dataIndex: "id",
-              width: "2%",
+              width: 48,
               render: (name, item, i) => {
                 return (
                   <StyledPopconfirm
@@ -480,7 +477,7 @@ function handleSend (){
                      )
                     }
                   >
-        
+
                   <DeleteOutlined
           sx={{
             verticalAlign: "middle",
@@ -514,9 +511,9 @@ function handleSend (){
                 //             </Tooltip>
               },
             },
-    
-    
-    
+
+
+
   ];
 
 //   if (fetchingContactsError) {
@@ -552,12 +549,12 @@ function handleSend (){
           <>
         <Select  style={{ width: 120 }} onChange={handleSelected}>
           {mergedlist.map((item)=>{
-            return <Option value={item.value}>{item.label}</Option>
+            return <Option key={item.value} value={item.value}>{item.label}</Option>
           }
           )}
     </Select>
-    <Button type="primary" 
-    onClick={handleSend} 
+    <Button type="primary"
+    onClick={handleSend}
     >
     {/* Transfer */}
      <FormattedMessage
@@ -575,7 +572,7 @@ function handleSend (){
         columns={columns}
         loading={fetchingContacts || fetchingContactsError}
         // scroll={{ y: 350 }}
-        scroll={{ y: tableHeight }}          
+        scroll={{ x: 1400, y: tableHeight }}
         pagination={false}
         // loading={
         //   fetchingContactsLazyLoading ||
@@ -589,7 +586,7 @@ function handleSend (){
           return (
             <>
               <div>
-                <i class="fa fa-map-marker" aria-hidden="true"></i>
+                <i className="fa fa-map-marker" aria-hidden="true"></i>
                 &nbsp;&nbsp;&nbsp;
                 {record.address1 || ""} &nbsp;
                 {record.city || ""} {record.country || ""} &nbsp;

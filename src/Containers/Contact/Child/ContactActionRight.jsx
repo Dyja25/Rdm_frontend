@@ -3,7 +3,8 @@ import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 
 import { base_url } from "../../../Config/Auth";
-import { Button, Tooltip} from "antd";
+import { Button, Tooltip, message} from "antd";
+import { authenticatedDownload } from "../../../Components/Utils/authenticatedDownload";
 
 // import { YoutubeOutlined, FileExcelOutlined } from '';
 import { FlexContainer } from "../../../Components/UI/Layout";
@@ -20,6 +21,12 @@ const Option = StyledSelect.Option;
 
 const dataSource = ["Burns Bay Road", "Downing Street", "Wall Street"];
 class ContactActionRight extends React.Component {
+  exportContacts = async () => {
+    try {
+      await authenticatedDownload(`${base_url}/excel/export/user/contact/${this.props.userId}`, "contacts.xlsx");
+      message.success("Contactenexport is gedownload.");
+    } catch (error) { message.error(error.message || "Export mislukt."); }
+  };
   // componentDidMount() {
   //   this.props.getUsers();
   // }
@@ -57,11 +64,7 @@ class ContactActionRight extends React.Component {
         </Button> */}
        { role == "ADMIN" && (
         <Tooltip placement="left" title="XL">
-        <a
-        href={`${base_url}/excel/export/user/contact/${userId}`}>
-            {/* <FontAwesomeIcon icon={solid('file-excel')} style={{fontSize: "x-large"}}/> */}
-            <FileExcelOutlined/>
-         </a>
+        <Button type="text" aria-label="Contacten exporteren" icon={<FileExcelOutlined/>} onClick={this.exportContacts} />
          </Tooltip>
        )}
         &nbsp;

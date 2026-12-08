@@ -1,14 +1,14 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { StyledTable, StyledModal } from "../../../../../../Components/UI/Antd";
+import { StyledTable } from "../../../../../../Components/UI/Antd";
 import { BundleLoader } from "../../../../../../Components/Placeholder";
 import { getEmailProfileCredentials } from "../../../../ProfileAction";
 import UpdateEmailModal from "./UpdateEmailModal";
 import { handleUpdateEmailModal } from "../../../../ProfileAction";
 import { setEditEmail } from "../../../../ProfileAction";
 import EmailStatusToggle from "./EmailStatusToggle";
-import { profileReducer } from "../../../../ProfileReducer";
+import "../../../../ProfileReducer";
 import { FormattedMessage } from "react-intl";
 
 class EmailTable extends Component {
@@ -68,8 +68,7 @@ class EmailTable extends Component {
         },
       },
       {
-       title: "Make Default",
-        title: <FormattedMessage id="app.makeDefault" defaultMessage="Make Default" />,
+         title: <FormattedMessage id="app.makeDefault" defaultMessage="Make Default" />,
         dataIndex: "active",
         width: "12%",
         render: (name, item, i) => {

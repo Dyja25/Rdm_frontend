@@ -1,15 +1,14 @@
-import React from "react";
+import "react";
 // import { Map, TileLayer, Marker, Popup } from "react-leaflet";
-import { FlexContainer } from "../../../../Components/UI/Layout";
-import { Avatar } from "antd";
-import {
-  MultiAvatar,
-  Title,
-  SubTitle,
-  JumpStartBox,
-  Spacer,
-} from "../../../../Components/UI/Elements";
-import { AddressComponent } from "../../../../Components/Common";
+import "../../../../Components/UI/Layout";
+import "antd";
+import "../../../../Components/UI/Elements/MultiAvatar.jsx";
+import "../../../../Components/UI/Elements/Title.jsx";
+import "../../../../Components/UI/Elements/SubTitle.jsx";
+import "../../../../Components/UI/Elements/JumpStartBox.jsx";
+import "../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../Components/Common";
+import { tNow } from "../../../../Language/useT";
 // import L from "leaflet";
 
 // delete L.Icon.Default.prototype._getIconUrl;
@@ -103,8 +102,8 @@ export default function MapPopupMarker({ mark }) {
     //           boxShadow: "0 0.5em 0.375em -0.375em rgb(46,44,44)",
     //         }}
     //       >
-    //         <h3 style={{ color: "white" }}>Proposal</h3>
-    //          {actualFunnel || 0} 
+    //         <h3 style={{ color: "white" }}>{tNow("Voorstel")}</h3>
+    //          {actualFunnel || 0}
     //       </div>
     //       <div
     //         style={{
@@ -118,16 +117,16 @@ export default function MapPopupMarker({ mark }) {
     //           boxShadow: "0 0.5em 0.375em -0.375em rgb(46,44,44)",
     //         }}
     //       >
-    //         <h3 style={{ color: "white" }}>Win Rate</h3>
-    //         {`${Won || 0} / ${(Lost || 0) + (Won || 0) || 0}`} 
+    //         <h3 style={{ color: "white" }}>{tNow("Winkans")}</h3>
+    //         {`${Won || 0} / ${(Lost || 0) + (Won || 0) || 0}`}
     //       </div>
 
     //     </FlexContainer> */}
     //   </Popup>
     // </Marker>
-   
+
     <div>
-      Hello
+      {tNow("Hallo")}
     </div>
   );
 }

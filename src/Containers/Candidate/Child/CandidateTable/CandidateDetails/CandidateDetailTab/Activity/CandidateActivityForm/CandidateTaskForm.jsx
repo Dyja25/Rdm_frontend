@@ -1,17 +1,17 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button, Tooltip } from "antd";
-import { Formik, Form, Field, FastField } from "formik";
-import * as Yup from "yup";
+import { Formik, Form, Field } from "formik";
+import "yup";
 import dayjs from "dayjs";
 import { FormattedMessage } from "react-intl";
-import { Spacer } from "../../../../../../../../Components/UI/Elements";
+import Spacer from "../../../../../../../../Components/UI/Elements/Spacer.jsx";
 
 import SearchSelect from "../../../../../../../../Components/Forms/Formik/SearchSelect";
 import { InputComponent } from "../../../../../../../../Components/Forms/Formik/InputComponent";
 
-import { SelectComponent } from "../../../../../../../../Components/Forms/Formik/SelectComponent";
+import "../../../../../../../../Components/Forms/Formik/SelectComponent";
 
 import { DatePicker } from "../../../../../../../../Components/Forms/Formik/DatePicker";
 import {
@@ -21,7 +21,7 @@ import {
   getActivityListByCandidateId
 } from "../../../../../../CandidateAction";
 
-import { StyledLabel } from "../../../../../../../../Components/UI/Elements";
+import StyledLabel from "../../../../../../../../Components/UI/Elements/StyledLabel.jsx";
 // import { getOppoStages } from "../../../Settings/SettingsAction";
 import { FlexContainer } from "../../../../../../../../Components/UI/Layout";
 import { TextareaComponent } from "../../../../../../../../Components/Forms/Formik/TextareaComponent";
@@ -50,7 +50,7 @@ class CandidateTaskForm extends Component {
   }
 
   handleTypeChange = (data) => {
-    debugger;
+
     this.setState({ Type: data });
     this.setState({ selectedType: data });
   };
@@ -348,7 +348,7 @@ class CandidateTaskForm extends Component {
                             >
                               <Button
                                // type="primary"
-                                shape="circle"                              
+                                shape="circle"
                                onClick={() => this.handleButtonClick("High")}
                                 style={{
                                   borderRadius: "50%",
@@ -357,7 +357,7 @@ class CandidateTaskForm extends Component {
                                   backgroundColor:
                                     this.state.priority === "High"
                                       ? "red"
-                                      : "white",                                                                            
+                                      : "white",
                                 }}
                               />
                             </Tooltip>

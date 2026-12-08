@@ -1,11 +1,11 @@
-import React from "react";
+import { useId } from "react";
 import { get } from "lodash";
 import { FlexContainer } from "../../UI/Layout";
-import { SelectInput } from "../../UI/Elements";
+import SelectInput from "../../UI/Elements/SelectInput.jsx";
 const Option = SelectInput.Option;
 export const SelectComponent = ({
   field,
-  options,
+  options = [],
   mode,
   label,
   placeholder,
@@ -20,6 +20,8 @@ export const SelectComponent = ({
   form: { touched, errors, setFieldTouched, setFieldValue },
   ...props
 }) => {
+  const generatedId = useId();
+  const inputId = props.id || `field-${generatedId}`;
   function handleChange(value) {
     console.log(`selected ${value}`);
     setFieldValue(field.name, value);
@@ -38,11 +40,12 @@ export const SelectComponent = ({
     return (
       <>
         {!noLabel && (
-          <div class=" text-xs font-bold font-poppins" style={{ flexBasis: "20%" }}>{label}</div>
+          <label htmlFor={inputId} className="rdm-field-label" style={{ flexBasis: "20%" }}>{label}{isRequired && <span className="rdm-required" aria-hidden="true">*</span>}</label>
         )}
         <SelectInput
           {...field}
           {...props}
+          id={inputId}
           width={width}
           isShadow={isShadow}
           onChange={handleChange}
@@ -77,11 +80,12 @@ export const SelectComponent = ({
     return (
       <>
         {!noLabel && (
-          <div class=" text-xs font-bold font-poppins" style={{ flexBasis: "20%" }}>{label}</div>
+          <label htmlFor={inputId} className="rdm-field-label" style={{ flexBasis: "20%" }}>{label}{isRequired && <span className="rdm-required" aria-hidden="true">*</span>}</label>
         )}
         <SelectInput
           {...field}
           {...props}
+          id={inputId}
           width={width}
           isShadow={isShadow}
           onChange={handleChange}
@@ -118,11 +122,12 @@ export const SelectComponent = ({
       <FlexContainer>
         <FlexContainer alignItems="center" flexWrap={inlineLabel && "nowrap"}>
           {!noLabel && (
-            <div class=" text-xs font-bold font-poppins" style={{ flexBasis: "20%" }}>{label}</div>
+            <label htmlFor={inputId} className="rdm-field-label" style={{ flexBasis: "20%" }}>{label}{isRequired && <span className="rdm-required" aria-hidden="true">*</span>}</label>
           )}
           <SelectInput
             {...field}
             {...props}
+            id={inputId}
             width={width}
             isShadow={isShadow}
             onChange={handleChange}

@@ -1,12 +1,12 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import { Button } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
+import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
 
-import { Spacer } from "../../../../../../Components/UI/Elements";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
 
 import SearchSelect from "../../../../../../Components/Forms/Formik/SearchSelect";
 
@@ -52,8 +52,7 @@ class ContactOpportunityForm extends Component {
             // startDate: "",
             // endDate: "",
             startDate: startDate || dayjs(),
-            endDate: endDate || null,
-            endDate: dayjs(),
+            endDate: endDate || dayjs(),
             // startDate: startDate || dayjs(),
             // endDate: endDate || null,
             // timeZone: timeZone,
@@ -188,7 +187,7 @@ class ContactOpportunityForm extends Component {
                       />
                     }
                     isColumn
-                
+
                     width={"100%"}
                     component={InputComponent}
                     // accounts={accounts}
@@ -269,7 +268,7 @@ class ContactOpportunityForm extends Component {
                       <Field
                         name="currency"
                         isColumnWithoutNoCreate
-                      
+
                         label={
                           <FormattedMessage
                             id="app.currency"
@@ -308,7 +307,7 @@ class ContactOpportunityForm extends Component {
                     // isRequired
                     component={SearchSelect}
                     isColumn
-              
+
                     value={values.customerId}
                     isDisabled={defaultCustomers}
                     defaultValue={defaultCustomers ? defaultCustomers : null}
@@ -319,7 +318,7 @@ class ContactOpportunityForm extends Component {
                     name="contactId"
                     isColumnWithoutNoCreate
                     selectType="contactList"
-                   
+
                     label={
                       <FormattedMessage
                         id="app.contact"
@@ -329,7 +328,7 @@ class ContactOpportunityForm extends Component {
                     // isRequired
                     component={SearchSelect}
                     isColumn
-               
+
                     value={values.contactId}
                     // defaultValue={{ label: firstName, value: documentId }}
                     isDisabled={defaultContacts}

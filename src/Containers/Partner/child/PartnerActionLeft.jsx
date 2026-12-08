@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { FlexContainer } from "../../../Components/UI/Layout";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
@@ -8,7 +8,7 @@ import {
    inputPartnerDataSearch ,
    getRecords,
    //inputPartnerSearch
-} 
+}
 from "../PartnerAction";
 import { Button, Input,Badge,Tooltip } from "antd";
 import { FormattedMessage } from "react-intl";
@@ -30,8 +30,8 @@ const PartnerActionLeft = (props) => {
 
   return (
     <div style={{width:"125%"}}>
-  <FlexContainer >  
-      <div>    
+  <FlexContainer >
+      <div>
        <Tooltip
         title={<FormattedMessage id="app.vendor" defaultMessage="Vendor"/>}
       >
@@ -45,14 +45,14 @@ const PartnerActionLeft = (props) => {
             cursor: "pointer",
           }}
         >
-        <i class="far fa-handshake"></i>
+        <i className="far fa-handshake"></i>
         </span>
         </Badge>
       </Tooltip>
 
       <Tooltip
         title={<FormattedMessage id="app.deletedPartner" defaultMessage="Deleted Partner" />}
-      > 
+      >
        {/* <Badge size="small" count={viewType === "dashboard" && recorddeleteOpportunityData.opportunityDetails
       || 0} overflowCount={999}>     */}
         <span
@@ -92,9 +92,9 @@ const PartnerActionLeft = (props) => {
         &nbsp;
         {props.currentData  && (
         <div>
-          
+
         <Button
-          type={props.currentData ? "primary" : "danger"}
+          type="default"
           onClick={() => {
             props.inputPartnerDataSearch(props.currentData);
             // props.getCandidateCountSearch(props.currentData)
@@ -103,11 +103,11 @@ const PartnerActionLeft = (props) => {
           Submit
         </Button>
         </div>
-          )} 
+          )}
         &nbsp;
         <div>
         <Button
-          type={props.currentData ? "primary" : "danger"}
+          type="default"
           // onClick={props.handleClear}
           onClick={() => {
             props.handleClear();
@@ -117,9 +117,9 @@ const PartnerActionLeft = (props) => {
           <FormattedMessage id="app.clear" defaultMessage="Clear" />
           {/* Clear */}
         </Button>
-        </div>        
-      
-     
+        </div>
+
+
   </FlexContainer>
   </div>
   );
@@ -129,9 +129,6 @@ const mapStateToProps = ({auth,partner}) => ({
   //fetchingPartnerInputSearch:partner.fetchingPartnerInputSearch,
   fetchingPartnerInputSearchData:partner.fetchingPartnerInputSearchData,
   recordData: partner.recordData,
-  userId: auth.userDetails.userId,
-
-
 });
 const mapDispatchToProps = (dispatch) => bindActionCreators({
   inputPartnerDataSearch,

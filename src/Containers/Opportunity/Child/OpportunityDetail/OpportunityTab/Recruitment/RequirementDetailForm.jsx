@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, message, Input, Switch } from "antd";
+import { Switch } from "antd";
 import { FormattedMessage } from "react-intl";
 import { Formik, Form, Field ,FieldArray} from "formik";
 import {
@@ -9,13 +9,11 @@ import {
 
 
 } from "../../../../../Settings/SettingsAction";
-import * as Yup from "yup";
+import "yup";
 import dayjs from "dayjs";
-import {
-  Spacer,
-  StyledLabel,
-  TextInput,
-} from "../../../../../../Components/UI/Elements";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../../../../Components/UI/Elements/StyledLabel.jsx";
+import "../../../../../../Components/UI/Elements/TextInput.jsx";
 import { getAllPartnerListByUserId } from "../../../../../Partner/PartnerAction"
 
 import { SelectComponent } from "../../../../../../Components/Forms/Formik/SelectComponent";
@@ -95,7 +93,7 @@ function RequirementDetailForm(props) {
 
 
   const processOption = useMemo(() => {
-    debugger;
+
     if (!props.recruitProcess) return [];
     return (
       props.recruitProcess.length &&
@@ -394,7 +392,7 @@ function RequirementDetailForm(props) {
                   </div> */}
                 </FlexContainer>
                 <FlexContainer justifyContent="space-between">
-                   
+
                     <div style={{ width: "100%" }}>
                       {" "}
                       <Field
@@ -411,7 +409,7 @@ function RequirementDetailForm(props) {
                         value={values.closeByDate}
                         inlineLabel
                         style={{width:"100%"}}
-                       
+
                         // disabledDate={(currentDate) => {
                         //   if (values.avilableDate) {
                         //     if (
@@ -448,7 +446,7 @@ function RequirementDetailForm(props) {
                     />
                   </div>
                   <div style={{ width: "47%" }}>
-                     <StyledLabel>Vendor</StyledLabel> 
+                     <StyledLabel>Vendor</StyledLabel>
 
                      <Select
                       name="partnerId"
@@ -462,16 +460,16 @@ function RequirementDetailForm(props) {
 
                       {props.allpartnerByUserId.map((item, i) => {
                         return (
-                          <Option value={item.partnerId}>{item.partnerName}</Option>
+                          <Option key={item.partnerId} value={item.partnerId}>{item.partnerName}</Option>
                         )
                       })}
-                    </Select> 
+                    </Select>
 
                   </div>
-                </FlexContainer>                
+                </FlexContainer>
                 <FlexContainer justifyContent="space-between">
                   <div style={{ width: "100%" }}>
-                  <StyledLabel>Recruiter</StyledLabel> 
+                  <StyledLabel>Recruiter</StyledLabel>
 
                     <Select
                       name="recruitersId"
@@ -484,10 +482,10 @@ function RequirementDetailForm(props) {
 
                       {props.recruiterName.map((item, i) => {
                         return (
-                          <Option value={item.employeeId}>{item.fullName}</Option>
+                          <Option key={item.employeeId} value={item.employeeId}>{item.fullName}</Option>
                         )
                       })}
-                    </Select> 
+                    </Select>
 
                   </div>
 
@@ -602,7 +600,7 @@ function RequirementDetailForm(props) {
                     isColumn
                     margintop={"4px"}
                     options={Array.isArray(recruiterNameOption) ? recruiterNameOption : []}
-                    
+
                     //  value={values.recruiterId}
                     // defaultValue={{ label: firstName, value: documentId }}
                     // isDisabled={defaultContacts}
@@ -758,7 +756,7 @@ function RequirementDetailForm(props) {
                   id="app.update"
                   defaultMessage="Update"
                 />
-              
+
               </Button> */}
             </FlexContainer>
           </Form>
@@ -790,7 +788,6 @@ const mapStateToProps = ({
   //   recruitProcessStages: settings.recruitProcessStages,
   //   // allProcessStagesForRecruit: settings.allProcessStagesForRecruit,
   //   organizationId: auth.userDetails.organizationId,
-  opportunityId: opportunity.opportunity.opportunityId,
   //   // currencies: opportunity.currencies,
   //   linkingRecruitToOpportunity: opportunity.linkingRecruitToOpportunity,
   contactListByOpportunityId: opportunity.contactListByOpportunityId,

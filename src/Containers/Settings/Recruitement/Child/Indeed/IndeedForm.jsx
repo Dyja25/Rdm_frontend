@@ -1,15 +1,16 @@
-import React, { useEffect, useState } from "react";
+import "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Switch, Checkbox, Button, Popconfirm, message } from "antd";
+import { Button } from "antd";
 import { Formik, Form, Field } from "formik";
-import { SelectComponent } from "../../../../../Components/Forms/Formik/SelectComponent";
+import "../../../../../Components/Forms/Formik/SelectComponent";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
-import { StyledLabel } from "../../../../../Components/UI/Elements";
-import { Spacer } from "../../../../../Components/UI/Elements";
+import "../../../../../Components/UI/Elements/StyledLabel.jsx";
+import "../../../../../Components/UI/Elements/Spacer.jsx";
 import { InputComponent } from "../../../../../Components/Forms/Formik/InputComponent";
 import { Input } from "antd";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../../../Language/useT";
 const { Search } = Input;
 
 function IndeedForm(props) {
@@ -31,8 +32,8 @@ function IndeedForm(props) {
                 }}
               >
                     <Search style={{width:"50%"}}
-                    
-          placeholder="Search ..."
+
+          placeholder={tNow("Zoeken…")}
         //   onSearch={(value) => {
         //     props.inputCandidateDataSearch(value);
         //     props.setCurrentData(value);
@@ -42,38 +43,38 @@ function IndeedForm(props) {
           enterButton
         />
                 <Field
-                  // label="User Name"
+                  // label={tNow("Gebruikersnaam")}
                   label={<FormattedMessage id="app.username" defaultMessage="User Name" />}
                   name="userName"
                   type="email"
-                  //   placeholder="Email"
+                  //   placeholder={tNow("E-mail")}
                   // value={values.userName}
                   component={InputComponent}
                 />
 
                 <Field
-                  label="Email"
+                  label={tNow("E-mail")}
                   name="email"
                   type="email"
-                  //   placeholder="Email"
+                  //   placeholder={tNow("E-mail")}
                   // value={values.userName}
                   component={InputComponent}
                 />
 
                 <Field
-                  // label="Verify Email"
+                  // label={tNow("E-mail verifiëren")}
                   label={<FormattedMessage id="app.verifyemail" defaultMessage="Verify Email"/>}
                   name="verifyemail"
                   type="email"
-                  //   placeholder="Email"
+                  //   placeholder={tNow("E-mail")}
                   // value={values.userName}
                   component={InputComponent}
                 />
               </div>
-            
+
             </div>
             <FlexContainer justifyContent="flex-end">
-            <Button 
+            <Button
                       type="primary"
                       htmlType="submit"
                     //   Loading={isSubmitting}

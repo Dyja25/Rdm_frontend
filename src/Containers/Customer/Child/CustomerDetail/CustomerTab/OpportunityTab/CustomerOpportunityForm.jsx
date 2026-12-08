@@ -1,21 +1,21 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import { Button } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
+import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
-import { base_url } from "../../../../../../Config/Auth";
-import { Spacer } from "../../../../../../Components/UI/Elements";
-import Clearbit from "../../../../../../Components/Forms/Autocomplete/Clearbit";
-import LazySelect from "../../../../../../Components/Forms/Formik/LazySelect";
+import "../../../../../../Config/Auth";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../../Components/Forms/Autocomplete/Clearbit";
+import "../../../../../../Components/Forms/Formik/LazySelect";
 import SearchSelect from "../../../../../../Components/Forms/Formik/SearchSelect";
-import ProgessiveImage from "../../../../../../Components/Utils/ProgressiveImage";
+import "../../../../../../Components/Utils/ProgressiveImage";
 import { addCustomerOpportunity } from "../../../../CustomerAction";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
-import { TextareaComponent } from "../../../../../../Components/Forms/Formik/TextareaComponent";
+import "../../../../../../Components/Forms/Formik/TextareaComponent";
 import { InputComponent } from "../../../../../../Components/Forms/Formik/InputComponent";
-import { SelectComponent } from "../../../../../../Components/Forms/Formik/SelectComponent";
+import "../../../../../../Components/Forms/Formik/SelectComponent";
 import { DatePicker } from "../../../../../../Components/Forms/Formik/DatePicker";
 import dayjs from "dayjs";
 
@@ -52,13 +52,12 @@ class CustomerOpportunityForm extends Component {
             // startDate: "",
             // endDate: "",
             startDate: startDate || dayjs(),
-            endDate: endDate || null,
-            endDate: dayjs(),
+            endDate: endDate || dayjs(),
             proposalAmount: "",
             currency: this.props.user.currency,
             orgId: this.props.organizationId,
             customerId: customerId ? customerId.value : "",
-            contact: customerId ? customerId.value : "",
+            contact: contactId ? contactId.value : "",
           }}
           validationSchema={OpportunitySchema}
           onSubmit={(values, { resetForm }) => {
@@ -179,7 +178,7 @@ class CustomerOpportunityForm extends Component {
                     isRequired
                     name="opportunityName"
                     type="text"
-                    
+
                     //label="Name"
 
                     label={
@@ -189,7 +188,7 @@ class CustomerOpportunityForm extends Component {
                       />
                     }
                     isColumn
-                    
+
                     width={"100%"}
                     component={InputComponent}
                     // accounts={accounts}
@@ -256,7 +255,7 @@ class CustomerOpportunityForm extends Component {
                         label={
                           <FormattedMessage
                             id="app.proposalamt"
-                            defaultMessage="Proposal Amount" 
+                            defaultMessage="Proposal Amount"
                           />
                         }
                         isColumn
@@ -314,7 +313,7 @@ class CustomerOpportunityForm extends Component {
                     isDisabled={defaultCustomers}
                     defaultValue={defaultCustomers ? defaultCustomers : null}
                     inlineLabel
-                    
+
                   />
                  <Spacer />
                   <Field

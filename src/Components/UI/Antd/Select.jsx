@@ -1,25 +1,20 @@
 import Select from "antd/lib/select";
 import styled from "styled-components";
 
+// Dashboard-style select; required state is shown on the label.
 const StyledSelect = styled(Select)`
-  .ant-input {
-     border-radius: 0.125em;
-    border: 0.0625em solid ${props => props.theme.inputBorderColor};
-    background-color: ${props => props.theme.backgroundColor};
-    color: ${props => props.theme.color};
-    display: block;
-    height: 1.88rem;
-    outline: none;
-    box-shadow: 0em 0.25em 0.625em -0.25em ${props => props.theme.boxShadowColor};
+  width: 100%;
+  margin-bottom: 12px;
+  &.ant-select .ant-select-selector {
+    min-height: 40px;
+    border-color: #d0d5dd !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    align-items: center;
   }
-  .ant-select-selection {
-    width:100%;
-    box-shadow: 0em 0.25em 0.625em -0.25em ${props => props.theme.boxShadowColor};
-    border-right: ${props =>
-    props.isRequired ? "0.1875em solid #ed260b" : ""} !important;
+  &.ant-select-focused .ant-select-selector {
+    border-color: #3C56A6 !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
   }
-    .ant-select-selection-search{
-     width:100%;
-    }
 `;
 export default StyledSelect;

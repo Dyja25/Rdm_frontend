@@ -1,7 +1,7 @@
 import * as types from "./CountryActionTypes";
 import axios from "axios";
 import { base_url } from "../../../../Config/Auth";
-import { message } from "antd"
+import "antd";
 
   export const getCountry = () => (dispatch) => {
     dispatch({

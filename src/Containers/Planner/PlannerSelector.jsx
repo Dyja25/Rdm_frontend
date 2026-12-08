@@ -22,7 +22,7 @@ export const holidaySelector = createSelector([holidayList], (holidays) => {
     if (dayjs().isBetween(holidaysDate, holidaysendDate)) {
       var value = "orange";
     } else {
-      var value = "white";
+      value = "white";
     }
 
     return {
@@ -52,7 +52,7 @@ export const leaveSelector = createSelector([leaveList], (leaves) => {
     if (dayjs().isBetween(leaveDate, leaveendDate)) {
       var value = "orange";
     } else {
-      var value = "white";
+      value = "white";
     }
 
     return {
@@ -82,7 +82,7 @@ export const eventSelector = createSelector([eventList], (events) => {
     if (dayjs().isBetween(eventDate, eventendDate)) {
       var value = "orange";
     } else {
-      var value = "white";
+      value = "white";
     }
 
     return {
@@ -111,7 +111,7 @@ export const callSelector = createSelector([callList], (calls) => {
       if (dayjs().isBetween(callDate, callendDate)) {
         var value = "orange";
       } else {
-        var value = "white";
+        value = "white";
       }
       return {
         title: call.callType,
@@ -139,7 +139,7 @@ export const taskSelector = createSelector([taskList], (tasks) => {
     if (dayjs().isBetween(taskDate, taskendDate)) {
       var value = "orange";
     } else {
-      var value = "white";
+      value = "white";
     }
     return {
       title: task.taskType,
@@ -166,7 +166,7 @@ export const projectSelector = createSelector([projectList], (projects) => {
     if (dayjs().isBetween(projectDate, projectendDate)) {
       var value = "orange";
     } else {
-      var value = "white";
+      value = "white";
     }
 
     return {

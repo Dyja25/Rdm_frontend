@@ -1,7 +1,8 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { EditorState, Modifier } from "draft-js";
 import PropTypes from "prop-types";
 import { Select } from "antd";
+import { tNow } from "../../../../Language/useT";
 const { Option } = Select;
 const data = [
   { lable: "First_Name", value: "First_Name" },
@@ -85,15 +86,15 @@ class CustomOptionForNotification extends Component {
             marginTop: "0.3125em",
           }}
         >
-          {/* <div style={{ margin: "0em 0em", fontWeight: "bold" }}>Tag</div> */}
+          {/* <div style={{ margin: "0em 0em", fontWeight: "bold" }}>{tNow("Label")}</div> */}
           &nbsp; &nbsp;
           <Select
             style={{ width: 200 }}
-            placeholder="Select Tag"
+            placeholder={tNow("Kies een label")}
             onSelect={this.handleChange}
           >
             {data.map((item) => {
-              return <Option value={item.value}>{item.lable} </Option>;
+              return <Option key={item.value} value={item.value}>{item.lable} </Option>;
             })}
             {/* {this.props.signatureInd.admin_ind ? (
               <>

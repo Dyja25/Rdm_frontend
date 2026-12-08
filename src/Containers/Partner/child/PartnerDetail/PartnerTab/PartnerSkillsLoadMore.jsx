@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import { useState } from "react";
 // import { StyledSelect } from "../../../../../../Components/UI/Antd";
 
 function PartnerSkillsLoadMore(props) {
@@ -131,7 +131,7 @@ function PartnerSkillsLoadMore(props) {
         {props.skill&&props.skill.length ? (
           <p
             className="load1"
-            styles={{ cursor: "pointer" }}
+            style={{ cursor: "pointer" }}
             onClick={() =>
               !isViewAll ? setIsViewAll(true) : setIsViewAll(false)
             }

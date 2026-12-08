@@ -12,11 +12,11 @@ class AddressFieldArray extends Component {
     const { arrayHelpers, values, singleAddress } = this.props;
     console.log(singleAddress);
     return (
-      <div style={{marginTop: "1.56em"}}>
+      <div className="rdm-address-block">
         {values &&
           values.address.map((address, index) => (
-            <div>             
-              <div key={index} style={{ display: "flex", width: "100%"}}>
+            <div key={index}>
+              <div className="rdm-address-search-row">
                 <EnvironmentOutlined
                   // type="environment"
                   style={{
@@ -34,58 +34,8 @@ class AddressFieldArray extends Component {
                  
                 />
                 {/* <FormikPlacesAutoComplete /> */}
-                <div 
-                //style={{ marginTop: "0.4375em" }}
-                >
-                  {/* {!singleAddress && (
-                    <Button
-                      type="primary"
-                      htmlType="button"
-                      onClick={() =>
-                        arrayHelpers.push({
-                          addressType: "",
-                          address1: "",
-                          address2: "",
-                          town: "",
-                          street: "",
-                          city: "",
-                          state: "",
-                          postalCode: "",
-                          country: "",
-                          latitude: "",
-                          longitude: "",
-                        })
-                      }
-                    >
-                      +
-                    </Button>
-                  )} */}
-                </div>
-              
-                <div 
-               // style={{ marginTop: "0.4375em" }}
-                >
-                  {/* {!singleAddress && (
-                    <Button
-                      type="primary"
-                      htmlType="button"
-                      onClick={() => arrayHelpers.remove(index)}
-                    >
-                      -
-                    </Button>
-                  )} */}
-                </div>
               </div>
-              {/* {!singleAddress && (
-                <Button
-                  type="primary"
-                  htmlType="button"
-                  onClick={() => arrayHelpers.remove(index)}
-                >
-                  -
-                </Button>
-              )} */}
-              <span>
+              <div className="rdm-address-details">
                 {/* <Field
                                 name={`address[${index}].addressType`}
                                 label='Type'
@@ -102,7 +52,7 @@ class AddressFieldArray extends Component {
                   }}
                 >
                   {/* Address input is only allowed using Location feature */}
-                  <FormattedMessage id="app.addressinputisonlyallowedusingLocationfeature" defaultMessage="Address input is only allowed using Location feature " />
+                  <FormattedMessage id="app.addressinputisonlyallowedusingLocationfeature" defaultMessage="Search for a location or enter the address manually." />
                 </p>
                 <Field
                   name={`address.${index}.houseNo`}
@@ -114,7 +64,6 @@ class AddressFieldArray extends Component {
                   inlineLabel
                 />  
                   <Field
-                   label="House No"
                    label={<FormattedMessage id="app.houseNo" defaultMessage="House No" />}
                   name={`address.${index}.address1`}
                   // placeholder="House No"
@@ -196,7 +145,7 @@ class AddressFieldArray extends Component {
                   </div> */}
 
                 </FlexContainer>
-              </span>
+              </div>
             </div>
           ))}
       </div>

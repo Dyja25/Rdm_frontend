@@ -1,7 +1,7 @@
 import React, { Component, lazy, Suspense } from "react";
 import { StyledTabs } from "../../../../Components/UI/Antd";
-import { TabsWrapper } from "../../../../Components/UI/Layout";
-import { ActionIcon } from "../../../../Components/Utils";
+import DossierTabs from "../../../../Components/UI/Patterns/DossierTabs";
+import "../../../../Components/Utils";
 import { handleEducationModal } from "../../ProfileAction";
 import { handleBankModal } from "../../ProfileAction";
 import { handleTrainingModal } from "../../ProfileAction";
@@ -17,7 +17,7 @@ import AddPersonalModal from "./ProfileBoost/Personal/AddPersonalModal";
 import AddBankModal from "./ProfileBoost/Bank/AddBankModal";
 import AddPersonalDetailsModal from "./ProfileBoost/PersonalDetails/AddPersonalDetailsModal";
 import Signature from "./ProfileBoost/Signature";
-import AddIcon from '@mui/icons-material/Add';
+import AddIcon from '../../../../Components/UI/Patterns/DossierAddAction';
 import EmailTable from "./ProfileBoost/Email/EmailTable";
 import AddEmailModal from "./AddEmailModal";
 import SupportAgentIcon from '@mui/icons-material/SupportAgent';
@@ -28,6 +28,7 @@ import EmailIcon from '@mui/icons-material/Email';
 import{handleEmailProfileModal} from "../../ProfileAction";
 import { Tooltip } from "antd";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../../Language/useT";
 const BankTable = lazy(() => import("./ProfileBoost/Bank/BankTable"));
 const EducationTable = lazy(() =>
   import("./ProfileBoost/Education/EducationTable")
@@ -112,14 +113,14 @@ class ProfileDetailTab extends Component {
     } = this.props;
     return (
       <>
-        <TabsWrapper>
-          <StyledTabs defaultActiveKey="1" onChange={this.handleTabChange}>
+        <div className="rdm-dossier-section">
+          <DossierTabs tabPosition="top" label={tNow("Profielonderdelen")} defaultActiveKey="1" onChange={this.handleTabChange}>
             <TabPane
               tab={
                 <>
                   <span>
-                    <i class="fa fa-graduation-cap"></i>
-                    &nbsp; 
+                    <i className="fa fa-graduation-cap"></i>
+                    &nbsp;
                     {/* Education */}
                     <FormattedMessage
           id="app.education"
@@ -132,7 +133,7 @@ class ProfileDetailTab extends Component {
                         <></>
                       ) : (
                           <>
-                            <Tooltip title="Add">
+                            <Tooltip title={tNow("Toevoegen")}>
   <AddIcon
     fontSize="small"
     onClick={() => handleEducationModal(true)}
@@ -166,14 +167,14 @@ class ProfileDetailTab extends Component {
                   </span>
                   {activeKey === "2" && (
                     <>
-                      <Tooltip title="Add">
+                      <Tooltip title={tNow("Toevoegen")}>
   <AddIcon
     fontSize="small"
     onClick={() => handleTrainingModal(true)}
     sx={{ ml: 1, cursor: "pointer", verticalAlign: "middle" }}
   />
 </Tooltip>
-                      
+
                     </>
                   )}
                 </>
@@ -199,14 +200,14 @@ class ProfileDetailTab extends Component {
                   </span>
                   {activeKey === "3" && (
                     <>
-                    <Tooltip title="Add">
+                    <Tooltip title={tNow("Toevoegen")}>
   <AddIcon
     fontSize="small"
     onClick={() => handleEmploymentModal(true)}
     sx={{ ml: 1, cursor: "pointer", verticalAlign: "middle" }}
   />
 </Tooltip>
-                      
+
                     </>
                   )}
                 </>
@@ -232,8 +233,8 @@ class ProfileDetailTab extends Component {
                   </span>
                   {activeKey === "4" && (
                     <>
-                      
-                       <Tooltip title="Add">
+
+                       <Tooltip title={tNow("Toevoegen")}>
   <AddIcon
     fontSize="small"
     onClick={() => handlePersonalModal(true)}
@@ -257,7 +258,7 @@ class ProfileDetailTab extends Component {
               tab={
                 <>
                   <span>
-                    <i class="fa fa-credit-card"></i>&nbsp; 
+                    <i className="fa fa-credit-card"></i>&nbsp;
                     {/* Bank Details */}
                     <FormattedMessage
           id="app.bankDetails"
@@ -266,8 +267,8 @@ class ProfileDetailTab extends Component {
                   </span>
                   {activeKey === "5" && (
                     <>
-                     
-                      <Tooltip title="Add">
+
+                      <Tooltip title={tNow("Toevoegen")}>
   <AddIcon
     fontSize="small"
     onClick={() => handleBankModal(true)}
@@ -290,7 +291,7 @@ class ProfileDetailTab extends Component {
               tab={
                 <>
                   <span>
-                    <i class="fa fa-id-card"></i>&nbsp;
+                    <i className="fa fa-id-card"></i>&nbsp;
                      {/* Personal Details */}
                       <FormattedMessage
           id="app.personaldetails"
@@ -299,8 +300,8 @@ class ProfileDetailTab extends Component {
                   </span>
                   {activeKey === "6" && (
                     <>
-                      
-                      <Tooltip title="Add">
+
+                      <Tooltip title={tNow("Toevoegen")}>
   <AddIcon
     fontSize="small"
     onClick={() => handlePersonalDetailsModal(true)}
@@ -353,8 +354,8 @@ class ProfileDetailTab extends Component {
                   {activeKey === "8" && (
                     <>
                       <>
-                       
-                         <Tooltip title="Add">
+
+                         <Tooltip title={tNow("Toevoegen")}>
   <AddIcon
     fontSize="small"
     onClick={() =>  this.props.handleEmailProfileModal(true) }
@@ -370,14 +371,14 @@ class ProfileDetailTab extends Component {
             >
               <Suspense fallback={"Loading ..."}>
                 {" "}
-                <EmailTable 
+                <EmailTable
                 employeeId={this.props.userDetails.employeeId}/>
               </Suspense>
             </TabPane>
 
-          </StyledTabs>
-        </TabsWrapper>
-        
+          </DossierTabs>
+        </div>
+
         <AddEmailModal
           addEmailProfileModal={addEmailProfileModal}
           handleEmailProfileModal={handleEmailProfileModal}

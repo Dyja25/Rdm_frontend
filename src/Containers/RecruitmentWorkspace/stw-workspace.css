@@ -1,0 +1,258 @@
+/* SelectionToWork design for the recruitment workspace pages (dashboard,
+   vacancies, talent, workflow board, relations). Loaded after
+   RecruitmentWorkspace.css; only visual rules, no layout logic. */
+
+.rw-shell-embedded .rw-main {
+  max-width: 1240px;
+  padding: 28px 32px 40px;
+  font-family: var(--stw-font);
+  color: var(--stw-text);
+}
+
+/* Paginakop */
+.rw-page-header {
+  align-items: flex-end;
+  margin-bottom: 22px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.rw-page-header h1 {
+  font-family: var(--stw-display);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--stw-text);
+}
+
+.rw-page-header p {
+  color: var(--stw-muted);
+  font-size: 15px;
+}
+
+.rw-eyebrow { display: none; }
+
+.rw-header-actions .ant-btn { height: 44px; }
+
+/* Kerncijfers: dun gekleurde bovenrand per kaart, zoals in het ontwerp */
+.rw-metric-card,
+.rw-workbench-strip div {
+  background: var(--stw-surface) !important;
+  border: 1px solid var(--stw-line) !important;
+  border-top: 4px solid var(--stw-blue) !important;
+  border-radius: var(--stw-radius);
+  box-shadow: none;
+  padding: 18px 20px;
+}
+
+.rw-metrics-grid > :nth-child(4n+2),
+.rw-workbench-strip > :nth-child(4n+2) { border-top-color: var(--stw-green) !important; }
+.rw-metrics-grid > :nth-child(4n+3),
+.rw-workbench-strip > :nth-child(4n+3) { border-top-color: var(--stw-orange) !important; }
+.rw-metrics-grid > :nth-child(4n+4),
+.rw-workbench-strip > :nth-child(4n+4) { border-top-color: #9DB0DD !important; }
+.rw-metric-card.tone-success { border-top-color: var(--stw-green) !important; }
+.rw-metric-card.tone-attention { border-top-color: var(--stw-orange) !important; }
+.rw-metric-card.tone-danger { border-top-color: var(--stw-red) !important; }
+
+.rw-metric-card strong,
+.rw-workbench-strip strong {
+  font-family: var(--stw-display);
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1;
+  margin: 8px 0 4px;
+  color: var(--stw-text);
+}
+
+.rw-metric-card span,
+.rw-workbench-strip span { color: var(--stw-muted); font-size: 14px; font-weight: 500; }
+.rw-metric-card small,
+.rw-workbench-strip small { color: var(--stw-muted); font-size: 13px; }
+
+/* Panelen en kaarten */
+.rw-panel,
+.rw-vacancy-card,
+.rw-setting-card,
+.rw-candidate-card,
+.rw-talent-row-card {
+  background: var(--stw-surface);
+  border: 1px solid var(--stw-line);
+  border-radius: var(--stw-radius);
+  box-shadow: none;
+}
+
+.rw-panel { padding: 22px; }
+
+.rw-panel-header h2,
+.rw-panel h2,
+.rw-panel h3 {
+  font-family: var(--stw-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--stw-text);
+}
+
+.rw-panel-header p { color: var(--stw-muted); }
+
+/* Actiecentrum */
+.rw-action-item {
+  border: 0 !important;
+  border-radius: 12px;
+  background: #F8FAFC;
+}
+
+/* Filterbalk */
+.rw-filter-bar { gap: 12px; margin-bottom: 16px; }
+.rw-filter-bar .ant-input-affix-wrapper,
+.rw-filter-bar .ant-input,
+.rw-filter-bar .ant-select-selector { min-height: 44px; }
+
+/* Tabellen */
+.rw-main .ant-table {
+  border-radius: var(--stw-radius);
+}
+
+.rw-main .ant-table-thead > tr > th {
+  background: #F8FAFC !important;
+  color: var(--stw-muted) !important;
+  font-weight: 500 !important;
+  font-size: 13px;
+}
+
+.rw-main .ant-table-tbody > tr > td {
+  border-bottom-color: var(--stw-line-soft);
+  padding-block: 14px;
+}
+
+.rw-main .ant-table-tbody a { color: var(--stw-text); font-weight: 600; }
+.rw-main .ant-table-tbody a:hover { color: var(--stw-blue-ink); }
+
+/* Statuslabels */
+.rw-main .ant-tag { border: 0; border-radius: 999px; font-weight: 600; padding: 2px 10px; }
+.rw-main .ant-tag-green, .rw-main .ant-tag-success { background: var(--stw-green-soft); color: var(--stw-green-ink); }
+.rw-main .ant-tag-blue, .rw-main .ant-tag-processing { background: var(--stw-blue-soft); color: var(--stw-blue-ink); }
+.rw-main .ant-tag-orange, .rw-main .ant-tag-gold, .rw-main .ant-tag-warning { background: var(--stw-orange-soft); color: var(--stw-orange-ink); }
+.rw-main .ant-tag-red, .rw-main .ant-tag-error, .rw-main .ant-tag-volcano { background: var(--stw-red-soft); color: var(--stw-red-ink); }
+
+/* Workflowboard */
+.rw-kanban-column {
+  background: var(--stw-line-soft) !important;
+  border: 0 !important;
+  border-radius: var(--stw-radius) !important;
+}
+
+.rw-kanban-head,
+.rw-kanban-title {
+  font-family: var(--stw-display);
+  font-weight: 600;
+}
+
+.rw-kanban-head { border-bottom: 3px solid var(--stw-orange); padding-bottom: 6px; }
+.rw-kanban-column:nth-child(5n+1) .rw-kanban-head { border-bottom-color: #9DB0DD; }
+.rw-kanban-column:nth-child(5n+2) .rw-kanban-head { border-bottom-color: var(--stw-blue); }
+.rw-kanban-column:nth-child(5n+4) .rw-kanban-head { border-bottom-color: var(--stw-green); }
+.rw-kanban-column:nth-child(5n+5) .rw-kanban-head { border-bottom-color: var(--stw-green-ink); }
+
+.rw-kanban-card {
+  background: var(--stw-surface) !important;
+  border: 2px solid transparent !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+.rw-kanban-card:hover,
+.rw-kanban-card:focus-within { border-color: var(--stw-navy) !important; }
+
+/* Dossiertabs */
+.rw-main .ant-tabs-tab { font-size: 15px; }
+.rw-main .ant-tabs-ink-bar { background: var(--stw-green); height: 3px !important; }
+
+/* Lege, laad- en fouttoestanden */
+.rw-error-state { background: var(--stw-red-soft); color: #8A2A1A; border-radius: 12px; border: 0; }
+.rw-warning-state { background: var(--stw-orange-soft); color: #6B4210; border-radius: 12px; border: 0; }
+
+@media (max-width: 920px) {
+  .rw-shell-embedded .rw-main { padding: 20px 16px 32px; }
+  .rw-page-header { align-items: flex-start; }
+}
+
+/* Celopbouw in tabellen */
+.stw-cell-stack { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stw-cell-stack small { color: var(--stw-muted); font-size: 13px; }
+.stw-progress-cell { min-width: 150px; }
+.stw-progress-cell .ant-progress { margin: 0; }
+.stw-text-danger { color: var(--stw-red-ink); font-weight: 600; }
+
+/* Zoek- en filterbalk met chips */
+.stw-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
+.stw-toolbar .stw-search { flex: 1 1 360px; border-radius: 10px; }
+.stw-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.stw-chip {
+  min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--stw-input-line);
+  background: var(--stw-surface); color: var(--stw-text); font: inherit; font-size: 14px; cursor: pointer;
+}
+.stw-chip:hover { border-color: var(--stw-navy); }
+.stw-chip.active { background: var(--stw-navy); border-color: var(--stw-navy); color: #fff; }
+.stw-result-count { margin: 0 0 12px; color: var(--stw-muted); font-size: 14px; }
+
+/* Talentkaarten */
+.stw-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.stw-talent-card {
+  display: flex; flex-direction: column; gap: 14px; padding: 18px;
+  background: var(--stw-surface); border: 1px solid var(--stw-line); border-radius: var(--stw-radius);
+  color: var(--stw-text) !important; text-decoration: none;
+}
+.stw-talent-card:hover, .stw-talent-card:focus-visible { border-color: var(--stw-green); }
+.stw-talent-head { display: flex; gap: 12px; align-items: center; }
+.stw-talent-name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.stw-talent-name strong { font-size: 17px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stw-talent-name small { color: var(--stw-muted); font-size: 14px; }
+.stw-avatar {
+  width: 48px; height: 48px; flex: 0 0 48px; border-radius: 24px; display: inline-flex; align-items: center;
+  justify-content: center; font-weight: 600; font-size: 17px;
+}
+.stw-avatar.tone-green { background: var(--stw-green-soft); color: var(--stw-green-ink); }
+.stw-avatar.tone-blue { background: var(--stw-blue-soft); color: var(--stw-blue-ink); }
+.stw-avatar.tone-orange { background: var(--stw-orange-soft); color: var(--stw-orange-ink); }
+.stw-avatar.tone-red { background: var(--stw-red-soft); color: var(--stw-red-ink); }
+.stw-badge { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--stw-line-soft); color: var(--stw-text-2); white-space: nowrap; }
+.stw-badge.green { background: var(--stw-green-soft); color: var(--stw-green-ink); }
+.stw-skill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.stw-skill { font-size: 13px; padding: 4px 10px; border-radius: 6px; background: var(--stw-line-soft); color: var(--stw-text-2); }
+.stw-muted { color: var(--stw-muted); font-size: 13px; }
+.stw-talent-foot { display: flex; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--stw-line-soft); font-size: 13px; color: var(--stw-muted); }
+.stw-talent-foot span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stw-load-more { display: flex; justify-content: center; margin-top: 20px; }
+
+.stw-plain-list { margin: 0; padding-left: 18px; color: var(--stw-text-2); }
+.stw-plain-list li { padding: 4px 0; }
+
+/* Profielkop op detailpagina's */
+.stw-profile { margin-bottom: 18px; padding: 22px 24px; background: var(--stw-surface); border: 1px solid var(--stw-line); border-top: 4px solid var(--stw-blue); border-radius: var(--stw-radius); }
+.stw-profile.tone-green { border-top-color: var(--stw-green); }
+.stw-profile.tone-orange { border-top-color: var(--stw-orange); }
+.stw-profile.tone-red { border-top-color: var(--stw-red); }
+.stw-profile.tone-navy { border-top-color: var(--stw-navy); }
+.stw-profile-main { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.stw-profile-avatar { width: 64px; height: 64px; flex: 0 0 64px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600; background: var(--stw-blue-soft); color: var(--stw-blue-ink); }
+.stw-profile-avatar.round { border-radius: 32px; }
+.tone-green .stw-profile-avatar { background: var(--stw-green-soft); color: var(--stw-green-ink); }
+.tone-orange .stw-profile-avatar { background: var(--stw-orange-soft); color: var(--stw-orange-ink); }
+.tone-navy .stw-profile-avatar { background: var(--stw-line-soft); color: var(--stw-navy); }
+.stw-profile-text { flex: 1 1 260px; min-width: 0; }
+.stw-profile-title { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.stw-profile-title h2 { margin: 0; font-family: var(--stw-display); font-size: 28px; font-weight: 600; color: var(--stw-text); }
+.stw-profile-text p { margin: 4px 0 0; color: var(--stw-text-2); }
+.stw-profile-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.stw-profile-actions .ant-btn { height: 44px; }
+.stw-profile-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px 24px; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--stw-line-soft); }
+.stw-profile-facts dt { font-size: 13px; color: var(--stw-muted); margin-bottom: 2px; }
+.stw-profile-facts dd { margin: 0; font-weight: 500; color: var(--stw-text); overflow-wrap: anywhere; }
+.stw-badge.blue { background: var(--stw-blue-soft); color: var(--stw-blue-ink); }
+.stw-badge.orange { background: var(--stw-orange-soft); color: var(--stw-orange-ink); }
+.stw-badge.red { background: var(--stw-red-soft); color: var(--stw-red-ink); }
+
+/* Kerncijfers buiten de recruitmentmodule (bijv. Taken) */
+.stw-task-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.stw-task-kpis > div span, .stw-task-kpis > div strong, .stw-task-kpis > div small { display: block; }

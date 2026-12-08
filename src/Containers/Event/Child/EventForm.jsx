@@ -6,7 +6,8 @@ import { Button, Switch } from "antd";
 import { Formik, Form, Field, FieldArray } from "formik";
 import * as Yup from "yup";
 import dayjs from "dayjs";
-import { Spacer, StyledLabel } from "../../../Components/UI/Elements";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../Components/UI/Elements/StyledLabel.jsx";
 
 import SearchSelect from "../../../Components/Forms/Formik/SearchSelect";
 import { InputComponent } from "../../../Components/Forms/Formik/InputComponent";
@@ -28,7 +29,9 @@ import { getEmployeelist } from "../../Employees/EmployeeAction";
 import { getEvents } from "../../Settings/Event/EventAction";
 import CandidateClearbit from "../../../Components/Forms/Autocomplete/CandidateClearbit";
 import { setClearbitCandidateData } from "../../Candidate/CandidateAction";
+import { combineEventDateAndTime, activityEditValues } from "../eventDateTime";
 
+import { tNow } from "../../../Language/useT";
 /**
  * yup validation scheme for creating a opportunity
  */
@@ -39,12 +42,14 @@ const EventSchema = Yup.object().shape({
   // endDate: Yup.string()
   //   .nullable()
   //   .required("Input required !"),
-  startTime: Yup.string()
+  startTime: Yup.mixed()
     .nullable()
-    .required("Input required !"),
-  endTime: Yup.string()
+    .required("Input required !")
+    .test("valid-start-time", "Start time is invalid", (value) => dayjs(value).isValid()),
+  endTime: Yup.mixed()
     .nullable()
-    .required("Input required !"),
+    .required("Input required !")
+    .test("valid-end-time", "End time is invalid", (value) => dayjs(value).isValid()),
   startDate: Yup.string()
     .nullable()
     .required("Input required !"),
@@ -73,6 +78,7 @@ const EventSchema = Yup.object().shape({
 class EventForm extends Component {
   constructor(props) {
     super(props);
+    this.initialStartDate = dayjs().startOf("day");
     this.state = {
       reminder: true,
     };
@@ -130,7 +136,7 @@ class EventForm extends Component {
           enableReinitialize
           initialValues={
             isEditing
-              ? prefillEvent
+              ? activityEditValues(prefillEvent)
               : {
                 eventType: "",
                 eventTypeId: "",
@@ -140,14 +146,14 @@ class EventForm extends Component {
                 notificationEmail: false,
                 eventDescription: "",
                 timeZone: timeZone,
-                startDate: startDate || dayjs(),
-                startTime: startDate || null,
+                startDate: startDate || this.initialStartDate,
+                startTime: startTime || startDate || null,
                 endDate: endDate || null,
-                endTime: endDate || null,
+                endTime: endTime || endDate || null,
                 note: "",
                 eventStatus: "",
                 allDayInd: true,
-              
+
                 repeatStartDate: "",
                 completionInd: "Incomplete",
                 repeatEndDate: "",
@@ -173,113 +179,32 @@ class EventForm extends Component {
               }
           }
           validationSchema={EventSchema}
-          onSubmit={(values, { resetForm }) => {
-            console.log(values);
-            let timeZoneFirst = values.timeZone;
-            console.log(timeZone);
-
-            let mytimeZone = timeZoneFirst.substring(4, 10);
-            console.log(mytimeZone);
-            var a = mytimeZone.split(":");
-            console.log(a);
-            var timeZoneminutes = +a[0] * 60 + +a[1];
-            console.log(timeZoneminutes);
-            if (!values.endDate) {
-              values.endDate = values.startDate;
+          onSubmit={(values, { setFieldError, setSubmitting }) => {
+            if (addingEvent || updatingEvent) { setSubmitting(false); return; }
+            const start = combineEventDateAndTime(values.startDate, values.startTime, values.timeZone);
+            const end = combineEventDateAndTime(values.endDate || values.startDate, values.endTime, values.timeZone);
+            if (!start || !end) {
+              setSubmitting(false);
+              setFieldError("startTime", "Kies een geldige datum, tijd en tijdzone.");
+              return;
             }
-            let newStartDate = dayjs(values.startDate).format("YYYY-MM-DD");
-            console.log(newStartDate);
-            //Time calculation
-            let firstStartTime = dayjs(values.startTime).format(
-              "HH:mm:ss.SSS[Z]"
-            ); // getting start time from form input
-            console.log(firstStartTime);
-            let firstStartHours = firstStartTime.substring(0, 5); // getting only hours and minutes
-            console.log(firstStartHours);
-
-            let timeEndPart = firstStartTime.substring(5, 13); // getting seconds and rest
-            console.log(timeEndPart);
-
-            var firstStartTimeSplit = firstStartHours.split(":"); // removing the colon
-            console.log(firstStartTimeSplit);
-            var minutes =
-              +firstStartTimeSplit[0] * 60 + +firstStartTimeSplit[1]; // converting hours into minutes
-            console.log(minutes);
-
-            var firstStartTimeminutes = minutes - timeZoneminutes; // start time + time zone
-            console.log(firstStartTimeminutes);
-
-            let h = Math.floor(firstStartTimeminutes / 60); // converting to hours
-            let m = firstStartTimeminutes % 60;
-            h = h < 10 ? "0" + h : h;
-            m = m < 10 ? "0" + m : m;
-            let finalStartTime = `${h}:${m}`;
-
-            let newStartTime = `${finalStartTime}${timeEndPart}`;
-
-            let newEndDate = dayjs(values.endDate).format("YYYY-MM-DD");
-            let firstEndTime = dayjs(values.endTime).format("HH:mm:ss.SSS[Z]"); // getting start time from form input
-            let firstEndHours = firstEndTime.substring(0, 5); // getting only hours and minutes
-            var firstEndTimeSplit = firstEndHours.split(":"); // removing the colon
-            var endMinutes = +firstEndTimeSplit[0] * 60 + +firstEndTimeSplit[1]; // converting hours into minutes
-            console.log(endMinutes);
-            var firstEndTimeminutes = Math.abs(endMinutes - timeZoneminutes); // start time + time zone
-            console.log(firstEndTimeminutes);
-            let hr = Math.floor(firstEndTimeminutes / 60); // converting to hours
-            let mi = firstEndTimeminutes % 60;
-            hr = hr < 10 ? "0" + hr : hr;
-            mi = mi < 10 ? "0" + mi : mi;
-            let finalEndTime = `${hr}:${mi}`;
-
-            let newEndTime = `${finalEndTime}${timeEndPart}`;
-
-            isEditing
-              ? updateEvent(
-                prefillEvent.eventId,
-                {
-                  ...values,
-                  // association: {
-                  //   ...values.association,
-                  // contactIds:
-                  //   defaultContacts === values.association.contactIds
-                  //     ? null
-                  //     : [values.association.contactIds],
-                  // opportunityIds:
-                  //   defaultOpportunities === values.opportunityIds
-                  //     ? null
-                  //     : [values.opportunityIds],
-                  // accountIds:
-                  //   defaultContacts &&
-                  //   defaultContacts.length &&
-                  //   defaultContacts[0].value ===
-                  //     values.association.accountIds
-                  //     ? []
-                  //     : [values.association.accountIds],
-                  // ownerIds:
-                  //   userId === values.association.ownerIds
-                  //     ? []
-                  //     : [values.association.ownerIds],
-                  // },
-                  startDate: `${newStartDate}T${newStartTime}`,
-                  endDate: `${newEndDate}T${newEndTime}`,
-                  startTime: 0,
-                  endTime: 0,
-                },
-                this.handleCallback
-              )
-              : addEvent(
-                {
-                  ...values,
-                  assignedTo: userId === userId ? userId : "",
-                  startDate: `${newStartDate}T${newStartTime}`,
-                  endDate: `${newEndDate}T${newEndTime}`,
-                  startTime: 0,
-                  endTime: 0,
-                  remindInd: this.state.reminder ? true : false,
-                },
-                this.handleCallback
-              );
-            !isEditing && resetForm();
+            if (!dayjs(end).isAfter(dayjs(start))) {
+              setSubmitting(false);
+              setFieldError("endTime", "De eindtijd moet na de starttijd liggen.");
+              return;
+            }
+            const payload = {
+              ...values,
+              assignedTo: values.assignedTo || userId,
+              startDate: start,
+              endDate: end,
+              startTime: 0,
+              endTime: 0,
+              remindInd: this.state.reminder,
+            };
+            return isEditing
+              ? updateEvent(prefillEvent.eventId, payload, this.handleCallback)
+              : addEvent(payload, this.handleCallback);
           }}
         >
           {({
@@ -291,19 +216,19 @@ class EventForm extends Component {
             values,
             ...rest
           }) => (
-            <Form className="form-background">
-              <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <div
-                  style={{
-                    height: "100%",
-                    width: "45%",
-                  }}
-                >
-                  <Spacer style={{ marginTop: "1.25em" }} />
-                  <Field
-                    isRequired
-                    name="eventTypeId"
-                    //label="Type"
+            <Form className="rdm-event-form">
+              <div className="rdm-event-form-grid">
+                <section className="rdm-event-form-section">
+                  <div className="rdm-event-section-heading">
+
+                    <div><h3>{tNow("Afspraakgegevens")}</h3><p>{tNow("Onderwerp, planning en tijdzone.")}</p></div>
+                  </div>
+                  <div className="rdm-event-fields">
+                  <div className="rdm-event-select-field">
+                    <Field
+                      isRequired
+                      name="eventTypeId"
+                    //label={tNow("Type")}
                     label={
                       <FormattedMessage
                         id="app.type"
@@ -316,14 +241,14 @@ class EventForm extends Component {
                     value={values.eventTypeId}
                     isColumn
                     // options={["Meeting", "Conference", "Webinar", "Workshop"]}
-                    inlineLabel
+                      inlineLabel
+                    />
+                  </div>
 
-                  />
-                  <Spacer style={{ marginTop: "1.25em" }} />
                   <Field
                     isRequired
                     name="eventSubject"
-                    //label="Topic"
+                    //label={tNow("Onderwerp")}
                     label={
                       <FormattedMessage
                         id="app.subject"
@@ -337,12 +262,12 @@ class EventForm extends Component {
                   />
                   <Spacer style={{ marginTop: "1.25em" }} />
                   <div>
-                    <FlexContainer justifyContent="space-between">
-                      <div style={{ width: "47%" }}>
+                    <div className="rdm-event-inline-fields">
+                      <div>
                         <Field
                           isRequired
                           name="startDate"
-                          //label="Start "
+                          //label={tNow("Start")}
                           label={
                             <FormattedMessage
                               id="app.startdate"
@@ -358,11 +283,11 @@ class EventForm extends Component {
                           }}
                         />
                       </div>
-                      <div style={{ width: "47%" }}>
+                      <div>
                         <Field
                           isRequired
                           name="startTime"
-                          // label="Start Time"
+                          // label={tNow("Starttijd")}
                           label={
                             <FormattedMessage
                               id="app.starttime"
@@ -371,23 +296,22 @@ class EventForm extends Component {
                           }
                           isColumn
                           component={TimePicker}
-                          use12Hours
-                          value={values.startTime}
+                            value={values.startTime}
                           inlineLabel
                           style={{
                             width: "100%",
                           }}
                         />
                       </div>
-                    </FlexContainer>
+                    </div>
                   </div>
-                  <Spacer />
-                  <FlexContainer justifyContent="space-between">
-                    <div style={{ width: "47%" }}>
+
+                  <div className="rdm-event-inline-fields">
+                    <div>
                       <Field
                         isRequired
                         name="endDate"
-                        // label="End "
+                        // label={tNow("Einde")}
                         label={
                           <FormattedMessage
                             id="app.enddate"
@@ -417,11 +341,11 @@ class EventForm extends Component {
                         }}
                       />
                     </div>
-                    <div style={{ width: "47%" }}>
+                    <div>
                       <Field
                         isRequired
                         name="endTime"
-                        //label="End Time"
+                        //label={tNow("Eindtijd")}
                         label={
                           <FormattedMessage
                             id="app.endtime"
@@ -430,7 +354,6 @@ class EventForm extends Component {
                         }
                         isColumn
                         component={TimePicker}
-                        use12Hours
                         value={values.endTime}
                         inlineLabel
                         style={{
@@ -438,16 +361,17 @@ class EventForm extends Component {
                         }}
                       />
                     </div>
-                  </FlexContainer>
+                  </div>
 
                   {/* <Spacer style={{ marginBottom: "0.9375em" }} /> */}
-                  <Spacer />
-                  <Field
-                    isRequired
-                    defaultValue={{ label: timeZone, value: userId }}
+
+                  <div className="rdm-event-select-field">
+                    <Field
+                      isRequired
+                      defaultValue={{ label: timeZone, value: userId }}
                     isColumnWithoutNoCreate
                     name="timeZone"
-                    //label="TimeZone "
+                    //label={tNow("Tijdzone")}
                     label={
                       <FormattedMessage
                         id="app.timezone"
@@ -458,12 +382,13 @@ class EventForm extends Component {
                     isColumn
                     value={values.timeZone}
                     component={SearchSelect}
-                    inlineLabel
-                  />
-                  <Spacer style={{ marginTop: "1.25em" }} />
+                      inlineLabel
+                    />
+                  </div>
+
                   <Field
                     name="eventDescription"
-                    //label="Notes"
+                    //label={tNow("Notities")}
                     label={
                       <FormattedMessage
                         id="app.notes"
@@ -475,11 +400,11 @@ class EventForm extends Component {
                     component={TextareaComponent}
                     inlineLabel
                   />
-                  <Spacer style={{ marginTop: "1.25em" }} />
+
                   {startDate ? (
                     <span>
                       {dayjs(startDate).isBefore(dayjs()) && (
-                        <span>
+                        <span className="rdm-event-warning">
                           <b>
                             <FormattedMessage
                         id="app.thiseventoccursinthepast!"
@@ -491,7 +416,7 @@ class EventForm extends Component {
                   ) : (
                     <span>
                       {dayjs(values.startDate).isBefore(dayjs()) && (
-                        <span >
+                        <span className="rdm-event-warning">
                           <b>
                             {/* This Event occurs in the past ! */}
                             <FormattedMessage
@@ -503,21 +428,22 @@ class EventForm extends Component {
                       )}
                     </span>
                   )}
-                </div>
-                <div
-                  style={{
-                    height: "100%",
-                    width: "45%",
-                  }}
-                >
-                  <Spacer />
+                  </div>
+                </section>
+                <section className="rdm-event-form-section">
+                  <div className="rdm-event-section-heading">
+
+                    <div><h3>{tNow("Deelnemers & locatie")}</h3><p>{tNow("Wijs de afspraak toe en voeg een adres toe.")}</p></div>
+                  </div>
+                  <div className="rdm-event-fields">
+                  <div className="rdm-event-select-field">
                   {this.props.partnerLogin === "Yes" &&
                     this.props.department === "Partner" ? (
                     <Field
                       type="text"
                       name="assignedTo"
                       isColumnWithoutNoCreate
-                      // label="Assigned to"
+                      // label={tNow("Toegewezen aan")}
 
                       label={
                         <FormattedMessage
@@ -538,7 +464,7 @@ class EventForm extends Component {
                       isColumnWithoutNoCreate
 
                       selectType="employee"
-                      // label="Assigned to"
+                      // label={tNow("Toegewezen aan")}
                       label={
                         <FormattedMessage
                           id="app.assignedto"
@@ -557,21 +483,24 @@ class EventForm extends Component {
 
                     />
                   )}
-                  <Spacer />
-                  <Field
-                    disabled={true}
-                 
+                  </div>
+
+                  <div className="rdm-event-select-field">
+                    <Field
+                      disabled={true}
+
                     name="candidateId"
                         selectType="candidateList"
                    // type="text"
-                    label="Talent"
-                    placeholder="Start typing to search..."
+                    label={tNow("Talent")}
+                    placeholder={tNow("Begin met typen om te zoeken…")}
                     isColumnWithoutNoCreate
                     setClearbitCandidateData={this.props.setClearbitCandidateData}
                     component={CandidateClearbit}
-                    inlineLabel
-                  />
-                  <Spacer style={{ marginTop: "1.25em" }} />
+                      inlineLabel
+                    />
+                  </div>
+
                   <FieldArray
                     name="address"
                     render={(arrayHelpers) => (
@@ -582,9 +511,9 @@ class EventForm extends Component {
                       />
                     )}
                   />
-                  <Spacer style={{ marginTop: "1.25em" }} />
-                  <FlexContainer justifyContent="space-between">
-                    <div style={{ width: "47%", fontWeight: "bold" }}>
+
+                  <div className="rdm-event-reminder-panel">
+                    <div className="rdm-event-reminder-toggle">
                       <FlexContainer justifyContent="space-between">
                         <div>
                           <StyledLabel >
@@ -613,13 +542,13 @@ class EventForm extends Component {
                         </div>
                       </FlexContainer>
                     </div>
-                    <div style={{ width: "30%", fontWeight: "bold" }}>
+                    <div className="rdm-event-reminder-select">
                       {this.state.reminder ? (
                         <div>
                           <Field
                             // isRequired
                             name="remindTime"
-                            // label="Reminder"
+                            // label={tNow("Herinnering")}
                             label={
                               <FormattedMessage
                           id="app.reminder"
@@ -645,15 +574,15 @@ class EventForm extends Component {
 
                       ) : null}
                     </div>
-                  </FlexContainer>
-                </div>
+                  </div>
+                  </div>
+                </section>
               </div>
-              <Spacer style={{ marginTop: "1.25em" }} />
-              <FlexContainer justifyContent="flex-end">
+              <div className="rdm-event-form-footer">
                 {isEditing && (
                   <>
                     <StyledPopconfirm
-                      title="Do you want to delete?"
+                      title={tNow("Wil je dit verwijderen?")}
                       onConfirm={() => deleteEvent(prefillEvent.eventId)}
                     >
                       <Button
@@ -671,11 +600,13 @@ class EventForm extends Component {
                     </StyledPopconfirm>
                   </>
                 )}
-                &nbsp;
+                <Button htmlType="button" onClick={() => this.props.handleEventModal(false)}>
+                  Annuleren
+                </Button>
                 <Button
                   type="primary"
                   htmlType="submit"
-                  Loading={isEditing ? updatingEvent : addingEvent}
+                  loading={isSubmitting || (isEditing ? updatingEvent : addingEvent)}
                 >
                   {isEditing ? "Update" :
                     // "Create"
@@ -685,7 +616,7 @@ class EventForm extends Component {
                     />
                   }
                 </Button>
-              </FlexContainer>
+              </div>
             </Form>
           )}
         </Formik>

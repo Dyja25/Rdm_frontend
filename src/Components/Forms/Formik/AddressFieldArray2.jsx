@@ -15,7 +15,7 @@ class AddressFieldArray2 extends Component {
       <div style={{marginTop: "1.56em"}}>
         {values &&
           values.billingAddress.map((billingAddress, index) => (
-            <div>             
+            <div key={billingAddress.addressId || index}>             
               <div key={index} style={{ display: "flex", width: "100%"}}>
                 <EnvironmentOutlined
                   // type="environment"
@@ -102,7 +102,7 @@ class AddressFieldArray2 extends Component {
                   }}
                 >
                   {/* Address input is only allowed using Location feature */}
-                  <FormattedMessage id="app.addressinputisonlyallowedusingLocationfeature" defaultMessage="Address input is only allowed using Location feature " />
+                  <FormattedMessage id="app.addressinputisonlyallowedusingLocationfeature" defaultMessage="Search for a location or enter the address manually." />
                 </p>
                 <Field
                   name={`billingAddress.${index}.houseNo`}
@@ -114,7 +114,6 @@ class AddressFieldArray2 extends Component {
                   inlineLabel
                 />  
                   <Field
-                   label="House No"
                    label={<FormattedMessage id="app.houseNo" defaultMessage="House No" />}
                   name={`billingAddress.${index}.address1`}
                   // placeholder="House No"

@@ -1,12 +1,12 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Switch, Checkbox, Button, Popconfirm, message } from "antd";
+import { Checkbox, Button, Popconfirm, message } from "antd";
 import { Formik, Form, Field } from "formik";
 import { SelectComponent } from "../../../../../Components/Forms/Formik/SelectComponent";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
-import { StyledLabel } from "../../../../../Components/UI/Elements";
-import { Spacer } from "../../../../../Components/UI/Elements";
+import StyledLabel from "../../../../../Components/UI/Elements/StyledLabel.jsx";
+import Spacer from "../../../../../Components/UI/Elements/Spacer.jsx";
 import CheckboxGroup from "antd/lib/checkbox/Group";
 import * as Yup from "yup";
 import {
@@ -18,6 +18,7 @@ import { SwitchComponent } from "../../../../../Components/Forms/Formik/SwitchCo
 import { Link } from "react-router-dom";
 import { InputComponent } from "../../../../../Components/Forms/Formik/InputComponent";
 
+import { tNow } from "../../../../../Language/useT";
 const RecruitSchema = Yup.object().shape({
   template: Yup.string().required("Select Template"),
   SponsorNoOfTimes: Yup.number()
@@ -203,7 +204,7 @@ function RecruitCommunicationForm(props) {
                         fontStyle: "italic",
                       }}
                     >
-                      Candidate
+                      {tNow("Talent")}
                     </StyledLabel>
                   </div>
                   <Spacer />
@@ -220,7 +221,7 @@ function RecruitCommunicationForm(props) {
                           marginTop: "0.625em",
                         }}
                       >
-                        Update at each stage?
+                        {tNow("Bij elke fase bijwerken?")}
                       </StyledLabel>
                     </div>
 
@@ -250,7 +251,7 @@ function RecruitCommunicationForm(props) {
                           marginTop: "0.625em",
                         }}
                       >
-                        Email Offer?
+                        {tNow("Aanbod mailen?")}
                       </StyledLabel>
                     </div>
                     <div style={{ marginTop: "0.625em" }}>
@@ -267,14 +268,14 @@ function RecruitCommunicationForm(props) {
                   <Spacer />
                   {values.candidateToggleInd && (
                     <>
-                      <StyledLabel>To </StyledLabel>
+                      <StyledLabel>{tNow("Naar")} </StyledLabel>
                       <div style={{ borderBottom: "0.0625em solid #E9E9E9" }}>
                         <Checkbox
                           indeterminate={indeterminateForInternal}
                           onChange={onCheckAllChangeForInternal}
                           checked={checkAllForInternal}
                         >
-                          Check all
+                          {tNow("Alles aanvinken")}
                         </Checkbox>
                       </div>
                       <CheckboxGroup
@@ -290,7 +291,7 @@ function RecruitCommunicationForm(props) {
                         <span style={{ width: "100%" }}>
                           <Field
                             isRequired
-                            label="Template"
+                            label={tNow("Template")}
                             star
                             name="template"
                             type="text"
@@ -314,7 +315,7 @@ function RecruitCommunicationForm(props) {
                       {!props.template.length && (
                         <Link to={`/template/${0}`}>
                           <p style={{ marginTop: "0.3125em" }}>
-                            Click here to create Template
+                            {tNow("Klik hier om een template te maken")}
                           </p>
                         </Link>
                       )}
@@ -332,7 +333,7 @@ function RecruitCommunicationForm(props) {
                               marginTop: "0.625em",
                             }}
                           >
-                            Include offer acceptance link?
+                            {tNow("Link voor acceptatie aanbod toevoegen?")}
                           </StyledLabel>
                         </div>
                         <div style={{ marginTop: "0.625em" }}>
@@ -360,7 +361,7 @@ function RecruitCommunicationForm(props) {
                               marginTop: "0.625em",
                             }}
                           >
-                            Also include PDF attachment
+                            {tNow("Ook pdf-bijlage toevoegen")}
                           </StyledLabel>
                         </div>
                         <div style={{ marginTop: "0.625em" }}>
@@ -380,7 +381,7 @@ function RecruitCommunicationForm(props) {
                         onChange={handleReminderCandidate}
                         checked={reminderCandidate}
                       >
-                        Send auto reminder
+                        {tNow("Automatische herinnering sturen")}
                       </Checkbox>
 
                       <Spacer />
@@ -390,7 +391,7 @@ function RecruitCommunicationForm(props) {
                             <div style={{ width: "47%" }}>
                               <Field
                                 isRequired
-                                label="How many? (max-4)"
+                                label={tNow("Hoeveel? (max. 4)")}
                                 name="candidateNoOfTimes"
                                 component={InputComponent}
                                 style={{
@@ -403,7 +404,7 @@ function RecruitCommunicationForm(props) {
                             <div style={{ width: "45%" }}>
                               <Field
                                 isRequired
-                                label="Frequency"
+                                label={tNow("Frequentie")}
                                 name="candidateFrequency"
                                 type="text"
                                 placeholder={"Select"}
@@ -442,7 +443,7 @@ function RecruitCommunicationForm(props) {
                         fontStyle: "italic",
                       }}
                     >
-                      Sponsor
+                      {tNow("Sponsor")}
                     </StyledLabel>
                   </div>
                   <Spacer />
@@ -460,7 +461,7 @@ function RecruitCommunicationForm(props) {
                           marginTop: "0.625em",
                         }}
                       >
-                        Email for approval on candidate's acceptance?
+                        {tNow("Mail ter goedkeuring bij acceptatie door talent?")}
                       </StyledLabel>
                     </div>
                     <div style={{ width: "20%", marginTop: "0.625em" }}>
@@ -477,9 +478,9 @@ function RecruitCommunicationForm(props) {
                   <Spacer />
                   {values.sponsorToggleInd && (
                     <>
-                      <StyledLabel>Send</StyledLabel>
+                      <StyledLabel>{tNow("Versturen")}</StyledLabel>
 
-                      <StyledLabel>to </StyledLabel>
+                      <StyledLabel>{tNow("aan")} </StyledLabel>
                       <Spacer />
                       <div style={{ borderBottom: "0.0625em solid #E9E9E9" }}>
                         <Checkbox
@@ -487,7 +488,7 @@ function RecruitCommunicationForm(props) {
                           onChange={onCheckAllChangeForInternal1}
                           checked={checkAllForInternal1}
                         >
-                          Check all
+                          {tNow("Alles aanvinken")}
                         </Checkbox>
                       </div>
                       <CheckboxGroup
@@ -503,7 +504,7 @@ function RecruitCommunicationForm(props) {
                         <span style={{ width: "100%" }}>
                           <Field
                             isRequired
-                            label="Template"
+                            label={tNow("Template")}
                             star
                             name="sponserTempId"
                             type="text"
@@ -527,7 +528,7 @@ function RecruitCommunicationForm(props) {
                       {!props.template.length && (
                         <Link to={`/template/${0}`}>
                           <p style={{ marginTop: "0.3125em" }}>
-                            Click here to create Template
+                            {tNow("Klik hier om een template te maken")}
                           </p>
                         </Link>
                       )}
@@ -547,7 +548,7 @@ function RecruitCommunicationForm(props) {
                               marginTop: "0.625em",
                             }}
                           >
-                            Include approval link?
+                            {tNow("Goedkeuringslink toevoegen?")}
                           </StyledLabel>
                         </div>
                         <div style={{ width: "20%", marginTop: "0.625em" }}>
@@ -575,7 +576,7 @@ function RecruitCommunicationForm(props) {
                               marginTop: "0.625em",
                             }}
                           >
-                            Also include PDF attachment
+                            {tNow("Ook pdf-bijlage toevoegen")}
                           </StyledLabel>
                         </div>
                         <div style={{ width: "40%", marginTop: "0.625em" }}>
@@ -596,7 +597,7 @@ function RecruitCommunicationForm(props) {
                         onChange={handleReminderSponsor}
                         checked={reminderSponsor}
                       >
-                        Send auto reminder
+                        {tNow("Automatische herinnering sturen")}
                       </Checkbox>
 
                       <Spacer />
@@ -606,7 +607,7 @@ function RecruitCommunicationForm(props) {
                             <div style={{ width: "47%" }}>
                               <Field
                                 isRequired
-                                label="How many? (max-4)"
+                                label={tNow("Hoeveel? (max. 4)")}
                                 name="SponsorNoOfTimes"
                                 component={InputComponent}
                                 style={{
@@ -619,7 +620,7 @@ function RecruitCommunicationForm(props) {
                             <div style={{ width: "45%" }}>
                               <Field
                                 isRequired
-                                label="Frequency"
+                                label={tNow("Frequentie")}
                                 name="sponsorFrequency"
                                 type="text"
                                 placeholder={"Select"}
@@ -648,10 +649,10 @@ function RecruitCommunicationForm(props) {
               style={{ marginRight: "0.625em" }}
             >
               <Popconfirm
-                title="Do you wish to proceed?"
+                title={tNow("Wil je doorgaan?")}
                 onConfirm={() =>
                   values.template === undefined && values.candidateToggleInd
-                    ? message.info("Select Template")
+                    ? message.info(tNow("Kies een template"))
                     : values.SponsorNoOfTimes > "4"
                       ? alert("How many?max to 4")
                       : values.candidateNoOfTimes > "4"
@@ -668,8 +669,8 @@ function RecruitCommunicationForm(props) {
                         )
                 }
                 onCancel={props.getRecruitProForEmail}
-                okText="Ok"
-                cancelText="Cancel"
+                okText={tNow("OK")}
+                cancelText={tNow("Annuleren")}
               >
                 <Button
                   type="primary"
@@ -681,7 +682,7 @@ function RecruitCommunicationForm(props) {
                     marginBottom: "0.3125em",
                   }}
                 >
-                  Update
+                  {tNow("Bijwerken")}
                 </Button>
               </Popconfirm>
             </FlexContainer>

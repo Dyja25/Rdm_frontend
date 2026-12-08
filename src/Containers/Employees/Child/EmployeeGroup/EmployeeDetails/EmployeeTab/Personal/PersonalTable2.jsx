@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
@@ -8,7 +8,7 @@ import {
   StyledModal,
   StyledPopconfirm,
 } from "../../../../../../../Components/UI/Antd";
-import { BundleLoader } from "../../../../../../../Components/Placeholder";
+import "../../../../../../../Components/Placeholder";
 import { Button } from "antd";
 import {
   handleUpdatePersonalModal,
@@ -24,7 +24,7 @@ import {
 // import EditEmailForm from "../../../../../Settings/Email/Child/EditEmailForm"
 import { ActionIcon } from "../../../../../../../Components/Utils";
 import { Field, Form, Formik } from "formik";
-import MapPopupMarker from "../../../../../../Profile/Child/ProfileCards/MapPopupMarker";
+import "../../../../../../Profile/Child/ProfileCards/MapPopupMarker";
 import { AddressComponent } from "../../../../../../../Components/Common";
 import { FlexContainer } from "../../../../../../../Components/UI/Layout";
 import FormikPlacesAutoComplete from "../../../../../../../Components/Forms/Formik/FormikPlacesAutoComplete";
@@ -33,6 +33,7 @@ import { deleteEmergencyTable } from "../../../../../../Profile/ProfileAction";
 import APIFailed from "../../../../../../../Helpers/ErrorBoundary/APIFailed";
 import BorderColorIcon from '@mui/icons-material/BorderColor';
 import DeleteIcon from '@mui/icons-material/Delete';
+import { tNow } from "../../../../../../../Language/useT";
 class PersonalTable2 extends Component {
   constructor(props) {
     super(props);
@@ -97,14 +98,14 @@ class PersonalTable2 extends Component {
       });
     const columns = [
       {
-        //title: "Name",
+        //title: tNow("Naam"),
         title: <FormattedMessage
           id="app.name"
           defaultMessage="Name"
         />,
         render: (name, item, i) => {
           return (
-            <span>{` ${item.contactSalutation} 
+            <span>{` ${item.contactSalutation}
                 ${item.contactFirstName}
                 ${item.contactMiddleName}
                 ${item.contactLastName}`}</span>
@@ -113,7 +114,7 @@ class PersonalTable2 extends Component {
       },
 
       {
-        //title: "Mobile No",
+        //title: tNow("Mobiel"),
         title: <FormattedMessage
           id="app.mobilenumber"
           defaultMessage="Mobile No"
@@ -121,7 +122,7 @@ class PersonalTable2 extends Component {
         dataIndex: "mobileNo",
       },
       {
-        //title: "Phone No",
+        //title: tNow("Telefoon"),
         title: <FormattedMessage
           id="app.phoneNumber"
           defaultMessage="Phone No"
@@ -130,7 +131,7 @@ class PersonalTable2 extends Component {
       },
 
       // {
-      //   title: "Address",
+      //   title: tNow("Adres"),
       //   dataIndex: "contactAddress",
       //   width: "35%",
       //   render: (name, item, i) => {
@@ -188,7 +189,7 @@ class PersonalTable2 extends Component {
         render: (name, item, i) => {
           return (
             <StyledPopconfirm
-              title="Do you want to delete?"
+              title={tNow("Wil je dit verwijderen?")}
               onConfirm={() => deleteEmergencyTable(item.id)}
             >
               <DeleteIcon  style={{ cursor: "pointer", color: "red" }} />
@@ -222,7 +223,7 @@ class PersonalTable2 extends Component {
           handleUpdatePersonalModal={handleUpdatePersonalModal}
         />
         <StyledModal
-          title={`${contactFirstName || ""} 
+          title={`${contactFirstName || ""}
              ${contactLastName || ""}`}
           width="65%"
           visible={this.state.mapModalVisible}
@@ -263,7 +264,7 @@ class PersonalTable2 extends Component {
                       ))}
                   </div>
                 </div>
-                <div class="vl"></div>
+                <div className="vl"></div>
                 {/* <div style={{ alignSelf: "flex-end" }}>
                   {markers && (
                     <Leaflet
@@ -361,7 +362,7 @@ class AddressField extends Component {
               <Form className="form-background">
                 <Field
                   name={`address`}
-                  //label="Work place"
+                  //label={tNow("Werkplek")}
                   label={<FormattedMessage
                     id="app.workplace"
                     defaultMessage="Work place"
@@ -370,7 +371,7 @@ class AddressField extends Component {
                   options={{}}
                 />
                 <Field
-                  //label="Address1"
+                  //label={tNow("Adresregel 1")}
                   label={<FormattedMessage
                     id="app.Address1"
                     defaultMessage="address.address1"
@@ -380,7 +381,7 @@ class AddressField extends Component {
                 // defaultValue='low'
                 />
                 <Field
-                  //label="address2"
+                  //label={tNow("Adresregel 2")}
                   label={<FormattedMessage
                     id="app.Address2"
                     defaultMessage="address.address2"
@@ -390,7 +391,7 @@ class AddressField extends Component {
                 // defaultValue='low'
                 />
                 <Field
-                  //label="street"
+                  //label={tNow("Straat")}
                   label={<FormattedMessage
                     id="app.address.street"
                     defaultMessage="street"
@@ -400,7 +401,7 @@ class AddressField extends Component {
                 // defaultValue='low'
                 />
                 <Field
-                  //label="town"
+                  //label={tNow("Gemeente")}
                   label={<FormattedMessage
                     id="app.address.town"
                     defaultMessage="town"
@@ -410,7 +411,7 @@ class AddressField extends Component {
                 // defaultValue='low'
                 />
                 <Field
-                  //  label="city"
+                  //  label={tNow("Plaats")}
                   label={<FormattedMessage
                     id="app.address.city"
                     defaultMessage="city"
@@ -420,7 +421,7 @@ class AddressField extends Component {
                 // defaultValue='low'
                 />
                 <Field
-                  //label="state"
+                  //label={tNow("Provincie")}
                   label={<FormattedMessage
                     id="app.address.state"
                     defaultMessage="state"
@@ -430,7 +431,7 @@ class AddressField extends Component {
                 // defaultValue='low'
                 />
                 <Field
-                  //label="country"
+                  //label={tNow("Land")}
                   label={<FormattedMessage
                     id="app.address.country"
                     defaultMessage="country"
@@ -440,7 +441,7 @@ class AddressField extends Component {
                 // defaultValue='low'
                 />
                 <Field
-                  //label="postalCode"
+                  //label={tNow("Postcode")}
                   label={<FormattedMessage
                     id="app.address.postalCode"
                     defaultMessage="postalCode"

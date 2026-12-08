@@ -2,45 +2,29 @@ import Drawer from "antd/lib/drawer";
 import styled from "styled-components";
 
 const StyledDrawer = styled(Drawer)`
-    .ant-drawer-content-wrapper {
-        background-color: ${props =>
-        props.theme.applicationBackground} !important;
-        color: ${props => props.theme.color};
-        margin-top:6rem;
-    }
-    .ant-drawer-content {
-        background-color: ${props =>
-        props.theme.applicationBackground} !important;
-        color: ${props => props.theme.color};
-    }
-    
-    .ant-drawer-body {
-       background-color: #FDFDFD; 
-       color:#444444;
-        padding: 0.5rem;
-        border: none !important;
-    }
-    .ant-drawer-header {
-        background-image: linear-gradient(#478498,#478498,#478498);
-        maskStyle={{ backgroundColor: "rgba(1, 30, 71,0.7)" }}
-        box-shadow: 0 0.75em 0.375em -0.375em rgb(46,44,44);
-        border-bottom:0.0625em solid  #aaa;      
-    }
-    .ant-drawer-title {
-        color: white;
-        font-family:poppins;       
-    }
-    .anticon {
-    color: darkgrey;
-   font-type:bold;
-    }
-    .ant-drawer-header-title {
-        display: flex;
-        flex: 1 1;
-        min-width: 0;
-        min-height: 0;
-        flex-direction: row-reverse;
-        height: 8px;
-    }
+  font-family: ${({ theme }) => theme.tokens?.typography?.family || "Barlow, sans-serif"};
+  .ant-drawer-content-wrapper { max-width: 100vw; }
+  .ant-drawer-content, .ant-drawer-body {
+    background: ${({ theme }) => theme.backgroundColor || "#fff"};
+    color: ${({ theme }) => theme.color || "#0f172a"};
+  }
+  .ant-drawer-header {
+    padding: 20px 24px;
+    background: ${({ theme }) => theme.backgroundColor || "#fff"};
+    border-bottom: 1px solid ${({ theme }) => theme.borderColor || "#e5e7eb"};
+    box-shadow: none;
+  }
+  .ant-drawer-title {
+    color: ${({ theme }) => theme.titleColor || "#0f172a"};
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .ant-drawer-close { color: ${({ theme }) => theme.subTitleColor || "#64748b"}; }
+  .ant-drawer-body { padding: 24px; font-size: 14px; line-height: 1.6; }
+  .ant-drawer-header-title { min-width: 0; min-height: 32px; }
+  @media (max-width: 680px) {
+    .ant-drawer-header, .ant-drawer-body { padding: 16px; }
+  }
 `;
 export default StyledDrawer;

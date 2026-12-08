@@ -1,17 +1,17 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
 import { Button } from "antd";
 import { updateEmployeeById } from "../../../../EmployeeAction";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
-import { Spacer } from "../../../../../../Components/UI/Elements";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
 import EditableInput from "../../../../../../Components/Forms/Edit/EditableInput";
 // import EditSearchSelect from "../../../../Components/Forms/Edit/EditSearchSelect";
-import SearchSelect from "../../../../../../Components/Forms/Formik/SearchSelect";
+import "../../../../../../Components/Forms/Formik/SearchSelect";
 import EditableSelect from "../../../../../../Components/Forms/Edit/EditableSelect";
 import { getAllUsersByOrganizationId } from "../../../../../Call/CallAction";
-import { callReducer } from "../../../../../Call/CallReducer";
+import "../../../../../Call/CallReducer";
 class EmployeeAboutEdit extends Component {
   constructor(props) {
     super(props);

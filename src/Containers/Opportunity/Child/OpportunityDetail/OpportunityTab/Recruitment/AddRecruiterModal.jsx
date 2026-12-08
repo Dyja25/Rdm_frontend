@@ -1,4 +1,4 @@
-import React, { lazy, Suspense,useState } from "react";
+import { Suspense, useState } from "react";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";

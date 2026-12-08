@@ -81,8 +81,8 @@ function decodeKey(raw, fmtHint) {
     /* ignore and auto-detect below */
   }
   // auto detect
-  try { return b64ToU8(raw); } catch {}
-  try { return hexToU8(raw); } catch {}
+  try { return b64ToU8(raw); } catch { /* Try hexadecimal if this is not base64. */ }
+  try { return hexToU8(raw); } catch { /* Fall back to the literal UTF-8 value. */ }
   return utf8ToU8(raw);
 }
 
@@ -90,8 +90,8 @@ function decodeKey(raw, fmtHint) {
 function decodeIv(raw) {
   if (!raw) return null;
   // try base64 then hex then utf8
-  try { return b64ToU8(raw); } catch {}
-  try { return hexToU8(raw); } catch {}
+  try { return b64ToU8(raw); } catch { /* Try hexadecimal if this is not base64. */ }
+  try { return hexToU8(raw); } catch { /* Fall back to the literal UTF-8 value. */ }
   return utf8ToU8(raw);
 }
 

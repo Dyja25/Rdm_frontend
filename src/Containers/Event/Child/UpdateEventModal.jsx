@@ -1,14 +1,15 @@
-import React, { lazy, Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { FormattedMessage } from "react-intl";
 import { StyledModal } from "../../../Components/UI/Antd";
 import { BundleLoader } from "../../../Components/Placeholder";
+import { tNow } from "../../../Language/useT";
 const UpdateEventForm = lazy(() => import("./UpdateEventForm.jsx"));
 const UpdateEventModal = (props) => {
   const { updateEventModal, handleUpdateEventModal, ...formProps } = props;
   return (
     <>
       <StyledModal
-        // title="Schedule Event"
+        // title={tNow("Afspraak plannen")}
         title={<FormattedMessage
           id="app.updateEvent"
           defaultMessage="Update Event"

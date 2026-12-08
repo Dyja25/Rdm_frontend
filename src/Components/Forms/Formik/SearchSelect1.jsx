@@ -1,10 +1,10 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import {
   getFunctions,
 } from "../../../Containers/Settings/Function/FunctionAction";
-import {  StyledCreatable1 } from "../../UI/Elements";
+import StyledCreatable1 from "../../UI/Elements/StyledCreatable1.jsx";
 import { FlexContainer } from "../../UI/Layout";
 import { get, uniqBy } from "lodash";
 import {
@@ -26,9 +26,9 @@ import {
   getDesignations,
 } from "../../../Containers/Settings/Designation/DesignationAction";
 import { getAllOpportunityData } from "../../../Containers/Opportunity/OpportunityAction";
-import { getTasks } from "../../../Containers/Settings/Task/TaskAction";
+import { addTasks, getTasks } from "../../../Containers/Settings/Task/TaskAction";
 import { getExpenses } from "../../../Containers/Settings/Expense/ExpenseAction";
-import { getEvents } from "../../../Containers/Settings/Event/EventAction";
+import { addEvents, getEvents } from "../../../Containers/Settings/Event/EventAction";
 import { getDepartments } from "../../../Containers/Settings/Department/DepartmentAction";
 import { getEducations } from "../../../Containers/Settings/Educations/EducationAction";
 import { getRoles } from "../../../Containers/Settings/Category/Role/RoleAction";
@@ -263,6 +263,14 @@ class SearchSelect1 extends Component {
     this.props.onBlur(this.props.name, true);
   };
   handleCreate = (option) => {
+    if (this.props.selectType === "taskType") {
+      this.props.addTasks({ taskType: option.trim(), editInd: false }, this.props.getTasks);
+      return;
+    }
+    if (this.props.selectType === "eventType") {
+      this.props.addEvents({ eventType: option.trim(), editInd: false }, this.props.getEvents);
+      return;
+    }
     if (this.props.selectType === "user") {
       this.props.handleUserModal(true);
     }
@@ -285,7 +293,7 @@ class SearchSelect1 extends Component {
         return defaultValue;
       } else {
         console.log(defaultValue);
-        if (!defaultValue.hasOwnProperty("label")) {
+        if (!Object.prototype.hasOwnProperty.call(defaultValue, "label")) {
           const newDefaultValue =
             options && options.find((l) => l.value === defaultValue.value);
           return newDefaultValue;
@@ -402,7 +410,7 @@ class SearchSelect1 extends Component {
           console.log(filterOption.filterValue)
           options = contactByUserId
             .filter((contact) => {
-              debugger;
+
               if (
                 !filterOption.filterValue ||
                 !filterOption.filterValue.length
@@ -478,7 +486,7 @@ class SearchSelect1 extends Component {
           console.log(filterOption.filterValue)
           options = departments
             .filter((department) => {
-              debugger;
+
               if (
                 !filterOption.filterValue ||
                 !filterOption.filterValue.length
@@ -571,7 +579,7 @@ class SearchSelect1 extends Component {
     }
     if (selectType === "salesuser") {
       console.log(this.props.onlySalesUsers);
-      debugger;
+
       options = this.props.onlySalesUsers
         // .sort((a, b) => (a.firstName < b.firstName ? -1 : 1))
         // .filter((a) => a.emailValidationInd)
@@ -769,7 +777,7 @@ class SearchSelect1 extends Component {
         }));
     }
     if (selectType === "country") {
-      debugger;
+
       options = countries.map((item, i) => ({
         value: item.countryAlpha3Code,
         label: item.countryName,
@@ -924,7 +932,7 @@ class SearchSelect1 extends Component {
     }
 
     if (selectType === "educationType") {
-      debugger;
+
       options = educations
         // .sort((a, b) => (a.sourceName < b.sourceName ? -1 : 1))
         .map((item, i) => ({
@@ -1063,7 +1071,7 @@ class SearchSelect1 extends Component {
       }));
     }
     if (selectType === "taskType") {
-      debugger;
+
       options = tasks
         // .sort((a, b) => (a.sourceName < b.sourceName ? -1 : 1))
         .map((item, i) => ({
@@ -1074,7 +1082,7 @@ class SearchSelect1 extends Component {
     }
 
     if (selectType === "expenseType") {
-      debugger;
+
       options = tasks
         // .sort((a, b) => (a.sourceName < b.sourceName ? -1 : 1))
         .map((item, i) => ({
@@ -1084,7 +1092,7 @@ class SearchSelect1 extends Component {
         }));
     }
     if (selectType === "functionType") {
-      debugger;
+
       options = functions
         // .sort((a, b) => (a.sourceName < b.sourceName ? -1 : 1))
         .map((item, i) => ({
@@ -1122,12 +1130,13 @@ class SearchSelect1 extends Component {
       return (
         <>
           {!noLabel && (
-            <div class=" text-xs font-bold font-poppins" style={{ flexBasis: "32%" }}>{label}</div>
+            <div className=" text-xs font-bold font-poppins" style={{ flexBasis: "32%" }}>{label}</div>
           )}
           <StyledCreatable1
             classNamePrefix="sales"
             label={placeholder}
-            formatCreateLabel={() => undefined}
+            formatCreateLabel={(inputValue) => ["taskType", "eventType"].includes(selectType) ? `Nieuw type "${inputValue}" toevoegen` : undefined}
+            isValidNewOption={(inputValue) => ["taskType", "eventType"].includes(selectType) && Boolean(inputValue.trim())}
             isRequired={isRequired}
             placeholder={placeholder}
             options={options}
@@ -1161,7 +1170,7 @@ class SearchSelect1 extends Component {
             //   fetchingOpportunities ||
             //   fetchingStages ||
             //   fetchingSources ||
-            //   fetchingCountries 
+            //   fetchingCountries
             //   // ||
             //   // fetchingCurrencies
             // }
@@ -1203,7 +1212,7 @@ class SearchSelect1 extends Component {
         <FlexContainer>
           <FlexContainer alignItems="center" flexWrap={inlineLabel && "nowrap"}>
             {!noLabel && (
-              <div class=" text-xs font-bold font-poppins" style={{ flexBasis: "32%" }}>{label}</div>
+              <div className=" text-xs font-bold font-poppins" style={{ flexBasis: "32%" }}>{label}</div>
             )}
             <StyledCreatable1
               classNamePrefix="sales"
@@ -1349,8 +1358,10 @@ const mapDispatchToProps = (dispatch) =>
       getSectors,
       getRoles,
       getDesignations,
+      addTasks,
       getTasks,
       getExpenses,
+      addEvents,
       getEvents,
       getEducations,
       getFunctions,

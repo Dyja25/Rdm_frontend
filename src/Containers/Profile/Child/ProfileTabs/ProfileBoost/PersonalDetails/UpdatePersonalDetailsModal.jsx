@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, Component } from "react";
+import { lazy, Suspense, Component } from "react";
 import { BundleLoader } from "../../../../../../Components/Placeholder";
 import { StyledModal } from "../../../../../../Components/UI/Antd";
 // import PersonalDocumentForm from "../Personal/PersonalDocumentForm";
@@ -6,6 +6,7 @@ import { StyledModal } from "../../../../../../Components/UI/Antd";
 
 import { FormattedMessage } from "react-intl";
 
+import { tNow } from "../../../../../../Language/useT";
 const UpdatePersonalDetailsDocumentForm = lazy(() =>
   import("./UpdatePersonalDetailsDocumentForm")
 );
@@ -20,7 +21,7 @@ class UpdatePersonalDetailsModal extends Component {
     return (
       <>
         <StyledModal
-          //title="Personal Details"
+          //title={tNow("Persoonsgegevens")}
           title={
             <FormattedMessage
               id="app.personaldetails"

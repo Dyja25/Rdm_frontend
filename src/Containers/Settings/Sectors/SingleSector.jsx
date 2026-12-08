@@ -1,11 +1,11 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import styled from "styled-components";
-import { Button, Tooltip, Input } from "antd";
-import EditableInput from "../../../Components/Forms/Edit/EditableInput";
+import { Button } from "antd";
+import "../../../Components/Forms/Edit/EditableInput";
 import { FlexContainer } from "../../../Components/UI/Layout";
 import { FormattedMessage } from "react-intl";
 import { ActionIcon } from "../../../Components/Utils";
-import { TextInput } from "../../../Components/UI/Elements";
+import TextInput from "../../../Components/UI/Elements/TextInput.jsx";
 
 import ViewEditCard from "../../../Components/UI/Elements/ViewEditCard";
 
@@ -49,9 +49,9 @@ class SingleSectors extends Component {
                                 handleIconClick={toggleViewType}
                                size="0.75em"
                                />
-                                 ):null} 
+                                 ):null}
                                 &nbsp;
-                                
+
                                 <ActionIcon
                                   tooltipTitle="Delete"
                                  iconType="delete"
@@ -63,8 +63,8 @@ class SingleSectors extends Component {
                                    color: "red",
                                  }}
                                  />
-                                    
-                                  
+
+
                                 </div>
               </FlexContainer>
             ) : (

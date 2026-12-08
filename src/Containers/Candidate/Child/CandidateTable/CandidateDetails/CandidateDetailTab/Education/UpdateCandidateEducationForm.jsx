@@ -1,12 +1,10 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Switch, Tooltip, } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import {
-  Spacer,
-  StyledLabel,
-} from "../../../../../../../Components/UI/Elements";
+import { Button, Tooltip } from "antd";
+import { Formik, Form, Field, FastField } from "formik";
+import Spacer from "../../../../../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { InputComponent } from "../../../../../../../Components/Forms/Formik/InputComponent";
 
 import * as Yup from "yup";
@@ -15,7 +13,7 @@ import { FlexContainer } from "../../../../../../../Components/UI/Layout";
 import { SelectComponent } from "../../../../../../../Components/Forms/Formik/SelectComponent";
 
 import ButtonGroup from "antd/lib/button/button-group";
-import dayjs from "dayjs";
+import "dayjs";
 import { updateCandidateEducationDetails } from "../../../../../CandidateAction";
 import { FormattedMessage } from "react-intl";
 import { getEducations } from "../../../../../../Settings/Educations/EducationAction";
@@ -64,7 +62,7 @@ class UpdateCandidateEducationForm extends Component {
             marksType: this.props.setEditingCandidateEducation.marksType || "",
           }}
           onSubmit={(values, { resetForm }) => {
-            debugger;
+
             console.log({
               ...values,
               // yearOfPassing: dayjs(values.yearOfPassing).toISOString(),
@@ -312,7 +310,7 @@ class UpdateCandidateEducationForm extends Component {
                         component={SelectComponent}
                         options={["%", "Out of 10", "Out of 5"]}
                         isColumn
-                        
+
                         width={"100%"}
                         style={{
                           flexBasis: "80%",

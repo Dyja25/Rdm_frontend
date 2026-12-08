@@ -1,11 +1,11 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button, Select } from "antd";
 import { FormattedMessage } from "react-intl";
 import { Formik, Form, FastField, Field,FieldArray } from "formik";
 import * as Yup from "yup";
-import { Spacer } from "../../../../../../Components/UI/Elements";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
 
 import SearchSelect from "../../../../../../Components/Forms/Formik/SearchSelect";
 
@@ -443,7 +443,7 @@ class ContactForm extends Component {
                           inlineLabel
                          />
                       </>
-                    </div> 
+                    </div>
                     <div style={{ width: "47%" }}>
                       <FastField
                         name="designationTypeId"
@@ -471,8 +471,8 @@ class ContactForm extends Component {
                     </div>
                   </FlexContainer>
                   <Spacer />
-                  
-                  
+
+
                   <FlexContainer justifyContent="space-between"></FlexContainer>
                 </div>
                 &nbsp;
@@ -561,7 +561,7 @@ class ContactForm extends Component {
                   loading={addingPartnerContact}
                 >
                   <FormattedMessage id="app.create" defaultMessage="Create" />
-                  {/*                     
+                  {/*
                     Create */}
                 </Button>
               </FlexContainer>

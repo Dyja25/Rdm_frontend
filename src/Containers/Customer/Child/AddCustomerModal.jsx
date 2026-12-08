@@ -1,4 +1,4 @@
-import React, { lazy, Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { FormattedMessage } from "react-intl";
 import { BundleLoader } from "../../../Components/Placeholder";
 import { StyledModal } from "../../../Components/UI/Antd";
@@ -8,6 +8,7 @@ const AddCustomerModal = (props) => {
   return (
     <>
       <StyledModal
+        className="rdm-crud-modal"
         // title="Customer"
         title={<FormattedMessage
           id="app.customer"

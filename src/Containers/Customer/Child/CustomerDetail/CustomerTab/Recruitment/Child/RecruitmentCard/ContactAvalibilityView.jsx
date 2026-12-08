@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
-import React, { Component } from "react";
+import { Component } from "react";
 import { FormattedMessage } from "react-intl";
-import { SubTitle } from "../../../../../../../../Components/UI/Elements";
+import SubTitle from "../../../../../../../../Components/UI/Elements/SubTitle.jsx";
 import { FlexContainer } from "../../../../../../../../Components/UI/Layout";
 
 class ContactAvailibityView extends Component {

@@ -1,6 +1,5 @@
-import React, { Component } from 'react';
-import { ViewEditCard } from "../../../../../../Components/UI/Elements"
-import EmployeeAboutView from "./EmployeeAboutView";
+import { Component } from 'react';
+import ViewEditCard from "../../../../../../Components/UI/Elements/ViewEditCard.jsx";import EmployeeAboutView from "./EmployeeAboutView";
 import EmployeeAboutEdit from "./EmployeeAboutEdit";
 
 class EmployeeAboutCard extends Component {

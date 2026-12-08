@@ -1,11 +1,11 @@
-import React, { useEffect } from "react";
+import "react";
 import { useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import { FlexContainer } from "../../../../Components/UI/Layout";
 import OpportunityStatsCard from "./OpportunityCards/OpportunityStatsCard.jsx";
-import { Spin, Tooltip } from "antd";
+import { Spin } from "antd";
 import { ActionIcon } from "../../../../Components/Utils";
 
 

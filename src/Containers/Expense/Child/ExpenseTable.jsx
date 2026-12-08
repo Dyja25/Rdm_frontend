@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import { StyledTable } from "../../../Components/UI/Antd";
 import ExpenseTable2 from "./ExpenseTable2";
 import { getExpenseById } from "../ExpenseAction";
-import { BundleLoader } from "../../../Components/Placeholder";
+import "../../../Components/Placeholder";
 import dayjs from "dayjs";
 import { CurrencySymbol } from "../../../Components/Common";
 import APIFailed from "../../../Helpers/ErrorBoundary/APIFailed";
@@ -24,9 +24,9 @@ function ExpenseTable(props) {
     setParticularRowData(item);   
   }
 
-  function handleExpand(voucherId) {
-    setExpand(!expand);    
-    setvoucherId(voucherId);
+  function handleExpand(nextVoucherId) {
+    setExpand(!expand || voucherId !== nextVoucherId);
+    setvoucherId(nextVoucherId);
   }
 
   useEffect(() => {
@@ -93,18 +93,15 @@ function ExpenseTable(props) {
         dataIndex: "voucherId",
         render: (name, item, i) => {
           return (
-            <span
+            <button type="button" className="rdm-voucher-trigger"
+              aria-expanded={expand && item.voucherId === voucherId}
               onClick={() =>{ 
                 handleExpand(item.voucherId);
                 handleSetParticularRowData(item);
               }}
-              style={{
-                cursor: "pointer",
-                color: expand && item.voucherId === voucherId ? "orange" : "#1890ff",
-              }}
             >
               {item.voucherId}
-            </span>
+            </button>
           );
         },
       },
@@ -153,6 +150,7 @@ function ExpenseTable(props) {
     return (
       <>
         <StyledTable
+          className="rdm-claims-table"
           columns={columns}
           // expandedRowRender={record => <p style={{ margin: 0 }}></p>}
           dataSource={Expenses}

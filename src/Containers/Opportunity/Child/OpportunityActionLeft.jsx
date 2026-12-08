@@ -23,7 +23,7 @@ const OpportunityActionLeft = (props) => {
       <Badge
                   count={props.recordData.opportunityDetails}
                   overflowCount={999}
-                 
+
       >
       <Tooltip
         title={<FormattedMessage id="app.listOpportunity" defaultMessage="Opportunity List" />}
@@ -37,7 +37,7 @@ const OpportunityActionLeft = (props) => {
             cursor: "pointer",
           }}
         >
-         <i class="far fa-lightbulb"></i>
+         <i className="far fa-lightbulb"></i>
         </span>
       </Tooltip>
       </Badge>
@@ -54,7 +54,7 @@ const OpportunityActionLeft = (props) => {
             cursor: "pointer",
           }}
         >
-          <i class="fas fa-trash"></i>
+          <i className="fas fa-trash"></i>
         </span>
       </Tooltip>
 
@@ -77,17 +77,17 @@ const OpportunityActionLeft = (props) => {
 
       {/* <div style={{ marginLeft: "30px" }}>
         <Search
-          placeholder="Search By Name" 
+          placeholder="Search By Name"
           onSearch={(value) => {
             props.inputOpportunityDataSearch(value);
             props.setCurrentData(value);
           }}
-          allowClear 
+          allowClear
           enterButton
-         
-          
 
-          
+
+
+
         />
       </div>
       &nbsp; &nbsp; */}
@@ -99,7 +99,7 @@ const OpportunityActionLeft = (props) => {
           id="app.clear"
           defaultMessage="Clear"
         />
-        
+
       </Button>
       &nbsp; &nbsp; */}
       {/* &nbsp; &nbsp;

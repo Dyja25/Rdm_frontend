@@ -83,7 +83,7 @@ export const updateHoliday = (
   });
   axios
     .put(
-      `${base_url}/holiday `,
+      `${base_url}/holiday`,
       { holidayId, holidayName, date, holidayType },
       {
         headers: {

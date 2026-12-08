@@ -1,33 +1,32 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import dayjs from "dayjs";
 import { base_url } from "../../../../../../../Config/Auth";
-import { BundleLoader } from "../../../../../../../Components/Placeholder";
+import "../../../../../../../Components/Placeholder";
 import {
   StyledTable,
   StyledPopconfirm,
 } from "../../../../../../../Components/UI/Antd";
-import {
-  MultiAvatar,
-  SubTitle,
-} from "../../../../../../../Components/UI/Elements";
-import { Link } from "../../../../../../../Components/Common";
+import "../../../../../../../Components/UI/Elements/MultiAvatar.jsx";
+import "../../../../../../../Components/UI/Elements/SubTitle.jsx";
+import "../../../../../../../Components/Common";
 import {
   getEmployeeDocument,
   deleteDocument,
 } from "../../../../../EmployeeAction";
 import FileDownloadIcon from '@mui/icons-material/FileDownload';
-import BorderColorIcon from '@mui/icons-material/BorderColor';
+import '@mui/icons-material/BorderColor';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { elipsize } from "../../../../../../../Helpers/Function/Functions";
 import APIFailed from "../../../../../../../Helpers/ErrorBoundary/APIFailed";
 
+import { tNow } from "../../../../../../../Language/useT";
 class LinkedDocuments extends Component {
   componentDidMount() {
     const {
-      
+
       getEmployeeDocument,
     } = this.props;
     getEmployeeDocument(this.props.employeeId);
@@ -41,7 +40,7 @@ class LinkedDocuments extends Component {
     } = this.props;
     const columns = [
       {
-        //title: "Date",
+        //title: tNow("Datum"),
         title: <FormattedMessage
           id="app.date"
           defaultMessage="Date"
@@ -52,7 +51,7 @@ class LinkedDocuments extends Component {
         },
       },
       {
-        //title: "Name",
+        //title: tNow("Naam"),
         title: <FormattedMessage
           id="app.name"
           defaultMessage="Name"
@@ -62,13 +61,13 @@ class LinkedDocuments extends Component {
         sorter: (a, b) => a.taskSubject.length - b.taskSubject.length,
       },
       // {
-      //   title: "Description",
+      //   title: tNow("Omschrijving"),
       //   dataIndex: "documentDescription",
       //   onFilter: (value, record) => record.taskType.indexOf(value) === 0,
       //   sorter: (a, b) => a.taskType.length - b.taskType.length
       // },
       {
-        //title: "Description",
+        //title: tNow("Omschrijving"),
         title: <FormattedMessage
           id="app.description"
           defaultMessage="Description"
@@ -83,7 +82,7 @@ class LinkedDocuments extends Component {
         sorter: (a, b) => a.taskType.length - b.taskType.length,
       },
       {
-        //title: "Uploaded By",
+        //title: tNow("Geüpload door"),
         title: <FormattedMessage
           id="app.uploadedby"
           defaultMessage="Uploaded By"
@@ -92,7 +91,7 @@ class LinkedDocuments extends Component {
         // onFilter: (value, record) => record.taskType.indexOf(value) === 0,
         // sorter: (a, b) => a.taskType.length - b.taskType.length
       },
-     
+
       // {
       //     title: 'Stage',
       //     dataIndex: 'documentDescription',
@@ -125,7 +124,7 @@ class LinkedDocuments extends Component {
         render: (name, item, i) => {
           return (
             <StyledPopconfirm
-              // title="Do you want to delete?"
+              // title={tNow("Wil je dit verwijderen?")}
               title={<FormattedMessage
           id="app.doyouwanttodelete"
           defaultMessage="Do you want to delete?"
@@ -146,8 +145,7 @@ class LinkedDocuments extends Component {
     const tableHeight = tab && tab.offsetHeight * 0.75;
     return (
       <>
-        {true && (
-          <StyledTable
+        {<StyledTable
             // rowSelection={rowSelection}
             pagination={false}
             scroll={{ y: tableHeight }}
@@ -163,8 +161,7 @@ class LinkedDocuments extends Component {
               fetchingDocumentsByEmployeeIdError
             }
             onChange={console.log("task onChangeHere...")}
-          />
-        )}
+          />}
       </>
     );
   }

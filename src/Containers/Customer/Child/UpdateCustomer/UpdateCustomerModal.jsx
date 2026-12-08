@@ -1,5 +1,5 @@
-import React, { lazy, Suspense } from "react";
-import { FormattedMessage } from "react-intl";
+import { lazy, Suspense } from "react";
+import "react-intl";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { BundleLoader } from "../../../../Components/Placeholder";
@@ -14,6 +14,7 @@ const UpdateCustomerModal = (props) => {
   return (
     <>
       <StyledModal
+        className="rdm-crud-modal"
         //title="Update Customer"
         title={props.setEditingCustomer.name}
         // title={<FormattedMessage

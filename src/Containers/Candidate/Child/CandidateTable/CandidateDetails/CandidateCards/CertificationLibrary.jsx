@@ -5,10 +5,10 @@ import {
 } from "../../../../../Settings/Recruitement/Child/Certifications/CertificationAction";
 import { bindActionCreators } from "redux";
 import { Tag, Input, Tooltip, } from "antd";
-import {
-  EyeInvisibleOutlined, PlusOutlined,
-} from '@ant-design/icons';
-import { ViewEditCard, Title, Spacer } from "../../../../../../Components/UI/Elements";
+import { PlusOutlined } from '@ant-design/icons';
+import ViewEditCard from "../../../../../../Components/UI/Elements/ViewEditCard.jsx";
+import Title from "../../../../../../Components/UI/Elements/Title.jsx";
+import "../../../../../../Components/UI/Elements/Spacer.jsx";
 import {
   addCertificationByCandidateId,
   getCertificationByCandidateId,
@@ -70,7 +70,7 @@ class certificationLibrary extends React.Component {
         },
         this.props.candidate.candidateId
       );
-    
+
     // this.setState({
     //   inputVisible: false,
     //   selectValue: "",
@@ -110,7 +110,7 @@ class certificationLibrary extends React.Component {
                <FormattedMessage id="app.certification" defaultMessage="Certification" />
                 {" "}
               </Title>
-            
+
               <div>
                       <CertificationSelect
                       certifications={this.props.certifications}
@@ -124,7 +124,7 @@ class certificationLibrary extends React.Component {
                 certificationByCandidateId &&
                 certificationByCandidateId.map((topic, index) => {
                   console.log(topic);
-                  
+
                   const isLongTopic = topic.candidateCertificationName===null?[]:topic.candidateCertificationName.length >= 30;
                   const topicElem = (
                     <Tag
@@ -169,7 +169,7 @@ class certificationLibrary extends React.Component {
                    visible={this.props.certificationByCandidateId.length===null?[]:this.props.certificationByCandidateId.length !== 30}
                   style={{ background: "#fff", borderStyle: "dashed" }}
                 >
-                  <PlusOutlined type="plus" /> 
+                  <PlusOutlined type="plus" />
                   {/* Certification */}
                    <FormattedMessage id="app.certification" defaultMessage="Certification" />{" "}
                 </Tag>

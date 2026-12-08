@@ -1,4 +1,4 @@
-import React,{useEffect,Component} from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { Suspense } from "react";
@@ -11,30 +11,17 @@ import {
 import {deleteSubtableData} from "../../../../OpportunityAction.js"
 import LanguageIcon from '@mui/icons-material/Language';
 import { Link } from "../../../../../../Components/Common";
-import { DeleteOutlined, EditOutlined  } from "@ant-design/icons";
+import { DeleteOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
 import AddCandidateDateModal from "../Recruitment/AddCandidateDateModal.jsx"
 
 import RecruitmentStages from "./RecruitmentStages.jsx";
-import {
-
-  Popconfirm,
-  Tooltip,
-  Dropdown,
-  Menu,
-  Progress,
-
-  Table, Input, Button,
-  message,
-
-  DatePicker,
-  Badge
-} from "antd";
+import { Tooltip, Dropdown, Menu, Progress } from "antd";
 import { bindActionCreators } from "redux";
 
 import { StyledPopconfirm, StyledTable } from "../../../../../../Components/UI/Antd";
- import {getCandidateRequirement,LinkStatusRecruit,LinkStageRecruit,handleCandidateDateModal} from "../../../../OpportunityAction"
-import { CheckCircleTwoTone, CompassOutlined, EyeInvisibleTwoTone, EyeOutlined, StopTwoTone } from "@ant-design/icons";
+ import { LinkStatusRecruit, LinkStageRecruit, handleCandidateDateModal } from "../../../../OpportunityAction";
+import { CheckCircleTwoTone, EyeInvisibleTwoTone, EyeOutlined, StopTwoTone } from "@ant-design/icons";
 import AddRecruiterDrawerModal from "./child/AddRecruiterDrawerModal.jsx";
 import { Person2Outlined } from "@mui/icons-material";
 
@@ -67,7 +54,7 @@ class SubTableClickCandidate extends Component {
   }
 
   handleIconClick = (profileId, candidateId, stageList,candidateName) => {
-    debugger;
+
     this.setState({ show: true, profileId, candidateId, stageList,candidateName });
     this.props.getCandidateById(candidateId);
     this.props.getTopicsByCandidateId(candidateId);
@@ -79,7 +66,7 @@ class SubTableClickCandidate extends Component {
   };
   // useEffect(() => {
   //   props.getCandidateRequirement(props.recruitmentId);
-   
+
   // }, []);
   render() {
     console.log("Profile",this.state.profileId)
@@ -114,9 +101,9 @@ class SubTableClickCandidate extends Component {
           <>
            {item.webSiteInd && (
           <Tooltip title="Website">
-           
+
               <LanguageIcon className="!text-blue-600" />
-            
+
             </Tooltip>
             )}
           </>
@@ -131,18 +118,18 @@ class SubTableClickCandidate extends Component {
                 />,
      dataIndex:"recruitOwner",
    },
-    { 
+    {
       // title: "Cost" ,
        title:<FormattedMessage
                   id="app.cost"
                   defaultMessage="Cost"
                 />,
     dataIndex:"candidateBilling",
-    render: (name, item, i) => {        
+    render: (name, item, i) => {
       return (
         <>
-          {item.candidateBilling} {item.currency} 
-         
+          {item.candidateBilling} {item.currency}
+
         </>
       );
     },
@@ -423,7 +410,7 @@ class SubTableClickCandidate extends Component {
                                 item.candidateName
                               )
                         }}
-                        
+
                         style={{
                           fontSize: "1.125em",
                           color:
@@ -461,7 +448,7 @@ class SubTableClickCandidate extends Component {
   //               approveInd={item.approveInd}
   //               rejectInd={item.rejectInd}
   //             />
-    
+
   //           </>
   //         );
   //       },
@@ -473,44 +460,46 @@ class SubTableClickCandidate extends Component {
       return (
         <>
            {item.approveInd===true ? (
-        
+
            <span
-            style={{ 
+            style={{
               cursor: "pointer",
               color:
-              item.onboardInd===true&&"blue" 
+              item.onboardInd===true&&"blue"
             }}
-           onClick={() => {
-  this.setState({
-    profileId: item.profileId,
-    candidateId: item.candidateId,
-  });
+            onClick={() => {
+              this.props.handleCandidateDateModal(true);
+              this.handleIconClick(
+                item.profileId,
+                item.candidateId
 
-  this.props.handleCandidateDateModal(true);
-}}
+              )
+
+
+            }}
             >
              {/* <FontAwesomeIcon icon={solid("person-booth")}/> */}
              <Person2Outlined/>
             </span>
-            
+
             ) : null}
-          
-          
+
+
             {/* <AddCandidateDateModal
                 handleCandidateDateModal={this.props.handleCandidateDateModal}
                    profileId={item.profileId}
                 addCandidateDateModal={this.props.addCandidateDateModal}
                /> */}
-    
-          
-        
+
+
+
         </>
-               
+
       );
     },
   },
 
-    { 
+    {
       // title: "OnBoardDate" ,
        title: <FormattedMessage
           id="app.OnBoardDate"
@@ -529,7 +518,7 @@ class SubTableClickCandidate extends Component {
       },
 
   },
-   
+
     {
            title: "",
            dataIndex: "id",
@@ -546,14 +535,14 @@ class SubTableClickCandidate extends Component {
               //    },
               //  },
                children: (
-                
+
                  <StyledPopconfirm
                    title="Do you want to delete?"
                    onConfirm={() =>
                      this.props.deleteSubtableData(item.profileId,item.opportunityId)
                    }
                  >
-                  
+
                    {/* {this.props.user.userType !== "USER" &&
                      this.props.user.department !== "Recruiter" && ( */}
                      {item.onboardInd !== true && (
@@ -564,12 +553,12 @@ class SubTableClickCandidate extends Component {
                        )}
                      {/* )} */}
                  </StyledPopconfirm>
-             
+
                ),
              };
            },
          },
-   
+
     // { title: "doc icon" },
     // { title: "employement icon" },
     // { title: "Training icon" }
@@ -584,7 +573,7 @@ class SubTableClickCandidate extends Component {
       dataSource={this.props.candidateRequirement}
 
     />
-   
+
    <Suspense fallback={"Loading..."}>
            <AddCandidateDateModal
    handleCandidateDateModal={this.props.handleCandidateDateModal}
@@ -613,10 +602,10 @@ class SubTableClickCandidate extends Component {
       candidateName={this.state.candidateName}
     />
   )}
- 
-  </> 
+
+  </>
   );
-  
+
 }
 }
 const mapStateToProps = ({ auth, team, candidate,opportunity }) => ({

@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { StyledDatePicker } from "../../UI/Antd";
 import dayjs from "dayjs";
 

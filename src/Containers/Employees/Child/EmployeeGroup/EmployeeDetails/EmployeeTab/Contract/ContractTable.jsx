@@ -1,19 +1,16 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
-import {
-  StyledTable,
-  StyledPopconfirm,
-} from "../../../../../../../Components/UI/Antd";
-import { BundleLoader } from "../../../../../../../Components/Placeholder";
+import { StyledTable } from "../../../../../../../Components/UI/Antd";
+import "../../../../../../../Components/Placeholder";
 import {
   getContractDetails,
   handleUpdateContractModal,
   setEditContract,
 } from "../../../../../../Profile/ProfileAction";
 import dayjs from "dayjs";
-import APIFailed from "../../../../../../../Helpers/ErrorBoundary/APIFailed";
+import "../../../../../../../Helpers/ErrorBoundary/APIFailed";
 import UpdateContractModal from "./UpdateContractModal";
 class ContractTable extends Component {
   componentDidMount() {

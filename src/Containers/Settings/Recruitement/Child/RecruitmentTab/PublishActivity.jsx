@@ -1,46 +1,38 @@
-import React, { Component } from "react";
-import { Switch, Checkbox, Popconfirm,Button, message, Select } from "antd";
+import "react";
+import { Popconfirm, Button, message } from "antd";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
+import { tNow } from "../../../../../Language/useT";
 import {
     LinkProcessPublish
 } from "../../../SettingsAction";
 function PublishActivity(props){
 
-function onClick(props) {
-    const [paymentCollection, setPaymentCollection] = React.useState(false)
-
-    function handleToggleCollection(item) {
-        props.LinkProcessPublish(
-            {
-                recruitmentProcessId:this.props.recruitmentProcessId
-            },
-            // props.paymentId,
-            // props.userId,
-        );
-    }
+function onClick() {
+    if (!props.recruitmentProcessId) { message.error('Geen workflow geselecteerd.'); return; }
+    props.LinkProcessPublish({ recruitmentProcessId: props.recruitmentProcessId });
 }
 
     return (
         <>
             <FlexContainer>
                 <Popconfirm
-                    title="Confirm received"
+                    title={tNow("Ontvangst bevestigen")}
                     onConfirm={onClick}
                     onCancel={null}
-                    okText="Ok"
-                    cancelText="Cancel"
+                    okText={tNow("OK")}
+                    cancelText={tNow("Annuleren")}
                 >
-                   <Button 
+                   <Button
                    style={{marginLeft:"12px"}}
                 //    type="primary"
                 //    htmlType="submit"
                    loading={props.linkingProcessPublish}
 
                    >
-                               Publish
-                             </Button> 
+                               {tNow("Publiceren")}
+                             </Button>
                 </Popconfirm>
             </FlexContainer>
         </>

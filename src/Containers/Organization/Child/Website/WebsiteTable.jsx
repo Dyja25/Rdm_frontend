@@ -1,9 +1,9 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 // import { getEmailCredentials } from "../../../../../Settings/Email/EmailAction";
-import { StyledTable, StyledModal } from "../../../../Components/UI/Antd";
-import { BundleLoader } from "../../../../Components/Placeholder";
+import { StyledTable } from "../../../../Components/UI/Antd";
+import "../../../../Components/Placeholder";
   import { getWebsiteCredentials } from "./WebsiteAction";
 import { FormattedMessage } from "react-intl";
 // import { handleBankModal } from "../../../../ProfileAction";
@@ -92,6 +92,7 @@ class WebsiteTable extends Component {
         {/* {emailCredential && ( */}
           <>
             <StyledTable
+              className="rdm-people-table"
               columns={columns}
              loading={fetchingWebsiteCredential || fetchingWebsiteCredentialError}
              dataSource={
@@ -100,7 +101,7 @@ class WebsiteTable extends Component {
                   : [websitesCredential]
               }
             //   onChange={console.log("task onChangeHere...")}
-              scroll={{ y: 280 }}
+              scroll={{ x: "max-content" }}
           pagination={false}
             />
             {/* <UpdateEmailModal

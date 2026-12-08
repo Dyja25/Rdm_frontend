@@ -1,12 +1,13 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Switch, Checkbox, Button, Popconfirm, message } from "antd";
-import { Formik, Form, Field } from "formik";
+import { Switch, Popconfirm } from "antd";
+import { Formik, Form } from "formik";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
 import { Input } from "antd";
 import { addingUpWorkAccess,getUpWorkAccess } from "../../../../SettingsAction";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../../../../Language/useT";
 const { Search } = Input;
 
 function UpWorkForm(props) {
@@ -67,11 +68,11 @@ function UpWorkForm(props) {
         </p>
         <div>
           <Popconfirm
-            title="Do you wish to change Status ? "
+            title={tNow("Wil je de status wijzigen?")}
              onConfirm={handleCandidateClick}
             onCancel={handleCancel}
-            okText="Ok"
-            cancelText="Cancel"
+            okText={tNow("OK")}
+            cancelText={tNow("Annuleren")}
           >
             <Switch
               style={{ width: "5em" }}

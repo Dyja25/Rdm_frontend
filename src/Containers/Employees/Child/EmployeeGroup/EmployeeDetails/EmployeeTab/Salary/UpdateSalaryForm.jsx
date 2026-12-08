@@ -1,25 +1,24 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
-import { Button, Switch, Tooltip, Icon } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import {
-  Spacer,
-  StyledLabel,
-} from "../../../../../../../Components/UI/Elements";
+import { Button, Tooltip } from "antd";
+import { Formik, Form, Field } from "formik";
+import Spacer from "../../../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { InputComponent } from "../../../../../../../Components/Forms/Formik/InputComponent";
 // import { TextareaComponent } from "../../../../../../Components/Forms/Formik/TextareaComponent";
-import * as Yup from "yup";
+import "yup";
 import { FlexContainer } from "../../../../../../../Components/UI/Layout";
 // import DragableUpload from "../../../../../../Components/Forms/Formik/DragableUpload";
-import { SelectComponent } from "../../../../../../../Components/Forms/Formik/SelectComponent";
+import "../../../../../../../Components/Forms/Formik/SelectComponent";
 import { DatePicker } from "../../../../../../../Components/Forms/Formik/DatePicker";
-import ButtonGroup from "antd/lib/button/button-group";
+import "antd/lib/button/button-group";
 // import dayjs from "dayjs";
 import { updateEmployeeSalaryDetails } from "../../../../../../Profile/ProfileAction";
 // import { addSalaryDetails } from "../../../../ProfileAction";
 import dayjs from "dayjs";
+import { tNow } from "../../../../../../../Language/useT";
 function onChange(date) {}
 
 // const documentSchema = Yup.object().shape({
@@ -78,7 +77,7 @@ class UpdateSalaryForm extends Component {
                     type="text"
                     isColumn
                     width={"100%"}
-                    // label="Gross Amount"
+                    // label={tNow("Brutobedrag")}
                     label={
                       <FormattedMessage
                         id="app.grossMonthlySalary"
@@ -100,7 +99,7 @@ class UpdateSalaryForm extends Component {
                   <div style={{ width: "47%" }}>
                     <Field
                       name="startingDate"
-                      //label="From"
+                      //label={tNow("Van")}
                       label={
                         <FormattedMessage
                           id="app.startingDate"
@@ -133,7 +132,7 @@ class UpdateSalaryForm extends Component {
               >
                 <Field
                   name="netSalary"
-                  // label="Net Salary"
+                  // label={tNow("Nettosalaris")}
                   label={
                     <FormattedMessage
                       id="app.netSalary"

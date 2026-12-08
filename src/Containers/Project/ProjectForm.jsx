@@ -6,7 +6,7 @@ import { Button } from "antd";
 import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
 import dayjs from "dayjs";
-import { Spacer } from "../../Components/UI/Elements";
+import Spacer from "../../Components/UI/Elements/Spacer.jsx";
 import { InputComponent } from "../../Components/Forms/Formik/InputComponent";
 import { TimePicker } from "../../Components/Forms/Formik/TimePicker";
 import {
@@ -310,7 +310,7 @@ class ProjectForm extends Component {
                       />
                     </div>
                     <div style={{ width: "47%" }}>
-                    
+
                     </div>
                   </FlexContainer> */}
 

@@ -1,27 +1,28 @@
-import React, { useState, useEffect, useMemo, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 // import {
 //     getFunctions,
 
 //   } from "../../../Function/FunctionAction";
-import * as Yup from "yup";
-import { Button, Switch, Tooltip, Popconfirm, Popover } from "antd";
-import { Formik, Form, Field, FastField } from "formik";
-import { InputComponent } from "../../../../../Components/Forms/Formik/InputComponent";
+import "yup";
+import { Button } from "antd";
+import { Formik, Form, Field } from "formik";
+import "../../../../../Components/Forms/Formik/InputComponent";
 import SearchSelect from "../../../../../Components/Forms/Formik/SearchSelect";
 import { SwitchComponent } from "../../../../../Components/Forms/Formik/SwitchComponent";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
-import { StyledLabel } from "../../../../../Components/UI/Elements";
-import { Spacer } from "../../../../../Components/UI/Elements";
+import StyledLabel from "../../../../../Components/UI/Elements/StyledLabel.jsx";
+import Spacer from "../../../../../Components/UI/Elements/Spacer.jsx";
 import { SelectComponent } from "../../../../../Components/Forms/Formik/SelectComponent";
 import {
   addApproval,
   // linkExceptionTypePayment,
   getApprovalData,
 } from "../../../SettingsAction";
-import { functions } from "lodash";
+import "lodash";
 import StandardApprovalForm from "./StandardApprovalForm";
+import { tNow } from "../../../../../Language/useT";
 // import { getFunctionNameByUserId, getDesignationByUserId } from "../../../Users/UsersAction";
 
 class ApprovalForm extends Component {
@@ -93,7 +94,7 @@ class ApprovalForm extends Component {
             jobLevel: "",
             recruitmentProcessId: this.props.recruitmentProcessId,
             stageId: this.props.stageId,
-            approvalType: "Standard" ? true : false,
+            approvalType: true,
             //  approvalIndicator:  true : false,
           }}
           onSubmit={(values) => {
@@ -140,8 +141,8 @@ class ApprovalForm extends Component {
                         display: "flex",
                       }}
                     >
-                      <StyledLabel>Needed</StyledLabel>
-                    
+                      <StyledLabel>{tNow("Nodig")}</StyledLabel>
+
                     </div>
 
                     <FlexContainer
@@ -181,7 +182,7 @@ class ApprovalForm extends Component {
                             display: "flex",
                           }}
                         >
-                          <StyledLabel>Type</StyledLabel>
+                          <StyledLabel>{tNow("Type")}</StyledLabel>
                         </div>
 
                         <FlexContainer
@@ -209,7 +210,7 @@ class ApprovalForm extends Component {
                       </FlexContainer>
                     </div>
                     <Spacer />
-                   
+
                     <div style={{ marginTop: "2%" }}>
                       {values.approvalType ? (
                         <div>
@@ -218,7 +219,7 @@ class ApprovalForm extends Component {
                             <div style={{ width: "47%" }}>
                               <Field
                                 name="reportingTo"
-                                label="Level 1"
+                                label={tNow("Niveau 1")}
                                 isRequired
                                 isColumn
                                 component={SelectComponent}
@@ -229,15 +230,15 @@ class ApprovalForm extends Component {
                                   " Sales Owner" ,
                                   "Opportunity Creator",
                                 ]}
-                               
+
                               />
                             </div>
                             <div style={{width: "47%"}}>
                               <Field
                                 name="threshold"
-                                label="Threshold"
+                                label={tNow("Drempel")}
                                 isColumn
-                                component={InputComponent}                                
+                                component={InputComponent}
                               />
                             </div>
                           </FlexContainer>
@@ -245,7 +246,7 @@ class ApprovalForm extends Component {
                             <div style={{width: "47%" }}>
                             <Field
                                 name="reportingTo2"
-                                label="Level 2"
+                                label={tNow("Niveau 2")}
                                 isRequired
                                 isColumn
                                 component={SelectComponent}
@@ -256,21 +257,21 @@ class ApprovalForm extends Component {
                                  " Sales Owner" ,
                                   "Opportunity Creator"
                                 ]}
-                               
+
                               />
-                      
+
                             </div>
                             <div style={{ width: "47%" }}>
                               <Field
                                 name="threshold2"
-                                label="Threshold"
+                                label={tNow("Drempel")}
                                 isColumn
                                 component={InputComponent}
-                               
+
                               />
                             </div>
                           </FlexContainer> */}
-    
+
                         </div>
                       ) : (
                         <FlexContainer justifyContent="space-between">
@@ -279,14 +280,14 @@ class ApprovalForm extends Component {
                               name="functionTypeId"
                               isColumnWithoutNoCreate
                               selectType="functionType"
-                              label="Function"
+                              label={tNow("Functie")}
                               isColumn
                               component={SearchSelect}
                               // options={Array.isArray(functionNameOption) ? functionNameOption : []}
                               //  component={SelectComponent}
                               // value={values.functionTypeId}
                               placeholder
-                           
+
                               inlineLabel
                               width={"100%"}
                             />
@@ -295,7 +296,7 @@ class ApprovalForm extends Component {
                           <div style={{ width: "32%" }}>
                             <Field
                               name="designationTypeId"
-                              label="Designation"
+                              label={tNow("Functietitel")}
                               isColumnWithoutNoCreate
                               selectType="designationType"
                               // options={
@@ -316,7 +317,7 @@ class ApprovalForm extends Component {
                           <div style={{ width: "32%" }}>
                             <Field
                               name="jobLevel"
-                              label="Job Level"
+                              label={tNow("Functieniveau")}
                               options={[
                                 "1",
                                 "2",
@@ -343,7 +344,7 @@ class ApprovalForm extends Component {
                       )}
                     </div>
 
-                    
+
                     <Spacer style={{marginTop:"1.25em"}} />
                     <FlexContainer justifyContent="flex-end">
                       <Button
@@ -352,7 +353,7 @@ class ApprovalForm extends Component {
                         // style={{ marginRight: "40%" }}
                         loading={this.props.addingApproval}
                       >
-                        Submit
+                        {tNow("Opslaan")}
                       </Button>
                     </FlexContainer>
                   </div>

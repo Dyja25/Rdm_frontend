@@ -1,5 +1,5 @@
-import React, { Component } from 'react';
-import { ViewEditCard } from "../../../../Components/UI/Elements";
+import { Component } from 'react';
+import ViewEditCard from "../../../../Components/UI/Elements/ViewEditCard.jsx";
 import ProfileStatsView from "./ProfileStatsView";
 import ProfileStatsEdit from "./ProfileStatsEdit";
 

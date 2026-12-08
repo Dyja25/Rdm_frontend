@@ -1,14 +1,13 @@
-import React, { Component } from "react";
-import { Divider, Tooltip } from "antd";
-import {
-  Title,
-  SubTitle,
-  MultiAvatar,
-  StyledLabel,
-} from "../../../../Components/UI/Elements";
+import { Component } from "react";
+import { Tooltip } from "antd";
+import "../../../../Components/UI/Elements/Title.jsx";
+import "../../../../Components/UI/Elements/MultiAvatar.jsx";
+import "../../../../Components/UI/Elements/StyledLabel.jsx";
 import BorderColorIcon from '@mui/icons-material/BorderColor';
 import { FlexContainer } from "../../../../Components/UI/Layout";
-import { ActionIcon } from "../../../../Components/Utils";
+import "../../../../Components/Utils";
+import { normalizeExternalUrl } from "./externalUrl";
+import { tNow } from "../../../../Language/useT";
 class OrganizationStatsView extends Component {
   render() {
     const {
@@ -26,7 +25,7 @@ class OrganizationStatsView extends Component {
     return (
       <>
         <FlexContainer justifyContent="flex-end">
-           <Tooltip title="Edit">
+           <Tooltip title={tNow("Wijzigen")}>
             <BorderColorIcon
               fontSize="small"
               onClick={toggleViewType}
@@ -34,12 +33,12 @@ class OrganizationStatsView extends Component {
             />
           </Tooltip>
         </FlexContainer>
-        <OrganizationItemRow label="Website" value={organizationUrl} isLink />
-        {/* <OrganizationItemRow label="Mobile #" value={""} />
-        <OrganizationItemRow label="Phone #" value={""} /> */}
-        <OrganizationItemRow label="Twitter" value={twitter} />
-        <OrganizationItemRow label="Linkedin" value={linkedinUrl} />
-        <OrganizationItemRow label="Facebook" value={facebook} />
+        <OrganizationItemRow label={tNow("Website")} value={organizationUrl} isLink />
+        {/* <OrganizationItemRow label={tNow("Mobiel")} value={""} />
+        <OrganizationItemRow label={tNow("Telefoon")} value={""} /> */}
+        <OrganizationItemRow label={tNow("Twitter/X")} value={twitter} />
+        <OrganizationItemRow label={tNow("LinkedIn")} value={linkedinUrl} />
+        <OrganizationItemRow label={tNow("Facebook")} value={facebook} />
       </>
     );
   }
@@ -48,34 +47,11 @@ class OrganizationStatsView extends Component {
 export default OrganizationStatsView;
 
 const OrganizationItemRow = ({ label, value, isLink }) => {
+  const linkUrl = isLink ? normalizeExternalUrl(value) : null;
   return (
-    <FlexContainer
-      alignItems="center"
-      flexWrap="nowrap"
-      style={{ margin: "0.4rem" }}
-    >
-      <SubTitle style={{ color: "#444", fontWeight: 600, width: 300 }}>
-        {label}
-      </SubTitle>
-      {isLink ? (
-        <SubTitle
-          overflow="hidden"
-          textOverflow="ellipsis"
-          style={{ marginLeft: "-4rem" }}
-        >
-          <a href={`https://${value}`} target="_blank">
-            {value}
-          </a>
-        </SubTitle>
-      ) : (
-          <SubTitle
-            overflow="hidden"
-            textOverflow="ellipsis"
-            style={{ marginLeft: "-4rem" }}
-          >
-            {value}
-          </SubTitle>
-        )}
-    </FlexContainer>
+    <dl className="rdm-org-field">
+      <dt>{label}</dt>
+      <dd>{linkUrl ? <a href={linkUrl} target="_blank" rel="noopener noreferrer">{value}</a> : value || "—"}</dd>
+    </dl>
   );
 };

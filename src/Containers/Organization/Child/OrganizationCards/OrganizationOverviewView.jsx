@@ -1,13 +1,12 @@
-import React, { Component } from "react";
-import {
-  Title,
-  SubTitle,
-  MultiAvatar,
-} from "../../../../Components/UI/Elements";
+import { Component } from "react";
+import Title from "../../../../Components/UI/Elements/Title.jsx";
+import "../../../../Components/UI/Elements/SubTitle.jsx";
+import MultiAvatar from "../../../../Components/UI/Elements/MultiAvatar.jsx";
 import { FlexContainer } from "../../../../Components/UI/Layout";
-import { ActionIcon } from "../../../../Components/Utils";
+import "../../../../Components/Utils";
 import BorderColorIcon from '@mui/icons-material/BorderColor';
 import { Tooltip } from "antd";
+import { tNow } from "../../../../Language/useT";
 class OrganizationOverviewView extends Component {
   render() {
     const {
@@ -30,7 +29,7 @@ class OrganizationOverviewView extends Component {
               {/* <SubTitle>{designation}</SubTitle> */}
             </FlexContainer>
           </FlexContainer>
-          <Tooltip title="Edit">
+          <Tooltip title={tNow("Wijzigen")}>
             <BorderColorIcon
               fontSize="small"
               onClick={toggleViewType}

@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useState, useEffect, useMemo } from "react";
+import { Suspense, useState } from "react";
 import { bindActionCreators } from "redux";
 import { StyledTabs } from "../../../Components/UI/Antd";
 import { TabsWrapper } from "../../../Components/UI/Layout";
@@ -27,8 +27,8 @@ const SkillsTab = (props) => {
     <>
       <FlexContainer flexWrap="nowrap">
         <div style={{ width: "100%" }}>
-          <TabsWrapper style={{height:"90vh"}}>
-            <StyledTabs defaultActiveKey="0" onChange={handleTabChange}>
+          <TabsWrapper className="rdm-library-page">
+            <StyledTabs defaultActiveKey="1" onChange={handleTabChange}>
               <TabPane
                 tab={
                   <>

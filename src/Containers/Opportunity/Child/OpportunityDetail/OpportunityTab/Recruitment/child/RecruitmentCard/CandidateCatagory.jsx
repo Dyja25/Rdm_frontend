@@ -1,9 +1,10 @@
 import React from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Tag, Input, Tooltip } from "antd";
-import { ViewEditCard, Title } from "../../../../../../../../Components/UI/Elements";
-import axios from "axios";
+import "antd";
+import "../../../../../../../../Components/UI/Elements/ViewEditCard.jsx";
+import Title from "../../../../../../../../Components/UI/Elements/Title.jsx";
+import "axios";
 import {
   getTopicsByCandidateId,
 // addCatagoryByContactId,
@@ -79,12 +80,12 @@ class CandidateCatagory extends React.Component {
              <RecruiterWordcloud
              topicsByCandidateId={this.props.topicsByCandidateId}
              />
-                  
-              
-                  
+
+
+
             </div>
           {/* ) : null */}
-      
+
           </MainWrapper>
     );
   }

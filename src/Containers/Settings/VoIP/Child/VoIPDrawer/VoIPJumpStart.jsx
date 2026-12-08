@@ -1,15 +1,15 @@
-import React, { Component } from 'react';
+import { Component } from 'react';
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { JumpStartBox } from "../../../../Components/UI/Elements";
+import JumpStartBox from "../../../../Components/UI/Elements/JumpStartBox.jsx";
 import { FlexContainer } from "../../../../Components/UI/Layout";
 
 class VoIPJumpStart extends Component {
     componentDidMount() {
-        
+
     }
     render() {
-        const { } = this.props;
+        
 
 
         return (

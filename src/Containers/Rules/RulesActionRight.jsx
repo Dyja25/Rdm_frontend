@@ -1,4 +1,4 @@
-import React from "react";
+import "react";
 
 function RulesActionRight(props) {
   return <div>{props.current.component}</div>;

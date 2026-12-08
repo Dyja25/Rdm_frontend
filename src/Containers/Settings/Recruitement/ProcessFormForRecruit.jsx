@@ -1,11 +1,11 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
-import { FormattedMessage } from "react-intl";
+import "react-intl";
 import { bindActionCreators } from "redux";
 import { Button } from "antd";
 import { Formik, Form, Field } from "formik";
-import dayjs from "dayjs";
-import { Spacer } from "../../../Components/UI/Elements";
+import "dayjs";
+import Spacer from "../../../Components/UI/Elements/Spacer.jsx";
 import { InputComponent } from "../../../Components/Forms/Formik/InputComponent";
 import {
   addProcessForRecruiter,
@@ -13,6 +13,7 @@ import {
 } from "../SettingsAction";
 import { FlexContainer } from "../../../Components/UI/Layout";
 
+import { tNow } from "../../../Language/useT";
 class ProcessForm extends Component {
   handleCallback = (status) => {
     if (status === "success") {
@@ -43,7 +44,7 @@ class ProcessForm extends Component {
               <div style={{ width: "auto", margin: "auto" }}>
                 <Field
                   name="recruitmentProcessName"
-                  label="Name"
+                  label={tNow("Naam")}
                   // label={<FormattedMessage
                   //   id="app.recruitmentProcessName"
                   //   defaultMessage="Enter Workflow name"
@@ -65,7 +66,7 @@ class ProcessForm extends Component {
                     htmlType="submit"
                     Loading={addingProcessForRecruit}
                   >
-                    Create
+                    {tNow("Aanmaken")}
                   </Button>
                 </FlexContainer>
               </div>

@@ -1,4 +1,4 @@
-import React from "react";
+import "react";
 import Avatar from "antd/lib/avatar";
 import { ProgressiveImage } from "../../Utils";
 import { base_url } from "../../../Config/Auth";

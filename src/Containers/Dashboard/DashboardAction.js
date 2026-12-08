@@ -2,7 +2,7 @@ import * as types from "./DashboardActionTypes";
 import axios from "axios";
 import dayjs from "dayjs";
 import { base_url,} from "../../Config/Auth";
-import { message } from "antd";
+import "antd";
 
 export const getSkillsCloud = () => (dispatch) => {
     dispatch({

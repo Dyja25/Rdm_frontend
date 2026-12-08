@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import PlacesAutocomplete, {
   geocodeByAddress,
   getLatLng,
@@ -57,6 +57,9 @@ const StyledSuggestion = styled.span`
   color: ${(props) => props.theme.color};
 `;
 
+export const isGooglePlacesAvailable = (target = typeof window !== "undefined" ? window : undefined) =>
+  Boolean(target?.google?.maps?.places);
+
 class FormikPlacesAutoComplete extends Component {
   constructor(props) {
     super(props);
@@ -72,6 +75,13 @@ class FormikPlacesAutoComplete extends Component {
 
       return { address };
     });
+  };
+
+  handleManualChange = (event) => {
+    const address = event.target.value;
+    this.setState({ address });
+    this.props.form.setFieldTouched(`${this.props.field.name}.address1`, true, false);
+    this.props.form.setFieldValue(`${this.props.field.name}.address1`, address);
   };
 
   handleSelect = (address) => {
@@ -164,6 +174,19 @@ class FormikPlacesAutoComplete extends Component {
 
     const error = errors[name];
     const touch = touched[name];
+    if (!isGooglePlacesAvailable()) {
+      return (
+        <AutoCompleteWrapper>
+          <StyledInput
+            name={`${name}.address1`}
+            value={this.state.address}
+            onChange={this.handleManualChange}
+            placeholder="Vul het adres handmatig in"
+            aria-label="Adres"
+          />
+        </AutoCompleteWrapper>
+      );
+    }
     if (isColumn) {
       return (
         <>
@@ -202,7 +225,7 @@ class FormikPlacesAutoComplete extends Component {
                         ? { cursor: "pointer" }
                         : { cursor: "pointer" };
                       return (
-                        <div
+                        <div key={suggestion.placeId || suggestion.description}
                           {...getSuggestionItemProps(suggestion, {
                             className,
                             style,
@@ -222,7 +245,7 @@ class FormikPlacesAutoComplete extends Component {
       );
     }
     return (
-      <div class=" flex flex-row flex-wrap items-start self-start justify-start grow shrink h-auto mr-auto ">
+      <div className=" flex flex-row flex-wrap items-start self-start justify-start grow shrink h-auto mr-auto ">
        
         <PlacesAutocomplete
           name={name}
@@ -258,7 +281,7 @@ class FormikPlacesAutoComplete extends Component {
                       ? { cursor: "pointer" }
                       : { cursor: "pointer" };
                     return (
-                      <div
+                      <div key={suggestion.placeId || suggestion.description}
                         {...getSuggestionItemProps(suggestion, {
                           className,
                           style,

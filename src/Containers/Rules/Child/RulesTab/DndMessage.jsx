@@ -1,6 +1,6 @@
-import React, { Component, useState } from "react";
+import { Component } from "react";
 import initialData from "./InitialData";
-import { DragDropContext, Droppable } from "react-beautiful-dnd";
+import { DragDropContext } from "react-beautiful-dnd";
 import DndColumn from "./DndColumn";
 import styled from "styled-components";
 

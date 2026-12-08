@@ -1,6 +1,6 @@
-import React, { Component } from "react";
-import { TextInput } from "../../UI/Elements";
-import { get } from "lodash";
+import "react";
+import TextInput from "../../UI/Elements/TextInput.jsx";
+import "lodash";
 
 // class EditableInput extends Component {
 const EditableInput = props => {

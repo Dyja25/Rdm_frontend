@@ -1,11 +1,12 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
 import { updateOrganizationDetails } from "../../../Auth/AuthAction";
 import { Button } from "antd";
 import { FlexContainer } from "../../../../Components/UI/Layout";
-import { TextInput, Spacer } from "../../../../Components/UI/Elements";
+import TextInput from "../../../../Components/UI/Elements/TextInput.jsx";
+import "../../../../Components/UI/Elements/Spacer.jsx";
 import EditUpload from "../../../../Components/Forms/Edit/EditUpload";
 class OrganizationDetailEdit extends Component {
   constructor(props) {

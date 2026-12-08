@@ -1,10 +1,15 @@
-import React, { Component, lazy, Suspense } from "react";
+import { Component, lazy, Suspense } from "react";
 import { connect } from "react-redux";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import "./App.css";
 import { BundleLoader } from "./Components/Placeholder";
 import PrivateRoute from "./Helpers/Auth/PrivateRoute.jsx"; // You might need to update this for v7
 import '@fontsource/poppins/300.css';
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/500.css';
+import '@fontsource/barlow/600.css';
+import '@fontsource/barlow-semi-condensed/500.css';
+import '@fontsource/barlow-semi-condensed/600.css';
 
 
 const Login = lazy(() => import(/* @vite-prefetch */"./Containers/Auth/Login"));
@@ -18,7 +23,7 @@ class App extends Component {
     const { fetchingUserDetails } = this.props;
 
     const PrivateRouteWrapper = ({ children }) => {
-      console.log(children);
+
       return fetchingUserDetails ? (
         <BundleLoader />
         // <p>Loading..</p>
@@ -44,16 +49,17 @@ class App extends Component {
               path="/activationEmail/:employeeId/:token/:emailId/:organizationId"
               element={<EmailValidation />}
             />
+            <Route path="/forgotPasswordVerification/:employeeId/:token/:emailId/:organizationId" element={<EmailValidation />} />
             <Route
               path="/setPassword"
               element={<SetPassword />}
             />
-           
+
             <Route
               path="/forgotPassword"
               element={<ForgotPassword />}
             />
-           
+
 
 
             <Route

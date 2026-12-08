@@ -1,17 +1,18 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Suspense, Component } from "react";
 import { FormattedMessage } from "react-intl";
 import { BundleLoader } from "../../../../../../../Components/Placeholder";
 import { StyledModal } from "../../../../../../../Components/UI/Antd";
 import SalaryDocumentForm from "./SalaryDocumentForm";
 
 
+import { tNow } from "../../../../../../../Language/useT";
 class AddSalaryModal extends Component {
     render() {
         const { addSalaryModal, handleSalaryModal, ...formProps } = this.props;
         return (
             <>
                 <StyledModal
-                    //title="Salary"
+                    //title={tNow("Salaris")}
                     title={<FormattedMessage
                         id="app.salary"
                         defaultMessage="Salary"

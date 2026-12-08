@@ -1,13 +1,13 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { Button, Switch, Icon, Tooltip, Checkbox } from "antd";
-import { Formik, Form, Field, FastField } from "formik";
-import { InputComponent } from "../../../../Components/Forms/Formik/InputComponent";
+import { Button, Tooltip, Checkbox } from "antd";
+import { Formik, Form, Field } from "formik";
+import "../../../../Components/Forms/Formik/InputComponent";
 import { SelectComponent } from "../../../../Components/Forms/Formik/SelectComponent";
 import { FlexContainer } from "../../../../Components/UI/Layout";
-import { StyledLabel } from "../../../../Components/UI/Elements";
-import { Spacer } from "../../../../Components/UI/Elements";
+import StyledLabel from "../../../../Components/UI/Elements/StyledLabel.jsx";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
 import { getProcess } from "../../../Settings/SettingsAction";
 import { addSla } from "../../RulesAction";
 
@@ -22,9 +22,10 @@ import draftToHtml from "draftjs-to-html";
 import "react-draft-wysiwyg/dist/react-draft-wysiwyg.css";
 import CustomOption from "./CustomOption";
 import { addMatrix, getMatrix } from "../../RulesAction";
-import { string } from "yup";
-import Item from "antd/lib/list/Item";
+import "yup";
+import "antd/lib/list/Item";
 
+import { tNow } from "../../../../Language/useT";
 function MessagingForm(props) {
     const [editorState, seteditorState] = useState(EditorState.createEmpty());
 
@@ -47,7 +48,7 @@ function MessagingForm(props) {
     useEffect(() => {
         console.log(typeof props.matrix.messagingFile);
         if (props.matrix.messagingFile) {
-            debugger;
+
 
             seteditorState(
                 EditorState.createWithContent(
@@ -122,11 +123,11 @@ function MessagingForm(props) {
                                 <FlexContainer>
                                     <div style={{ width: "18%" }}>
                                         {" "}
-                                        <StyledLabel>Priority</StyledLabel>
+                                        <StyledLabel>{tNow("Prioriteit")}</StyledLabel>
                                     </div>
                                     <div>
                                         {" "}
-                                        <StyledLabel>Executor</StyledLabel>
+                                        <StyledLabel>{tNow("Uitvoerder")}</StyledLabel>
                                     </div>
                                 </FlexContainer>
                                 <Spacer />
@@ -189,7 +190,7 @@ function MessagingForm(props) {
                                     <div style={{ width: "40%" }}>
                                         <Field
                                             name="salesReportingManager.to"
-                                            label="Sales User"
+                                            label={tNow("Salesgebruiker")}
                                             style={{
                                                 flexBasis: "80%",
 
@@ -203,7 +204,7 @@ function MessagingForm(props) {
                                     <div style={{ width: "40%" }}>
                                         <Field
                                             name="nonSalesreportingMangaer.nonSalesReceiver"
-                                            label="Non Sales User"
+                                            label={tNow("Overige gebruiker")}
                                             style={{
                                                 flexBasis: "80%",
 
@@ -221,11 +222,11 @@ function MessagingForm(props) {
                                     </div>
                                 </FlexContainer>
                                 <Spacer />
-                                <StyledLabel>Email</StyledLabel>
+                                <StyledLabel>{tNow("E-mail")}</StyledLabel>
                                 <div>
-                                    Same For Notification&nbsp;&nbsp;
-                  <Checkbox>Yes</Checkbox>
-                                    <Checkbox>No</Checkbox>
+                                    {tNow("Ook voor meldingen")}
+                  <Checkbox>{tNow("Ja")}</Checkbox>
+                                    <Checkbox>{tNow("Nee")}</Checkbox>
                                 </div>
                                 <Spacer />
                                 <Editor
@@ -238,7 +239,7 @@ function MessagingForm(props) {
                                         border: "0.0625em solid #aaa",
                                         padding: "0.3125em 0.625em ",
                                     }}
-                                    toolbarCustomButtons={[<CustomOption />]}
+                                    toolbarCustomButtons={[<CustomOption key={"custom-option"} />]}
                                     onEditorStateChange={onEditorStateChange}
                                 // placeholder={placeholder || "Type here"}
                                 />
@@ -249,7 +250,7 @@ function MessagingForm(props) {
                                     // Loading={sendingEmail}
                                     style={{ marginTop: "0.625em" }}
                                 >
-                                    Update
+                                    {tNow("Bijwerken")}
                 </Button>
                             </div>
                             {/* <div
@@ -258,7 +259,7 @@ function MessagingForm(props) {
                   width: "55%",
                 }}
               >
-               
+
               </div> */}
                         </div>
                     </Form>

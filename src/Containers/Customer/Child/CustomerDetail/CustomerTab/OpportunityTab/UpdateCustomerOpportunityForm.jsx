@@ -1,22 +1,22 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import { Button } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
+import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
-import { base_url } from "../../../../../../Config/Auth";
-import { Spacer } from "../../../../../../Components/UI/Elements";
-import Clearbit from "../../../../../../Components/Forms/Autocomplete/Clearbit";
-import LazySelect from "../../../../../../Components/Forms/Formik/LazySelect";
+import "../../../../../../Config/Auth";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../../Components/Forms/Autocomplete/Clearbit";
+import "../../../../../../Components/Forms/Formik/LazySelect";
 import SearchSelect from "../../../../../../Components/Forms/Formik/SearchSelect";
 
-import ProgessiveImage from "../../../../../../Components/Utils/ProgressiveImage";
+import "../../../../../../Components/Utils/ProgressiveImage";
 import { updateCustomerOpportunity } from "../../../../CustomerAction";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
-import { TextareaComponent } from "../../../../../../Components/Forms/Formik/TextareaComponent";
+import "../../../../../../Components/Forms/Formik/TextareaComponent";
 import { InputComponent } from "../../../../../../Components/Forms/Formik/InputComponent";
-import { SelectComponent } from "../../../../../../Components/Forms/Formik/SelectComponent";
+import "../../../../../../Components/Forms/Formik/SelectComponent";
 import { DatePicker } from "../../../../../../Components/Forms/Formik/DatePicker";
 import dayjs from "dayjs";
 
@@ -29,9 +29,6 @@ const OpportunitySchema = Yup.object().shape({
   currency: Yup.string().required("Currency needed!"),
 });
 class UpdateCustomerOpportunityForm extends Component {
-  handleReset = (resetForm) => {
-    resetForm();
-  };
   handleReset = (resetForm) => {
     const { callback } = this.props;
     callback && callback();
@@ -59,13 +56,14 @@ class UpdateCustomerOpportunityForm extends Component {
             // startDate: "",
             // endDate: "",
             startDate:dayjs(this.props.setEditingCustomerOpportunity.startDate) || "",
-            endDate:this.props.setEditingCustomerOpportunity.endDate || null,
-            endDate:dayjs(this.props.setEditingCustomerOpportunity.endDate) || "",
+            endDate: this.props.setEditingCustomerOpportunity.endDate
+              ? dayjs(this.props.setEditingCustomerOpportunity.endDate)
+              : null,
             proposalAmount: this.props.setEditingCustomerOpportunity.proposalAmount || "",
             currency:this.props.setEditingCustomerOpportunity.currency || "",
             orgId: this.props.organizationId,
             customerId: customerId ? customerId.value : "",
-            contact: customerId ? customerId.value : "",
+            contact: contactId ? contactId.value : "",
           }}
           validationSchema={OpportunitySchema}
           onSubmit={(values, { resetForm }) => {
@@ -142,7 +140,7 @@ class UpdateCustomerOpportunityForm extends Component {
             console.log(`${finalEndTime}${timeEndPart}`);
 
             let newEndTime = `${finalEndTime}${timeEndPart}`;
-            
+
             this.props.updateCustomerOpportunity(
               {
                 ...values,
@@ -162,7 +160,7 @@ class UpdateCustomerOpportunityForm extends Component {
               },
               // this.props.userId,
                this.props.setEditingCustomerOpportunity.opportunityId,
-             
+
               () => this.handleReset(resetForm)
             );
           }}
@@ -197,7 +195,7 @@ class UpdateCustomerOpportunityForm extends Component {
                       />
                     }
                     isColumn
-                   
+
                     width={"100%"}
                     component={InputComponent}
                     // accounts={accounts}
@@ -220,7 +218,7 @@ class UpdateCustomerOpportunityForm extends Component {
                         component={DatePicker}
                         value={values.startDate}
                         isColumn
-                        inlineLabel                       
+                        inlineLabel
                       />
                     </div>
                     <div style={{ width: "47%" }}>
@@ -238,7 +236,7 @@ class UpdateCustomerOpportunityForm extends Component {
                         component={DatePicker}
                         // value={values.endDate}
                         value={values.endDate || values.startDate}
-                        inlineLabel                       
+                        inlineLabel
                         disabledDate={(currentDate) => {
                           if (values.startDate) {
                             if (
@@ -270,7 +268,7 @@ class UpdateCustomerOpportunityForm extends Component {
                         }
                         isColumn
                         width={"100%"}
-                        component={InputComponent}                       
+                        component={InputComponent}
                       />
                     </div>
                     <div style={{ width: "47%" }}>

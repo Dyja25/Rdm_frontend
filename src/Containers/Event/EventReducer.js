@@ -164,7 +164,7 @@ export const EventReducer = (state = initialState, action) => {
         fetchingNotesListByEventIdError: true,
       };
 
-   
+
     /**
      * update Event modal
      */
@@ -174,10 +174,10 @@ export const EventReducer = (state = initialState, action) => {
 
     case types.SET_EVENTS_EDIT:
       return { ...state, setEditingEvents: action.payload };
-  
+
       default:
       return state;
-    
+
   }
-  return state;
+
 };

@@ -1,14 +1,13 @@
-import React, { Component } from "react";
-import { Divider } from "antd";
-import {
-  Title,
-  SubTitle,
-  MultiAvatar,
-  StyledLabel,
-} from "../../../../Components/UI/Elements";
+import { Component } from "react";
+import "antd";
+import "../../../../Components/UI/Elements/Title.jsx";
+import SubTitle from "../../../../Components/UI/Elements/SubTitle.jsx";
+import "../../../../Components/UI/Elements/MultiAvatar.jsx";
+import "../../../../Components/UI/Elements/StyledLabel.jsx";
 import { FlexContainer } from "../../../../Components/UI/Layout";
-import { ActionIcon } from "../../../../Components/Utils";
+import "../../../../Components/Utils";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../../Language/useT";
 class ProfileAboutView extends Component {
   render() {
     const {
@@ -33,32 +32,32 @@ class ProfileAboutView extends Component {
             size="1em"
           /> */}
         </FlexContainer>
-        <ProfileItemRow //label="Currency" 
+        <ProfileItemRow //label={tNow("Valuta")}
          label={<FormattedMessage
           id="app.currency"
           defaultMessage="Currency"
         />}
         value={currency} />
-        <ProfileItemRow //label="Designation" 
+        <ProfileItemRow //label={tNow("Functietitel")}
          label={<FormattedMessage
           id="app.designation"
           defaultMessage="Designation"
         />}
         value={designation} />
-        <ProfileItemRow //label="Function"
+        <ProfileItemRow //label={tNow("Functie")}
           label={<FormattedMessage
           id="app.function"
           defaultMessage="Function"
         />}
          value={department} />
-        <ProfileItemRow //label="Level"
+        <ProfileItemRow //label={tNow("Niveau")}
         label={<FormattedMessage
           id="app.level"
           defaultMessage="Level"
         />}
          value={label} />
         <ProfileItemRow
-          // label="Manager"
+          // label={tNow("Manager")}
           label={<FormattedMessage
           id="app.manager"
           defaultMessage="Manager"
@@ -66,9 +65,9 @@ class ProfileAboutView extends Component {
           // value={metaData.firstName  && metaData.lastName || ""}
           // value={`${metaData.firstName} ${metaData.lastName || ""}`}
         />
-        {/* <ProfileItemRow label="Details" value={departmentDetails} /> */}
-        {/* <ProfileItemRow label="User type" value={userType} /> */}
-        {/* <ProfileItemRow label="Role" value={role} /> */}
+        {/* <ProfileItemRow label={tNow("Details")} value={departmentDetails} /> */}
+        {/* <ProfileItemRow label={tNow("Gebruikerstype")} value={userType} /> */}
+        {/* <ProfileItemRow label={tNow("Functie")} value={role} /> */}
       </>
     );
   }
@@ -78,13 +77,6 @@ export default ProfileAboutView;
 
 const ProfileItemRow = ({ label, value }) => {
   return (
-    <FlexContainer
-      alignItems="center"
-      flexWrap="nowrap"
-      style={{ margin: "0.4rem" }}
-    >
-      <SubTitle style={{ color: "#444", fontWeight: 600 }}>{label}</SubTitle>
-      <SubTitle style={{ marginLeft: "-1.625em" }}>{value}</SubTitle>
-    </FlexContainer>
+    <div className="rdm-profile-data-row"><span>{label}</span><span>{value || "—"}</span></div>
   );
 };

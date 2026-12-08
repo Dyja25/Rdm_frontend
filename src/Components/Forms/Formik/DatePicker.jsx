@@ -1,4 +1,5 @@
 import { get } from "lodash";
+import { useId } from 'react';
 import { StyledDatePicker } from "../../UI/Antd";
 import { FlexContainer } from "../../UI/Layout";
 import dayjs from "dayjs";
@@ -17,20 +18,20 @@ export const DatePicker = ({
   form: { setFieldValue, setFieldTouched, touched, errors },
   ...props
 }) => {
-  const deadline = "2018-12-20T07:37:50.886Z";
+  const generatedId = useId();
+  const inputId = props.id || `field-${generatedId}`;
 
   if (isColumn) {
     return (
       <>
         {!noLabel && (
-          <div class=" text-xs  font-poppins" style={{ flexBasis: label || "20%" }}>
-            {label}
-          </div>
+          <label htmlFor={inputId} className="rdm-field-label" style={{ flexBasis: "20%" }}>{label}{isRequired && <span className="rdm-required" aria-hidden="true">*</span>}</label>
         )}
         <StyledDatePicker
           allowClear={false}
           {...field}
           {...props}
+          id={inputId}
           width={width}
           disabledDate={disabledDate}
           isRequired={isRequired}
@@ -56,12 +57,13 @@ export const DatePicker = ({
       <FlexContainer>
         <FlexContainer alignItems="center" flexWrap={inlineLabel && "nowrap"}>
           {!noLabel && (
-            <div class=" text-xs font-bold font-poppins" style={{ flexBasis: "20%" }}>{label}</div>
+            <label htmlFor={inputId} className="rdm-field-label" style={{ flexBasis: "20%" }}>{label}{isRequired && <span className="rdm-required" aria-hidden="true">*</span>}</label>
           )}
           <StyledDatePicker
             allowClear={false}
             {...field}
             {...props}
+            id={inputId}
             width={width}
             isRequired={isRequired}
             defaultValue={defaultValue}

@@ -1,13 +1,14 @@
-import React, { useEffect, useState ,useMemo} from "react";
+import { useEffect, useState, useMemo } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import { Tooltip,Input,Button,Select, } from "antd";
 import Highlighter from 'react-highlight-words';
-import { CurrencySymbol } from "../../../../Components/Common";
+import "../../../../Components/Common";
 import dayjs from "dayjs";
 import { StyledTable, StyledPopconfirm } from "../../../../Components/UI/Antd";
-import { MultiAvatar, SubTitle } from "../../../../Components/UI/Elements";
+import MultiAvatar from "../../../../Components/UI/Elements/MultiAvatar.jsx";
+import "../../../../Components/UI/Elements/SubTitle.jsx";
 
 import {
   getOpportunityListByUserId,
@@ -41,16 +42,16 @@ function OpportunityTable(props) {
   //     props.getRecruiterList(props.recruiterId);
 
   //   }
-    
+
   // }, []);
   useEffect(() => {
     if(props.role==="USER"&&user.department==="Recruiter"){
-      props.getRecruiterList(props.recruiterId);     
+      props.getRecruiterList(props.recruiterId);
     }else{
       props.getOpportunityListByUserId(props.userId);
-    } 
+    }
     props.getAllSalesList();
-    props.getRecruiterName();     
+    props.getRecruiterName();
   }, []);
 
   const salelist=props.sales.map((item)=> {
@@ -66,7 +67,7 @@ function OpportunityTable(props) {
 
   const mergedlist=salelist.concat(recruiterlist)
 
- 
+
 
   const [selectedRowKeys, setSelectedRowKeys] = useState([]);
   const [currentOpportunityId, setCurrentOpportunityId] = useState("");
@@ -129,9 +130,9 @@ function handleSend (){
         };
       })
     );
-  }, [props.sales]); 
+  }, [props.sales]);
 
- 
+
 
   const [searchText, setSearchText] = useState("");
   const [searchedColumn, setSearchedColumn] = useState("");
@@ -157,12 +158,12 @@ function handleSend (){
             onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
             style={{ width: 240, marginBottom: 8, display: "block" }}
           />
-          
+
             <Button
               type="primary"
               onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
               icon={<SearchOutlined/>}
-            
+
               size="small"
               style={{ width: 90 }}
             >
@@ -177,7 +178,7 @@ function handleSend (){
               size="small"
               style={{ width: 90 }}
             >
-              
+
                           {/* Reset */}
                            <FormattedMessage
                                           id="app.reset"
@@ -199,12 +200,12 @@ function handleSend (){
                                           defaultMessage="Filter"
                                         />
             </Button>
-          
+
         </div>
       ),
       filterIcon: (filtered) => (
         <SearchOutlined style={{ color: filtered ? "#1890ff" : undefined }} />
-        
+
       ),
       onFilter: (value, record) =>
         record[dataIndex]
@@ -261,7 +262,7 @@ function handleSend (){
   const columns = [
     {
       title: "",
-      width: "2%",
+      width: 48,
     },
 
     {
@@ -274,7 +275,7 @@ function handleSend (){
       dataIndex: "opportunityName",
       ...getColumnSearchProps('opportunityName'),
       defaultSortOrder: "ascend",
-      width: "20%",
+      width: 280,
       render: (name, item, i) => {
         const fullName = ` ${item.salutation || ""} ${item.firstName ||
           ""} ${item.middleName || ""} ${item.lastName || ""}`;
@@ -312,7 +313,7 @@ function handleSend (){
 
       dataIndex: "customer",
       ...getColumnSearchProps('customer'),
-       width: "15%",
+       width: 210,
     },
     {
       //title: "Start Date",
@@ -322,7 +323,7 @@ function handleSend (){
       />,
 
       dataIndex: "startDate",
-      width:"10%",
+      width: 140,
       //defaultSortOrder: "descend",
       sorter: (a, b) => {
         var nameA = a.startDate; // ignore upper and lowercase
@@ -333,7 +334,7 @@ function handleSend (){
         if (nameA > nameB) {
           return 1;
         }
-  
+
         return 0;
       },
       render: (text, item) => {
@@ -348,7 +349,7 @@ function handleSend (){
         defaultMessage="End Date"
       />,
       dataIndex: "endDate",
-      width:"10%",
+      width: 140,
       //defaultSortOrder: "descend",
       sorter: (a, b) => {
         var nameA = a.endDate; // ignore upper and lowercase
@@ -359,7 +360,7 @@ function handleSend (){
         if (nameA > nameB) {
           return 1;
         }
-  
+
         return 0;
       },
       render: (text, item) => {
@@ -373,12 +374,12 @@ function handleSend (){
         id="app.proposalamount"
         defaultMessage="Proposal Amount"
       />,
-      width: "10%",
+      width: 140,
       onFilter: (value, record) => record.proposalAmount.indexOf(value) === 0,
-      render: (name, item, i) => {        
+      render: (name, item, i) => {
         return (
           <>
-            {item.proposalAmount} {item.currency} 
+            {item.proposalAmount} {item.currency}
             {/* <span>
             <CurrencySymbol currencyType={item.currency} />
             {item.proposalAmount}
@@ -389,7 +390,7 @@ function handleSend (){
     },
     {
       title:"Sales Rep",
-      width: "7%",
+      width: 98,
        dataIndex: "assignedTo",
        render: (text, item) => {
        return <>
@@ -404,20 +405,20 @@ function handleSend (){
               imgHeight={"2.1em"}
             />
             </span>
-           </Tooltip>      
-       
+           </Tooltip>
+
        </>
       },
-       
+
     },
-   
+
     {
       //title: "Email",
       title: <FormattedMessage id="app.owner" defaultMessage="Owner" />,
       dataIndex: "ownerName",
       //...getColumnSearchProps('ownerName'),
       filters:ownerlistType,
-      
+
       // onFilter: (value, record) => {
       //   return record.fullName === value;
       // },
@@ -435,13 +436,13 @@ function handleSend (){
             />
             </span>
            </Tooltip>
-          
+
            </>
         );
       },
-       width: "7%",
+       width: 98,
     },
-   
+
 
     // {
     //   //title: "Email",
@@ -449,14 +450,14 @@ function handleSend (){
     //   dataIndex: "fullName",
     //   // ...getColumnSearchProps('recruiterDetails'),
     //   render: (name, item, i) => {
-        
-         
+
+
     //     //     return {
     //     //     children: `${item.recruiterDetails.fullName || ""} `,
     //     //     };
-          
+
     //     // },
-        
+
     //     return (
     //       <>
     //        <Tooltip title={item.recruiterDetails&&item.recruiterDetails.length&&item.recruiterDetails[0].fullName||""}>
@@ -470,7 +471,7 @@ function handleSend (){
     //         />
     //         </span>
     //        </Tooltip>
-          
+
     //        </>
     //     );
     //   },
@@ -481,7 +482,7 @@ function handleSend (){
     {
       title: "",
       dataIndex: "documentId",
-      width: "2%",
+      width: 48,
       render: (name, item, documentId,i) => {
         // documentId &&
         // documentId.map((documentId) => (
@@ -489,7 +490,7 @@ function handleSend (){
         //     {documentId}
         //   </a>
         // ));
-      
+
         return (
           // <Tooltip title="Edit">
           <Tooltip
@@ -520,7 +521,7 @@ function handleSend (){
     {
       title: "",
       dataIndex: "id",
-      width: "2%",
+      width: 48,
       render: (name, item, i) => {
         return (
           <StyledPopconfirm
@@ -537,7 +538,7 @@ function handleSend (){
       },
     },
 
-    
+
   ];
   if (fetchingOpportunityError) {
     return <APIFailed />;
@@ -546,7 +547,7 @@ function handleSend (){
   const tab = document.querySelector(".ant-layout-sider-children");
   const tableHeight = tab && tab.offsetHeight * 0.75;
 
-  
+
 
   return (
     <>
@@ -575,12 +576,12 @@ function handleSend (){
           <>
         <Select  style={{ width: 120 }} onChange={handleSelected}>
           {mergedlist.map((item)=>{
-            return <Option value={item.value}>{item.label}</Option>
+            return <Option key={item.value} value={item.value}>{item.label}</Option>
           }
           )}
     </Select>
-    <Button type="primary" 
-    onClick={handleSend} 
+    <Button type="primary"
+    onClick={handleSend}
     >
     {/* Transfer */}
      <FormattedMessage
@@ -593,7 +594,7 @@ function handleSend (){
       <StyledTable
         rowSelection={rowSelection}
         rowKey={(record) => record.opportunityId}
-        
+
         // bordered
         // rowKey="opportunityId"
         columns={columns}
@@ -608,18 +609,18 @@ function handleSend (){
         //   defaultPageSize: 10,
         // }}
         // scroll={{ y: 460 }}
-        
+
         // pagination={false
         //   // defaultPageSize: 15,
         //   // showSizeChanger: true,
         //   // pageSizeOptions: ["15", "25", "40", "50"],
         // }
 
-        scroll={{ y: tableHeight }}
-       
+        scroll={{ x: 1300, y: tableHeight }}
+
         pagination={false}
       />
-      
+
 
       <UpdateOpportunityModal
         opportunityId={currentOpportunityId}

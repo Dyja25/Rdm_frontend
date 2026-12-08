@@ -1,14 +1,15 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button } from "antd";
 import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
-import { Spacer } from "../../../../Components/UI/Elements";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
 import { InputComponent } from "../../../../Components/Forms/Formik/InputComponent";
 import { addEmailCredentials } from "../EmailAction";
 import { FlexContainer } from "../../../../Components/UI/Layout";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../../Language/useT";
 /**
  * yup validation scheme for creating a Team
  */
@@ -64,7 +65,7 @@ class EmailForm extends Component {
                   >
                     <Field
                       name="email"
-                      //label="Email Id"
+                      //label={tNow("E-mailadres")}
                       label={<FormattedMessage
                         id="app.email"
                         defaultMessage="Email Id"
@@ -80,7 +81,7 @@ class EmailForm extends Component {
                       type="password"
                       isRequired
                       name="password"
-                      //label="Password"
+                      //label={tNow("Wachtwoord")}
                       label={<FormattedMessage
                         id="app.password"
                         defaultMessage="Password"
@@ -93,7 +94,7 @@ class EmailForm extends Component {
                     <Spacer />
                     {/* <Field
                   name="serverType"
-                  label="Server Type"
+                  label={tNow("Servertype")}
                   component={InputComponent}
                   inlineLabel
                   style={{ flexBasis: "80%" }}
@@ -103,7 +104,7 @@ class EmailForm extends Component {
                       isMulti
                       isRequired
                       name="host"
-                      // label="Host Name"
+                      // label={tNow("Hostnaam")}
                       label={<FormattedMessage
                         id="app.host"
                         defaultMessage="Host Name"
@@ -113,13 +114,13 @@ class EmailForm extends Component {
                       width={"100%"}
                       style={{ flexBasis: "80%" }}
                     />
-                    <span style={{ fontSize: "0.75em", fontStyle: "italic", marginLeft: "5.1875em" }}>Example for Outlook users - smtp-mail.outlook.com </span>
+                    <span style={{ fontSize: "0.75em", fontStyle: "italic", marginLeft: "5.1875em" }}>{tNow("Voorbeeld voor Outlook: smtp-mail.outlook.com")} </span>
                     <br />
-                    <span style={{ fontSize: "0.75em", fontStyle: "italic", marginLeft: "5.1875em" }}>Example for other webmail host - mail.example.com </span>
+                    <span style={{ fontSize: "0.75em", fontStyle: "italic", marginLeft: "5.1875em" }}>{tNow("Voorbeeld voor andere mailservers: mail.example.com")} </span>
                     <Spacer />
                     <Field
                       name="port"
-                      //label="Port"
+                      //label={tNow("Poort")}
                       label={<FormattedMessage
                         id="app.port"
                         defaultMessage="Port"
@@ -134,7 +135,7 @@ class EmailForm extends Component {
                     {/* <Spacer />
                 <Field
                   name="connectionSecurity"
-                  label="Connection Security"
+                  label={tNow("Verbindingsbeveiliging")}
                   inlineLabel
                   component={InputComponent}
                   style={{ flexBasis: "80%" }}
@@ -142,7 +143,7 @@ class EmailForm extends Component {
                 <Spacer />
                 <Field
                   name="AuthType"
-                  label="Auth Type"
+                  label={tNow("Authenticatietype")}
                   inlineLabel
                   component={InputComponent}
                   style={{ flexBasis: "80%" }}
@@ -152,9 +153,9 @@ class EmailForm extends Component {
                     type="primary"
                     htmlType="submit"
                     Loading={addingEmailCredential}
-                   
+
                   >
-                    Create
+                    {tNow("Aanmaken")}
                 </Button> */}
                   </div>
                 </div>

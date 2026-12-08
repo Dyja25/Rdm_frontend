@@ -1,13 +1,13 @@
 import * as types from "./EmployeeActionType";
 import axios from "axios";
-import dayjs from "dayjs";
+import "dayjs";
 import { base_url } from "../../Config/Auth";
 
 export const setEmployeeViewType = (viewType) => (dispatch) =>
   dispatch({ type: types.SET_EMPLOYEE_VIEW_TYPE, payload: viewType });
 
 export const updateEmployeeAddress = (employeeId, address) => (dispatch) => {
-  debugger;
+
   console.log(employeeId, address);
   dispatch({
     type: types.UPDATE_EMPLOYEE_ADDRESS,
@@ -37,9 +37,9 @@ export const addEmployee = (employee) => (dispatch) => {
   dispatch({
     type: types.ADD_EMPLOYEE_REQUEST,
   });
-  console.log(employee);
 
-  axios
+
+  return axios
     .post(`${base_url}/employee`, employee, {
       headers: {
         Authorization: "Bearer " + sessionStorage.getItem("token") || "",
@@ -51,7 +51,7 @@ export const addEmployee = (employee) => (dispatch) => {
         type: types.ADD_EMPLOYEE_SUCCESS,
         payload: res.data,
       });
-      // cb && cb("success");
+      return res.data;
       // console.log(res.data);
     })
     .catch((err) => {
@@ -60,13 +60,13 @@ export const addEmployee = (employee) => (dispatch) => {
         type: types.ADD_EMPLOYEE_FAILURE,
         payload: err,
       });
-      // cb && cb("error");
+      return false;
     });
 };
 
   export const deleteEmployeeData = ( empId,data ) => (dispatch) => {
     dispatch({ type: types.DELETE_EMPLOYEE_DATA_REQUEST });
-  
+
     axios
       .delete(`${base_url}/employee/delete/${empId} `, {
          data: data,
@@ -74,7 +74,7 @@ export const addEmployee = (employee) => (dispatch) => {
           Authorization: "Bearer " + sessionStorage.getItem("token") || "",
         },
       })
-  
+
       .then((res) => {
         console.log(res);
         dispatch({
@@ -329,7 +329,7 @@ export const addEmployeeDocument = (data,cb) => (dispatch) => {
         payload: res.data,
       });
         cb();
-     
+
     })
     .catch((err) => {
       console.log(err);

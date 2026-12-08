@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, Component } from "react";
+import { lazy, Suspense, Component } from "react";
 import { FormattedMessage } from "react-intl";
 import { BundleLoader } from "../../../../../../../Components/Placeholder";
 import { StyledModal } from "../../../../../../../Components/UI/Antd";
@@ -7,6 +7,7 @@ import { StyledModal } from "../../../../../../../Components/UI/Antd";
 
 
 
+import { tNow } from "../../../../../../../Language/useT";
 const BankDocumentForm = lazy(() =>
     import("./BankDocumentForm")
 );
@@ -17,7 +18,7 @@ class AddBankModal extends Component {
         return (
             <>
                 <StyledModal
-                    //title="Bank"
+                    //title={tNow("Bank")}
                     title={<FormattedMessage
                         id="app.bank"
                         defaultMessage="Bank"

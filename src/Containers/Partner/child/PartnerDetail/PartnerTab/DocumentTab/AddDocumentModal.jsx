@@ -1,12 +1,13 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Suspense, Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
-import { Button, Switch, Tooltip } from "antd";
+import { Button, Tooltip } from "antd";
 // import { RightSquareOutlined, ToTopOutlined } from '@ant-design/icons';
-import { Formik, Form, Field, FieldArray } from "formik";
+import { Formik, Form, Field } from "formik";
 import { StyledModal } from "../../../../../../Components/UI/Antd";
-import { Spacer, StyledLabel } from "../../../../../../Components/UI/Elements";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import SearchSelect from "../../../../../../Components/Forms/Formik/SearchSelect";
 
 import { InputComponent } from "../../../../../../Components/Forms/Formik/InputComponent";
@@ -54,7 +55,7 @@ class AddDocumentModal extends Component {
     console.log(this.state.documentshare);
   };
   handleAboveChange = (data) => {
-    debugger;
+
     this.setState({ ownerAbove: data });
     this.setState({ selectedownerAbove: data });
   };
@@ -311,7 +312,7 @@ class AddDocumentModal extends Component {
                                     >
                                     <ButtonGroup>
                                       <Tooltip title="Specific">
-                                     
+
                                         <Button
                                           onClick={() =>
                                             this.handleAboveChange("Specific")
@@ -418,8 +419,6 @@ const mapStateToProps = ({ partner, settings, auth }) => ({
     auth.userDetails &&
     auth.userDetails.metaData &&
     auth.userDetails.metaData.organization,
-  organization:
-    auth.userDetails.metaData && auth.userDetails.metaData.organization,
   //   subscriptionType: auth.userDetails.metaData.organization.subscriptionType,
 });
 

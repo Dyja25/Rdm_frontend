@@ -1,8 +1,8 @@
-import React, { Component, lazy, Suspense } from "react";
+import { Component, Suspense } from "react";
 import { bindActionCreators } from "redux";
 import { StyledTabs } from "../../../Components/UI/Antd";
 import { TabsWrapper } from "../../../Components/UI/Layout";
-import { MainWrapper, FlexContainer } from "../../../Components/UI/Layout";
+import { FlexContainer } from "../../../Components/UI/Layout";
 import { connect } from "react-redux";
 import Event from "../Event/Event";
 import Task from "../Task/Task";
@@ -30,13 +30,13 @@ class CategoryActivity extends Component {
       <>
         <FlexContainer flexWrap="nowrap">
         <div style= {{width:"100%"}}>
-          <TabsWrapper style={{height:"90.3vh"}}>
+          <TabsWrapper className="rdm-settings-tabs">
             <StyledTabs defaultActiveKey="0" onChange={this.handleTabChange}>
-           
+
               <TabPane
                 tab={
                   <>
-                   <i class="far fa-calendar-check"></i>
+                   <i className="far fa-calendar-check"></i>
                     <span style={{ marginLeft: "0.25em" }}>
                       {/* Event */}
                       <FormattedMessage
@@ -56,7 +56,7 @@ class CategoryActivity extends Component {
               <TabPane
                 tab={
                   <>
-                  <i class="fas fa-tasks"></i>
+                  <i className="fas fa-tasks"></i>
                     <span style={{ marginLeft: "0.25em" }}>
                       {/* Task */}
                         <FormattedMessage
@@ -75,7 +75,7 @@ class CategoryActivity extends Component {
               <TabPane
                 tab={
                   <>
-                  <i class="fas fa-tasks"></i>
+                  <i className="fas fa-tasks"></i>
                     <span style={{ marginLeft: "0.25em" }}>
                       {/* Country */}
                        <FormattedMessage
@@ -99,7 +99,7 @@ class CategoryActivity extends Component {
     );
   }
 }
-const mapStateToProps = ({}) => ({});
+const mapStateToProps = (_unused) => ({});
 const mapDispatchToProps = (dispatch) => bindActionCreators({}, dispatch);
 
 export default connect(mapStateToProps, mapDispatchToProps)(CategoryActivity);

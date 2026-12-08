@@ -1,11 +1,11 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import { Button } from "antd";
 import { updateUserById } from "../../../Auth/AuthAction";
 import { FlexContainer } from "../../../../Components/UI/Layout";
-import { Spacer } from "../../../../Components/UI/Elements";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
 import EditableInput from "../../../../Components/Forms/Edit/EditableInput";
 import EditableSearcSelect from "../../../../Components/Forms/Edit/EditSearchSelect";
 import EditableDatePicker from "../../../../Components/Forms/Edit/EditableDatePicker";
@@ -47,7 +47,7 @@ class ProfileStatsEdit extends Component {
         twitter,
         dateOfJoining,
         timeZone,
-        
+
 
       },
       toggleViewType,
@@ -202,7 +202,7 @@ class ProfileStatsEdit extends Component {
               id="app.save"
               defaultMessage="Save"
             />
-          
+
           </Button>
           &nbsp;
           <Button type="ghost" onClick={() => toggleViewType()}>

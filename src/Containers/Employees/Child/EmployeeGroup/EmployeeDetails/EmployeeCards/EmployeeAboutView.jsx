@@ -1,16 +1,15 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { FormattedMessage } from "react-intl";
-import { Divider } from "antd";
-import {
-  Title,
-  SubTitle,
-  MultiAvatar,
-  StyledLabel,
-} from "../../../../../../Components/UI/Elements";
+import "antd";
+import "../../../../../../Components/UI/Elements/Title.jsx";
+import SubTitle from "../../../../../../Components/UI/Elements/SubTitle.jsx";
+import "../../../../../../Components/UI/Elements/MultiAvatar.jsx";
+import "../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
-import { ActionIcon } from "../../../../../../Components/Utils";
-import dayjs from "dayjs";
+import "../../../../../../Components/Utils";
+import "dayjs";
 
+import { tNow } from "../../../../../../Language/useT";
 class EmployeeAboutView extends Component {
   render() {
     const {
@@ -46,84 +45,84 @@ class EmployeeAboutView extends Component {
             size="1em"
           /> */}
         </FlexContainer>
-        <ProfileItemRow //label="Email" 
+        <ProfileItemRow //label={tNow("E-mail")}
           label={<FormattedMessage
             id="app.email"
             defaultMessage="Email"
           />}
           value={emailId} />
-        <ProfileItemRow //label="Emp Id" 
+        <ProfileItemRow //label={tNow("Personeelsnummer")}
           label={<FormattedMessage
             id="app.employeeId"
             defaultMessage="Emp Id"
           />}
           value={employeeId} />
         {/* <ProfileItemRow
-          //label="Date of Joining"
+          //label={tNow("Datum in dienst")}
           label={<FormattedMessage
             id="app.dateOfJoining"
             defaultMessage="Date of Joining"
           />}
-          value={dayjs(dateOfJoining).format("YYYY-MM-DD")}
+          value={dateOfJoining && dayjs(dateOfJoining).isValid() ? dayjs(dateOfJoining).format("YYYY-MM-DD") : "—"}
         /> */}
-        {/* <ProfileItemRow //label="Currency" 
+        {/* <ProfileItemRow //label={tNow("Valuta")}
           label={<FormattedMessage
             id="app.tradeCurrency"
             defaultMessage="Currency"
           />}
           value={tradeCurrency}
         /> */}
-        {/* <ProfileItemRow //label="Designation" 
+        {/* <ProfileItemRow //label={tNow("Functietitel")}
           label={<FormattedMessage
             id="app.designation"
             defaultMessage="Designation"
           />}
           value={designation} /> */}
-        {/* <ProfileItemRow //label="Function" 
+        {/* <ProfileItemRow //label={tNow("Functie")}
           label={<FormattedMessage
             id="app.department"
             defaultMessage="Function"
           />}
           value={department} /> */}
-        {/* <ProfileItemRow // label="Level"
+        {/* <ProfileItemRow // label={tNow("Niveau")}
           label={<FormattedMessage
             id="app.level"
             defaultMessage="Level"
           />}
           value={level || ""} /> */}
-        {/* <ProfileItemRow //label="Details" 
+        {/* <ProfileItemRow //label={tNow("Details")}
           label={<FormattedMessage
             id="app.details"
             defaultMessage="Details"
           />}
           value={departmentDetails} /> */}
-            <ProfileItemRow //label="Designation" 
+            <ProfileItemRow //label={tNow("Functietitel")}
              label={<FormattedMessage
             id="app.designation"
             defaultMessage="Designation"
           />}
             value={designation} />
-        <ProfileItemRow //label="Department"
+        <ProfileItemRow //label={tNow("Afdeling")}
          label={<FormattedMessage
             id="app.department"
             defaultMessage="Department"
-          />} 
+          />}
         value={department} />
-        <ProfileItemRow //label="Level" 
+        <ProfileItemRow //label={tNow("Niveau")}
         label={<FormattedMessage
             id="app.level"
             defaultMessage="Level"
-          />} 
+          />}
         value={level || ""} />
-        <ProfileItemRow 
+        <ProfileItemRow
           label={<FormattedMessage
             id="app.usertype"
             defaultMessage="User type"
           />}
           value={userType} />
-{/* 
+{/*
         <ProfileItemRow
-          // label="Reporting Manager"
+          // label={tNow("Leidinggevende")}
           label={<FormattedMessage
             id="app.reportingmanager"
             defaultMessage="Reporting Manager"
@@ -131,8 +130,8 @@ class EmployeeAboutView extends Component {
           // value={metaData.email || ""}
           // value={`${metaData.firstName} ${metaData.lastName || ""}`}
         /> */}
-        {/* <ProfileItemRow label="TimeZone" value={timeZone} /> */}
-        {/* <ProfileItemRow label="Role" value={role} /> */}
+        {/* <ProfileItemRow label={tNow("Tijdzone")} value={timeZone} /> */}
+        {/* <ProfileItemRow label={tNow("Functie")} value={role} /> */}
       </>
     );
   }

@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button } from "antd";
@@ -106,7 +106,7 @@ class AddAddressField extends Component {
                   options={{}}
                 />
                 <mt-3 />
-             
+
                 <Field
                   noLabel
                   placeholder="Address 1"
@@ -164,15 +164,15 @@ class AddAddressField extends Component {
                 // defaultValue='low'
                 />
                 <mt-3 />
-                <div class=" flex flex-row flex-wrap items-start self-start justify-end grow shrink h-auto mr-auto  ">
+                <div className=" flex flex-row flex-wrap items-start self-start justify-end grow shrink h-auto mr-auto  ">
                   <Button type="primary" htmlType="submit" Loading={isSubmitting}>
                     Save
-                 
+
                 </Button>
                 &nbsp;
                 <Button type="default" onClick={this.props.toggleAdd}>
                     Cancel
-                
+
                 </Button>
                 </div>
               </Form>

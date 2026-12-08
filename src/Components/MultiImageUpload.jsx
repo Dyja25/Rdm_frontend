@@ -1,5 +1,5 @@
 import React from "react";
-import { Icon, message, Upload } from "antd";
+import { message, Upload } from "antd";
 import { base_url } from "../Config/Auth";
 import axios from "axios";
 import InboxIcon from '@mui/icons-material/Inbox';

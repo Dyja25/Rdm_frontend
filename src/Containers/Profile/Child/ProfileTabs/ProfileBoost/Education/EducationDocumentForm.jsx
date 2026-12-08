@@ -1,22 +1,24 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import SearchSelect from "../../../../../../Components/Forms/Formik/SearchSelect";
-import { Button, Switch, Tooltip } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import { Spacer, StyledLabel } from "../../../../../../Components/UI/Elements";
+import { Button, Tooltip } from "antd";
+import { Formik, Form, Field, FastField } from "formik";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
+import StyledLabel from "../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { InputComponent } from "../../../../../../Components/Forms/Formik/InputComponent";
 import { TextareaComponent } from "../../../../../../Components/Forms/Formik/TextareaComponent";
 import * as Yup from "yup";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
 import DragableUpload from "../../../../../../Components/Forms/Formik/DragableUpload";
 import { SelectComponent } from "../../../../../../Components/Forms/Formik/SelectComponent";
-import { DatePicker } from "../../../../../../Components/Forms/Formik/DatePicker";
+import "../../../../../../Components/Forms/Formik/DatePicker";
 import ButtonGroup from "antd/lib/button/button-group";
-import dayjs from "dayjs";
+import "dayjs";
 import { FormattedMessage } from "react-intl";
 import { addEducationDetails } from "../../../../ProfileAction";
 import { getEducations } from "../../../../../Settings/Educations/EducationAction";
+import { tNow } from "../../../../../../Language/useT";
 function onChange(date) {}
 
 const documentSchema = Yup.object().shape({
@@ -95,7 +97,7 @@ class EducationDocumentForm extends Component {
                   <FastField
                     name="educationTypeId"
                     // type="text"
-                    //label="Education"
+                    //label={tNow("Opleiding")}
                     label={
                       <FormattedMessage
                         id="app.education"
@@ -132,7 +134,7 @@ class EducationDocumentForm extends Component {
                     value={values.educationTypeId}
                     isColumnWithoutNoCreate
                     inlineLabel
-                    
+
                   />
                   <Spacer />
                   <div>
@@ -142,7 +144,7 @@ class EducationDocumentForm extends Component {
                       type="text"
                       isColumn
                       width={"100%"}
-                      //label="Course Name"
+                      //label={tNow("Opleiding")}
                       label={
                         <FormattedMessage
                           id="app.coursename"
@@ -173,7 +175,7 @@ class EducationDocumentForm extends Component {
                         color="blue"
                         type="Full Time"
                         iconType="fa-hourglass-start"
-                        tooltip="Full Time"
+                        tooltip={tNow("Voltijd")}
                         status={this.state.active}
                         onClick={() => this.glassButtoClick("Full Time")}
                       />
@@ -181,7 +183,7 @@ class EducationDocumentForm extends Component {
                       <StatusIcon
                         type="Part Time"
                         iconType="fa-hourglass-half"
-                        tooltip="Part Time"
+                        tooltip={tNow("Deeltijd")}
                         status={this.state.active}
                         onClick={() => this.glassButtoClick("Part Time")}
                       />
@@ -189,7 +191,7 @@ class EducationDocumentForm extends Component {
                       <StatusIcon
                         type="Distance"
                         iconType="fa-hourglass"
-                        tooltip="Distance"
+                        tooltip={tNow("Afstand")}
                         status={this.state.active}
                         onClick={() => this.glassButtoClick("Distance")}
                         //  status={item.taskStatus}
@@ -207,7 +209,7 @@ class EducationDocumentForm extends Component {
                       type="text"
                       isColumn
                       width={"100%"}
-                      //label="Specialization"
+                      //label={tNow("Specialisatie")}
                       label={
                         <FormattedMessage
                           id="app.specialization"
@@ -231,7 +233,7 @@ class EducationDocumentForm extends Component {
                       type="text"
                       isColumn
                       width={"100%"}
-                      //label="University/Institute "
+                      //label={tNow("Onderwijsinstelling")}
                       label={
                         <FormattedMessage
                           id="app.universityinstitutename"
@@ -253,7 +255,7 @@ class EducationDocumentForm extends Component {
                     <div style={{ width: "50%" }}>
                       <Field
                         name="yearOfPassing"
-                        //label="Year of Passing"
+                        //label={tNow("Jaar van afronding")}
                         label={
                           <FormattedMessage
                             id="app.yearofpassing"
@@ -277,7 +279,7 @@ class EducationDocumentForm extends Component {
                     <div style={{ width: "49%" }}>
                       <Field
                         isRequired
-                        //label="Marks Secured"
+                        //label={tNow("Behaald resultaat")}
                         label={
                           <FormattedMessage
                             id="app.markssecured"
@@ -345,7 +347,7 @@ class EducationDocumentForm extends Component {
 
                   <Field
                     name="documentTitle"
-                    //label="Name of Document"
+                    //label={tNow("Naam document")}
                     label={
                       <FormattedMessage
                         id="app.nameofdocument"
@@ -362,7 +364,7 @@ class EducationDocumentForm extends Component {
                     name="documentTypeId"
                     selectType="documentTypeName"
                     isColumnWithoutNoCreate
-                    // label="Type"
+                    // label={tNow("Type")}
                     label={
                       <FormattedMessage
                         id="app.documentId"
@@ -381,7 +383,7 @@ class EducationDocumentForm extends Component {
                   <Spacer />
                   <Field
                     name="documentDescription"
-                    //label="Description of document"
+                    //label={tNow("Omschrijving document")}
                     label={
                       <FormattedMessage
                         id="app.descriptionofdocument"

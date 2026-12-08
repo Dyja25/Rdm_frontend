@@ -1,14 +1,16 @@
 import React from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import { base_url } from "../../../Config/Auth";
+import "../../../Config/Auth";
 import {  Button, Tooltip } from "antd";
 import { FlexContainer } from "../../../Components/UI/Layout";
-import { Spacer, TextInput } from "../../../Components/UI/Elements";
+import "../../../Components/UI/Elements/Spacer.jsx";
+import "../../../Components/UI/Elements/TextInput.jsx";
 import { StyledSelect } from "../../../Components/UI/Antd";
 import { handleLeavesModal } from "../LeavesAction";
 import AddLeavesModal from "./Tab/AddLeavesModal";
-import { LeavesReducer } from "../LeavesReducer";
+import "../LeavesReducer";
+import { tNow } from "../../../Language/useT";
 // import { setAccountFilterText, setAccountFilterUser } from "../AccountAction";
 // import { getUsers } from "../../Team/TeamAction";
 
@@ -30,7 +32,7 @@ class LeaveActionRight extends React.Component {
     const { handleLeavesModal } = this.props;
     return (
       <FlexContainer alignItems="center">
-        <Tooltip placement="right" title="Apply">
+        <Tooltip placement="right" title={tNow("Aanvragen")}>
           <Button type="primary"
            ghost onClick={() => handleLeavesModal(true)}>
             Add

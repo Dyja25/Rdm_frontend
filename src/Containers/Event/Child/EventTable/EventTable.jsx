@@ -15,6 +15,7 @@ import { deleteEvent, getEventListRangeByUserId,
 import { FlexContainer } from "../../../../Components/UI/Layout";
 import APIFailed from "../../../../Helpers/ErrorBoundary/APIFailed";
 import Highlighter from "react-highlight-words";
+import { tNow } from "../../../../Language/useT";
 const UpdateEventModal=lazy(()=> import("../UpdateEventModal.jsx"));
 
 class EventTable extends React.Component {
@@ -52,7 +53,7 @@ class EventTable extends React.Component {
           }
           style={{ marginBottom: 8, display: "block" }}
         />
-        
+
           <Button
             type="primary"
             onClick={() => this.handleSearch(selectedKeys, confirm, dataIndex)}
@@ -91,7 +92,7 @@ class EventTable extends React.Component {
           >
             Filter
           </Button>
-        
+
       </div>
     ),
     filterIcon: (filtered) => (
@@ -155,7 +156,7 @@ class EventTable extends React.Component {
         width: "2%",
       },
       {
-        // title: "Type",
+        // title: tNow("Type"),
         title: <FormattedMessage id="app.type" defaultMessage="Type" />,
         dataIndex: "eventType",
         render: (name, item, i) => {
@@ -172,7 +173,7 @@ class EventTable extends React.Component {
             : -1,
       },
       {
-        // title: "Subject",
+        // title: tNow("Onderwerp"),
         title: <FormattedMessage id="app.subject" defaultMessage="Subject" />,
         dataIndex: "eventSubject",
         ...this.getColumnSearchProps('eventSubject'),
@@ -190,18 +191,19 @@ class EventTable extends React.Component {
             : -1,
       },
       // {
-      //   title: "Contact",
+      //   title: tNow("Contactpersoon"),
       //   dataIndex: "contact",
       //   defaultSortOrder: "descend",
       // },
 
       {
-        // title: "Start",
+        // title: tNow("Start"),
         title: <FormattedMessage id="app.start" defaultMessage="Start" />,
         dataIndex: "startDate",
         defaultSortOrder: "descend",
         render: (name, item, i) => {
-          return <span>{` ${dayjs(item.startDate).format("llll")}`}</span>;
+          const date = item.startDate ? dayjs(item.startDate) : null;
+          return <span>{date?.isValid() ? date.format("llll") : "Datum niet beschikbaar"}</span>;
         },
         sorter: (a, b) => {
           var startDateA = a.startDate;
@@ -210,7 +212,7 @@ class EventTable extends React.Component {
         },
       },
       // {
-      //   title: "End",
+      //   title: tNow("Einde"),
       //   dataIndex: "endDate",
       //   render: (name, item, i) => {
       //     return <span>{` ${dayjs(item.endDate).format("llll")}`}</span>;
@@ -223,12 +225,12 @@ class EventTable extends React.Component {
       //   },
       // },
       {
-        // title: "Contact",
+        // title: tNow("Contactpersoon"),
         title: <FormattedMessage id="app.talent" defaultMessage="Talent" />,
         dataIndex: "candidateName",
         ...this.getColumnSearchProps('candidateName'),
         // defaultSortOrder: "descend",
-        
+
       },
 
       {
@@ -238,8 +240,8 @@ class EventTable extends React.Component {
         render: (name, item, i) => {
           //debugger
           return (
-            <Tooltip title="Edit">
-              
+            <Tooltip title={tNow("Wijzigen")}>
+
               <EditIcon
   sx={{ cursor: "pointer", fontSize: 12 }}
   onClick={() => {
@@ -259,15 +261,15 @@ class EventTable extends React.Component {
           //  console.log(props.candidateByUserId.address&&props.candidateByUserId.address.length&&props.candidateByUserId.address[0].address1)
           const dataLoc = ` Address : ${item.address &&
             item.address.length &&
-            item.address[0].address1} 
+            item.address[0].address1}
            Street : ${item.address &&
              item.address.length &&
-             item.address[0].street}   
+             item.address[0].street}
           State : ${item.address && item.address.length && item.address[0].state}
          Country : ${(item.address &&
            item.address.length &&
            item.address[0].country) ||
-           ""} 
+           ""}
            PostalCode : ${item.address &&
              item.address.length &&
              item.address[0].postalCode} `;
@@ -286,7 +288,7 @@ class EventTable extends React.Component {
                   cursor: "pointer",
                 }}
               >
-                <i class="fa fa-map-marker" aria-hidden="true"></i>
+                <i className="fa fa-map-marker" aria-hidden="true"></i>
               </span>
             </Tooltip>
           );
@@ -299,7 +301,7 @@ class EventTable extends React.Component {
         render: (name, item, i) => {
           return (
             <StyledPopconfirm
-              // title="Do you want to delete?"
+              // title={tNow("Wil je dit verwijderen?")}
               title={<FormattedMessage id="app.doyouwanttodelete" defaultMessage="Do you want to delete" />}
               onConfirm={() => deleteEvent(item.eventId, employeeId)}
             >
@@ -316,11 +318,10 @@ class EventTable extends React.Component {
     if (fetchingEventListRangeByUserIdError) {
       return <APIFailed />;
     }
-    const tab = document.querySelector(".ant-layout-sider-children");
-    const tableHeight = tab && tab.offsetHeight * 0.75;
     return (
       <>
         <StyledTable
+          className="rdm-people-table rdm-activity-table"
           // rowSelection={rowSelection}
           rowKey="eventId"
           columns={columns}
@@ -330,7 +331,7 @@ class EventTable extends React.Component {
             fetchingEventListRangeByUserIdError
           }
           onChange={this.onChange}
-          scroll={{ y: tableHeight }}
+          scroll={{ x: 920 }}
           pagination={false
             // defaultPageSize: 15,
             // showSizeChanger: true,
@@ -348,7 +349,7 @@ class EventTable extends React.Component {
               <Empty
                 description={
                   <NoDataComponent
-                    description="No events "
+                    description={tNow("Geen afspraken")}
                     buttonText="Create event"
                     // onClick={() => this.props.handleCallModal(true)}
                   />

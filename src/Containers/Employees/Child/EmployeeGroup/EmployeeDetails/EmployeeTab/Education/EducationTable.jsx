@@ -1,26 +1,23 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
-import {
-  StyledTable,
-  StyledPopconfirm,
-  StyledModal,
-} from "../../../../../../../Components/UI/Antd";
+import { StyledTable, StyledPopconfirm } from "../../../../../../../Components/UI/Antd";
 import {
   getEducationDetails,
   handleUpdateEducationModal,
   setEditEducation,
 } from "../../../../../../Profile/ProfileAction";
 
-import { BundleLoader } from "../../../../../../../Components/Placeholder";
+import "../../../../../../../Components/Placeholder";
 
 import UpdateEducationModal from "./UpdateEducationModal";
-import { deleteDocument } from "../../../../../../Profile/ProfileAction";
-import dayjs from "dayjs";
+import "../../../../../../Profile/ProfileAction";
+import "dayjs";
 import { base_url } from "../../../../../../../Config/Auth";
 import { deleteEducationTable } from "../../../../../../Profile/ProfileAction";
 import APIFailed from "../../../../../../../Helpers/ErrorBoundary/APIFailed";
+import { tNow } from "../../../../../../../Language/useT";
 class EducationTable extends Component {
   componentDidMount() {
     // debugger;
@@ -48,7 +45,7 @@ class EducationTable extends Component {
 
     const columns = [
       {
-        //title: "Education Type",
+        //title: tNow("Opleidingstype"),
         title: <FormattedMessage
           id="app.type"
           defaultMessage="Type"
@@ -57,7 +54,7 @@ class EducationTable extends Component {
         // width: "35%"
       },
       {
-        //title: "Course Name",
+        //title: tNow("Opleiding"),
         title: <FormattedMessage
           id="app.coursename"
           defaultMessage="Course Name"
@@ -65,11 +62,11 @@ class EducationTable extends Component {
         dataIndex: "courseName",
       },
       // {
-      //   title: "Course Type",
+      //   title: tNow("Opleidingsvorm"),
       //   dataIndex: "courseType",
       // },
       {
-        //title: "Year of Passing",
+        //title: tNow("Jaar van afronding"),
         title: <FormattedMessage
           id="app.yearofpassing"
           defaultMessage="Year of Passing"
@@ -80,7 +77,7 @@ class EducationTable extends Component {
         // },
       },
       {
-        //title: "University/Institute Name",
+        //title: tNow("Onderwijsinstelling"),
         title: <FormattedMessage
           id="app.college"
           defaultMessage="College"
@@ -88,11 +85,11 @@ class EducationTable extends Component {
         dataIndex: "university",
       },
       // {
-      //   title: "Specialization",
+      //   title: tNow("Specialisatie"),
       //   dataIndex: "specialization",
       // },
       {
-        //title: "Marks Secured",
+        //title: tNow("Behaald resultaat"),
         title: <FormattedMessage
           id="app.markssecured"
           defaultMessage="Marks Secured"
@@ -150,7 +147,7 @@ class EducationTable extends Component {
         render: (name, item, i) => {
           return (
             <StyledPopconfirm
-              title="Do you want to delete?"
+              title={tNow("Wil je dit verwijderen?")}
               onConfirm={() => deleteEducationTable(item.id)}
             >
               {/* <Icon type="delete" style={{ cursor: "pointer", color: "red" }} /> */}

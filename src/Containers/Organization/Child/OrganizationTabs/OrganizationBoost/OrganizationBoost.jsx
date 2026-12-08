@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import { Component } from 'react';
 import OrganizationBoostTwitter from './OrganizationBoostTwitter';
 
 class OrganizationBoost extends Component {

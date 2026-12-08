@@ -1,5 +1,5 @@
 
- import React, { useEffect, useState } from "react";
+ import { useEffect, useState } from "react";
  import { connect } from "react-redux";
  import { bindActionCreators } from "redux";
  import { FormattedMessage } from "react-intl";
@@ -19,25 +19,25 @@
 
  import {
    getDashboardTable2,
-  
+
  } from "../DashboardAction";
  // import OpportunityDetailView from "./OpportunityDetailView";
  // import UpdateOpportunityModal from "../UpdateOpportunity/UpdateOpportunityModal";
 import { FlexContainer } from "../../../Components/UI/Layout";
- 
+
  function onChange(pagination, filters, sorter) {
    console.log("params", pagination, filters, sorter);
  }
- 
- 
- 
+
+
+
  function DashboardTable2(props) {
     useEffect(() => {
       if(props.role==="USER"&&props.user.department==="Recruiter"){
-        props.getDashboardTable2(props.userId,"Recruiter");     
+        props.getDashboardTable2(props.userId,"Recruiter");
       }else{
         props.getDashboardTable2(props.userId,"Sales");
-      }  
+      }
       }, []);
    // useEffect(() => {
    //   if((props.role==="ADMIN"||props.role==="USER")&& user.department==="Sales"){
@@ -45,33 +45,33 @@ import { FlexContainer } from "../../../Components/UI/Layout";
    //   }else
    //   if(props.role==="USER"&&user.department==="Recruiter"){
    //     props.getRecruiterList(props.recruiterId);
- 
+
    //   }
-     
+
    // }, []);
  //   useEffect(() => {
  //     if(props.role==="USER"&&user.department==="Recruiter"){
- //       props.getRecruiterList(props.recruiterId);     
+ //       props.getRecruiterList(props.recruiterId);
  //     }else{
  //       props.getOpportunityListByUserId(props.userId);
- //     }      
+ //     }
  //   }, []);
- 
-  
- 
-   
+
+
+
+
    const [currentOpportunityId, setCurrentOpportunityId] = useState("");
- 
- 
+
+
    function handleSetCurrentOpportunityId(opportunityId) {
      setCurrentOpportunityId(opportunityId);
      console.log(opportunityId);
    }
-  
- 
+
+
    const [searchText, setSearchText] = useState("");
    const [searchedColumn, setSearchedColumn] = useState("");
- 
+
    function getColumnSearchProps(dataIndex) {
      return {
        filterDropdown: ({
@@ -93,7 +93,7 @@ import { FlexContainer } from "../../../Components/UI/Layout";
              onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
              style={{ width: 240, marginBottom: 8, display: "block" }}
            />
-           
+
              <Button
                type="primary"
                onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
@@ -122,7 +122,7 @@ import { FlexContainer } from "../../../Components/UI/Layout";
              >
                Filter
              </Button>
-           
+
          </div>
        ),
       filterIcon: (filtered) => (
@@ -153,13 +153,13 @@ import { FlexContainer } from "../../../Components/UI/Layout";
          ),
      };
    }
- 
+
    function handleSearch(selectedKeys, confirm, dataIndex) {
      confirm();
      setSearchText(selectedKeys[0]);
      setSearchedColumn(dataIndex);
    }
- 
+
    function handleReset(clearFilters) {
      clearFilters();
      setSearchText("");
@@ -185,7 +185,7 @@ import { FlexContainer } from "../../../Components/UI/Layout";
        title: "",
        width: "2%",
      },
- 
+
     //  {
     //    //title: "Name",
     //    title: <FormattedMessage
@@ -218,7 +218,7 @@ import { FlexContainer } from "../../../Components/UI/Layout";
           children: (
             <>
               <Badge count={item.number} style={{ right: "1px" }}>
-                <span             
+                <span
                 >
 
                   {`${item.jobOrder} `} &nbsp;
@@ -229,9 +229,9 @@ import { FlexContainer } from "../../../Components/UI/Layout";
             </>
           ),
         };
-       
+
       },
-   
+
      },
      {
       title: <FormattedMessage
@@ -242,7 +242,7 @@ import { FlexContainer } from "../../../Components/UI/Layout";
        width: "13%",
     },
 
-    
+
      {
       //title: "Currency",
       title: <FormattedMessage
@@ -259,7 +259,7 @@ import { FlexContainer } from "../../../Components/UI/Layout";
           id="app.sponsor"
           defaultMessage="Sponsor"
         />,
-  
+
         dataIndex: "sponserName",
         ...getColumnSearchProps('sponserName'),
          width: "15%",
@@ -268,9 +268,9 @@ import { FlexContainer } from "../../../Components/UI/Layout";
     //    //title: "Start Date",
     //    title: <FormattedMessage
     //      id="app.positions"
-    //      defaultMessage= "# Positions" 
+    //      defaultMessage= "# Positions"
     //    />,
- 
+
     //    dataIndex: "number",
     //    width:"12%",
     //    //defaultSortOrder: "descend",
@@ -283,7 +283,7 @@ import { FlexContainer } from "../../../Components/UI/Layout";
     //  //     if (nameA > nameB) {
     //  //       return 1;
     //  //     }
-   
+
     //  //     return 0;
     //  //   },
     //  //   render: (text, item) => {
@@ -315,11 +315,11 @@ import { FlexContainer } from "../../../Components/UI/Layout";
     {
       width: "4%",
 
-render: (name, item, i) => {   
+render: (name, item, i) => {
     console.log(item.offered);
   return {
     props: {
-    
+
     },
     children: (
       <>
@@ -335,24 +335,24 @@ render: (name, item, i) => {
       {/* <FontAwesomeIcon icon={solid('file-arrow-up')} /> */}
       <FileUploadIcon/>
      </span>
-   
+
      </Badge>
      </Tooltip>
       </>
     )
   }
 
-    
- 
+
+
 },
 },
   //    {
   //           width: "3%",
-      
-  //     render: (name, item, i) => { 
+
+  //     render: (name, item, i) => {
   //       const drop=`${item.rejected
   //       }`
-  // console.log("value",drop)         
+  // console.log("value",drop)
   //       return (
   //         <>
   //          {/* <div  style ={{width:"20px",height:"20px",border:"1px solid red",borderRadius:"30px",
@@ -377,11 +377,11 @@ render: (name, item, i) => {
   {
     width: "4%",
 
-render: (name, item, i) => {   
+render: (name, item, i) => {
   console.log(item.rejected);
 return {
   props: {
-  
+
   },
   children: (
     <>
@@ -403,7 +403,7 @@ return {
   )
 }
 
-  
+
 
 },
 },
@@ -415,8 +415,8 @@ return {
       />,
       dataIndex: "selectedCandidate",
       width: "15%",
-      
-      render: (name, item, i) => {        
+
+      render: (name, item, i) => {
         return (
           <FlexContainer justifyContent="space-between">
           {item.stageList&&item.stageList.map((data)=>{
@@ -426,14 +426,14 @@ return {
                <Tooltip
                     title={data.stageName}
                 >
-                <Badge count={data.candidateNo} style={{ right: "1px" }}>  
-               
+                <Badge count={data.candidateNo} style={{ right: "1px" }}>
+
                 <svg
-                
+
                     width="20"
                     height="20"
                     xmlns="http://www.w3.org/2000/svg"
-                  vertical-align="-webkit-baseline-middle" 
+                  style={{ verticalAlign: "middle" }}
                 >
                      <g>
                         <title>ram</title>
@@ -441,7 +441,7 @@ return {
                             fill="#fff"
                             id="canvas_background"
                             height="19"
-                            
+
                         width="23"
                         y="-1"
                         x="-1"
@@ -452,17 +452,17 @@ return {
                             y="0"
                             x="0"
                             height="100%"
-                            
+
                             width="100%"
                             id="canvasGrid"
                         >
                             <rect
                                 fill="url(#gridpattern)"
-                                stroke-width="0"
+                                strokeWidth="0"
                                 y="0"
-                               
+
                                 x="0"
-                               
+
                                 height="100%"
                                 width="100%"
                             />
@@ -473,7 +473,7 @@ return {
                         <path
                             id="svg_1"
                             d="m0.74999,0.75001l14.25,0l4.75001,7.49998l-4.75001,7.50001l-14.25,0l4.75001,-7.50001l-4.75001,-7.49998z"
-                            stroke-width="0.5"
+                            strokeWidth="0.5"
                             stroke="#000"
                             // value={item.candidateNo}
                             fill="#61ED9F"
@@ -496,20 +496,20 @@ return {
           })}
           </FlexContainer>
         );
-        
+
       },
     },
-   
 
-   
+
+
     {
       width: "4%",
 
-render: (name, item, i) => {   
+render: (name, item, i) => {
     console.log(item.closedPosition);
   return {
     props: {
-    
+
     },
     children: (
       <>
@@ -531,18 +531,18 @@ render: (name, item, i) => {
     )
   }
 
-    
- 
+
+
 },
 },
     {
       width: "4%",
 
-render: (name, item, i) => {   
+render: (name, item, i) => {
     console.log(item.onBoardNo);
   return {
     props: {
-    
+
     },
     children: (
       <>
@@ -564,13 +564,13 @@ render: (name, item, i) => {
     )
   }
 
-    
- 
-},
-},
-   
 
-   
+
+},
+},
+
+
+
 
     // {
     //   title: "",
@@ -585,10 +585,10 @@ render: (name, item, i) => {
     //     return (
     //       <>
     //        <FlexContainer justifyContect="space-evenly">
-             
-            
-               
-                  
+
+
+
+
     //               <Tooltip
     //               title="Edit"
     //           >
@@ -597,16 +597,16 @@ render: (name, item, i) => {
     //                 </div>
     //                 </Tooltip>
 
-                           
- 
+
+
     //           <div>
     //           {/* {item.candidateNo}  */}
-    //             </div>            
+    //             </div>
     //          </FlexContainer>
     //       </>
     //     );
     //   }
-    
+
     //   // dataIndex: "openedPosition",
     //   // return (
     //   //   <SubTitle>
@@ -619,12 +619,12 @@ render: (name, item, i) => {
     //   //     />
     //   //   </SubTitle>
     //   // );
-    
+
     // },
 
-  
-    
-    
+
+
+
     //  {
     //    //title: "Email",
     //    title: <FormattedMessage id="app.sponsor" defaultMessage="Sponsor" />,
@@ -644,28 +644,28 @@ render: (name, item, i) => {
     //  //         />
     //  //         </span>
     //  //        </Tooltip>
-           
+
     //  //        </>
     //  //     );
     //  //   },
     //     width: "10%",
     //  },
-    
- 
+
+
      // {
      //   //title: "Email",
      //   title: <FormattedMessage id="app.recruiter" defaultMessage="Recruiter" />,
      //   dataIndex: "fullName",
      //   // ...getColumnSearchProps('recruiterDetails'),
      //   render: (name, item, i) => {
-         
-          
+
+
      //     //     return {
      //     //     children: `${item.recruiterDetails.fullName || ""} `,
      //     //     };
-           
+
      //     // },
-         
+
      //     return (
      //       <>
      //        <Tooltip title={item.recruiterDetails&&item.recruiterDetails.length&&item.recruiterDetails[0].fullName||""}>
@@ -679,14 +679,14 @@ render: (name, item, i) => {
      //         />
      //         </span>
      //        </Tooltip>
-           
+
      //        </>
      //     );
      //   },
      //    width: "12%",
      // },
- 
- 
+
+
      // {
      //   title: "",
      //   dataIndex: "documentId",
@@ -698,7 +698,7 @@ render: (name, item, i) => {
      //     //     {documentId}
      //     //   </a>
      //     // ));
-       
+
      //     return (
      //       // <Tooltip title="Edit">
      //       <Tooltip
@@ -709,7 +709,7 @@ render: (name, item, i) => {
      //         />
      //       }
      //     >
-     //        {user.userType !== "USER" && user.department !== "Recruiter" && ( 
+     //        {user.userType !== "USER" && user.department !== "Recruiter" && (
      //         <Icon
      //           type="edit"
      //           style={{ cursor: "pointer", color: "blue" }}
@@ -725,7 +725,7 @@ render: (name, item, i) => {
      //   },
      //   // className: "documentId",
      // },
- 
+
      // {
      //   title: "",
      //   dataIndex: "id",
@@ -736,30 +736,30 @@ render: (name, item, i) => {
      //         title="Do you want to delete?"
      //         onConfirm={() => deleteOpportunityData(item.opportunityId)}
      //       >
-     //          {user.userType !== "USER" && user.department !== "Recruiter" && ( 
+     //          {user.userType !== "USER" && user.department !== "Recruiter" && (
      //         <Icon type="delete" style={{ cursor: "pointer", color: "red" }} />
      //          )}
      //       </StyledPopconfirm>
      //     );
      //   },
      // },
- 
-     
+
+
    ];
  //   if (fetchingOpportunityError) {
  //     return <APIFailed />;
  //   }
- 
+
    const tab = document.querySelector(".ant-layout-sider-children");
    const tableHeight = tab && tab.offsetHeight - 100;
- 
-   
- 
+
+
+
    return (
      <>
        <StyledTable
          // rowSelection={rowSelection}
-         
+
          // bordered
          rowKey="opportunityId"
          columns={columns}
@@ -773,19 +773,19 @@ render: (name, item, i) => {
          //   defaultPageSize: 10,
          // }}
          // scroll={{ y: 460 }}
-         
+
          // pagination={false
          //   // defaultPageSize: 15,
          //   // showSizeChanger: true,
          //   // pageSizeOptions: ["15", "25", "40", "50"],
          // }
- 
+
          scroll={{ y: tableHeight }}
-        
+
          pagination={false}
        />
-       
- 
+
+
        {/* <UpdateOpportunityModal
          opportunityId={currentOpportunityId}
          updateOpportunityModal={updateOpportunityModal}
@@ -795,7 +795,7 @@ render: (name, item, i) => {
      </>
    );
  }
- 
+
  // }
  const mapStateToProps = ({ auth, account, opportunity,dashboard }) => ({
     userId: auth.userDetails.userId,
@@ -824,4 +824,4 @@ render: (name, item, i) => {
      dispatch
    );
  export default connect(mapStateToProps, mapDispatchToProps)(DashboardTable2);
- 
+

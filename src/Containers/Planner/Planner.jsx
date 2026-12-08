@@ -12,6 +12,7 @@ const PlannerCalendar = lazy(() =>
 );
 
 function Planner(props) {
+  const [showFullDay, setShowFullDay] = useState(false);
   const [visible, setVisible] = useState(false);
   const [currentUser,setCurrentUser] = useState("");
 
@@ -56,11 +57,13 @@ setCurrentUser(data)
       <PlannerHeader
         setPlannerViewType={setPlannerViewType}
         viewType={viewType}
+        showFullDay={showFullDay}
+        onToggleHours={() => setShowFullDay(previous => !previous)}
         currentUser={currentUser}
         handleUserData={handleUserData}
       />
         <Suspense fallback={<BundleLoader />}>
-          {props.viewType === "table" ?  <PlannerCalendar /> :
+          {props.viewType === "table" ?  <PlannerCalendar showFullDay={showFullDay} /> :
             props.viewType === "dashboard" ? (
               null
             ) : null}

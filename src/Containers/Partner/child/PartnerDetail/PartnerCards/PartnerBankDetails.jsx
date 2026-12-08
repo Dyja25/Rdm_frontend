@@ -1,6 +1,6 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { FlexContainer } from "../../../../../Components/UI/Layout";
-import { SubTitle } from "../../../../../Components/UI/Elements";
+import SubTitle from "../../../../../Components/UI/Elements/SubTitle.jsx";
 import { Tooltip} from "antd";
 import { FormattedMessage } from "react-intl";
 
@@ -16,30 +16,30 @@ class PartnerBankDetails extends Component {
         <FlexContainer justifyContent="flex-end">
             <Tooltip title="Edit">
               <EditOutlined
-              
+
                 onClick={this.props.toggleViewType}
                 size="0.875em"
               />
-           
+
             </Tooltip>
-             
+
         </FlexContainer>
-        <PartnerItemRow //label="Bussiness Reg. No." 
+        <PartnerItemRow //label="Bussiness Reg. No."
         label={
         <FormattedMessage id="app.bussinessRegNo" defaultMessage="Bussiness Reg. No." />
         }
         value={businessRegistrationNumber} />
-        <PartnerItemRow //label= "Tax Reg. No." 
+        <PartnerItemRow //label= "Tax Reg. No."
         label={
         <FormattedMessage id="app.taxRegNo" defaultMessage="Tax Reg. No." />
         }
         value={taxRegistrationNumber}/>
-        <PartnerItemRow //label="Bank Name" 
+        <PartnerItemRow //label="Bank Name"
         label={
         <FormattedMessage id="app.bankname" defaultMessage="Bank Name" />
         }
         value={bankName} />
-        <PartnerItemRow // label="Account No." 
+        <PartnerItemRow // label="Account No."
          label={
         <FormattedMessage id="app.accountNo" defaultMessage="Account No" />
         }

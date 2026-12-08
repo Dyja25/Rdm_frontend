@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { Checkbox } from "antd";
 import { MainWrapper } from "../../../../Components/UI/Layout";
 import { Popconfirm, message } from "antd";
@@ -6,13 +6,14 @@ import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { updateOrganizationDetails } from "../../../Auth/AuthAction";
 
+import { tNow } from "../../../../Language/useT";
 function confirm(e) {
   console.log(e);
 }
 
 function cancel(e) {
   console.log(e);
-  message.error("Click on No");
+  message.error(tNow("Kies Nee"));
 }
 
 class OrganizationTermsCard extends Component {
@@ -43,8 +44,8 @@ class OrganizationTermsCard extends Component {
       <>
         <MainWrapper>
           <Popconfirm
-            title="Do you want to proceed?"
-            okText="Yes"
+            title={tNow("Wil je doorgaan?")}
+            okText={tNow("Ja")}
             onCancel={() => this.handleChange()}
             onConfirm={() => this.handleUpdate()}
           >

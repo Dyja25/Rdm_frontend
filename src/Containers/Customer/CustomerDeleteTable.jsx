@@ -1,4 +1,4 @@
-import React, { useEffect, useState,useMemo,lazy } from "react";
+import { useEffect, useState, useMemo, lazy } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
@@ -7,7 +7,8 @@ import dayjs from "dayjs";
 import { StyledTable } from "../../Components/UI/Antd";
 import { Tooltip,Button,Input ,Select} from "antd";
 import Highlighter from 'react-highlight-words';
-import { MultiAvatar, SubTitle } from "../../Components/UI/Elements";
+import MultiAvatar from "../../Components/UI/Elements/MultiAvatar.jsx";
+import "../../Components/UI/Elements/SubTitle.jsx";
 import {
   getCustomerDeleteData,
   handleUpdateCustomerModal,
@@ -15,10 +16,10 @@ import {
   updateOwnercustomerById
 } from "./CustomerAction";
 import {getAllSalesList,getRecruiterName} from "../Opportunity/OpportunityAction"
-import APIFailed from "../../Helpers/ErrorBoundary/APIFailed";
+import "../../Helpers/ErrorBoundary/APIFailed";
 import SearchIcon from '@mui/icons-material/Search';
 import BorderColorIcon from '@mui/icons-material/BorderColor';
-import DeleteIcon from '@mui/icons-material/Delete';
+import '@mui/icons-material/Delete';
 import ReinstateToggleForCustomer from "./ReinstateToggleForCustomer.jsx";
 const CustomerDetailView=lazy(()=>import("./Child/CustomerTable/CustomerDetailView.jsx"));
 const UpdateCustomerModal=lazy(()=>import("./Child/UpdateCustomer/UpdateCustomerModal.jsx"));
@@ -44,10 +45,10 @@ const [selectedValue,setselectedValue]=useState("");
   useEffect(() => {
     props.getCustomerDeleteData(props.userId);
     props.getAllSalesList();
-    props.getRecruiterName(); 
+    props.getRecruiterName();
   }, []);
 
-  
+
 
   const [currentCustomerId, setCurrentCustomerId] = useState("");
   // const [isShown, setIsShown] = useState(false);
@@ -81,7 +82,7 @@ const [selectedValue,setselectedValue]=useState("");
             onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
             style={{ width: 240, marginBottom: 8, display: "block" }}
           />
-          
+
             <Button
               type="primary"
               onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
@@ -91,7 +92,7 @@ const [selectedValue,setselectedValue]=useState("");
               style={{ width: 90 }}
             >
               {/* Search */}
-             
+
                                                          <FormattedMessage
                                                                                     id="app.search"
                                                                                     defaultMessage="Search"
@@ -123,7 +124,7 @@ const [selectedValue,setselectedValue]=useState("");
                                                                                     defaultMessage="Filter"
                                                                                   />
             </Button>
-          
+
         </div>
       ),
       filterIcon: (filtered) => (
@@ -170,7 +171,7 @@ const [selectedValue,setselectedValue]=useState("");
         };
       })
     );
-  }, [props.sales]); 
+  }, [props.sales]);
 
   function handleReset(clearFilters) {
     clearFilters();
@@ -276,14 +277,14 @@ const [selectedValue,setselectedValue]=useState("");
       dataIndex: "url",
       width:"8%",
     },
-   
+
     {
       //title: "Group",
       title: <FormattedMessage id="app.sector" defaultMessage="Sector" />,
       dataIndex: "sector",
        width: "10%",
        filters: sectorsNameOption,
-      
+
 
        onFilter: (value, record) => {
          return record.sector === value;
@@ -312,20 +313,20 @@ const [selectedValue,setselectedValue]=useState("");
         return `${(item.address &&
           item.address.length &&
           item.address[0].address1) ||
-          ""} 
+          ""}
         ${(item.address && item.address.length && item.address[0].address2) ||
           ""}
          ${(item.address && item.address.length && item.address[0].street) ||
-           ""} 
-           ${(item.address && item.address.length && item.address[0].city) || 
+           ""}
+           ${(item.address && item.address.length && item.address[0].city) ||
             ""},
            ${(item.address && item.address.length && item.address[0].state) ||
-            ""} 
+            ""}
             ${(item.address && item.address.length && item.address[0].country
               ) ||
-              ""} 
+              ""}
             ${(item.address && item.address.length && item.address[0].postalCode) ||
-              ""} 
+              ""}
             `;
       },
       width: "18%",
@@ -369,7 +370,7 @@ const [selectedValue,setselectedValue]=useState("");
             />
             </span>
            </Tooltip>
-          
+
            </>
         );
       },
@@ -379,12 +380,12 @@ const [selectedValue,setselectedValue]=useState("");
       title: "",
       dataIndex: "documentId",
       width:"13%",
-     
+
       render: (name, item, i) => {
         // const IconShowhover = item.documentId !== null ? true : false;
-       
+
         return (
-           
+
           <>
           {/* {IconShowhover && */}
           <Tooltip title="Edit">
@@ -400,13 +401,13 @@ const [selectedValue,setselectedValue]=useState("");
 
             />
           )}
-           
+
           </Tooltip>
          {/* }  */}
             </>
-           
+
         );
-     
+
       },
     },
       {
@@ -417,11 +418,11 @@ const [selectedValue,setselectedValue]=useState("");
               return (
                 <>
                   <ReinstateToggleForCustomer
-                  customerId={item.customerId} 
-                  
-                  
+                  customerId={item.customerId}
+
+
                   />
-        
+
                 </>
               );
             },
@@ -455,8 +456,8 @@ const [selectedValue,setselectedValue]=useState("");
           }
           )}
     </Select>
-    <Button type="primary" 
-    onClick={handleSend} 
+    <Button type="primary"
+    onClick={handleSend}
     >
     Transfer
   </Button>

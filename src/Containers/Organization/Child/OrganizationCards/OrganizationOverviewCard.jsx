@@ -1,5 +1,5 @@
-import React, { Component } from "react";
-import { ViewEditCard } from "../../../../Components/UI/Elements";
+import { Component } from "react";
+import ViewEditCard from "../../../../Components/UI/Elements/ViewEditCard.jsx";
 import OrganizationOverviewView from "./OrganizationOverviewView";
 import OrganizationOverviewEdit from "./OrganizationOverviewEdit";
 

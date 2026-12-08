@@ -1,4 +1,4 @@
-import React, { useEffect, useState,useMemo,lazy} from "react";
+import { useEffect, useState, useMemo, lazy } from "react";
 import { connect } from "react-redux";
 import { FormattedMessage } from "react-intl";
 import { bindActionCreators } from "redux";
@@ -11,15 +11,16 @@ import { Tooltip,Button,Input } from "antd";
 import Highlighter from 'react-highlight-words';
 import BorderColorIcon from '@mui/icons-material/BorderColor';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { MultiAvatar, SubTitle } from "../../../../Components/UI/Elements";
+import MultiAvatar from "../../../../Components/UI/Elements/MultiAvatar.jsx";
+import "../../../../Components/UI/Elements/SubTitle.jsx";
 import {
   getCustomerListByCategory,
   handleUpdateCustomerModal,
   setEditCustomer,
   deleteCustomerData
 } from "../../CustomerAction";
-import { BundleLoader } from "../../../../Components/Placeholder";
-import APIFailed from "../../../../Helpers/ErrorBoundary/APIFailed";
+import "../../../../Components/Placeholder";
+import "../../../../Helpers/ErrorBoundary/APIFailed";
 const CustomerDetailView=lazy(()=>import("./CustomerDetailView"));
 const UpdateCustomerModal=lazy(()=>import("../UpdateCustomer/UpdateCustomerModal"));
 
@@ -52,7 +53,7 @@ function CustomerBlueTable(props) {
         };
       })
     );
-  }, [props.sales]); 
+  }, [props.sales]);
 
   const [searchText, setSearchText] = useState("");
   const [searchedColumn, setSearchedColumn] = useState("");
@@ -78,7 +79,7 @@ function CustomerBlueTable(props) {
             onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
             style={{ width: 240, marginBottom: 8, display: "block" }}
           />
-          
+
             <Button
               type="primary"
               onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
@@ -119,7 +120,7 @@ function CustomerBlueTable(props) {
                                                                       defaultMessage="Filter"
                                                                     />
             </Button>
-          
+
         </div>
       ),
       filterIcon: (filtered) => (
@@ -238,19 +239,19 @@ customerByCategory,
       },
     },
     {
-     
+
       title: <FormattedMessage id="app.url" defaultMessage="URL" />,
       dataIndex: "url",
       width:"15%",
     },
-   
+
     {
-    
+
       title: <FormattedMessage id="app.sector" defaultMessage="Sector" />,
       dataIndex: "sector",
        width: "13%",
        filters: sectorsNameOption,
-      
+
 
        onFilter: (value, record) => {
          return record.sector === value;
@@ -258,13 +259,13 @@ customerByCategory,
     },
 
     {
-    
+
       title: <FormattedMessage id="app.email" defaultMessage="Email" />,
       dataIndex: "email",
       width: "19%",
       ...getColumnSearchProps('email'),
     },
-    
+
     {
     title: (
         <FormattedMessage
@@ -278,15 +279,15 @@ customerByCategory,
         return `${(item.address &&
           item.address.length &&
           item.address[0].address1) ||
-          ""} 
+          ""}
         ${(item.address && item.address.length && item.address[0].address2) ||
           ""}
          ${(item.address && item.address.length && item.address[0].street) ||
-           ""} 
+           ""}
            ${(item.address && item.address.length && item.address[0].state) ||
-            ""} 
+            ""}
             ${(item.address && item.address.length && item.address[0].postalCode) ||
-              ""} 
+              ""}
         ${(item.address && item.address.length && item.address[0].city) || ""},
             `;
       },
@@ -334,7 +335,7 @@ customerByCategory,
             />
             </span>
            </Tooltip>
-          
+
            </>
         );
       },
@@ -344,12 +345,12 @@ customerByCategory,
       title: "",
       dataIndex: "documentId",
       width:"3%",
-     
+
       render: (name, item, i) => {
         // const IconShowhover = item.documentId !== null ? true : false;
-       
+
         return (
-           
+
           <>
           {/* {IconShowhover && */}
           <Tooltip title="Edit">
@@ -363,13 +364,13 @@ customerByCategory,
               }}
 
             />
-           
+
           </Tooltip>
          {/* }  */}
             </>
-           
+
         );
-     
+
       },
     },
     {
@@ -412,12 +413,12 @@ customerByCategory,
          //scroll={{ y: 500 }}
        // pagination={false
         scroll={{ y: tableHeight }}
-       
+
         pagination={false}
           // defaultPageSize: 15,
           // showSizeChanger: true,
           // pageSizeOptions: ["15", "25", "40", "50"],
-        
+
       />
 
       <UpdateCustomerModal

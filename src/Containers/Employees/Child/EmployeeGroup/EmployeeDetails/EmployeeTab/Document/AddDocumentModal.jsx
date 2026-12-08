@@ -1,18 +1,16 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Suspense, Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
-import { Button, Switch, Tooltip, } from "antd";
+import { Button } from "antd";
 // import { RightSquareOutlined, ToTopOutlined } from '@ant-design/icons';
-import { Formik, Form, Field, FieldArray } from "formik";
+import { Formik, Form, Field } from "formik";
 import { StyledModal } from "../../../../../../../Components/UI/Antd";
-import {
-  Spacer,
-  StyledLabel,
-} from "../../../../../../../Components/UI/Elements";
+import Spacer from "../../../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import SearchSelect from "../../../../../../../Components/Forms/Formik/SearchSelect";
-import { SelectComponent } from "../../../../../../../Components/Forms/Formik/SelectComponent";
-import DocumentUpload from "../../../../../../../Components/Forms/Formik/DocumentUpload";
+import "../../../../../../../Components/Forms/Formik/SelectComponent";
+import "../../../../../../../Components/Forms/Formik/DocumentUpload";
 import { InputComponent } from "../../../../../../../Components/Forms/Formik/InputComponent";
 import { TextareaComponent } from "../../../../../../../Components/Forms/Formik/TextareaComponent";
 import * as Yup from "yup";
@@ -24,9 +22,10 @@ import {
 // import { getOppoStages, getLevels } from "../../Settings/SettingsAction";
 import { FlexContainer } from "../../../../../../../Components/UI/Layout";
 import DragableUpload from "../../../../../../../Components/Forms/Formik/DragableUpload";
-import LazySelect from "../../../../../../../Components/Forms/Formik/LazySelect";
-import { base_url } from "../../../../../../../Config/Auth";
+import "../../../../../../../Components/Forms/Formik/LazySelect";
+import "../../../../../../../Config/Auth";
 
+import { tNow } from "../../../../../../../Language/useT";
 const ButtonGroup = Button.Group;
 const documentSchema = Yup.object().shape({
   // documentTitle: Yup.string().required("This field is required !"),
@@ -58,7 +57,7 @@ class AddDocumentModal extends Component {
     console.log(this.state.documentshare);
   };
   handleAboveChange = (data) => {
-    debugger;
+
     this.setState({ ownerAbove: data });
     this.setState({ selectedownerAbove: data });
   };
@@ -127,7 +126,7 @@ class AddDocumentModal extends Component {
     return (
       <>
         <StyledModal
-          // title="Document"
+          // title={tNow("Document")}
           title={
             <FormattedMessage id="app.document" defaultMessage="Document" />
           }
@@ -210,7 +209,7 @@ class AddDocumentModal extends Component {
                       <Field
                         name="documentTypeId"
                         selectType="documentTypeName"
-                        // label="Type"
+                        // label={tNow("Type")}
                         label={
                           <FormattedMessage
                             id="app.type"
@@ -220,7 +219,7 @@ class AddDocumentModal extends Component {
                         // isRequired
                         component={SearchSelect}
                         isColumn
-                       
+
                         value={values.documentId}
                         // defaultValue={{ label: firstName, value: documentId }}
                         inlineLabel
@@ -235,7 +234,7 @@ class AddDocumentModal extends Component {
                     >
                       <Field
                         name="documentTitle"
-                        //label="Name"
+                        //label={tNow("Naam")}
                         label={
                           <FormattedMessage
                             id="app.name"
@@ -250,7 +249,7 @@ class AddDocumentModal extends Component {
                       <Spacer />
                       <Field
                         name="documentDescription"
-                        //label="Description"
+                        //label={tNow("Omschrijving")}
                         label={
                           <FormattedMessage
                             id="app.description"
@@ -266,7 +265,7 @@ class AddDocumentModal extends Component {
                       <Spacer style={{ marginBottom: "0.9375em" }} />
 
                       {/* <FlexContainer>
-                        <StyledLabel>Share</StyledLabel>
+                        <StyledLabel>{tNow("Delen")}</StyledLabel>
                         <Switch
                           style={{ width: "6.25em", marginLeft: "0.625em" }}
                           onChange={this.handleChange}
@@ -277,7 +276,7 @@ class AddDocumentModal extends Component {
                       </FlexContainer> */}
                       {/* <Spacer /> */}
                       {/* {!this.state.documentshare && this.props.testShow && (
-                        <p>Will be shared with Opportunity Owner</p>
+                        <p>{tNow("Wordt gedeeld met de eigenaar van de opportunity")}</p>
                       )}
                       <Spacer />
                       {this.state.documentshare && (
@@ -315,7 +314,7 @@ class AddDocumentModal extends Component {
                                   <Field
                                     inlineLabel
                                     name="department"
-                                    label="Function"
+                                    label={tNow("Functie")}
                                     isRequired
                                     isColumn
                                     margintop={"0.25em"}
@@ -325,13 +324,13 @@ class AddDocumentModal extends Component {
                                   />
                                 </div>
                                 <div>
-                                  <StyledLabel>Level</StyledLabel>
+                                  <StyledLabel>{tNow("Niveau")}</StyledLabel>
                                   <FlexContainer
                                     justifyContent="space-between"
                                     style={{ marginTop: "0.25em" }}
                                   >
                                     <ButtonGroup>
-                                      <Tooltip title="Specific">
+                                      <Tooltip title={tNow("Specifiek")}>
                                         <Button
                                           onClick={() =>
                                             this.handleAboveChange("Specific")
@@ -355,7 +354,7 @@ class AddDocumentModal extends Component {
                                           <Icon type="right-square" />
                                         </Button>
                                       </Tooltip>
-                                      <Tooltip title="Above">
+                                      <Tooltip title={tNow("Hierboven")}>
                                         <Button
                                           onClick={() =>
                                             this.handleAboveChange("Above")

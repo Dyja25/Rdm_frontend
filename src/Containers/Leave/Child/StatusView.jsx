@@ -1,14 +1,13 @@
-import React, { Component } from "react";
-import { Divider, Tooltip } from "antd";
+import { Component } from "react";
+import { Tooltip } from "antd";
 // import { elipsize } from "../../../../Helpers/Function/Functions";
-import {
-    Title,
-    SubTitle,
-    MultiAvatar,
-    StyledLabel
-} from "../../../Components/UI/Elements";
+import "../../../Components/UI/Elements/Title.jsx";
+import SubTitle from "../../../Components/UI/Elements/SubTitle.jsx";
+import "../../../Components/UI/Elements/MultiAvatar.jsx";
+import "../../../Components/UI/Elements/StyledLabel.jsx";
 import { FlexContainer } from "../../../Components/UI/Layout";
-import { ActionIcon } from "../../../Components/Utils";
+import "../../../Components/Utils";
+import { tNow } from "../../../Language/useT";
 class StatsView extends Component {
     render() {
         const {
@@ -34,11 +33,11 @@ class StatsView extends Component {
                         size="1em"
                     />
                 </FlexContainer> */}
-                <ProfileItemRow label="Maximum Leaves" value={totalLeaves} />
-                <ProfileItemRow label="Total Leaves Applied" value={totalAppliedLeaves} />
+                <ProfileItemRow label={tNow("Maximaal verlof")} value={totalLeaves} />
+                <ProfileItemRow label={tNow("Totaal aangevraagd")} value={totalAppliedLeaves} />
 
-                <ProfileItemRow label="Pending" value={totalPendingLeaves} />
-                <ProfileItemRow label="Leave Balance" value={leaveBalance} />
+                <ProfileItemRow label={tNow("In behandeling")} value={totalPendingLeaves} />
+                <ProfileItemRow label={tNow("Verlofsaldo")} value={leaveBalance} />
             </>
         );
     }

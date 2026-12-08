@@ -1,15 +1,16 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { FormattedMessage } from "react-intl";
 import { Button } from "antd";
 import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
-import { Spacer } from "../../../../Components/UI/Elements";
+import Spacer from "../../../../Components/UI/Elements/Spacer.jsx";
 import { InputComponent } from "../../../../Components/Forms/Formik/InputComponent";
 import { addTwilioCredentials, getTwilioCredentials } from "../VoIPAction";
 import { FlexContainer } from "../../../../Components/UI/Layout";
 
+import { tNow } from "../../../../Language/useT";
 /**
  * yup validation scheme for creating a VoIP
  */
@@ -61,8 +62,8 @@ class VoIPForm extends Component {
                 >
                   <Field
                     name="sid"
-                    placeholder="Account SID"
-                    //label="Account SID"
+                    placeholder={tNow("Account-SID")}
+                    //label={tNow("Account-SID")}
                     label={
                       <FormattedMessage
                         id="app.accountsid"
@@ -80,8 +81,8 @@ class VoIPForm extends Component {
                   <Field
                     isRequired
                     name="authorizationToken"
-                    placeholder="Auth token"
-                    //label="Auth Token"
+                    placeholder={tNow("Auth-token")}
+                    //label={tNow("Auth-token")}
                     label={
                       <FormattedMessage
                         id="app.authorizationToken"
@@ -98,8 +99,8 @@ class VoIPForm extends Component {
                   <Field
                     isRequired
                     name="phoneNo"
-                    placeholder="Twilio number"
-                    //label="Twilio number"
+                    placeholder={tNow("Twilio-nummer")}
+                    //label={tNow("Twilio-nummer")}
                     label={
                       <FormattedMessage
                         id="app.phoneNo"
@@ -116,8 +117,8 @@ class VoIPForm extends Component {
                   <Field
                     isRequired
                     name="voipProvider"
-                    placeholder="VoIP Provider"
-                    //label="VoIP Provider"
+                    placeholder={tNow("VoIP-provider")}
+                    //label={tNow("VoIP-provider")}
                     label={
                       <FormattedMessage
                         id="app.voipProvider"

@@ -1,13 +1,10 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { Button,Input} from "antd";
 import dayjs from "dayjs";
-import { BundleLoader } from "../../../../../../../Components/Placeholder";
-import {
-  StyledTable,
-  StyledPopconfirm,
-} from "../../../../../../../Components/UI/Antd";
+import "../../../../../../../Components/Placeholder";
+import { StyledTable } from "../../../../../../../Components/UI/Antd";
 
 import { getActivityListByCandidateId } from "../../../../../CandidateAction";
 import Highlighter from "react-highlight-words";

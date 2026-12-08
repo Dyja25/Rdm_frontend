@@ -1,18 +1,17 @@
-import React, { Component } from "react";
-import { Divider, Tooltip } from "antd";
-import {
-  Title,
-  SubTitle,
-  MultiAvatar,
-  StyledLabel,
-} from "../../../../Components/UI/Elements";
+import { Component } from "react";
+import { Tooltip } from "antd";
+import "../../../../Components/UI/Elements/Title.jsx";
+import SubTitle from "../../../../Components/UI/Elements/SubTitle.jsx";
+import "../../../../Components/UI/Elements/MultiAvatar.jsx";
+import "../../../../Components/UI/Elements/StyledLabel.jsx";
 import BorderColorIcon from '@mui/icons-material/BorderColor';
 import { StyledCollapse } from "../../../../Components/UI/Antd";
 import { FlexContainer } from "../../../../Components/UI/Layout";
-import { ActionIcon } from "../../../../Components/Utils";
+import "../../../../Components/Utils";
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import dayjs from "dayjs";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../../Language/useT";
 const Panel = StyledCollapse.Panel;
 class PersonalView extends Component {
   render() {
@@ -24,7 +23,7 @@ class PersonalView extends Component {
     return (
       <>
         <FlexContainer justifyContent="flex-end">
-             <Tooltip title="Edit">
+             <Tooltip title={tNow("Wijzigen")}>
             <BorderColorIcon
               fontSize="small"
               onClick={toggleViewType}
@@ -49,14 +48,14 @@ class PersonalView extends Component {
           id="app.personal"
           defaultMessage="Personal"
         />} key="1" style={{}}>
-            <ProfileItemRow //label="Blood Group" 
+            <ProfileItemRow //label={tNow("Bloedgroep")}
             label={<FormattedMessage
           id="app.bloodgroup"
           defaultMessage="Blood Group"
         />}
             value={bloodGroup} />
             <ProfileItemRow
-              // label="Date Of Birth"
+              // label={tNow("Geboortedatum")}
                label={<FormattedMessage
           id="app.dateofbirth"
           defaultMessage="Date Of Birth"
@@ -66,7 +65,7 @@ class PersonalView extends Component {
           </Panel>
         </StyledCollapse>
 
-        {/* <ProfileItemRow label="Role" value={role} /> */}
+        {/* <ProfileItemRow label={tNow("Functie")} value={role} /> */}
       </>
     );
   }

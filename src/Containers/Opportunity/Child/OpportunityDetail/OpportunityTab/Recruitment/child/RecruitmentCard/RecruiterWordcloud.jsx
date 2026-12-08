@@ -1,4 +1,4 @@
-import React,{useEffect} from 'react';
+import 'react';
 import { ReactWordcloud } from '@cp949/react-wordcloud';
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";

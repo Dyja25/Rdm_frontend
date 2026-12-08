@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import "react";
 import { Switch } from "antd";
 
 
@@ -22,7 +22,7 @@ export const SwitchComponent = ({
 
   return (
     <>
-    <div class=" flex flex-row flex-wrap items-start self-start justify-start grow shrink h-auto mr-auto ">
+    <div className=" flex flex-row flex-wrap items-start self-start justify-start grow shrink h-auto mr-auto ">
         <Switch
           disabled={disabled}
           label={label}

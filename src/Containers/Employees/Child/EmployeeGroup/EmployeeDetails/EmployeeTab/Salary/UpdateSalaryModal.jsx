@@ -1,8 +1,9 @@
-import React, { lazy, Suspense, Component } from "react";
+import { lazy, Suspense, Component } from "react";
 import { FormattedMessage } from "react-intl";
 import { BundleLoader } from "../../../../../../../Components/Placeholder";
 import { StyledModal } from "../../../../../../../Components/UI/Antd";
 
+import { tNow } from "../../../../../../../Language/useT";
 const UpdateSalaryForm = lazy(() => import("./UpdateSalaryForm"));
 
 class UpdateSalaryModal extends Component {
@@ -15,7 +16,7 @@ class UpdateSalaryModal extends Component {
     return (
       <>
         <StyledModal
-          // title="Salary"
+          // title={tNow("Salaris")}
           title={<FormattedMessage
             id="app.salaray"
             defaultMessage="Salary"

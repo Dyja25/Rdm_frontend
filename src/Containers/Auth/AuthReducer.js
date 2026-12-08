@@ -1,4 +1,5 @@
 import * as types from "./AuthTypes";
+import { readSessionToken, readSessionUser } from "../../Helpers/Auth/sessionData";
 const initialState = {
   env: "server",
   registering: false,
@@ -9,7 +10,7 @@ const initialState = {
   fetchingUserDetailsError: null,
   updatingUserDetails: false,
   updatingUserDetailsError: null,
-  userDetails: JSON.parse(sessionStorage.getItem("userDetails")) || {},
+  userDetails: readSessionUser(),
   fetchingOrganizationDetails: false,
   fetchingOrganizationDetailsError: null,
   organizationDetails: {},
@@ -20,11 +21,10 @@ const initialState = {
   changingPasswordError: false,
   logging: false,
   loginError: false,
-  token: sessionStorage.getItem("token"),
+  token: readSessionToken(),
 
   updatingUserById: false,
   updatingUserByIdError: false,
-  userDetails: JSON.parse(sessionStorage.getItem("userDetails")) || {},
 
   fetchingtimeZone: false,
   fetchingTimeZoneError: false,
@@ -195,7 +195,7 @@ export const authReducer = (state = initialState, action) => {
         ...state,
         fetchingUserDetails: false,
         userDetails:
-          action.payload || JSON.parse(sessionStorage.getItem("userDetails")),
+          action.payload || readSessionUser(),
       };
     case types.GET_USER_DETAILS_FAILURE:
       return {
@@ -211,7 +211,7 @@ export const authReducer = (state = initialState, action) => {
         ...state,
         updatingUserDetails: false,
         userDetails:
-          action.payload || JSON.parse(sessionStorage.getItem("userDetails")),
+          action.payload || readSessionUser(),
       };
     case types.UPDATE_USER_DETAILS_FAILURE:
       return {
@@ -279,7 +279,8 @@ export const authReducer = (state = initialState, action) => {
      * is smartboost is updated from user drawer then, the user smartboost also get updated
      */
     case types.UPDATE_SMARTBOOST_SUCCESS:
-      console.log(action.payload);
+      {
+
       function updateSmartBoost(userDetails, param) {
         if (userDetails.userId === param.userId) {
           return {
@@ -294,12 +295,14 @@ export const authReducer = (state = initialState, action) => {
         ...state,
         userDetails: updateSmartBoost(state.userDetails, action.payload),
       };
+}
     /**
      * this is for realtime updation of product of loggedin user
      * is product is updated from user drawer then, the user product also get updated
      */
     case types.UPDATE_PROFESSIONALDUCT_SUCCESS:
-      console.log(action.payload);
+      {
+
       function updateProduct(userDetails, param) {
         if (userDetails.userId === param.userId) {
           return {
@@ -317,12 +320,14 @@ export const authReducer = (state = initialState, action) => {
         ...state,
         userDetails: updateProduct(state.userDetails, action.payload),
       };
+}
     /**
      * this is for realtime updation of viewport of loggedin user
      * is viewport is updated from user drawer then, the user viewport status also get updated
      */
     case types.UPDATE_VIEWPORT_SUCCESS:
-      console.log(action.payload);
+      {
+
       function updateViewport(userDetails, status) {
         return {
           ...userDetails,
@@ -333,24 +338,13 @@ export const authReducer = (state = initialState, action) => {
         ...state,
         userDetails: updateViewport(state.userDetails, action.payload),
       };
+}
 
-    case types.UPDATE_USER_ADDRESS:
-      return {
-        ...state,
-        userDetails: {
-          ...state.userDetails,
-          address: state.userDetails.address.map((item) => {
-            if (item.addressId === action.payload.address.addressId) {
-              return action.payload.address;
-            } else {
-              return item;
-            }
-          }),
-        },
-      };
+
 
     case types.UPDATE_LEGAL_SUCCESS:
-      console.log(action.payload);
+      {
+
       function updateLegal(userDetails, param) {
         ////debugger;
         if (userDetails.organizationId === param.organizationId) {
@@ -366,9 +360,11 @@ export const authReducer = (state = initialState, action) => {
         ...state,
         userDetails: updateLegal(state.userDetails, action.payload),
       };
+}
 
     case types.UPDATE_FINANCE_SUCCESS:
-      console.log(action.payload);
+      {
+
       function updateFinance(userDetails, param) {
         if (userDetails.organizationId === param.organizationId) {
           return {
@@ -383,8 +379,10 @@ export const authReducer = (state = initialState, action) => {
         ...state,
         userDetails: updateFinance(state.userDetails, action.payload),
       };
+}
     case types.UPDATE_RISKMANAGEMENT_SUCCESS:
-      console.log(action.payload);
+      {
+
       function updateRisk(userDetails, param) {
         if (userDetails.organizationId === param.organizationId) {
           return {
@@ -402,6 +400,7 @@ export const authReducer = (state = initialState, action) => {
         ...state,
         userDetails: updateRisk(state.userDetails, action.payload),
       };
+}
 
     case types.UPDATE_USER_BY_ID_REQUEST:
       return { ...state, updatingUserById: true };
@@ -570,6 +569,7 @@ export const authReducer = (state = initialState, action) => {
       return {
         ...state,
         addingPersonalSignature: true,
+        addingPersonalSignatureError: false,
       };
     case types.ADD_PERSONAL_SIGNATUE_BY_USER_ID_SUCCESS:
       return {
@@ -606,7 +606,8 @@ export const authReducer = (state = initialState, action) => {
       };
 
     case types.UPDATE_RECRUITMENT_ADVANCE_SUCCESS:
-      console.log(action.payload);
+      {
+
       function recruitAdvance(userDetails, status) {
         return {
           ...userDetails,
@@ -617,6 +618,7 @@ export const authReducer = (state = initialState, action) => {
         ...state,
         userDetails: recruitAdvance(state.userDetails, action.payload),
       };
+}
 
     case types.GENERATE_OTP_BY_EMAIL_REQUEST:
       return { ...state, generatingOtpByEmail: true };
@@ -651,5 +653,5 @@ export const authReducer = (state = initialState, action) => {
     default:
       return state;
   }
-  return state;
+
 };

@@ -1,20 +1,21 @@
-import React, { lazy, Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { FormattedMessage } from "react-intl";
 import { BundleLoader } from "../../../../Components/Placeholder";
 import { StyledModal } from "../../../../Components/UI/Antd";
+import { tNow } from "../../../../Language/useT";
 const UpdateExpenseForm = lazy(() => import("./UpdateExpenseForm"));
 
 const UpdateExpenseModal = (props) => {
   return (
     <>
       <StyledModal
-        //title="Update Customer"
+        //title={tNow("Bijwerken")}
 
         title={<FormattedMessage
           id="app.updatecustomer"
           defaultMessage="Update Expense"
         />}
-        width="60vw"
+        width="min(1050px, calc(100vw - 24px))"
         // height="14vw"
         visible={props.updateExpenseModal}
         maskClosable={false}

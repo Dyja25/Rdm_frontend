@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import 'react';
 import { connect } from "react-redux";
 
 const IsAuthorized = (props) => {

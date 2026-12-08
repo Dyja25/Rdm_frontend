@@ -1,10 +1,9 @@
-import React, { lazy, Suspense, useEffect, useState } from "react";
-import { MainWrapper } from "../../Components/UI/Elements";
-import { BundleLoader } from "../../Components/Placeholder";
-import { FlexContainer } from "../../Components/UI/Layout";
-import ApprovalTab from "./Child/RulesTab/ApprovalTab.jsx";
-import RulesTab from "./Child/RulesTab/RulesTab.jsx";
-import ExclasionTab from "./Child/RulesTab/ExclasionTab.jsx";
+import PageHeader from "../../Components/UI/Patterns/PageHeader";
+import "react";
+import { Tabs } from "antd";
+import "./Child/RulesTab/ApprovalTab.jsx";
+import "./Child/RulesTab/RulesTab.jsx";
+import "./Child/RulesTab/ExclasionTab.jsx";
 import LeadsTab from "./Child/RulesTab/LeadsTab.jsx";
 import MileageTab from "./Child/RulesTab/MileageTab.jsx";
 import { connect } from "react-redux";
@@ -12,9 +11,7 @@ import { bindActionCreators } from "redux";
 import { getLeavesDetails } from "../Settings/SettingsAction";
 import { FormattedMessage } from "react-intl";
 
-const RulesActionLeft = lazy(() => import("./RulesActionLeft.jsx"));
-const RulesActionRight = lazy(() => import("./RulesActionRight.jsx"));
-
+import { tNow } from "../../Language/useT";
 const name = [
   {
     // rulesName: "Leaves",
@@ -28,7 +25,7 @@ const name = [
   {
     // rulesName: "Mileage",
        rulesName:  <FormattedMessage
-                            id="app.mileage#"
+                            id="app.mileage"
                             defaultMessage="Mileage"
                           />,
     ruleId: "2",
@@ -46,54 +43,33 @@ const name = [
   // },
 ];
 function Rules(props) {
-  const [rules, setRules] = useState(name);
-  const [currentRulesOpen, setCurrentRulesOpen] = useState(name[0]);
-  const handleRuleClick = (item) => {
-    debugger;
-    setCurrentRulesOpen(item);
-  };
-  console.log(currentRulesOpen);
-  useEffect(() => {
-    props.getLeavesDetails();
-  }, []);
+  
 
   return (
-    <div>
-      {false ? (
-        <MainWrapper>
-          <BundleLoader />
-        </MainWrapper>
-      ) : (
-          <FlexContainer>
-            <Suspense fallback={"Loading..."}>
-              <FlexContainer flexWrap="no-wrap" style={{ width: "100%" }}>
-                <div style={{ width: "25%" }}>
-                  <RulesActionLeft
-                    handleRuleClick={handleRuleClick}
-                    rule={rules}
-                    currentRulesOpen={currentRulesOpen}
-                  />
-                </div>
-                <div style={{ width: "75%" }}>
-                  <RulesActionRight current={currentRulesOpen} />
-                </div>
-              </FlexContainer>
-            </Suspense>
-          </FlexContainer>
-        )}
-    </div>
+    <section className="rdm-admin-page">
+      <PageHeader title={tNow("Regels")} subtitle={tNow("Beheer verlof- en kilometerregels voor de organisatie.")} />
+      <div className="rdm-panel">
+        <div className="rdm-panel-header">
+          <div>
+            <h2>{tNow("Organisatieregels")}</h2>
+            <p>{tNow("Deze waarden gelden voor alle medewerkers en worden gebruikt bij verlofsaldo en kilometerdeclaraties.")}</p>
+          </div>
+        </div>
+        <Tabs items={name.map((rule) => ({ key: rule.ruleId, label: rule.rulesName, children: rule.component }))} />
+      </div>
+    </section>
   );
 }
 
-const mapStateToProps = ({ settings }) => ({ 
+const mapStateToProps = ({ settings }) => ({
   leadsData: settings.leadsData,
   mileageData: settings.mileageData,
  });
 
 const mapDispatchToProps = (dispatch) =>
-  bindActionCreators({ 
+  bindActionCreators({
     getLeavesDetails,
-    // getMileageDetails 
+    // getMileageDetails
   }, dispatch);
 
 export default connect(mapStateToProps, mapDispatchToProps)(Rules);

@@ -1,4 +1,4 @@
-import React, { Component ,lazy} from "react";
+import { Component, lazy } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 // import { getEmailCredentials } from "../../../../../Settings/Email/EmailAction";
@@ -17,7 +17,7 @@ import {
 } from "../../../../../CandidateAction";
 import { handleUpdateCandidateEducationModal } from "../../../../../CandidateAction";
 // import { ActionIcon } from "../../../../../../Components/Utils";
-import dayjs from "dayjs";
+import "dayjs";
 import {
   
   deleteCandidateEducationTable,
@@ -171,8 +171,7 @@ class CandidateEducationTable extends Component {
         render: (name, item, i) => {
           return (
             <StyledPopconfirm
-              title="Do you want to delete?"
-              title={<FormattedMessage
+                title={<FormattedMessage
                 id="app.doyouwanttodelete"
                 defaultMessage="Do you want to delete?"
               />}

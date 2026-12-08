@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 
@@ -80,8 +80,8 @@ class OnBoardOrganizationPage extends Component {
     console.log(this.props);
     return (
       <>
-       <div class="flex justify-between ">
-          <div class=" flex justify-center w-1/2 items-center md:min-h-screen max-sm:w-wk h-[80vh] "
+       <div className="flex justify-between ">
+          <div className=" flex justify-center w-1/2 items-center md:min-h-screen max-sm:w-wk h-[80vh] "
             style={{
               backgroundColor: "#F5F5F5",
               flexDirection: "column",
@@ -95,16 +95,16 @@ class OnBoardOrganizationPage extends Component {
               alt="Tekorero logo"
             />
             <br />
-     
-            <div class=" w-[25rem] p-4  shadow-[ 0em 0.25em 0.625em -0.125em #444] border-solid bg-white">
+
+            <div className=" w-[25rem] p-4  shadow-[ 0em 0.25em 0.625em -0.125em #444] border-solid bg-white">
               <Formik
                 enableReinitialize
                 initialValues={{
                   organizationName: this.state.organizationName || "",
                   industry: this.state.industry || "",
-                  
+
                 }}
-             
+
                 onSubmit={(values) => {
                   // same shape as initial values
                   this.submit(values);
@@ -117,58 +117,58 @@ class OnBoardOrganizationPage extends Component {
                       className="gvbmIs"
                       name="organizationName"
                       type="text"
-                    placeholder="Organization Name"                                       
+                    placeholder="Organization Name"
                       component={this.InputComponent}
                     />
-                    < div class="mt-3" />
+                    < div className="mt-3" />
                       <FastField
                       label="Industry"
     name="industry"
     placeholder="Select Industry"
 
-    // placeholder="Select Industry" 
+    // placeholder="Select Industry"
     isColumn
     options={["Real Estate", "Manufacturing", "Refurbish"]}
     component={SelectComponent}
     inlineLabel
 />
-                
-                    < div class="mt-3" />
+
+                    < div className="mt-3" />
                     <FastField
                             name="preferedLanguage"
-                          
+
                             placeholder="Select Date"
                             isColumn
                             options={["English", "Dutch"]}
                             component={SelectComponent}
                             inlineLabel
                           />
-                          < div class="mt-3" />
+                          < div className="mt-3" />
                     <h2>Fiscal</h2>
-                    < div class="mt-3" />
-                    <div class=" flex flex-row justify-between">
+                    < div className="mt-3" />
+                    <div className=" flex flex-row justify-between">
                     <FastField
                             name="fiscalStartDate"
-                            
+
                             placeholder="Select Date"
                             isColumn
                             options={["1", "2","3","4","5", "6","7","8","9", "10","11","12","13", "14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31"]}
                             component={SelectComponent}
                             inlineLabel
                           />
-                            < div class="mt-3" />
+                            < div className="mt-3" />
                             <FastField
     name="fiscalStartMonth"
-    placeholder="Select Month"  
+    placeholder="Select Month"
     isColumn
     options={["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]}
     component={SelectComponent}
     inlineLabel
 />
 </div>
-                    < div class="mt-3" />
+                    < div className="mt-3" />
                     <h2>Admin Details</h2>
-                    < div class="mt-3" />
+                    < div className="mt-3" />
                      <Field
                       className="gvbmIs"
                       name="firstName"
@@ -176,8 +176,8 @@ class OnBoardOrganizationPage extends Component {
                       placeholder="First Name"
                       component={this.InputComponent}
                     />
-                          < div class="mt-3" />
-                       
+                          < div className="mt-3" />
+
                      <Field
                       className="gvbmIs"
                       name="middleName"
@@ -185,7 +185,7 @@ class OnBoardOrganizationPage extends Component {
                       placeholder="Middle Name"
                       component={this.InputComponent}
                     />
-                      < div class="mt-3" />
+                      < div className="mt-3" />
                      <Field
                       className="gvbmIs"
                       name="lastName"
@@ -193,7 +193,7 @@ class OnBoardOrganizationPage extends Component {
                       placeholder="Last Name"
                       component={this.InputComponent}
                     />
-                    < div class="mt-3" />
+                    < div className="mt-3" />
                     <Field
                       className="gvbmIs"
                       name="emailId"
@@ -201,7 +201,7 @@ class OnBoardOrganizationPage extends Component {
                       placeholder="Email Id"
                       component={this.InputComponent}
                     />
-                     < div class="mt-3" />
+                     < div className="mt-3" />
                      <div className="flex flex-row">
                       <div style={{ width: "100%" }}>
                         <Field
@@ -228,9 +228,9 @@ class OnBoardOrganizationPage extends Component {
                         />
                       )}
                     </div>
-                        < div class="mt-3" />
+                        < div className="mt-3" />
                         <div className="flex flex-row">
-                        <div class=" flex flex-row flex-wrap items-start self-start justify-between grow shrink h-auto mr-auto ">
+                        <div className=" flex flex-row flex-wrap items-start self-start justify-between grow shrink h-auto mr-auto ">
                         <div style={{ width: "100%" }}>
                           <Field
                             name="confirmPassword"
@@ -261,11 +261,11 @@ class OnBoardOrganizationPage extends Component {
                             }}
                           // style={{ size: 24 }}
                           />
-                        )}                      
+                        )}
                       </div>
-                     
+
                     </div>
-                  < div class="mt-3" />
+                  < div className="mt-3" />
                     <Button
                       type="primary"
                       htmlType="submit"
@@ -277,16 +277,16 @@ class OnBoardOrganizationPage extends Component {
                   </Form>
                 )}
               </Formik>
-           
-            </div>
-            < div class="mt-3" />
 
-           
+            </div>
+            < div className="mt-3" />
+
+
           </div>
-      
-         
+
+
           </div>
-    
+
       </>
     );
   }

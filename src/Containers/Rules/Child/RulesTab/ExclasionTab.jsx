@@ -1,4 +1,4 @@
-import React, { useEffect, lazy, Suspense, useState } from "react";
+import { useEffect, lazy, useState } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { StyledTabs } from "../../../../Components/UI/Antd";

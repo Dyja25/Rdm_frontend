@@ -1,8 +1,12 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import PropTypes from "prop-types";
 import styled from "styled-components";
 import { Select } from "antd";
+import { tNow } from "../Language/useT";
+
+// Backend/reducer values stay English; only the display text is translated.
+const PERIOD_LABELS = { Today: "Vandaag", Yesterday: "Gisteren", "Last 7 days": "Laatste 7 dagen", "Last 30 days": "Laatste 30 dagen", "This month": "Deze maand", "Last month": "Vorige maand", "This year": "Dit jaar", "Last year": "Vorig jaar", "This quarter": "Dit kwartaal", "Last quarter": "Vorig kwartaal" };
 
 const { Option } = Select;
 
@@ -61,7 +65,7 @@ class TimeInterval extends Component {
                  onClick={() => handleClick(time)}
                 
                 >
-                  {time.value}
+                  {tNow(PERIOD_LABELS[time.value] || time.value)}
                 </StyledSpan>
               );
             })}
@@ -81,7 +85,7 @@ class TimeInterval extends Component {
               times.length > 0 &&
               times.map((time, i) => (
                 <Option key={i} value={time.value} disabled={time.disabled}>
-                  {time.value}
+                  {tNow(PERIOD_LABELS[time.value] || time.value)}
                 </Option>
               ))}
           </Select>

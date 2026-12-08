@@ -1,21 +1,23 @@
-import React, { lazy, Suspense, Component } from "react";
+import { Component } from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import SearchSelect from "../../../../../../Components/Forms/Formik/SearchSelect";
-import { Button, Switch, Tooltip } from "antd";
-import { Formik, Form, Field, FieldArray, FastField } from "formik";
-import { Spacer, StyledLabel } from "../../../../../../Components/UI/Elements";
+import { Button, Tooltip } from "antd";
+import { Formik, Form, Field, FastField } from "formik";
+import Spacer from "../../../../../../Components/UI/Elements/Spacer.jsx";
+import "../../../../../../Components/UI/Elements/StyledLabel.jsx";
 import { InputComponent } from "../../../../../../Components/Forms/Formik/InputComponent";
 import { TextareaComponent } from "../../../../../../Components/Forms/Formik/TextareaComponent";
-import * as Yup from "yup";
+import "yup";
 import { FlexContainer } from "../../../../../../Components/UI/Layout";
 import DragableUpload from "../../../../../../Components/Forms/Formik/DragableUpload";
-import { SelectComponent } from "../../../../../../Components/Forms/Formik/SelectComponent";
-import { DatePicker } from "../../../../../../Components/Forms/Formik/DatePicker";
-import ButtonGroup from "antd/lib/button/button-group";
-import dayjs from "dayjs";
+import "../../../../../../Components/Forms/Formik/SelectComponent";
+import "../../../../../../Components/Forms/Formik/DatePicker";
+import "antd/lib/button/button-group";
+import "dayjs";
 import { addDocumentDetails } from "../../../../ProfileAction";
 import { FormattedMessage } from "react-intl";
+import { tNow } from "../../../../../../Language/useT";
 function onChange(date) {}
 
 // const documentSchema = Yup.object().shape({
@@ -86,7 +88,7 @@ class PersonalDetailsDocumentForm extends Component {
                     // type="text"
                     selectType="documentTypeName"
                     isColumnWithoutNoCreate
-                    //label="Type"
+                    //label={tNow("Type")}
                     label={
                       <FormattedMessage id="app.type" defaultMessage="Type" />
                     }
@@ -110,7 +112,7 @@ class PersonalDetailsDocumentForm extends Component {
                       type="text"
                       isColumn
                       width={"100%"}
-                      //label="Document ID number"
+                      //label={tNow("Documentnummer")}
                       label={
                         <FormattedMessage
                           id="app.documentidnumber"
@@ -137,7 +139,7 @@ class PersonalDetailsDocumentForm extends Component {
 
                   <Field
                     name="documentTitle"
-                    //label="Name of Document"
+                    //label={tNow("Naam document")}
                     label={
                       <FormattedMessage
                         id="app.nameofdocument"
@@ -152,7 +154,7 @@ class PersonalDetailsDocumentForm extends Component {
                   <Spacer />
                   <Field
                     name="documentDescription"
-                    //label="Description of Document"
+                    //label={tNow("Omschrijving document")}
                     label={
                       <FormattedMessage
                         id="app.descriptionofdocument"
@@ -189,7 +191,7 @@ class PersonalDetailsDocumentForm extends Component {
 
 // }
 
-const mapStateToProps = ({ employee, profile }) => ({  
+const mapStateToProps = ({ employee, profile }) => ({
   addingPersonalDocumentDetails: profile.addingPersonalDocumentDetails,
 });
 

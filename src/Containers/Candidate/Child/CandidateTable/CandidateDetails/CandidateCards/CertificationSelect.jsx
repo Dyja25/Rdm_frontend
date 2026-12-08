@@ -1,4 +1,4 @@
-import React, { Component, useMemo, useState,useEffect } from "react";
+import { useState } from "react";
 import { connect } from "react-redux";
 import { Select } from "antd";
 import { bindActionCreators } from "redux";
@@ -8,7 +8,7 @@ import {
   // deleteTopicByCandidateId,
 } from "../../../../CandidateAction";
 //import { getCertification } from "../../../../../Settings/Recruitement/Child/Certification/CertificationAction";
-import { StyledSelect } from "../../../../../../Components/UI/Antd";
+import "../../../../../../Components/UI/Antd";
 const { Option } = Select;
 function CertificationSelect(props) {
   const [selectType, setSelectType] = useState("");
@@ -31,7 +31,7 @@ function CertificationSelect(props) {
     <div>
       <Select style={{ width: "14rem" }} onChange={(e) => handleChange(e)}>
         {props.certifications.map((item, i) => {
-          return <Option value={item.name}>{item.name}</Option>;
+          return <Option key={item.name} value={item.name}>{item.name}</Option>;
         })}
       </Select>
     </div>
